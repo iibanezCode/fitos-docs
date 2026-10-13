@@ -1,0 +1,1022 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_dashboard" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-tertiary-fixed": "#001e2c",
+          "error": "#ffb4ab",
+          "on-secondary-fixed-variant": "#653e00",
+          "on-primary-container": "#00442c",
+          "surface-container-lowest": "#0b0e12",
+          "primary": "#75daa8",
+          "on-surface": "#e1e2e8",
+          "tertiary-fixed": "#c4e7ff",
+          "surface-dim": "#111418",
+          "inverse-on-surface": "#2e3135",
+          "primary-fixed-dim": "#75daa8",
+          "surface": "#111418",
+          "surface-container": "#1d2024",
+          "surface-variant": "#323539",
+          "secondary-container": "#ee9800",
+          "error-container": "#93000a",
+          "on-surface-variant": "#bdcac0",
+          "background": "#111418",
+          "on-primary": "#003823",
+          "secondary-fixed": "#ffddb8",
+          "on-primary-fixed": "#002113",
+          "on-secondary-fixed": "#2a1700",
+          "secondary-fixed-dim": "#ffb95f",
+          "inverse-surface": "#e1e2e8",
+          "on-tertiary-container": "#003f58",
+          "surface-container-highest": "#323539",
+          "tertiary-container": "#1fb0ea",
+          "primary-fixed": "#92f7c3",
+          "on-background": "#e1e2e8",
+          "primary-container": "#52b788",
+          "on-error": "#690005",
+          "outline-variant": "#3e4942",
+          "tertiary": "#7bd0ff",
+          "surface-tint": "#75daa8",
+          "tertiary-fixed-dim": "#7bd0ff",
+          "on-secondary-container": "#5b3800",
+          "on-tertiary": "#00354a",
+          "secondary": "#ffb95f",
+          "surface-container-low": "#191c20",
+          "on-primary-fixed-variant": "#005235",
+          "surface-container-high": "#272a2e",
+          "inverse-primary": "#006c48",
+          "outline": "#88948b",
+          "on-tertiary-fixed-variant": "#004c69",
+          "on-secondary": "#472a00",
+          "on-error-container": "#ffdad6",
+          "surface-bright": "#36393e"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "margin": "1rem",
+          "space-xl": "2.5rem",
+          "space-sm": "0.5rem",
+          "gutter": "1rem",
+          "gutter-desktop": "1.5rem",
+          "margin-desktop": "2.5rem",
+          "margin-tablet": "1.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "sans": ["Geist", "sans-serif"],
+          "body": ["Geist", "sans-serif"],
+          "serif": ["Newsreader", "serif"],
+          "display": ["Newsreader", "serif"],
+          "headline-xl": ["Newsreader", "serif"],
+          "headline-lg": ["Newsreader", "serif"],
+          "headline-md": ["Newsreader", "serif"],
+          "headline-sm": ["Newsreader", "serif"],
+          "body-lg": ["Geist", "sans-serif"],
+          "body-md": ["Geist", "sans-serif"],
+          "body-sm": ["Geist", "sans-serif"],
+          "label-md": ["Geist", "sans-serif"],
+          "label-sm": ["Geist", "sans-serif"],
+          "label-caps": ["Geist", "sans-serif"],
+          "metric-display": ["Geist", "sans-serif"]
+        }
+      }
+    }
+</script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Geist', sans-serif;
+        background-color: #111418;
+        color: #e1e2e8;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-[#1f232a] antialiased min-h-screen text-[#f3f1ec] selection:bg-[#6f966b]/25 selection:text-[#aad1a5]">
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-[#191c22] border-r border-[#2e343d] z-50 flex flex-col justify-between py-6 px-4 shadow-[2px_0px_20px_rgba(0,0,0,0.3)]">
+<div class="flex flex-col gap-7"><!-- Logo Branding -->
+<div class="flex items-center gap-3 px-3">
+<div class="w-10 h-10 rounded-xl bg-[#6f966b] flex items-center justify-center text-[#163718] shadow-sm ring-1 ring-[#7aa077]/40">
+<span class="material-symbols-outlined text-[22px]">spa</span>
+</div>
+<div class="flex flex-col">
+<span class="font-serif text-xl font-medium tracking-tight text-[#f3f1ec] leading-none">FitOS</span>
+<span class="text-[11px] font-semibold text-[#a7adb8] tracking-widest uppercase mt-1">Mineral Wellness</span>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#6f966b] text-[#163718] font-semibold text-[14px] shadow-sm" data-path="dashboard-general" href="#">
+<span class="material-symbols-outlined text-[20px] text-[#163718]">dashboard</span>
+<span class="">Dashboard General</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#a7adb8] hover:bg-[#22262d] hover:text-[#f3f1ec] transition-all group font-medium text-[14px]" data-path="nutricion-ia" href="#">
+<span class="material-symbols-outlined text-[20px] transition-colors group-hover:text-[#aad1a5]">psychology_alt</span>
+<span class="">Nutrición &amp; IA</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#a7adb8] hover:bg-[#22262d] hover:text-[#f3f1ec] transition-all group font-medium text-[14px]" data-path="importador-datos" href="#">
+<span class="material-symbols-outlined text-[20px] transition-colors group-hover:text-[#aad1a5]">dataset</span>
+<span class="">Importador &amp; Datos</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#a7adb8] hover:bg-[#22262d] hover:text-[#f3f1ec] transition-all group font-medium text-[14px]" data-path="privacidad-salud" href="#">
+<span class="material-symbols-outlined text-[20px] transition-colors group-hover:text-[#aad1a5]">verified_user</span>
+<span class="">Privacidad &amp; Salud</span>
+</a>
+</nav></div>
+<!-- Bottom Telemetry Card & Meta -->
+<div class="flex flex-col gap-3 px-1"><div class="bg-[#22262d] border border-[#2e343d] p-3.5 rounded-xl shadow-xs flex items-center gap-3">
+<div class="relative flex h-3 w-3 items-center justify-center">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#6f966b] opacity-50"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-[#6f966b]"></span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-widest text-[#a7adb8] leading-none">Telemetría Viva</span>
+<span class="text-[13px] font-medium text-[#f3f1ec] mt-0.5">En sincronía continua</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[#a7adb8] px-1 text-xs">
+<span class="">FitOS Engine v2.4</span>
+<span class="material-symbols-outlined text-[16px] hover:text-[#f3f1ec] cursor-pointer transition-colors">tune</span>
+</div></div>
+</aside>
+<!-- Main View Wrap -->
+<div class="pl-64 flex flex-col min-h-screen">
+<!-- Top Header -->
+<header class="fixed top-0 left-64 right-0 h-16 bg-[#1f232a]/95 backdrop-blur-md z-40 border-b border-[#2e343d] px-8 flex items-center justify-between">
+<div class="flex items-center gap-4 flex-1 max-w-md">
+<div class="w-full flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-[#272c34] border border-[#383f4b] text-[#a7adb8] focus-within:ring-2 focus-within:ring-[#6f966b]/30 focus-within:border-[#6f966b] transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] text-[#a7adb8]">search</span>
+<input class="bg-transparent w-full text-[#f3f1ec] text-[13px] focus:outline-none placeholder:text-[#88948b]" placeholder="Buscar biomarcadores, esquemas o lotes..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#272c34] border border-[#383f4b] text-xs font-medium text-[#aad1a5] shadow-xs">
+<span class="w-2 h-2 rounded-full bg-[#6f966b]"></span>
+<span class="">4 fuentes activas</span>
+</div>
+<button class="w-9 h-9 rounded-xl border border-[#383f4b] bg-[#272c34] flex items-center justify-center text-[#a7adb8] hover:bg-[#2a2f38] hover:text-[#f3f1ec] transition-colors relative shadow-xs">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#b5967f]"></span>
+</button>
+<div class="flex items-center gap-3 pl-2 border-l border-[#2e343d]">
+<div class="flex flex-col text-right hidden sm:flex">
+<span class="text-[13px] font-semibold text-[#f3f1ec] leading-tight">Dr. Alex Vance</span>
+<span class="text-[11px] text-[#a7adb8] leading-tight">Medicina Metabólica</span>
+</div>
+<div class="w-9 h-9 rounded-full bg-[#6f966b] text-[#163718] flex items-center justify-center font-bold text-xs shadow-xs">
+AV
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 w-full pt-16 bg-[#1f232a] px-8 py-8"><div class="flex flex-col w-full max-w-[1240px] mx-auto gap-8">
+<!-- Top Editorial Header & Global Filters -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#272c34] text-[#a7adb8] font-label-sm text-label-sm tracking-wide border border-[#383f4b]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#6f966b] animate-pulse"></span>
+Flujo Biométrico Continuo
+</span>
+<span class="text-label-sm font-label-sm text-[#a7adb8]">·</span>
+<span class="text-label-sm font-label-sm text-[#a7adb8]">Última captura: Hace 4 min</span>
+</div>
+<h1 class="font-serif text-3xl md:text-4xl text-[#f3f1ec] tracking-tight">
+Equilibrio Mineral &amp; Vitalidad
+</h1>
+<p class="font-body-md text-body-md text-[#a7adb8] max-w-xl">
+Síntesis diagnóstica en tiempo real: balance energético, tono neurovegetativo y modulación micronutricional asistida por IA.
+</p>
+</div>
+<!-- Right Controls: Period Selector & Quick Actions -->
+<div class="flex items-center gap-3 self-start md:self-auto">
+<div class="flex items-center p-1 rounded-xl bg-[#272c34] border border-[#383f4b] shadow-sm">
+<button class="px-3.5 py-1.5 rounded-lg bg-[#1f232a] text-[#aad1a5] font-label-md text-label-md shadow-sm transition-all" id="btn-period-today" onclick="switchPeriod('today')">
+Hoy
+</button>
+<button class="px-3.5 py-1.5 rounded-lg text-[#a7adb8] hover:text-[#f3f1ec] font-label-md text-label-md transition-all" id="btn-period-7d" onclick="switchPeriod('7d')">
+7D
+</button>
+<button class="px-3.5 py-1.5 rounded-lg text-[#a7adb8] hover:text-[#f3f1ec] font-label-md text-label-md transition-all" id="btn-period-30d" onclick="switchPeriod('30d')">
+30D
+</button>
+</div>
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#272c34] hover:bg-[#2a2f38] text-[#f3f1ec] font-label-md text-label-md border border-[#383f4b] shadow-sm transition-colors group" onclick="triggerQuickSync()">
+<span class="material-symbols-outlined text-[18px] text-[#aad1a5] transition-transform group-hover:rotate-180 duration-500">sync</span>
+<span class="hidden sm:inline">Sincronizar</span>
+</button>
+</div>
+</div>
+<!-- KPI Cards Quartet (High Polish, Mineral Warmth) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI 1: Metabolismo Energético -->
+<div class="group relative flex flex-col justify-between p-5 rounded-2xl bg-[#272c34] border border-[#383f4b] shadow-sm hover:border-[#6f966b]/50 hover:shadow-md transition-all duration-300">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-[#a7adb8] uppercase tracking-wider">Metabolismo Activo</span>
+<div class="w-8 h-8 rounded-lg bg-[#20242b] flex items-center justify-center text-[#aad1a5]">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-display text-2xl md:text-3xl font-semibold text-[#f3f1ec] tracking-tight">2,140</span>
+<span class="font-label-md text-label-md text-[#a7adb8]">/ 2,400 kcal</span>
+</div>
+<!-- Progress rail -->
+<div class="w-full flex flex-col gap-1.5">
+<div class="w-full h-1.5 rounded-full bg-[#20242b] overflow-hidden">
+<div class="h-full bg-[#6f966b] rounded-full transition-all duration-700" style="width: 89%;"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm font-label-sm text-[#a7adb8]">
+<span class="">Déficit controlado (89%)</span>
+<span class="text-[#aad1a5] font-semibold">-260 kcal</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between border-t border-[#383f4b]">
+<span class="font-label-sm text-label-sm text-[#a7adb8]">Gasto en reposo: 1,680</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm text-[#aad1a5] hover:text-[#c6edc0] transition-colors" onclick="toggleModal('modal-metabolismo')">
+<span class="">Desglose</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- KPI 2: Carga de Esfuerzo (TSS) -->
+<div class="group relative flex flex-col justify-between p-5 rounded-2xl bg-[#272c34] border border-[#383f4b] shadow-sm hover:border-[#6f966b]/50 hover:shadow-md transition-all duration-300">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-[#a7adb8] uppercase tracking-wider">Carga de Esfuerzo</span>
+<div class="w-8 h-8 rounded-lg bg-[#20242b] flex items-center justify-center text-[#b5967f]">
+<span class="material-symbols-outlined text-[18px]">fitness_center</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-display text-2xl md:text-3xl font-semibold text-[#f3f1ec] tracking-tight">420</span>
+<span class="font-label-md text-label-md text-[#a7adb8]">TSS Acum.</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-[#6f966b]/20 text-[#aad1a5] font-label-sm text-label-sm border border-[#6f966b]/30">
+Rango Óptimo
+</span>
+<span class="text-label-sm font-label-sm text-[#a7adb8]">+12% vs. sem. previa</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between border-t border-[#383f4b]">
+<span class="font-label-sm text-label-sm text-[#a7adb8]">Fatiga aguda: 68 ATL</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm text-[#aad1a5] hover:text-[#c6edc0] transition-colors" onclick="toggleModal('modal-tss')">
+<span class="">Desglose</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- KPI 3: Tono Vagal & VFC -->
+<div class="group relative flex flex-col justify-between p-5 rounded-2xl bg-[#272c34] border border-[#383f4b] shadow-sm hover:border-[#6f966b]/50 hover:shadow-md transition-all duration-300">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-[#a7adb8] uppercase tracking-wider">Tono Vagal · VFC</span>
+<div class="w-8 h-8 rounded-lg bg-[#20242b] flex items-center justify-center text-[#aad1a5]">
+<span class="material-symbols-outlined text-[18px]">ecg_heart</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-display text-2xl md:text-3xl font-semibold text-[#f3f4f6] tracking-tight">72</span>
+<span class="font-label-md text-label-md text-[#a7adb8]">ms rMSSD</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#20242b] text-[#aad1a5] font-label-sm text-label-sm border border-[#383f4b]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#6f966b]"></span>
+Elevado (Parasimpático)
+</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between border-t border-[#383f4b]">
+<span class="font-label-sm text-label-sm text-[#a7adb8]">Línea base: 64 ms</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm text-[#aad1a5] hover:text-[#c6edc0] transition-colors" onclick="toggleModal('modal-vfc')">
+<span class="">Desglose</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- KPI 4: Arquitectura de Sueño -->
+<div class="group relative flex flex-col justify-between p-5 rounded-2xl bg-[#272c34] border border-[#383f4b] shadow-sm hover:border-[#6f966b]/50 hover:shadow-md transition-all duration-300">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-[#a7adb8] uppercase tracking-wider">Arquitectura Sueño</span>
+<div class="w-8 h-8 rounded-lg bg-[#20242b] flex items-center justify-center text-[#c5b59b]">
+<span class="material-symbols-outlined text-[18px]">bedtime</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-display text-2xl md:text-3xl font-semibold text-[#f3f1ec] tracking-tight">7h 45m</span>
+<span class="font-label-md text-label-md text-[#a7adb8]">Score 89</span>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-[#a7adb8]">
+<span class="">Profundo: 1h 48m</span>
+<span class="text-[#88948b]">·</span>
+<span class="">Latencia: 9m</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between border-t border-[#383f4b]">
+<span class="font-label-sm text-label-sm text-[#a7adb8]">REM: 23% (Óptimo)</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm text-[#aad1a5] hover:text-[#c6edc0] transition-colors" onclick="toggleModal('modal-sleep')">
+<span class="">Desglose</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Central Two-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- LEFT COLUMN (7 Cols): Metabolic Dynamics Chart & RER Collapsible -->
+<div class="lg:col-span-7 flex flex-col gap-5">
+<!-- Main Trend Card -->
+<div class="flex flex-col p-6 rounded-2xl bg-[#272c34] border border-[#383f4b] shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4">
+<div class="flex flex-col">
+<h2 class="font-serif text-xl font-medium text-[#f3f1ec] tracking-tight">
+Dinámica Metabólica &amp; Balance
+</h2>
+<p class="font-body-sm text-body-sm text-[#a7adb8]">
+Correlación cronobiológica entre gasto cinético e ingesta real.
+</p>
+</div>
+<!-- Sub-range chips -->
+<div class="flex items-center p-0.5 rounded-lg bg-[#20242b] border border-[#383f4b] self-start sm:self-auto">
+<button class="px-2.5 py-1 rounded-md bg-[#272c34] text-[#aad1a5] font-label-sm text-label-sm shadow-xs">7D</button>
+<button class="px-2.5 py-1 rounded-md text-[#a7adb8] hover:text-[#f3f1ec] font-label-sm text-label-sm">30D</button>
+<button class="px-2.5 py-1 rounded-md text-[#a7adb8] hover:text-[#f3f1ec] font-label-sm text-label-sm">90D</button>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex items-center gap-5 py-2">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#6f966b]"></span>
+<span class="font-label-sm text-label-sm text-[#f3f1ec]">Gasto Activo (kcal)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#b5967f]"></span>
+<span class="font-label-sm text-label-sm text-[#f3f1ec]">Ingesta Biológica (kcal)</span>
+</div>
+<div class="flex items-center gap-2 ml-auto text-label-sm font-label-sm text-[#a7adb8] hidden sm:flex">
+<span class="">Equilibrio homeostático: +140 kcal/d</span>
+</div>
+</div>
+<!-- Styled Organic SVG Chart -->
+<div class="relative w-full h-64 mt-2">
+<svg class="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 540 220">
+<defs>
+<linearGradient id="sage-grad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#6f966b" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#6f966b" stop-opacity="0.0"></stop>
+</linearGradient>
+<linearGradient id="terra-grad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#b5967f" stop-opacity="0.28"></stop>
+<stop offset="100%" stop-color="#b5967f" stop-opacity="0.0"></stop>
+</linearGradient>
+</defs>
+<!-- Horizontal Guide Tracks -->
+<line stroke="#383f4b" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="540" y1="40" y2="40"></line>
+<line stroke="#383f4b" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="540" y1="95" y2="95"></line>
+<line stroke="#383f4b" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="540" y1="150" y2="150"></line>
+<!-- Gasto Activo Area & Path (Salvia Mineral) -->
+<path d="M 0 130 C 50 115, 90 60, 140 70 C 190 80, 230 140, 280 120 C 330 100, 380 40, 430 50 C 480 60, 510 110, 540 90 L 540 210 L 0 210 Z" fill="url(#sage-grad)"></path>
+<path d="M 0 130 C 50 115, 90 60, 140 70 C 190 80, 230 140, 280 120 C 330 100, 380 40, 430 50 C 480 60, 510 110, 540 90" fill="none" stroke="#7aa077" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Ingesta Biológica Area & Path (Arcilla Mineral Apagada) -->
+<path d="M 0 145 C 50 135, 90 105, 140 100 C 190 95, 230 115, 280 105 C 330 95, 380 85, 430 80 C 480 75, 510 120, 540 110 L 540 210 L 0 210 Z" fill="url(#terra-grad)"></path>
+<path d="M 0 145 C 50 135, 90 105, 140 100 C 190 95, 230 115, 280 105 C 330 95, 380 85, 430 80 C 480 75, 510 120, 540 110" fill="none" stroke="#b5967f" stroke-dasharray="6 3" stroke-linecap="round" stroke-width="2.2"></path>
+<!-- Data point callout (Today) -->
+<circle cx="430" cy="50" fill="#7aa077" r="4.5" stroke="#1f232a" stroke-width="2"></circle>
+<circle cx="430" cy="80" fill="#b5967f" r="4.5" stroke="#1f232a" stroke-width="2"></circle>
+</svg>
+</div>
+<!-- Timeline ticks -->
+<div class="flex justify-between items-center pt-3 text-label-sm font-label-sm text-[#a7adb8]">
+<span class="">Lun 12</span>
+<span class="">Mar 13</span>
+<span class="">Mié 14</span>
+<span class="">Jue 15</span>
+<span class="">Vie 16</span>
+<span class="text-[#aad1a5] font-semibold">Sáb 17 (Hoy)</span>
+<span class="">Dom 18</span>
+</div>
+</div>
+<!-- Collapsible Card: Cociente Respiratorio (RER) -->
+<div class="flex flex-col p-4 rounded-2xl bg-[#272c34] border border-[#383f4b] shadow-sm">
+<button class="flex items-center justify-between w-full text-left" onclick="toggleCollapse('rer-collapse', 'rer-icon')">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#20242b] flex items-center justify-center text-[#aad1a5]">
+<span class="material-symbols-outlined text-[18px]">air</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-[#f3f1ec]">Cociente Respiratorio</span>
+<span class="px-2 py-0.2 rounded bg-[#20242b] text-[#f3f1ec] font-label-sm text-label-sm font-semibold border border-[#383f4b]">RER: 0.82</span>
+</div>
+<span class="font-body-sm text-body-sm text-[#a7adb8]">Alta eficiencia en oxidación mixta de ácidos grasos y glucógeno</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-[#a7adb8] transition-transform duration-300" id="rer-icon">expand_more</span>
+</button>
+<div class="hidden mt-4 pt-3 flex flex-col gap-3 border-t border-[#383f4b]" id="rer-collapse">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="p-3 rounded-xl bg-[#20242b] border border-[#383f4b] flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-[#a7adb8]">Grasas oxidada</span>
+<span class="font-serif text-xl font-medium text-[#f3f1ec]">58%</span>
+<span class="font-label-sm text-label-sm text-[#aad1a5]">Predominio aeróbico</span>
+</div>
+<div class="p-3 rounded-xl bg-[#20242b] border border-[#383f4b] flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-[#a7adb8]">Glucosa oxidada</span>
+<span class="font-serif text-xl font-medium text-[#f3f1ec]">42%</span>
+<span class="font-label-sm text-label-sm text-[#a7adb8]">Reserva conservada</span>
+</div>
+<div class="p-3 rounded-xl bg-[#20242b] border border-[#383f4b] flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-[#a7adb8]">Flexibilidad Metab.</span>
+<span class="font-serif text-xl font-medium text-[#aad1a5]">8.8 / 10</span>
+<span class="font-label-sm text-label-sm text-[#aad1a5]">Excelente transición</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-[#a7adb8]">
+La relación VCO₂/VO₂ se mantiene dentro de los límites esperados durante la fase lútea / ventana matutina, reflejando preservación celular y ausencia de acidosis láctica basal.
+</p>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (5 Cols): AI Nutritional Prescription & Clinical Rationale -->
+<div class="lg:col-span-5 flex flex-col gap-5">
+<!-- Featured AI Card -->
+<div class="flex flex-col p-6 rounded-2xl bg-[#272c34] border border-[#383f4b] shadow-sm gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#6f966b]"></span>
+<span class="font-label-sm text-label-sm text-[#aad1a5] tracking-wider uppercase font-semibold">
+IA Metabólica · Prescripción
+</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-[#20242b] text-[#a7adb8] font-label-sm text-label-sm border border-[#383f4b]">
+Confianza 96.4%
+</span>
+</div>
+<!-- Prescriptive Headline -->
+<div class="flex flex-col gap-2">
+<h3 class="font-serif text-2xl text-[#f3f1ec] leading-snug">
+Consumir 45g carbohidratos complejos y 320mg glicinato de magnesio.
+</h3>
+<p class="font-body-sm text-body-sm text-[#a7adb8]">
+Ajuste temporal para ventana post-esfuerzo: favorece re síntesis glucogénica y neutraliza sobreactivación simpática antes de las 21:30.
+</p>
+</div>
+<!-- Mineral / Physiological Context Chips -->
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#20242b] text-[#f3f1ec] font-label-sm text-label-sm border border-[#383f4b]">
+<span class="material-symbols-outlined text-[14px] text-[#b5967f]">device_thermostat</span>
+Estrés Térmico: Leve (37.1°C)
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#20242b] text-[#f3f1ec] font-label-sm text-label-sm border border-[#383f4b]">
+<span class="material-symbols-outlined text-[14px] text-[#aad1a5]">bloodtype</span>
+Sensibilidad Insulínica: Alta
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#20242b] text-[#f3f1ec] font-label-sm text-label-sm border border-[#383f4b]">
+<span class="material-symbols-outlined text-[14px] text-[#c5b59b]">water_drop</span>
+Ratio Na/K: 1.14 (Óptimo)
+</span>
+</div>
+<!-- Visual Macro Breakdown Component -->
+<div class="flex flex-col gap-2 p-3.5 rounded-xl bg-[#20242b] border border-[#383f4b]">
+<div class="flex justify-between items-center font-label-sm text-label-sm text-[#f3f1ec]">
+<span class="">Objetivo de reposición mineral de la tarde</span>
+<span class="text-[#aad1a5] font-semibold">82% completado</span>
+</div>
+<div class="w-full flex h-2 rounded-full overflow-hidden bg-[#272c34]">
+<div class="bg-[#6f966b] h-full" style="width: 50%;" title="Carbohidratos"></div>
+<div class="bg-[#b5967f] h-full" style="width: 25%;" title="Magnesio"></div>
+<div class="bg-[#c5b59b] h-full" style="width: 7%;" title="Sodio"></div>
+</div>
+<div class="flex justify-between text-label-sm font-label-sm text-[#a7adb8]">
+<span class="">Carbs complejos: 35/45g</span>
+<span class="">Glicinato Mg: 260/320mg</span>
+</div>
+</div>
+<!-- Accordion: Justificación Clínica -->
+<div class="pt-2">
+<button class="flex items-center justify-between w-full py-2 font-label-sm text-label-sm text-[#f3f1ec] hover:text-[#aad1a5] transition-colors" onclick="toggleCollapse('rationale-collapse', 'rationale-icon')">
+<span class="flex items-center gap-1.5 font-semibold">
+<span class="material-symbols-outlined text-[16px] text-[#aad1a5]">clinical_notes</span>
+Ver justificación fisiológica &amp; papers citados
+</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-300" id="rationale-icon">keyboard_arrow_down</span>
+</button>
+<div class="hidden mt-3 p-4 rounded-xl bg-[#20242b] border border-[#383f4b] flex flex-col gap-2.5 font-body-sm text-body-sm text-[#a7adb8]" id="rationale-collapse">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#aad1a5] shrink-0 mt-0.5">check_circle</span>
+<p class="">
+<strong class="text-[#f3f1ec]">Modulación Vagal:</strong> El aumento de 8 ms en rMSSD post-sesión sugiere receptividad óptima a quelatos de magnesio que amplifican la síntesis de GABA antes de la fase de sueño no-REM.
+</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#aad1a5] shrink-0 mt-0.5">check_circle</span>
+<p class="">
+<strong class="text-[#f3f1ec]">Protección de Membrana:</strong> Un aporte de carbohidratos de bajo índice glucémico previene picos de cortisol nocturno y reduce la degradación de masa magra durante la ventana de ayuno de 10 horas.
+</p>
+</div>
+<div class="text-label-sm font-label-sm text-[#88948b] pt-1">
+Referencia: Am J Clin Nutr (2023); Int J Sports Physiol Perform (2022).
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full py-2.5 px-4 rounded-xl bg-[#6f966b] hover:bg-[#7aa077] text-[#163718] font-label-md text-label-md font-semibold text-center shadow-sm transition-colors flex items-center justify-center gap-2" onclick="recordPrescriptionApplication()">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+<span class="">Registrar Ingesta Prescrita</span>
+</button>
+</div>
+<!-- Quick Mineral Status Widget -->
+<div class="p-5 rounded-2xl bg-[#272c34] border border-[#383f4b] shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-serif text-lg font-medium text-[#f3f1ec]">Panel de Electrolitos</span>
+<span class="font-label-sm text-label-sm text-[#aad1a5] font-semibold">Equilibrado</span>
+</div>
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="p-2.5 rounded-xl bg-[#20242b] border border-[#383f4b] flex flex-col">
+<span class="font-label-sm text-label-sm text-[#a7adb8]">Sodio</span>
+<span class="font-semibold text-base text-[#f3f1ec] mt-0.5">2,350 mg</span>
+<span class="text-label-sm font-label-sm text-[#aad1a5]">Normal</span>
+</div>
+<div class="p-2.5 rounded-xl bg-[#20242b] border border-[#383f4b] flex flex-col">
+<span class="font-label-sm text-label-sm text-[#a7adb8]">Potasio</span>
+<span class="font-semibold text-base text-[#f3f1ec] mt-0.5">3,890 mg</span>
+<span class="text-label-sm font-label-sm text-[#aad1a5]">Óptimo</span>
+</div>
+<div class="p-2.5 rounded-xl bg-[#20242b] border border-[#383f4b] flex flex-col">
+<span class="font-label-sm text-label-sm text-[#a7adb8]">Calcio iónico</span>
+<span class="font-semibold text-base text-[#f3f1ec] mt-0.5">1.22 mmol</span>
+<span class="text-label-sm font-label-sm text-[#aad1a5]">Estable</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Multisource Telemetry & Deduplication Normalization -->
+<div class="p-6 rounded-2xl bg-[#272c34] border border-[#383f4b] shadow-sm flex flex-col gap-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h2 class="font-serif text-xl font-medium text-[#f3f1ec] tracking-tight">
+Normalización &amp; Telemetría Multifuente
+</h2>
+<span class="px-2 py-0.5 rounded-full bg-[#6f966b]/20 text-[#aad1a5] border border-[#6f966b]/30 font-label-sm text-label-sm">
+Tasa de fusión 99.8%
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-[#a7adb8]">
+Deduplicación activa entre HealthKit, sensores ópticos continuos y registros nutricionales.
+</p>
+</div>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#20242b] hover:bg-[#2e343d] text-[#f3f1ec] font-label-md text-label-md transition-colors border border-[#383f4b] self-start sm:self-auto" onclick="toggleCollapse('dedup-details', 'dedup-icon')">
+<span class="">Detalles de deduplicación</span>
+<span class="material-symbols-outlined text-[16px] transition-transform duration-300" id="dedup-icon">expand_more</span>
+</button>
+</div>
+<!-- Active Connected Sources Bar -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+<div class="p-3 rounded-xl bg-[#20242b] border border-[#383f4b] flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#272c34] flex items-center justify-center text-[#aad1a5]">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-[#f3f1ec] truncate">Apple HealthKit</span>
+<span class="font-label-sm text-label-sm text-[#aad1a5]">48 biomarcadores</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-[#20242b] border border-[#383f4b] flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#272c34] flex items-center justify-center text-[#b5967f]">
+<span class="material-symbols-outlined text-[18px]">directions_bike</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-[#f3f1ec] truncate">Strava Enterprise</span>
+<span class="font-label-sm text-label-sm text-[#aad1a5]">Potencia &amp; GPS</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-[#20242b] border border-[#383f4b] flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#272c34] flex items-center justify-center text-[#c5b59b]">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-[#f3f1ec] truncate">Cronometer Pro</span>
+<span class="font-label-sm text-label-sm text-[#aad1a5]">76 microminerales</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-[#20242b] border border-[#383f4b] flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-[#272c34] flex items-center justify-center text-[#a7adb8]">
+<span class="material-symbols-outlined text-[18px]">watch</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-[#f3f1ec] truncate">Garmin HRM-Pro</span>
+<span class="font-label-sm text-label-sm text-[#aad1a5]">Intervalos R-R</span>
+</div>
+</div>
+</div>
+<!-- Hidden Deduplication Engine Breakdown -->
+<div class="hidden pt-3 flex flex-col gap-3" id="dedup-details">
+<div class="p-4 rounded-xl bg-[#20242b] border border-[#383f4b] text-body-sm font-body-sm text-[#a7adb8] flex flex-col gap-2">
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-md text-label-md text-[#f3f1ec]">Motor de Resolución Temporal (Ventana de ±60s)</span>
+<span class="font-label-sm text-label-sm text-[#88948b]">0 conflictos no resueltos</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+<div class="p-2.5 rounded-lg bg-[#272c34] border border-[#383f4b] flex flex-col">
+<span class="text-label-sm font-label-sm text-[#88948b]">Gasto Calórico Simultáneo</span>
+<span class="text-body-sm font-body-sm text-[#f3f1ec] mt-0.5">Preferencia: Garmin HRM (Sensor Torácico) sobre HealthKit estimativo.</span>
+</div>
+<div class="p-2.5 rounded-lg bg-[#272c34] border border-[#383f4b] flex flex-col">
+<span class="text-label-sm font-label-sm text-[#88948b]">Ingesta Micromineral</span>
+<span class="text-body-sm font-body-sm text-[#f3f1ec] mt-0.5">Preferencia: Cronometer Pro API (Desglose por mg en lugar de aproximado).</span>
+</div>
+<div class="p-2.5 rounded-lg bg-[#272c34] border border-[#383f4b] flex flex-col">
+<span class="text-label-sm font-label-sm text-[#88948b]">VFC Nocturna</span>
+<span class="text-body-sm font-body-sm text-[#f3f1ec] mt-0.5">Cálculo: Filtro rMSSD continuo de 5 minutos libre de artefactos ectópicos.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro Interaction Modal (Single Generic Container for Breakdown Previews) -->
+<div class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/60 backdrop-blur-xs p-4" id="modal-container">
+<div class="w-full max-w-lg p-6 rounded-2xl bg-[#272c34] border border-[#383f4b] shadow-2xl flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="font-serif text-xl font-medium text-[#f3f1ec]" id="modal-title">Desglose Biométrico</h3>
+<button class="w-8 h-8 rounded-lg bg-[#20242b] hover:bg-[#2e343d] flex items-center justify-center text-[#f3f1ec] transition-colors" onclick="closeModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="font-body-md text-body-md text-[#a7adb8]" id="modal-content">
+<!-- Dynamic Content Injected via Script -->
+</div>
+<div class="pt-2 flex justify-end">
+<button class="px-4 py-2 rounded-xl bg-[#20242b] hover:bg-[#2e343d] text-[#f3f1ec] font-label-md text-label-md transition-colors border border-[#383f4b]" onclick="closeModal()">
+Cerrar
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function switchPeriod(period) {
+    const periods = ['today', '7d', '30d'];
+    periods.forEach(p => {
+      const btn = document.getElementById(`btn-period-${p}`);
+      if (btn) {
+        if (p === period) {
+          btn.className = "px-3.5 py-1.5 rounded-lg bg-[#0b0e12] text-[#75daa8] font-label-md text-label-md shadow-sm transition-all";
+        } else {
+          btn.className = "px-3.5 py-1.5 rounded-lg text-[#bdcac0] hover:text-[#e1e2e8] font-label-md text-label-md transition-all";
+        }
+      }
+    });
+  }
+
+  function toggleCollapse(elementId, iconId) {
+    const el = document.getElementById(elementId);
+    const icon = document.getElementById(iconId);
+    if (!el) return;
+
+    if (el.classList.contains('hidden')) {
+      el.classList.remove('hidden');
+      if (icon) icon.classList.add('rotate-180');
+    } else {
+      el.classList.add('hidden');
+      if (icon) icon.classList.remove('rotate-180');
+    }
+  }
+
+  const modalDetails = {
+    'modal-metabolismo': {
+      title: 'Desglose Metabólico Energético',
+      html: `
+        <div class="flex flex-col gap-3">
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>Tasa Metabólica Basal (BMR):</span>
+            <strong class="text-[#f3f4f6]">1,680 kcal</strong>
+          </div>
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>Termogénesis por Actividad (NEAT):</span>
+            <strong class="text-[#f3f4f6]">240 kcal</strong>
+          </div>
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>Ejercicio Estructurado (EAT):</span>
+            <strong class="text-[#f3f4f6]">220 kcal</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-[#272a2e] border border-[#323539] text-body-sm font-body-sm text-[#bdcac0]">
+            El perfil actual indica una ventana hipocalórica del 11%, adecuada para regeneración tisular sin catabolismo muscular.
+          </div>
+        </div>
+      `
+    },
+    'modal-tss': {
+      title: 'Arquitectura de Carga (TSS)',
+      html: `
+        <div class="flex flex-col gap-3">
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>Fitness Crónico (CTL):</span>
+            <strong class="text-[#f3f4f6]">74 CTL</strong>
+          </div>
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>Fatiga Aguda (ATL):</span>
+            <strong class="text-[#f3f4f6]">68 ATL</strong>
+          </div>
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>Balance de Forma (TSB):</span>
+            <strong class="text-[#75daa8]">+6 TSB (Fresco)</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-[#272a2e] border border-[#323539] text-body-sm font-body-sm text-[#bdcac0]">
+            El atleta se encuentra en estado de supercompensación positiva. Capacidad de tolerar estímulo neuromuscular de alta intensidad en las próximas 24h.
+          </div>
+        </div>
+      `
+    },
+    'modal-vfc': {
+      title: 'Tono Neurovegetativo & VFC',
+      html: `
+        <div class="flex flex-col gap-3">
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>rMSSD Media Nocturna:</span>
+            <strong class="text-[#f3f4f6]">72 ms</strong>
+          </div>
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>Desviación Estándar (SDNN):</span>
+            <strong class="text-[#f3f4f6]">88 ms</strong>
+          </div>
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>Potencia Alta Frecuencia (HF):</span>
+            <strong class="text-[#75daa8]">1,420 ms² (Predominio Parasimpático)</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-[#272a2e] border border-[#323539] text-body-sm font-body-sm text-[#bdcac0]">
+            La actividad del nervio vago muestra una recuperación neurometabólica de alta calidad posterior al microciclo de fuerza del jueves.
+          </div>
+        </div>
+      `
+    },
+    'modal-sleep': {
+      title: 'Arquitectura & Polisomnografía',
+      html: `
+        <div class="flex flex-col gap-3">
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>Tiempo Total en Cama:</span>
+            <strong class="text-[#f3f4f6]">8h 12m</strong>
+          </div>
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>Eficiencia del Sueño:</span>
+            <strong class="text-[#75daa8]">94.5%</strong>
+          </div>
+          <div class="flex justify-between items-center py-1 border-b border-[#282d37]">
+            <span>Frecuencia Cardíaca en Reposo:</span>
+            <strong class="text-[#f3f4f6]">48 ppm</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-[#272a2e] border border-[#323539] text-body-sm font-body-sm text-[#bdcac0]">
+            El nadir cardíaco se alcanzó a las 03:40 (primera mitad del ciclo), señal clínica de reposición endocrina profunda y baja secreción de cortisol.
+          </div>
+        </div>
+      `
+    }
+  };
+
+  function toggleModal(modalKey) {
+    const modal = document.getElementById('modal-container');
+    const title = document.getElementById('modal-title');
+    const content = document.getElementById('modal-content');
+    const data = modalDetails[modalKey];
+
+    if (!data) return;
+    title.innerText = data.title;
+    content.innerHTML = data.html;
+    modal.classList.remove('hidden');
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('modal-container');
+    modal.classList.add('hidden');
+  }
+
+  function triggerQuickSync() {
+    const btn = event.currentTarget;
+    const icon = btn.querySelector('.material-symbols-outlined');
+    icon.classList.add('animate-spin');
+    setTimeout(() => {
+      icon.classList.remove('animate-spin');
+    }, 1200);
+  }
+
+  function recordPrescriptionApplication() {
+    const btn = event.currentTarget;
+    const origText = btn.innerHTML;
+    btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span> Registrado con éxito';
+    btn.classList.add('bg-[#75daa8]');
+    setTimeout(() => {
+      btn.innerHTML = origText;
+      btn.classList.remove('bg-[#75daa8]');
+    }, 2000);
+  }
+</script></main>
+</div>
+<script>
+    // Connector details mapping
+    const connectorMetadata = {
+      apple: {
+        title: "Configuración Apple HealthKit",
+        subtitle: "Sincronización pasiva mediante iOS HealthKit Framework y cifrado AES-256 en reposo.",
+        icon: "vital_signs"
+      },
+      strava: {
+        title: "Configuración Strava Athlete API",
+        subtitle: "Webhooks de telemetría de esfuerzo cardiovascular, ritmo cardíaco por zonas y gasto energético.",
+        icon: "directions_run"
+      },
+      cronometer: {
+        title: "Configuración Cronometer Gold",
+        subtitle: "Ingestión micromineral: Sodio, Potasio, Calcio, Cinc, Magnesio y proporciones electrolíticas.",
+        icon: "nutrition"
+      },
+      mfp: {
+        title: "Configuración Garmin / MyFitnessPal",
+        subtitle: "Lectura pasiva de ingesta proteica, balances hídricos y telemetría de reposo.",
+        icon: "monitor_heart"
+      }
+    };
+
+    let activeConnector = null;
+
+    function toggleConnector(id) {
+      const drawer = document.getElementById('connector-detail-drawer');
+      if (!drawer) return;
+      const titleEl = document.getElementById('detail-title');
+      const subtitleEl = document.getElementById('detail-subtitle');
+      const iconEl = document.getElementById('detail-icon');
+
+      if (activeConnector === id) {
+        closeDetails();
+        return;
+      }
+
+      activeConnector = id;
+      const meta = connectorMetadata[id];
+      if (titleEl) titleEl.textContent = meta.title;
+      if (subtitleEl) subtitleEl.textContent = meta.subtitle;
+      if (iconEl) iconEl.innerHTML = `<span class="material-symbols-outlined text-[22px]">${meta.icon}</span>`;
+
+      document.querySelectorAll('.connector-card').forEach(c => {
+        if (c.getAttribute('data-connector') === id) {
+          c.classList.add('ring-2', 'ring-[#52b788]');
+          const arrow = c.querySelector('.icon-arrow');
+          if (arrow) arrow.classList.add('rotate-180');
+          const cfg = c.querySelector('.config-text');
+          if (cfg) cfg.textContent = 'Ocultar detalles';
+        } else {
+          c.classList.remove('ring-2', 'ring-[#52b788]');
+          const arrow = c.querySelector('.icon-arrow');
+          if (arrow) arrow.classList.remove('rotate-180');
+          const cfg = c.querySelector('.config-text');
+          if (cfg) cfg.textContent = 'Configurar / Ver detalles';
+        }
+      });
+
+      drawer.classList.remove('hidden');
+      drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeDetails() {
+      activeConnector = null;
+      const drawer = document.getElementById('connector-detail-drawer');
+      if (drawer) drawer.classList.add('hidden');
+      document.querySelectorAll('.connector-card').forEach(c => {
+        c.classList.remove('ring-2', 'ring-[#52b788]');
+        const arrow = c.querySelector('.icon-arrow');
+        if (arrow) arrow.classList.remove('rotate-180');
+        const cfg = c.querySelector('.config-text');
+        if (cfg) cfg.textContent = 'Configurar / Ver detalles';
+      });
+    }
+
+    // Drag and Drop simulation
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const feedback = document.getElementById('upload-feedback');
+    const feedbackFilename = document.getElementById('feedback-filename');
+
+    if (dropZone && fileInput) {
+      dropZone.addEventListener('click', (e) => {
+        if (e.target !== fileInput) {
+          fileInput.click();
+        }
+      });
+
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          dropZone.classList.add('bg-[#1d222b]');
+        }, false);
+      });
+
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('bg-[#1d222b]');
+        }, false);
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          simulateUpload(files[0].name);
+        }
+      });
+    }
+
+    function handleFileSelect(e) {
+      if (e.target.files.length > 0) {
+        simulateUpload(e.target.files[0].name);
+      }
+    }
+
+    function simulateUpload(name) {
+      if (!feedbackFilename || !feedback) return;
+      feedbackFilename.textContent = `Analizando ${name}...`;
+      feedback.classList.remove('hidden');
+
+      setTimeout(() => {
+        feedbackFilename.textContent = `¡${name} normalizado con éxito!`;
+        setTimeout(() => {
+          feedback.classList.add('hidden');
+        }, 1600);
+      }, 2000);
+    }
+
+    // Log collapsibles
+    function toggleLog(logId) {
+      const logEl = document.getElementById(logId);
+      const btnText = document.getElementById(logId + '-btn-text');
+      const icon = document.getElementById(logId + '-icon');
+      if (!logEl) return;
+
+      if (logEl.classList.contains('hidden')) {
+        logEl.classList.remove('hidden');
+        if (btnText) btnText.textContent = 'Ocultar log';
+        if (icon) icon.classList.add('rotate-180');
+      } else {
+        logEl.classList.add('hidden');
+        if (btnText) btnText.textContent = 'Ver log detallado';
+        if (icon) icon.classList.remove('rotate-180');
+      }
+    }
+
+    let allExpanded = false;
+    function toggleAllLogs() {
+      allExpanded = !allExpanded;
+      ['log-1', 'log-2', 'log-3'].forEach(id => {
+        const logEl = document.getElementById(id);
+        const btnText = document.getElementById(id + '-btn-text');
+        const icon = document.getElementById(id + '-icon');
+        if (!logEl) return;
+        if (allExpanded) {
+          logEl.classList.remove('hidden');
+          if (btnText) btnText.textContent = 'Ocultar log';
+          if (icon) icon.classList.add('rotate-180');
+        } else {
+          logEl.classList.add('hidden');
+          if (btnText) btnText.textContent = 'Ver log detallado';
+          if (icon) icon.classList.remove('rotate-180');
+        }
+      });
+
+      const toggleAllBtn = document.getElementById('toggle-all-btn');
+      if (toggleAllBtn) {
+        toggleAllBtn.querySelector('span:first-child').textContent = allExpanded ? 'Colapsar todos los logs' : 'Expandir todos los logs';
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,970 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_dashboard" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "canvas-base": "#FAF6F0",
+            "canvas-sidebar": "#F2ECE1",
+            "border-subtle": "#E5DCCE",
+            "border-card": "#EAE2D5",
+            "surface-card": "#FFFFFF",
+            "surface-muted": "#F7F2E9",
+            "sage-primary": "#4D6E4A",
+            "sage-dark": "#3B5838",
+            "sage-light": "#E5EFE3",
+            "sage-pill": "#EDF5EB",
+            "terracotta": "#D98A6C",
+            "terracotta-light": "#FDF1EB",
+            "amber-accent": "#D97706",
+            "amber-light": "#FEF5E7",
+            "text-main": "#1E2124",
+            "text-muted": "#635C53",
+            "text-subtle": "#877E73"
+          },
+          fontFamily: {
+            sans: ["Geist", "sans-serif"],
+            body: ["Geist", "sans-serif"],
+            serif: ["Newsreader", "serif"],
+            display: ["Newsreader", "serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.375rem",
+            "lg": "0.625rem",
+            "xl": "0.875rem",
+            "2xl": "1.25rem",
+            "full": "9999px"
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Geist', sans-serif;
+        background-color: #FAF6F0;
+        color: #1E2124;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF6F0] antialiased min-h-screen text-[#1E2124] selection:bg-[#4D6E4A]/15 selection:text-[#3B5838]" style="background-color: rgb(239, 233, 223);">
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-[#F2ECE1] border-r border-[#E5DCCE] z-50 flex flex-col justify-between py-6 px-4 shadow-[2px_0px_20px_rgba(40,30,20,0.02)]" style="background-color: rgb(228, 220, 203); border-right-color: rgb(211, 199, 181);">
+<div class="flex flex-col gap-7">
+<!-- Logo Branding -->
+<div class="flex items-center gap-3 px-3">
+<div class="w-10 h-10 rounded-xl bg-[#4D6E4A] flex items-center justify-center text-white shadow-sm ring-2 ring-[#4D6E4A]/20">
+<span class="material-symbols-outlined text-[22px]">spa</span>
+</div>
+<div class="flex flex-col">
+<span class="font-serif text-xl font-medium tracking-tight text-[#1E2124] leading-none">FitOS</span>
+<span class="text-[11px] font-semibold text-[#877E73] tracking-widest uppercase mt-1">Mineral Wellness</span>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#635C53] hover:bg-[#E7DFD1] hover:text-[#1E2124] transition-all group font-medium text-[14px]" data-path="dashboard-general" href="#">
+<span class="material-symbols-outlined text-[20px] transition-colors group-hover:text-[#4D6E4A]">dashboard</span>
+<span class="">Dashboard General</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#635C53] hover:bg-[#E7DFD1] hover:text-[#1E2124] transition-all group font-medium text-[14px]" data-path="nutricion-ia" href="#">
+<span class="material-symbols-outlined text-[20px] transition-colors group-hover:text-[#4D6E4A]">psychology_alt</span>
+<span class="">Nutrición &amp; IA</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#4D6E4A] text-white font-medium text-[14px] shadow-sm shadow-[#4D6E4A]/20" data-path="importador-datos" href="#">
+<span class="material-symbols-outlined text-[20px] text-white">dataset</span>
+<span class="">Importador &amp; Datos</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#635C53] hover:bg-[#E7DFD1] hover:text-[#1E2124] transition-all group font-medium text-[14px]" data-path="privacidad-salud" href="#">
+<span class="material-symbols-outlined text-[20px] transition-colors group-hover:text-[#4D6E4A]">verified_user</span>
+<span class="">Privacidad &amp; Salud</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Telemetry Card & Meta -->
+<div class="flex flex-col gap-3 px-1">
+<div class="bg-white/85 border border-[#E5DCCE] p-3.5 rounded-xl shadow-xs flex items-center gap-3">
+<div class="relative flex h-3 w-3 items-center justify-center">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4D6E4A] opacity-60"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-[#4D6E4A]"></span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-widest text-[#877E73] leading-none">Telemetría Viva</span>
+<span class="text-[13px] font-medium text-[#1E2124] mt-0.5">En sincronía continua</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[#877E73] px-1 text-xs">
+<span class="">FitOS Engine v2.4</span>
+<span class="material-symbols-outlined text-[16px] hover:text-[#1E2124] cursor-pointer transition-colors">tune</span>
+</div>
+</div>
+</aside>
+<!-- Main View Wrap -->
+<div class="pl-64 flex flex-col min-h-screen">
+<!-- Top Header -->
+<header class="fixed top-0 left-64 right-0 h-16 bg-[#FAF6F0]/90 backdrop-blur-md z-40 border-b border-[#E5DCCE] px-8 flex items-center justify-between" style="background-color: rgba(239, 233, 223, 0.92); border-bottom-color: rgb(214, 203, 184);">
+<div class="flex items-center gap-4 flex-1 max-w-md">
+<div class="w-full flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-[#E5DCCE] text-[#635C53] focus-within:ring-2 focus-within:ring-[#4D6E4A]/20 focus-within:border-[#4D6E4A] transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] text-[#877E73]">search</span>
+<input class="bg-transparent w-full text-[#1E2124] text-[13px] focus:outline-none placeholder:text-[#9A9185]" placeholder="Buscar biomarcadores, esquemas o lotes..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E5DCCE] text-xs font-medium text-[#4D6E4A] shadow-xs">
+<span class="w-2 h-2 rounded-full bg-[#4D6E4A]"></span>
+<span class="">4 fuentes activas</span>
+</div>
+<button class="w-9 h-9 rounded-xl border border-[#E5DCCE] bg-white flex items-center justify-center text-[#635C53] hover:bg-[#F2ECE1] hover:text-[#1E2124] transition-colors relative shadow-xs">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#D98A6C]"></span>
+</button>
+<div class="flex items-center gap-3 pl-2 border-l border-[#E5DCCE]">
+<div class="flex flex-col text-right hidden sm:flex">
+<span class="text-[13px] font-semibold text-[#1E2124] leading-tight">Dr. Alex Vance</span>
+<span class="text-[11px] text-[#877E73] leading-tight">Medicina Metabólica</span>
+</div>
+<div class="w-9 h-9 rounded-full bg-[#4D6E4A] text-white flex items-center justify-center font-medium text-xs shadow-xs">
+            AV
+          </div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 w-full pt-16 bg-[#FAF6F0] px-8 py-8" style="background-color: rgb(239, 233, 223);"><div class="flex flex-col w-full">
+<!-- Top Editorial Header & Trust Anchor -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
+<div class="flex flex-col gap-2 max-w-2xl">
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary font-label-sm uppercase tracking-widest flex items-center gap-1.5 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          Cifrado Zero-Knowledge Activo
+        </span>
+<span class="text-on-surface-variant font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+          Protocolo E2EE v4.1 Verificado
+        </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">
+        Privacidad, Cifrado &amp; Gobernanza Clínica
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Control de soberanía biométrica. Sus métricas permanecen cifradas localmente con firma criptográfica y acceso estrictamente granular para su red médica autorizada.
+      </p>
+</div>
+<!-- Quick Emergency Revoke CTA -->
+<div class="flex items-center gap-3 shrink-0">
+<button class="px-4 py-2.5 rounded-lg bg-surface-container text-on-surface font-label-lg shadow-sm hover:bg-surface-variant transition-all flex items-center gap-2" id="btn-export-key" onclick="triggerKeyVerification()">
+<span class="material-symbols-outlined text-[18px]">key</span>
+<span class="">Verificar Llave Maestra</span>
+</button>
+<button class="px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label-lg shadow-md hover:bg-primary-container transition-all flex items-center gap-2" onclick="emergencyLock()">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+<span class="">Revocar Todo Acceso</span>
+</button>
+</div>
+</div>
+<!-- Telemetry & Security Health Bento Highlights (3 Columns) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-10">
+<!-- Card 1: Confidentiality Mode -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow relative overflow-hidden" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(214, 203, 184); box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 3px;">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary-fixed/20 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">shield_lock</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm">Grado Médico</span>
+</div>
+<div>
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider block">Modo Confidencialidad</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">AES-256 + Argon2id</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Biomarcadores almacenados en enclaves aislados. Ni siquiera los servidores centrales de FitOS poseen la clave privada para desencriptar registros crudos.
+        </p>
+</div>
+<div class="pt-4 flex items-center justify-between font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+          Sin filtraciones reportadas
+        </span>
+<span class="opacity-75">SHA-512 ok</span>
+</div>
+</div>
+<!-- Card 2: Authorized Specialists -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow relative overflow-hidden" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(214, 203, 184); box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 3px;">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-secondary-fixed/20 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">medical_services</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-secondary font-label-sm">2 Activos</span>
+</div>
+<div>
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider block">Red Clínica Delegada</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">2 Especialistas Vinculados</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Acceso condicionado a consentimiento explícito con renovación periódica a los 30 días y restricciones por categoría biomédica.
+        </p>
+</div>
+<div class="pt-4 flex items-center justify-between font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+          Expiración en 18 días
+        </span>
+<a class="text-primary hover:underline flex items-center gap-0.5" href="#clinical-team">
+          Gestionar <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Card 3: Audit Ledger -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow relative overflow-hidden" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(214, 203, 184); box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 3px;">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-tertiary-fixed/30 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]">policy</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm">Inmutable</span>
+</div>
+<div>
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider block">Bitácora de Auditoría</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Última lectura: Hoy, 09:42</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Cada llamada API o consulta visual por terceros genera un hash en el ledger criptográfico local. Cero accesos invisibles.
+        </p>
+</div>
+<div class="pt-4 flex items-center justify-between font-label-sm text-on-surface-variant">
+<span class="text-primary flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+          100% Accesos firmados
+        </span>
+<button class="text-primary hover:underline" onclick="document.getElementById('audit-section').scrollIntoView({behavior:'smooth'})">
+          Ver registro
+        </button>
+</div>
+</div>
+</div>
+<!-- Main Dual Column Workspace: Clinical Access + Sovereignty Export -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12">
+<!-- Left Column (7 cols): Clinical Collaboration & Granular Permissions -->
+<div class="lg:col-span-7 flex flex-col gap-6" id="clinical-team">
+<div class="p-7 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-6" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(214, 203, 184); box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 3px;">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2">
+<div>
+<span class="font-label-sm text-primary uppercase tracking-wider font-semibold">Consentimiento Médico Dinámico</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-0.5">Profesionales Autorizados</h2>
+</div>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container text-on-surface font-label-md hover:bg-surface-variant transition-colors flex items-center gap-1.5 self-start" onclick="inviteSpecialistModal()">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+<span class="">Vincular Nuevo Especialista</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant -mt-2">
+          Defina qué categorías clínicas son visibles para cada facultativo. Puede apagar accesos en cualquier milisegundo sin perder historial propio.
+        </p>
+<!-- Collaborator 1: Dr. Vance -->
+<div class="p-5 rounded-xl bg-surface-container-low flex flex-col gap-4 transition-all hover:bg-surface-container" style="background-color: rgb(248, 245, 238); border: 1px solid rgb(226, 217, 204);">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm shadow-sm relative">
+<span class="">AV</span>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-primary-fixed-dim rounded-full flex items-center justify-center text-[9px] text-on-primary-fixed">
+                  ✓
+                </span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Dr. Alex Vance</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Colegiado #28491</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Medicina Metabólica &amp; Endocrinología Clínica</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" onclick="toggleDoctorSettings('vance-detail')" title="Ajustes de visibilidad">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Permission Category Switches for Dr. Vance -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+<!-- Switch 1: Metabolismo -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest cursor-pointer select-none">
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface">Metabolismo</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">Glucosa, cetonas, HOMA</span>
+</div>
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary cursor-pointer" type="checkbox">
+</label>
+<!-- Switch 2: GPS / Rutas -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest cursor-pointer select-none">
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface">GPS &amp; Rutas</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">Geolocalización outdoor</span>
+</div>
+<input class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary cursor-pointer" type="checkbox">
+</label>
+<!-- Switch 3: Analíticas Sangre -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest cursor-pointer select-none">
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface">Analíticas Sangre</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">Lípidos, CBC, PCR</span>
+</div>
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary cursor-pointer" type="checkbox">
+</label>
+</div>
+<!-- Expandable Granularity Tray for Dr. Vance -->
+<div class="hidden pt-3 border-t-0 flex flex-col gap-3 text-on-surface-variant" id="vance-detail">
+<div class="p-3.5 rounded-lg bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-2 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">history_edu</span>
+<span class="">Ventana retrospectiva permitida:</span>
+</div>
+<span class="font-label-md text-on-surface px-2.5 py-1 rounded bg-surface-container">Últimos 90 días</span>
+</div>
+<div class="flex items-center justify-between px-1 font-label-sm text-on-surface-variant">
+<span class="">Token de sesión firmado con: RSA-4096</span>
+<button class="text-error hover:underline flex items-center gap-1 font-label-md" onclick="revokeCollab('Dr. Alex Vance')">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+                Revocar acceso inmediatamente
+              </button>
+</div>
+</div>
+</div>
+<!-- Collaborator 2: Lic. Clara M. -->
+<div class="p-5 rounded-xl bg-surface-container-low flex flex-col gap-4 transition-all hover:bg-surface-container" style="background-color: rgb(248, 245, 238); border: 1px solid rgb(226, 217, 204);">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline-sm text-headline-sm shadow-sm relative">
+<span class="">CM</span>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-primary-fixed-dim rounded-full flex items-center justify-center text-[9px] text-on-primary-fixed">
+                  ✓
+                </span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Lic. Clara Morales</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Nutricionista ASN</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Nutrición Deportiva &amp; Composición Corporal</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" onclick="toggleDoctorSettings('clara-detail')" title="Ajustes de visibilidad">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Permission Category Switches for Lic. Clara -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+<!-- Switch 1: Metabolismo -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest cursor-pointer select-none">
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface">Metabolismo</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">Ingesta, macros &amp; cetonas</span>
+</div>
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary cursor-pointer" type="checkbox">
+</label>
+<!-- Switch 2: GPS / Rutas -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest cursor-pointer select-none">
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface">GPS &amp; Rutas</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">Oculto por política</span>
+</div>
+<input class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary cursor-pointer" type="checkbox">
+</label>
+<!-- Switch 3: Analíticas Sangre -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest cursor-pointer select-none">
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface">Analíticas Sangre</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">Panel de ferritina/minerales</span>
+</div>
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary cursor-pointer" type="checkbox">
+</label>
+</div>
+<!-- Expandable Granularity Tray for Clara -->
+<div class="hidden pt-3 flex flex-col gap-3 text-on-surface-variant" id="clara-detail">
+<div class="p-3.5 rounded-lg bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-2 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">visibility_off</span>
+<span class="">Marcas de hora exactas de comidas:</span>
+</div>
+<span class="font-label-md text-primary px-2.5 py-1 rounded bg-surface-container">Anonimizadas (Por bloques)</span>
+</div>
+<div class="flex items-center justify-between px-1 font-label-sm text-on-surface-variant">
+<span class="">Consentimiento renovado el: 12 Mayo 2025</span>
+<button class="text-error hover:underline flex items-center gap-1 font-label-md" onclick="revokeCollab('Lic. Clara Morales')">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+                Revocar acceso inmediatamente
+              </button>
+</div>
+</div>
+</div>
+<!-- Collapsible Global Granularity Rules -->
+<div class="pt-2">
+<button class="w-full py-3 px-4 rounded-xl bg-surface-container text-on-surface font-label-md flex items-center justify-between hover:bg-surface-variant transition-colors" onclick="toggleMasterRules()">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">security_update_good</span>
+<span class="">Configuración avanzada de granularidad y ofuscación de datos</span>
+</span>
+<span class="material-symbols-outlined text-[18px] transition-transform" id="master-rules-icon">expand_more</span>
+</button>
+<div class="hidden p-5 mt-2 rounded-xl bg-surface-container-low flex flex-col gap-3.5" id="master-rules-panel" style="background-color: rgb(248, 245, 238); border: 1px solid rgb(226, 217, 204);">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface">Ruido diferencial en marcas GPS (± 450m de ofuscación de hogar):</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm font-semibold">Activado</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface">Supresión automática de telemetría de sueño profundo en exportes rápidos:</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm font-semibold">Activado</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface">Expiración automática de tokens médicos sin actividad (días):</span>
+<span class="font-label-md text-on-surface">14 días</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (5 cols): Data Sovereignty & Portability Suite -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Sovereignty Card -->
+<div class="p-7 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-6" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(214, 203, 184); box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 3px;">
+<div>
+<span class="font-label-sm text-secondary uppercase tracking-wider font-semibold">Soberanía &amp; Portabilidad</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-0.5">Exportación y Enlaces</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Usted es el único dueño de cada latido, glucemia y mililitro registrado. Descargue o cree accesos efímeros en segundos.
+          </p>
+</div>
+<!-- Export Action 1: Full History Dump -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3" style="background-color: rgb(248, 245, 238); border: 1px solid rgb(226, 217, 204);">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-on-surface">Exportar Historial Completo</span>
+<span class="font-label-sm text-on-surface-variant">JSON Cifrado, FHIR HL7 &amp; CSV estándar</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 py-2 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm hover:bg-surface-variant transition-colors flex items-center justify-center gap-1.5 shadow-xs" onclick="simulateExport('JSON')">
+<span class="material-symbols-outlined text-[16px]">data_object</span>
+              JSON (FHIR)
+            </button>
+<button class="flex-1 py-2 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm hover:bg-surface-variant transition-colors flex items-center justify-center gap-1.5 shadow-xs" onclick="simulateExport('CSV')">
+<span class="material-symbols-outlined text-[16px]">table_view</span>
+              CSV Crudo
+            </button>
+</div>
+</div>
+<!-- Export Action 2: Ephemeral Medical Link -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3" style="background-color: rgb(248, 245, 238); border: 1px solid rgb(226, 217, 204);">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">link</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-on-surface">Enlace Clínico Temporal</span>
+<span class="font-label-sm text-on-surface-variant">Acceso auto-destructible para interconsultas</span>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<select class="flex-1 py-2 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm focus:outline-none" id="link-expiration">
+<option value="24h">Válido 24 horas</option>
+<option value="72h">Válido 72 horas</option>
+<option value="7d">Válido 7 días</option>
+</select>
+<button class="px-4 py-2 rounded-lg bg-secondary text-on-secondary font-label-sm hover:opacity-90 transition-opacity flex items-center gap-1 shadow-xs" onclick="generateSecureLink()">
+<span class="material-symbols-outlined text-[16px]">add_link</span>
+              Generar
+            </button>
+</div>
+<div class="hidden p-3 rounded-lg bg-primary-fixed text-primary font-label-sm flex items-center justify-between" id="generated-link-box">
+<span class="truncate max-w-[220px]">fitos.health/v/e983-91ca-f03</span>
+<button class="font-semibold underline ml-2" onclick="copyGeneratedLink()">Copiar</button>
+</div>
+</div>
+<!-- Export Action 3: Right to be Forgotten -->
+<div class="p-4 rounded-xl bg-error-container/30 flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-on-error-container">Derecho al Olvido (Purga Total)</span>
+<span class="font-label-sm text-on-surface-variant">Cripto-borrado irreversible de llaves públicas</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1">
+            Destruye permanentemente todos los datos biométricos y registros de los clústeres federados de acuerdo a RGPD Art. 17.
+          </p>
+<div class="pt-2">
+<button class="w-full py-2.5 px-4 rounded-lg bg-surface-container-lowest text-error font-label-md hover:bg-error-container hover:text-on-error-container transition-colors flex items-center justify-center gap-2" onclick="requestPurgeModal()">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+              Iniciar Solicitud de Purga Inmediata
+            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Audit Trail & Immutable Access Log Section -->
+<div class="p-7 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-6 mb-8" id="audit-section" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(214, 203, 184); box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 3px;">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-primary uppercase tracking-wider font-semibold">Registro Criptográfico Inmutable</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">Accesos Recientes a sus Datos Clínicos</h2>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-on-surface-variant">Registros totales: 142</span>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container text-on-surface font-label-md hover:bg-surface-variant transition-colors flex items-center gap-1.5" id="toggle-audit-btn" onclick="toggleFullAuditTrail()">
+<span id="audit-btn-text" class="">Ver todos los eventos</span>
+<span class="material-symbols-outlined text-[16px] transition-transform" id="audit-btn-icon">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Minimal Table / Feed Representation -->
+<div class="flex flex-col gap-2.5">
+<!-- Item 1 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-3 text-body-sm" style="background-color: rgb(248, 245, 238); border: 1px solid rgb(226, 217, 204);">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-on-surface">Dr. Alex Vance</span>
+<span class="px-2 py-0.2 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">Lectura Biomarcadores</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Consulta de perfil glicémico continuo (24-48 hrs)</span>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-6 font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 font-mono text-[11px] text-outline">HASH: #8f32..ca10</span>
+<span class="">Hoy, 09:42 CEST</span>
+<span class="text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> Aprobado
+          </span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-3 text-body-sm" style="background-color: rgb(248, 245, 238); border: 1px solid rgb(226, 217, 204);">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-on-surface">FitOS Engine Telemetría</span>
+<span class="px-2 py-0.2 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">Sincronización Local</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Compresión y cifrado Zero-Knowledge de biomarcadores cardíacos</span>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-6 font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 font-mono text-[11px] text-outline">HASH: #e120..09bf</span>
+<span class="">Ayer, 23:15 CEST</span>
+<span class="text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> Seguro
+          </span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-3 text-body-sm" style="background-color: rgb(248, 245, 238); border: 1px solid rgb(226, 217, 204);">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">download_for_offline</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-on-surface">Lic. Clara Morales</span>
+<span class="px-2 py-0.2 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">Exportación de Lote</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Descarga de panel micromineral (Sodio / Potasio semanal)</span>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-6 font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 font-mono text-[11px] text-outline">HASH: #092c..aa44</span>
+<span class="">11 May 2025, 14:18 CEST</span>
+<span class="text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> Aprobado
+          </span>
+</div>
+</div>
+<!-- Hidden Extended Rows -->
+<div class="hidden flex flex-col gap-2.5 pt-1" id="extended-audit-trail">
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-3 text-body-sm" style="background-color: rgb(248, 245, 238); border: 1px solid rgb(226, 217, 204);">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">vpn_key</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-on-surface">Rotación Automática de Llave</span>
+<span class="px-2 py-0.2 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">Sistema</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Generación de nuevo par Diffie-Hellman en hardware seguro enclave</span>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-6 font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 font-mono text-[11px] text-outline">HASH: #3b81..dd00</span>
+<span class="">08 May 2025, 03:00 CEST</span>
+<span class="text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Verificado
+            </span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-3 text-body-sm" style="background-color: rgb(248, 245, 238); border: 1px solid rgb(226, 217, 204);">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">cloud_sync</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-on-surface">Apple HealthKit Ingest</span>
+<span class="px-2 py-0.2 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">Sincronización Pasiva</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Importación de 84 registros de variabilidad cardíaca (VFC / SDNN)</span>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-6 font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 font-mono text-[11px] text-outline">HASH: #77ac..ef12</span>
+<span class="">07 May 2025, 07:11 CEST</span>
+<span class="text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Verificado
+            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Modal: Purge Confirmation (Hidden by default) -->
+<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-xs hidden items-center justify-center p-4" id="purge-modal">
+<div class="w-full max-w-md p-6 rounded-2xl bg-surface-container-lowest shadow-2xl flex flex-col gap-5">
+<div class="flex items-center gap-3 text-error">
+<div class="w-12 h-12 rounded-xl bg-error-container/40 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[28px]">warning</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Confirmar Purga Criptográfica</h3>
+<span class="font-label-sm text-error">Acción irreversible según estándar NIST 800-88</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Escriba <strong class="text-on-surface">BORRAR-MIS-DATOS</strong> para certificar la destrucción de sus claves públicas y privadas en el engranaje FitOS.
+      </p>
+<input class="px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface font-mono text-[13px] focus:outline-none focus:ring-2 focus:ring-error" id="purge-confirm-input" placeholder="BORRAR-MIS-DATOS" type="text">
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container text-on-surface font-label-md hover:bg-surface-variant" onclick="closePurgeModal()">Cancelar</button>
+<button class="px-4 py-2 rounded-lg bg-error text-on-error font-label-md hover:opacity-90" onclick="executeDataPurge()">Destruir Registros</button>
+</div>
+</div>
+</div>
+<!-- Floating Toast Notification -->
+<div class="fixed bottom-6 right-8 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface font-label-md shadow-xl hidden items-center gap-3 z-50 transition-all" id="privacy-toast">
+<span class="material-symbols-outlined text-[20px] text-primary-fixed">check_circle</span>
+<span id="toast-text" class="">Cambios en permisos actualizados en tiempo real</span>
+</div>
+</div>
+<script>
+  function showToast(message) {
+    const toast = document.getElementById('privacy-toast');
+    const toastText = document.getElementById('toast-text');
+    toastText.textContent = message;
+    toast.classList.remove('hidden');
+    toast.classList.add('flex');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }, 2800);
+  }
+
+  function toggleDoctorSettings(id) {
+    const el = document.getElementById(id);
+    if (el.classList.contains('hidden')) {
+      el.classList.remove('hidden');
+    } else {
+      el.classList.add('hidden');
+    }
+  }
+
+  function toggleMasterRules() {
+    const panel = document.getElementById('master-rules-panel');
+    const icon = document.getElementById('master-rules-icon');
+    if (panel.classList.contains('hidden')) {
+      panel.classList.remove('hidden');
+      icon.classList.add('rotate-180');
+    } else {
+      panel.classList.add('hidden');
+      icon.classList.remove('rotate-180');
+    }
+  }
+
+  let fullAuditOpen = false;
+  function toggleFullAuditTrail() {
+    fullAuditOpen = !fullAuditOpen;
+    const trail = document.getElementById('extended-audit-trail');
+    const text = document.getElementById('audit-btn-text');
+    const icon = document.getElementById('audit-btn-icon');
+
+    if (fullAuditOpen) {
+      trail.classList.remove('hidden');
+      text.textContent = 'Ocultar historial extendido';
+      icon.classList.add('rotate-180');
+    } else {
+      trail.classList.add('hidden');
+      text.textContent = 'Ver todos los eventos';
+      icon.classList.remove('rotate-180');
+    }
+  }
+
+  function simulateExport(format) {
+    showToast(`Preparando paquete ${format} cifrado... Se descargará automáticamente.`);
+  }
+
+  function generateSecureLink() {
+    const box = document.getElementById('generated-link-box');
+    const val = document.getElementById('link-expiration').value;
+    box.classList.remove('hidden');
+    showToast(`Enlace temporal generado (${val}) con acceso de sólo lectura.`);
+  }
+
+  function copyGeneratedLink() {
+    showToast('Enlace copiado al portapapeles de forma segura.');
+  }
+
+  function revokeCollab(name) {
+    if (confirm(`¿Confirma revocar de inmediato todos los privilegios a ${name}?`)) {
+      showToast(`Permisos cancelados por completo para ${name}.`);
+    }
+  }
+
+  function triggerKeyVerification() {
+    showToast('Llave maestra pública verificada: Validez RSA-4096 / SHA-512 intacta.');
+  }
+
+  function emergencyLock() {
+    if (confirm('¿Bloquear acceso inmediato para TODOS los profesionales vinculados?')) {
+      document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+      showToast('¡Bloqueo de emergencia activado! Todos los accesos a terceros fueron revocados.');
+    }
+  }
+
+  function inviteSpecialistModal() {
+    const email = prompt('Ingrese el correo electrónico seguro del facultativo médico:');
+    if (email) {
+      showToast(`Invitación con firma criptográfica enviada a ${email}.`);
+    }
+  }
+
+  function requestPurgeModal() {
+    const modal = document.getElementById('purge-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closePurgeModal() {
+    const modal = document.getElementById('purge-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function executeDataPurge() {
+    const input = document.getElementById('purge-confirm-input');
+    if (input.value.trim() === 'BORRAR-MIS-DATOS') {
+      closePurgeModal();
+      showToast('Solicitud recibida. Claves de cifrado marcadas para purga definitiva.');
+    } else {
+      alert('Texto de confirmación incorrecto.');
+    }
+  }
+</script></main>
+</div>
+<script>
+    // Connector details mapping
+    const connectorMetadata = {
+      apple: {
+        title: "Configuración Apple HealthKit",
+        subtitle: "Sincronización pasiva mediante iOS HealthKit Framework y cifrado AES-256 en reposo.",
+        icon: "vital_signs"
+      },
+      strava: {
+        title: "Configuración Strava Athlete API",
+        subtitle: "Webhooks de telemetría de esfuerzo cardiovascular, ritmo cardíaco por zonas y gasto energético.",
+        icon: "directions_run"
+      },
+      cronometer: {
+        title: "Configuración Cronometer Gold",
+        subtitle: "Ingestión micromineral: Sodio, Potasio, Calcio, Cinc, Magnesio y proporciones electrolíticas.",
+        icon: "nutrition"
+      },
+      mfp: {
+        title: "Configuración Garmin / MyFitnessPal",
+        subtitle: "Lectura pasiva de ingesta proteica, balances hídricos y telemetría de reposo.",
+        icon: "monitor_heart"
+      }
+    };
+
+    let activeConnector = null;
+
+    function toggleConnector(id) {
+      const drawer = document.getElementById('connector-detail-drawer');
+      const titleEl = document.getElementById('detail-title');
+      const subtitleEl = document.getElementById('detail-subtitle');
+      const iconEl = document.getElementById('detail-icon');
+
+      if (activeConnector === id) {
+        closeDetails();
+        return;
+      }
+
+      activeConnector = id;
+      const meta = connectorMetadata[id];
+      titleEl.textContent = meta.title;
+      subtitleEl.textContent = meta.subtitle;
+      iconEl.innerHTML = `<span class="material-symbols-outlined text-[22px]">${meta.icon}</span>`;
+
+      document.querySelectorAll('.connector-card').forEach(c => {
+        if (c.getAttribute('data-connector') === id) {
+          c.classList.add('ring-2', 'ring-[#4D6E4A]');
+          c.querySelector('.icon-arrow').classList.add('rotate-180');
+          c.querySelector('.config-text').textContent = 'Ocultar detalles';
+        } else {
+          c.classList.remove('ring-2', 'ring-[#4D6E4A]');
+          c.querySelector('.icon-arrow').classList.remove('rotate-180');
+          c.querySelector('.config-text').textContent = 'Configurar / Ver detalles';
+        }
+      });
+
+      drawer.classList.remove('hidden');
+      drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeDetails() {
+      activeConnector = null;
+      const drawer = document.getElementById('connector-detail-drawer');
+      drawer.classList.add('hidden');
+      document.querySelectorAll('.connector-card').forEach(c => {
+        c.classList.remove('ring-2', 'ring-[#4D6E4A]');
+        c.querySelector('.icon-arrow').classList.remove('rotate-180');
+        c.querySelector('.config-text').textContent = 'Configurar / Ver detalles';
+      });
+    }
+
+    // Drag and Drop simulation
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const feedback = document.getElementById('upload-feedback');
+    const feedbackFilename = document.getElementById('feedback-filename');
+
+    dropZone.addEventListener('click', (e) => {
+      if (e.target !== fileInput) {
+        fileInput.click();
+      }
+    });
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropZone.classList.add('bg-[#FAF6F0]');
+      }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('bg-[#FAF6F0]');
+      }, false);
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        simulateUpload(files[0].name);
+      }
+    });
+
+    function handleFileSelect(e) {
+      if (e.target.files.length > 0) {
+        simulateUpload(e.target.files[0].name);
+      }
+    }
+
+    function simulateUpload(name) {
+      feedbackFilename.textContent = `Analizando ${name}...`;
+      feedback.classList.remove('hidden');
+
+      setTimeout(() => {
+        feedbackFilename.textContent = `¡${name} normalizado con éxito!`;
+        setTimeout(() => {
+          feedback.classList.add('hidden');
+        }, 1600);
+      }, 2000);
+    }
+
+    // Log collapsibles
+    function toggleLog(logId) {
+      const logEl = document.getElementById(logId);
+      const btnText = document.getElementById(logId + '-btn-text');
+      const icon = document.getElementById(logId + '-icon');
+
+      if (logEl.classList.contains('hidden')) {
+        logEl.classList.remove('hidden');
+        btnText.textContent = 'Ocultar log';
+        icon.classList.add('rotate-180');
+      } else {
+        logEl.classList.add('hidden');
+        btnText.textContent = 'Ver log detallado';
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    let allExpanded = false;
+    function toggleAllLogs() {
+      allExpanded = !allExpanded;
+      ['log-1', 'log-2', 'log-3'].forEach(id => {
+        const logEl = document.getElementById(id);
+        const btnText = document.getElementById(id + '-btn-text');
+        const icon = document.getElementById(id + '-icon');
+        if (allExpanded) {
+          logEl.classList.remove('hidden');
+          btnText.textContent = 'Ocultar log';
+          icon.classList.add('rotate-180');
+        } else {
+          logEl.classList.add('hidden');
+          btnText.textContent = 'Ver log detallado';
+          icon.classList.remove('rotate-180');
+        }
+      });
+
+      const toggleAllBtn = document.getElementById('toggle-all-btn');
+      toggleAllBtn.querySelector('span:first-child').textContent = allExpanded ? 'Colapsar todos los logs' : 'Expandir todos los logs';
+    }
+  </script>
+
+
+</body></html>

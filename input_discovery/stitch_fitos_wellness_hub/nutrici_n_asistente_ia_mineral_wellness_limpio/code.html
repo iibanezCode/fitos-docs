@@ -1,0 +1,798 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_dashboard" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "canvas-base": "#FAF6F0",
+            "canvas-sidebar": "#F2ECE1",
+            "border-subtle": "#E5DCCE",
+            "border-card": "#EAE2D5",
+            "surface-card": "#FFFFFF",
+            "surface-muted": "#F7F2E9",
+            "sage-primary": "#4D6E4A",
+            "sage-dark": "#3B5838",
+            "sage-light": "#E5EFE3",
+            "sage-pill": "#EDF5EB",
+            "terracotta": "#D98A6C",
+            "terracotta-light": "#FDF1EB",
+            "amber-accent": "#D97706",
+            "amber-light": "#FEF5E7",
+            "text-main": "#1E2124",
+            "text-muted": "#635C53",
+            "text-subtle": "#877E73"
+          },
+          fontFamily: {
+            sans: ["Geist", "sans-serif"],
+            body: ["Geist", "sans-serif"],
+            serif: ["Newsreader", "serif"],
+            display: ["Newsreader", "serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.375rem",
+            "lg": "0.625rem",
+            "xl": "0.875rem",
+            "2xl": "1.25rem",
+            "full": "9999px"
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Geist', sans-serif;
+        background-color: #FAF6F0;
+        color: #1E2124;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-[#E4DCCB] border-r border-[#D3C7B5] z-50 flex flex-col justify-between py-6 px-4 shadow-[2px_0px_20px_rgba(40,30,20,0.02)]">
+<div class="flex flex-col gap-7">
+<!-- Logo Branding -->
+<div class="flex items-center gap-3 px-3">
+<div class="w-10 h-10 rounded-xl bg-[#4D6E4A] flex items-center justify-center text-white shadow-sm ring-2 ring-[#4D6E4A]/20">
+<span class="material-symbols-outlined text-[22px]">spa</span>
+</div>
+<div class="flex flex-col">
+<span class="font-serif text-xl font-medium tracking-tight text-[#1E2124] leading-none">FitOS</span>
+<span class="text-[11px] font-semibold text-[#877E73] tracking-widest uppercase mt-1">Mineral Wellness</span>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#635C53] hover:bg-[#DCD2C4] hover:text-[#1E2124] transition-all group font-medium text-[14px]" data-path="dashboard-general" href="#">
+<span class="material-symbols-outlined text-[20px] transition-colors group-hover:text-[#4D6E4A]">dashboard</span>
+<span class="">Dashboard General</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#635C53] hover:bg-[#DCD2C4] hover:text-[#1E2124] transition-all group font-medium text-[14px]" data-path="nutricion-ia" href="#">
+<span class="material-symbols-outlined text-[20px] transition-colors group-hover:text-[#4D6E4A]">psychology_alt</span>
+<span class="">Nutrición &amp; IA</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#4D6E4A] text-white font-medium text-[14px] shadow-sm shadow-[#4D6E4A]/20" data-path="importador-datos" href="#">
+<span class="material-symbols-outlined text-[20px] text-white">dataset</span>
+<span class="">Importador &amp; Datos</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#635C53] hover:bg-[#DCD2C4] hover:text-[#1E2124] transition-all group font-medium text-[14px]" data-path="privacidad-salud" href="#">
+<span class="material-symbols-outlined text-[20px] transition-colors group-hover:text-[#4D6E4A]">verified_user</span>
+<span class="">Privacidad &amp; Salud</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Telemetry Card & Meta -->
+<div class="flex flex-col gap-3 px-1">
+<div class="bg-white border border-[#D3C7B5] p-3.5 rounded-xl shadow-xs flex items-center gap-3">
+<div class="relative flex h-3 w-3 items-center justify-center">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4D6E4A] opacity-60"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-[#4D6E4A]"></span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-widest text-[#877E73] leading-none">Telemetría Viva</span>
+<span class="text-[13px] font-medium text-[#1E2124] mt-0.5">En sincronía continua</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[#877E73] px-1 text-xs">
+<span class="">FitOS Engine v2.4</span>
+<span class="material-symbols-outlined text-[16px] hover:text-[#1E2124] cursor-pointer transition-colors">tune</span>
+</div>
+</div>
+</aside>
+<!-- Main View Wrap -->
+<div class="pl-64 flex flex-col min-h-screen bg-[#EFE9DF]">
+<!-- Top Header -->
+<header class="fixed top-0 left-64 right-0 h-16 bg-[#EFE9DF]/90 backdrop-blur-md z-40 border-b border-[#D6CBB8] px-8 flex items-center justify-between">
+<div class="flex items-center gap-4 flex-1 max-w-md">
+<div class="w-full flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-[#D6CBB8] text-[#635C53] focus-within:ring-2 focus-within:ring-[#4D6E4A]/20 focus-within:border-[#4D6E4A] transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] text-[#877E73]">search</span>
+<input class="bg-transparent w-full text-[#1E2124] text-[13px] focus:outline-none placeholder:text-[#9A9185]" placeholder="Buscar biomarcadores, esquemas o lotes..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#D6CBB8] text-xs font-medium text-[#4D6E4A] shadow-xs">
+<span class="w-2 h-2 rounded-full bg-[#4D6E4A]"></span>
+<span class="">4 fuentes activas</span>
+</div>
+<button class="w-9 h-9 rounded-xl border border-[#D6CBB8] bg-white flex items-center justify-center text-[#635C53] hover:bg-[#E4DCCB] hover:text-[#1E2124] transition-colors relative shadow-xs">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#D98A6C]"></span>
+</button>
+<div class="flex items-center gap-3 pl-2 border-l border-[#D6CBB8]">
+<div class="flex flex-col text-right hidden sm:flex">
+<span class="text-[13px] font-semibold text-[#1E2124] leading-tight">Dr. Alex Vance</span>
+<span class="text-[11px] text-[#877E73] leading-tight">Medicina Metabólica</span>
+</div>
+<div class="w-9 h-9 rounded-full bg-[#4D6E4A] text-white flex items-center justify-center font-medium text-xs shadow-xs">
+            AV
+          </div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 w-full pt-16 bg-[#EFE9DF] px-8 py-8"><div class="flex flex-col w-full">
+<!-- Page Header Area -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#D6CBB8] text-[#4D6E4A] font-medium text-[11px] uppercase tracking-wider shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-[#4D6E4A] animate-pulse"></span>
+            Algoritmo V2.4 Activo
+          </span>
+<span class="text-[#877E73] text-[13px]">•</span>
+<span class="text-[13px] text-[#635C53]">Sincronizado con CGM &amp; Strava hace 8 min</span>
+</div>
+<h1 class="font-serif text-3xl font-medium text-[#1E2124] tracking-tight">
+          Nutrición Metabólica &amp; Asistente IA
+        </h1>
+<p class="text-[14px] text-[#635C53] max-w-2xl mt-1">
+          Prescripción dietética calculada según biorritmos circadianos, telemetría glucémica continua y ratio electrolítico intracelular.
+        </p>
+</div>
+<!-- Action Buttons Header -->
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-white border border-[#D6CBB8] text-[#1E2124] font-medium text-[13px] hover:bg-[#E4DCCB] transition-colors flex items-center gap-2 shadow-sm" id="toggle-all-meals">
+<span class="material-symbols-outlined text-[18px]">unfold_more</span>
+<span class="">Expandir Todas las Comidas</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-[#4D6E4A] text-white font-medium text-[13px] hover:bg-[#3B5838] transition-all flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span class="">Recalcular Menú IA</span>
+</button>
+</div>
+</div>
+<!-- 3 Compact Top Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+<!-- Card 1: Balance de Macronutrientes -->
+<div class="bg-white border border-[#D6CBB8] p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-[#FAF6F0] flex items-center justify-center text-[#4D6E4A]">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+</div>
+<div>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-[#877E73] block">Balance Diario</span>
+<h2 class="font-serif text-lg text-[#1E2124] leading-none">Macronutrientes</h2>
+</div>
+</div>
+<span class="text-[12px] font-medium text-[#4D6E4A] bg-[#EDF5EB] border border-[#4D6E4A]/20 px-2.5 py-0.5 rounded-full">1,940 / 2,150 kcal</span>
+</div>
+<div class="space-y-3">
+<!-- Proteína -->
+<div>
+<div class="flex justify-between text-[13px] mb-1">
+<span class="text-[#1E2124] font-medium">Proteínas (Biodisponibles)</span>
+<span class="text-[#635C53] font-medium">135g <span class="text-[#877E73]">(28%)</span></span>
+</div>
+<div class="h-2 w-full bg-[#FAF6F0] rounded-full overflow-hidden border border-[#D6CBB8]/50">
+<div class="h-full bg-[#4D6E4A] rounded-full transition-all duration-500" style="width: 82%"></div>
+</div>
+</div>
+<!-- Grasas -->
+<div>
+<div class="flex justify-between text-[13px] mb-1">
+<span class="text-[#1E2124] font-medium">Grasas Saludables</span>
+<span class="text-[#635C53] font-medium">88g <span class="text-[#877E73]">(41%)</span></span>
+</div>
+<div class="h-2 w-full bg-[#FAF6F0] rounded-full overflow-hidden border border-[#D6CBB8]/50">
+<div class="h-full bg-[#D98A6C] rounded-full transition-all duration-500" style="width: 74%"></div>
+</div>
+</div>
+<!-- Carbohidratos -->
+<div>
+<div class="flex justify-between text-[13px] mb-1">
+<span class="text-[#1E2124] font-medium">Carbohidratos Complejos</span>
+<span class="text-[#635C53] font-medium">148g <span class="text-[#877E73]">(31%)</span></span>
+</div>
+<div class="h-2 w-full bg-[#FAF6F0] rounded-full overflow-hidden border border-[#D6CBB8]/50">
+<div class="h-full bg-[#D97706] rounded-full transition-all duration-500" style="width: 65%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Balance de Electrolitos -->
+<div class="bg-white border border-[#D6CBB8] p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-[#FAF6F0] flex items-center justify-center text-[#4D6E4A]">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+</div>
+<div>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-[#877E73] block">Microminerales</span>
+<h2 class="font-serif text-lg text-[#1E2124] leading-none">Electrolitos</h2>
+</div>
+</div>
+<span class="flex items-center gap-1 text-[#4D6E4A] text-[11px] font-semibold bg-[#EDF5EB] border border-[#4D6E4A]/20 px-2.5 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-[#4D6E4A]"></span>
+            Equilibrio Óptimo
+          </span>
+</div>
+<div class="grid grid-cols-3 gap-2 py-2">
+<!-- Sodio -->
+<div class="bg-[#FAF6F0] border border-[#D6CBB8]/50 p-3 rounded-lg text-center">
+<span class="text-[11px] text-[#877E73] uppercase tracking-wider block">Sodio (Na)</span>
+<span class="text-lg text-[#1E2124] font-semibold block my-0.5">3,200</span>
+<span class="text-[11px] text-[#4D6E4A] flex items-center justify-center gap-0.5 font-medium">
+<span class="material-symbols-outlined text-[13px]">check</span> Óptimo
+            </span>
+<span class="text-[#877E73] text-[10px]">Meta: 3.5g</span>
+</div>
+<!-- Potasio -->
+<div class="bg-[#FAF6F0] border border-[#D6CBB8]/50 p-3 rounded-lg text-center">
+<span class="text-[11px] text-[#877E73] uppercase tracking-wider block">Potasio (K)</span>
+<span class="text-lg text-[#1E2124] font-semibold block my-0.5">4,120</span>
+<span class="text-[11px] text-[#4D6E4A] flex items-center justify-center gap-0.5 font-medium">
+<span class="material-symbols-outlined text-[13px]">check</span> Óptimo
+            </span>
+<span class="text-[#877E73] text-[10px]">Meta: 4.2g</span>
+</div>
+<!-- Magnesio -->
+<div class="bg-[#FAF6F0] border border-[#D6CBB8]/50 p-3 rounded-lg text-center">
+<span class="text-[11px] text-[#877E73] uppercase tracking-wider block">Magnesio</span>
+<span class="text-lg text-[#1E2124] font-semibold block my-0.5">460</span>
+<span class="text-[11px] text-[#4D6E4A] flex items-center justify-center gap-0.5 font-medium">
+<span class="material-symbols-outlined text-[13px]">check</span> Óptimo
+            </span>
+<span class="text-[#877E73] text-[10px]">Meta: 450mg</span>
+</div>
+</div>
+<div class="text-[12px] text-[#877E73] text-center mt-1">
+          Ratio Na:K ideal (0.78) para estabilidad hemodinámica.
+        </div>
+</div>
+<!-- Card 3: Ventana Circadiana -->
+<div class="bg-white border border-[#D6CBB8] p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-[#FAF6F0] flex items-center justify-center text-[#D98A6C]">
+<span class="material-symbols-outlined text-[20px]">timelapse</span>
+</div>
+<div>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-[#877E73] block">Crononutrición</span>
+<h2 class="font-serif text-lg text-[#1E2124] leading-none">Ventana 16:8</h2>
+</div>
+</div>
+<span class="text-[11px] text-[#D98A6C] bg-[#FDF1EB] border border-[#D98A6C]/30 px-2.5 py-0.5 rounded-full font-medium">
+            Ventana Activa
+          </span>
+</div>
+<div class="flex items-center justify-between gap-4 py-1">
+<div class="flex-1">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-[#877E73] block mb-1">Cierre de Ventana</span>
+<div class="text-3xl font-serif text-[#1E2124] leading-tight">
+              03<span class="text-[#D98A6C]">:</span>42
+            </div>
+<span class="text-[12px] text-[#635C53]">horas restantes para reposo digestivo</span>
+</div>
+<!-- Mini Circadian Graphic Progress Ring -->
+<div class="relative w-20 h-20 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+<path class="text-[#E5DCCE]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-[#D98A6C]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="72, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-[13px] font-bold text-[#1E2124]">11:30</span>
+<span class="text-[10px] text-[#877E73] uppercase font-medium">a 19:30</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-[12px] text-[#635C53] pt-2">
+<span class="">Inició: 11:30 AM</span>
+<span class="font-medium text-[#D98A6C]">Cena óptima: 19:00</span>
+</div>
+</div>
+</div>
+<!-- Main Split Layout (55% / 45%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT COLUMN: Plan Nutricional del Día (7 Cols) -->
+<div class="lg:col-span-7 space-y-5">
+<div class="flex items-center justify-between pb-1">
+<div>
+<h2 class="font-serif text-2xl text-[#1E2124] tracking-tight">Plan Nutricional &amp; Registro Asistido</h2>
+<p class="text-[13px] text-[#635C53]">Diseñado con biodisponibilidad secuencial y amortiguación de glucosa postprandial.</p>
+</div>
+<span class="text-[11px] font-semibold text-[#4D6E4A] bg-[#EDF5EB] border border-[#4D6E4A]/25 px-3 py-1 rounded-full">
+            3 Ingestas Prescritas
+          </span>
+</div>
+<!-- Meal Card 1: Desayuno Metabólico -->
+<div class="meal-accordion bg-white border border-[#D6CBB8] rounded-xl shadow-sm overflow-hidden transition-all duration-300">
+<div class="meal-header p-5 cursor-pointer flex items-center justify-between hover:bg-[#FAF6F0] transition-colors" onclick="toggleMeal('meal-1')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-[#FAF6F0] border border-[#D6CBB8]/40 flex items-center justify-center text-[#4D6E4A] flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">sunny</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] uppercase tracking-wider text-[#D98A6C] font-semibold">11:30 AM • Completado</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#4D6E4A]"></span>
+<span class="text-[12px] text-[#635C53]">Glucosa +12 mg/dL (Estable)</span>
+</div>
+<h3 class="font-serif text-lg text-[#1E2124]">Desayuno Metabólico &amp; Activación</h3>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right hidden sm:block">
+<span class="text-[14px] text-[#1E2124] font-semibold block">580 kcal</span>
+<span class="text-[12px] text-[#877E73]">42g P • 32g G • 28g C</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-[#FAF6F0] border border-[#D6CBB8]/60 flex items-center justify-center text-[#635C53] transition-transform duration-200" id="icon-meal-1">
+<span class="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+</button>
+</div>
+</div>
+<!-- Body collapsible -->
+<div class="px-5 pb-5 pt-1 space-y-4" id="content-meal-1">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[#FAF6F0] border border-[#D6CBB8]/50 rounded-lg text-[13px]">
+<div>
+<span class="text-[#877E73] block text-[11px] font-semibold uppercase">Composición Principal</span>
+<p class="text-[#1E2124] font-medium mt-0.5">Tortilla de 3 huevos camperos con espinacas baby, 50g salmón ahumado salvaje y 1/2 aguacate hass.</p>
+</div>
+<div class="border-t sm:border-t-0 sm:border-l sm:pl-3 border-[#D6CBB8] flex flex-col justify-between">
+<div>
+<span class="text-[#877E73] block text-[11px] font-semibold uppercase">Carga Glucémica</span>
+<span class="text-[#4D6E4A] font-medium">Muy baja (Estimado índice 2.1)</span>
+</div>
+<div class="text-[11px] text-[#877E73] mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-[#4D6E4A]">verified</span>
+                  Registrado con foto vía FitOS Vision
+                </div>
+</div>
+</div>
+<!-- Micronutrient Breakdown -->
+<div class="p-3 bg-white rounded-lg border border-[#D6CBB8]">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-[#877E73]">Desglose de Micronutrientes Clave</span>
+<span class="text-[11px] text-[#D98A6C] font-semibold">Biodisponibilidad 94%</span>
+</div>
+<div class="grid grid-cols-4 gap-2 text-center text-[12px]">
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Omega-3 (EPA/DHA)</span>
+<span class="font-semibold text-[#1E2124]">1,850 mg</span>
+</div>
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Colina</span>
+<span class="font-semibold text-[#1E2124]">420 mg</span>
+</div>
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Potasio</span>
+<span class="font-semibold text-[#1E2124]">780 mg</span>
+</div>
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Zinc</span>
+<span class="font-semibold text-[#1E2124]">3.8 mg</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Meal Card 2: Almuerzo Antiinflamatorio -->
+<div class="meal-accordion bg-white border border-[#D6CBB8] rounded-xl shadow-sm overflow-hidden transition-all duration-300">
+<div class="meal-header p-5 cursor-pointer flex items-center justify-between hover:bg-[#FAF6F0] transition-colors" onclick="toggleMeal('meal-2')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-[#FAF6F0] border border-[#D6CBB8]/40 flex items-center justify-center text-[#D98A6C] flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">lunch_dining</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] uppercase tracking-wider text-[#4D6E4A] font-semibold">14:45 PM • Sugerido Ahora</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#4D6E4A] animate-ping"></span>
+<span class="text-[12px] text-[#635C53]">Post-Ciclismo Strava</span>
+</div>
+<h3 class="font-serif text-lg text-[#1E2124]">Almuerzo Antiinflamatorio &amp; Carga</h3>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right hidden sm:block">
+<span class="text-[14px] text-[#1E2124] font-semibold block">740 kcal</span>
+<span class="text-[12px] text-[#877E73]">54g P • 24g G • 78g C</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-[#FAF6F0] border border-[#D6CBB8]/60 flex items-center justify-center text-[#635C53] transition-transform duration-200" id="icon-meal-2">
+<span class="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+</button>
+</div>
+</div>
+<div class="px-5 pb-5 pt-1 space-y-4" id="content-meal-2">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[#FAF6F0] border border-[#D6CBB8]/50 rounded-lg text-[13px]">
+<div>
+<span class="text-[#877E73] block text-[11px] font-semibold uppercase">Plato Prescrito</span>
+<p class="text-[#1E2124] font-medium mt-0.5">Lomo de salmón salvaje al vapor sobre base de quinoa tricolor, espárragos trigueros a la plancha y vinagreta de cúrcuma fresca con AOVE virgen extra.</p>
+</div>
+<div class="border-t sm:border-t-0 sm:border-l sm:pl-3 border-[#D6CBB8] flex flex-col justify-between">
+<div>
+<span class="text-[#877E73] block text-[11px] font-semibold uppercase">Sincronización de Telemetría</span>
+<span class="text-[#D98A6C] font-medium">Compensa 620 kcal gastadas en sesión de rodillo</span>
+</div>
+<div class="flex gap-2 mt-3">
+<button class="px-3 py-1.5 rounded bg-[#4D6E4A] text-white text-[12px] font-medium hover:bg-[#3B5838] transition-colors flex items-center gap-1 shadow-xs">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+                    Confirmar Ingesta
+                  </button>
+<button class="px-3 py-1.5 rounded bg-white border border-[#D6CBB8] text-[#1E2124] text-[12px] font-medium hover:bg-[#FAF6F0] transition-colors">
+                    Sustituir
+                  </button>
+</div>
+</div>
+</div>
+<div class="p-3 bg-white rounded-lg border border-[#D6CBB8]">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-[#877E73]">Micronutrientes Críticos Estimados</span>
+<span class="text-[11px] text-[#4D6E4A] font-semibold">Polifenoles: 420mg</span>
+</div>
+<div class="grid grid-cols-4 gap-2 text-center text-[12px]">
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Magnesio</span>
+<span class="font-semibold text-[#1E2124]">190 mg</span>
+</div>
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Potasio</span>
+<span class="font-semibold text-[#1E2124]">1,450 mg</span>
+</div>
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Hierro</span>
+<span class="font-semibold text-[#1E2124]">4.2 mg</span>
+</div>
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Vitamina D3</span>
+<span class="font-semibold text-[#1E2124]">650 UI</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Meal Card 3: Cena de Recuperación Muscular -->
+<div class="meal-accordion bg-white border border-[#D6CBB8] rounded-xl shadow-sm overflow-hidden transition-all duration-300">
+<div class="meal-header p-5 cursor-pointer flex items-center justify-between hover:bg-[#FAF6F0] transition-colors" onclick="toggleMeal('meal-3')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-[#FAF6F0] border border-[#D6CBB8]/40 flex items-center justify-center text-[#635C53] flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">bedtime</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] uppercase tracking-wider text-[#877E73] font-semibold">19:00 PM • Pendiente</span>
+<span class="text-[12px] text-[#635C53]">Optimización Sueño Profundo</span>
+</div>
+<h3 class="font-serif text-lg text-[#1E2124]">Cena de Reparación Muscular &amp; Sueño</h3>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right hidden sm:block">
+<span class="text-[14px] text-[#1E2124] font-semibold block">620 kcal</span>
+<span class="text-[12px] text-[#877E73]">39g P • 32g G • 42g C</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-[#FAF6F0] border border-[#D6CBB8]/60 flex items-center justify-center text-[#635C53] transition-transform duration-200" id="icon-meal-3">
+<span class="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+</button>
+</div>
+</div>
+<div class="px-5 pb-5 pt-1 space-y-4" id="content-meal-3">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[#FAF6F0] border border-[#D6CBB8]/50 rounded-lg text-[13px]">
+<div>
+<span class="text-[#877E73] block text-[11px] font-semibold uppercase">Estructura Digestiva Ligera</span>
+<p class="text-[#1E2124] font-medium mt-0.5">Crema templada de calabaza con semillas tostadas de calabaza, 180g de pechuga de pavo biológica y puré de boniato asado con canela de Ceilán.</p>
+</div>
+<div class="border-t sm:border-t-0 sm:border-l sm:pl-3 border-[#D6CBB8] flex flex-col justify-between">
+<div>
+<span class="text-[#877E73] block text-[11px] font-semibold uppercase">Sustrato para Melatonina</span>
+<span class="text-[#4D6E4A] font-medium">Rico en Triptófano &amp; B6 para inducir fase REM</span>
+</div>
+<div class="text-[11px] text-[#877E73] mt-2">
+                  Tomar al menos 2.5h antes del reposo nocturno.
+                </div>
+</div>
+</div>
+<div class="p-3 bg-white rounded-lg border border-[#D6CBB8]">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-semibold uppercase tracking-wider text-[#877E73]">Micronutrientes Neuro-relajantes</span>
+<span class="text-[11px] text-[#4D6E4A] font-semibold">GABA Friendly</span>
+</div>
+<div class="grid grid-cols-4 gap-2 text-center text-[12px]">
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Magnesio Bisglic.</span>
+<span class="font-semibold text-[#1E2124]">210 mg</span>
+</div>
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Triptófano</span>
+<span class="font-semibold text-[#1E2124]">540 mg</span>
+</div>
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Vitamina B6</span>
+<span class="font-semibold text-[#1E2124]">2.4 mg</span>
+</div>
+<div class="p-2 bg-[#FAF6F0] rounded border border-[#D6CBB8]/30">
+<span class="block text-[11px] text-[#877E73]">Calcio Iónico</span>
+<span class="font-semibold text-[#1E2124]">320 mg</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Log Auxiliary Ribbon -->
+<div class="bg-white border border-[#D6CBB8] p-4 rounded-xl flex items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[24px] text-[#4D6E4A]">add_a_photo</span>
+<div>
+<span class="text-[13px] font-semibold text-[#1E2124] block">¿Comiste algo fuera de la pauta?</span>
+<span class="text-[12px] text-[#635C53]">Captura una foto o describe el bocado para recalcular biomarcadores.</span>
+</div>
+</div>
+<button class="px-3.5 py-2 rounded-lg bg-[#FAF6F0] border border-[#D6CBB8] text-[#1E2124] text-[12px] font-semibold hover:bg-[#E4DCCB] transition-colors shadow-xs">
+            Registro Rápido
+          </button>
+</div>
+</div>
+<!-- RIGHT COLUMN: Asistente Interactivo de IA Nutricional ('FitOS Copilot') (5 Cols) -->
+<div class="lg:col-span-5 space-y-6">
+<div class="bg-white border border-[#D6CBB8] rounded-xl shadow-sm p-6 flex flex-col h-[740px] justify-between">
+<!-- Copilot Header -->
+<div class="pb-4 border-b border-[#D6CBB8]">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#4D6E4A] flex items-center justify-center text-white shadow-xs">
+<span class="material-symbols-outlined text-[22px]">psychology</span>
+</div>
+<div>
+<h3 class="font-serif text-lg text-[#1E2124] leading-tight">FitOS Copilot</h3>
+<span class="text-[11px] uppercase tracking-widest text-[#4D6E4A] font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#4D6E4A] animate-pulse"></span>
+                    Bio-Inteligencia Asistida
+                  </span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-[#FAF6F0] border border-[#D6CBB8] px-2.5 py-1 rounded-full text-[#635C53] text-[11px] font-medium">
+<span class="material-symbols-outlined text-[14px]">sensors</span>
+<span class="">CGM En Vivo</span>
+</div>
+</div>
+<p class="text-[13px] text-[#635C53] mt-2">
+              Recomendaciones adaptadas en tiempo real a tu variabilidad cardíaca (HRV 68ms) y glucosa intersticial actual (94 mg/dL).
+            </p>
+</div>
+<!-- Chat History Stream -->
+<div class="flex-1 overflow-y-auto py-4 space-y-4 pr-1" id="chat-stream">
+<!-- AI message 1 -->
+<div class="flex gap-3">
+<div class="w-7 h-7 rounded-full bg-[#4D6E4A]/10 flex items-center justify-center text-[#4D6E4A] flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+</div>
+<div class="bg-[#FAF6F0] border border-[#D6CBB8]/50 p-3.5 rounded-xl rounded-tl-sm text-[#1E2124] text-[13px] space-y-2 max-w-[90%]">
+<p class="">
+                  Detecté una sesión de ciclismo en Strava de <strong>42 min (380 kcal)</strong> con picos en Zona 3. Tu curva glucémica se mantiene excepcionalmente plana (desviación estándar ±8 mg/dL).
+                </p>
+<div class="p-2.5 bg-white rounded-lg border-l-2 border-[#4D6E4A] text-[12px] border border-[#D6CBB8]/40 shadow-xs">
+<span class="text-[11px] text-[#4D6E4A] block uppercase font-semibold">Consejo Metabólico Inmediato</span>
+                  Añade <strong>300ml de agua de coco o infusión salina</strong> en los próximos 20 minutos para reponer la pérdida transpiratoria de sodio antes del almuerzo.
+                </div>
+</div>
+</div>
+<!-- User reply -->
+<div class="flex gap-3 justify-end">
+<div class="bg-[#4D6E4A] text-white p-3 rounded-xl rounded-tr-sm text-[13px] max-w-[85%] shadow-xs">
+                Perfecto. ¿Puedo sustituir el salmón del almuerzo por pechuga de pollo de pastoreo sin afectar los omega-3?
+              </div>
+<div class="w-7 h-7 rounded-full bg-[#FAF6F0] border border-[#D6CBB8] flex items-center justify-center text-[#1E2124] flex-shrink-0 mt-0.5 text-xs font-semibold">
+                AV
+              </div>
+</div>
+<!-- AI reply with recipe card -->
+<div class="flex gap-3">
+<div class="w-7 h-7 rounded-full bg-[#4D6E4A]/10 flex items-center justify-center text-[#4D6E4A] flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+</div>
+<div class="bg-[#FAF6F0] border border-[#D6CBB8]/50 p-3.5 rounded-xl rounded-tl-sm text-[#1E2124] text-[13px] space-y-2.5 max-w-[90%]">
+<p class="">
+                  Sí, pero perderías 1.8g de EPA/DHA. Si usas <strong>pollo de pastoreo</strong>, te sugiero añadir <strong>15g de semillas de chía hidratadas o 3 nueces de macadamia</strong> a la ensalada para compensar el perfil lipídico.
+                </p>
+<span class="text-[#877E73] text-[12px] block">He preparado estas dos alternativas validadas:</span>
+</div>
+</div>
+</div>
+<!-- Suggested Intelligent Recipes Carousel / Cards -->
+<div class="py-3 border-t border-[#D6CBB8]">
+<span class="text-[11px] uppercase tracking-wider block mb-2 font-semibold text-[#877E73]">
+              Sugerencias Inteligentes FitOS
+            </span>
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Recipe Card 1 -->
+<div class="p-2.5 rounded-xl bg-[#FAF6F0] border border-[#D6CBB8]/60 hover:bg-[#EFE9DF] transition-all cursor-pointer group flex flex-col justify-between shadow-xs" onclick="insertPrompt('Quiero preparar el Bowl de Salmón &amp; Quinoa con Aguacate')">
+<div class="flex items-start justify-between">
+<span class="text-[13px] text-[#1E2124] font-semibold group-hover:text-[#4D6E4A] transition-colors line-clamp-1">Bowl Salmón &amp; Quinoa</span>
+<span class="material-symbols-outlined text-[16px] text-[#877E73] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+<div class="mt-1">
+<span class="text-[11px] text-[#635C53] block">Aguacate, edamame &amp; lima</span>
+<div class="flex items-center gap-1.5 mt-1 text-[11px] text-[#4D6E4A] font-semibold">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+                    610 kcal • Alta proteína
+                  </div>
+</div>
+</div>
+<!-- Recipe Card 2 -->
+<div class="p-2.5 rounded-xl bg-[#FAF6F0] border border-[#D6CBB8]/60 hover:bg-[#EFE9DF] transition-all cursor-pointer group flex flex-col justify-between shadow-xs" onclick="insertPrompt('¿Cómo preparo el Batido Electrolítico de Kéfir y Espinacas?')">
+<div class="flex items-start justify-between">
+<span class="text-[13px] text-[#1E2124] font-semibold group-hover:text-[#4D6E4A] transition-colors line-clamp-1">Batido Kéfir &amp; Espinacas</span>
+<span class="material-symbols-outlined text-[16px] text-[#877E73] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+<div class="mt-1">
+<span class="text-[11px] text-[#635C53] block">Electrolítico &amp; probiótico</span>
+<div class="flex items-center gap-1.5 mt-1 text-[#D98A6C] font-semibold">
+<span class="material-symbols-outlined text-[13px]">vital_signs</span>
+                    240 kcal • K+ efervescente
+                  </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Prompt Input Area -->
+<div class="pt-2">
+<form class="relative flex items-center" id="chat-form" onsubmit="handleSend(event)">
+<input class="w-full pl-4 pr-12 py-3 rounded-xl bg-[#FAF6F0] border border-[#D6CBB8] text-[#1E2124] placeholder:text-[#9A9185] text-[13px] focus:outline-none focus:ring-2 focus:ring-[#4D6E4A]/20 focus:bg-white transition-all" id="prompt-input" placeholder="Pregunta o solicita ajustes a la IA (ej: 'tengo hambre a las 16h')..." type="text">
+<button class="absolute right-2 w-8 h-8 rounded-lg bg-[#4D6E4A] text-white flex items-center justify-center hover:bg-[#3B5838] transition-colors shadow-xs" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</form>
+<div class="flex items-center justify-between mt-2 px-1 text-[11px] text-[#877E73]">
+<span class="">Model: Biometric GPT-4o MultiModal</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-[#4D6E4A]">security</span>
+                HIPAA &amp; GDPR Cifrado
+              </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Editorial Nutrition Philosophy Footnote -->
+<div class="mt-12 pt-6 border-t border-[#D6CBB8] flex flex-col md:flex-row items-center justify-between text-[#635C53] text-[13px] gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#4D6E4A] text-[20px]">spa</span>
+<span class="">FitOS Nutrition Engine — Síntesis personalizada basada en medicina metabólica funcional y ratio mineral óseo.</span>
+</div>
+<div class="flex items-center gap-4 text-[12px] font-medium">
+<a class="hover:text-[#1E2124] transition-colors" href="#">Exportar Informe PDF</a>
+<span class="">•</span>
+<a class="hover:text-[#1E2124] transition-colors" href="#">Auditar Fuentes de Datos</a>
+<span class="">•</span>
+<a class="hover:text-[#1E2124] transition-colors" href="#">Ajustar Umbrales CGM</a>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+  // Meal accordion interactivity
+  function toggleMeal(mealId) {
+    const content = document.getElementById('content-' + mealId);
+    const icon = document.getElementById('icon-' + mealId);
+    
+    if (content.classList.contains('hidden')) {
+      content.classList.remove('hidden');
+      icon.classList.remove('rotate-180');
+    } else {
+      content.classList.add('hidden');
+      icon.classList.add('rotate-180');
+    }
+  }
+
+  // Toggle all meals
+  let allOpen = true;
+  const toggleAllBtn = document.getElementById('toggle-all-meals');
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      allOpen = !allOpen;
+      ['meal-1', 'meal-2', 'meal-3'].forEach(id => {
+        const content = document.getElementById('content-' + id);
+        const icon = document.getElementById('icon-' + id);
+        if (allOpen) {
+          content.classList.remove('hidden');
+          icon.classList.remove('rotate-180');
+        } else {
+          content.classList.add('hidden');
+          icon.classList.add('rotate-180');
+        }
+      });
+      toggleAllBtn.querySelector('span:last-child').textContent = allOpen ? 'Colapsar Todas' : 'Expandir Todas las Comidas';
+    });
+  }
+
+  // Chat copilot interaction simulation
+  function insertPrompt(text) {
+    const input = document.getElementById('prompt-input');
+    input.value = text;
+    input.focus();
+  }
+
+  function handleSend(e) {
+    e.preventDefault();
+    const input = document.getElementById('prompt-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    const chatStream = document.getElementById('chat-stream');
+
+    // Append user message
+    const userBubble = document.createElement('div');
+    userBubble.className = "flex gap-3 justify-end";
+    userBubble.innerHTML = `
+      <div class="bg-[#4D6E4A] text-white p-3 rounded-xl rounded-tr-sm text-[13px] max-w-[85%] shadow-xs">
+        ${escapeHtml(msg)}
+      </div>
+      <div class="w-7 h-7 rounded-full bg-[#FAF6F0] border border-[#D6CBB8] flex items-center justify-center text-[#1E2124] flex-shrink-0 mt-0.5 text-xs font-semibold">
+        AV
+      </div>
+    `;
+    chatStream.appendChild(userBubble);
+    input.value = '';
+    chatStream.scrollTop = chatStream.scrollHeight;
+
+    // Simulate AI response
+    setTimeout(() => {
+      const aiBubble = document.createElement('div');
+      aiBubble.className = "flex gap-3";
+      aiBubble.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-[#4D6E4A]/10 flex items-center justify-center text-[#4D6E4A] flex-shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-[16px]">smart_toy</span>
+        </div>
+        <div class="bg-[#FAF6F0] border border-[#D6CBB8]/50 p-3.5 rounded-xl rounded-tl-sm text-[#1E2124] text-[13px] space-y-1.5 max-w-[90%] shadow-xs">
+          <p>Ajuste registrado en el algoritmo metabólico. He adaptado la absorción prevista para no interrumpir tu balance de <strong>Magnesio y Sodio</strong>.</p>
+          <span class="text-[11px] text-[#4D6E4A] font-medium flex items-center gap-1">
+            <span class="material-symbols-outlined text-[13px]">check_circle</span> Biomarcadores recalculados correctamente
+          </span>
+        </div>
+      `;
+      chatStream.appendChild(aiBubble);
+      chatStream.scrollTop = chatStream.scrollHeight;
+    }, 700);
+  }
+
+  function escapeHtml(string) {
+    const entityMap = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    };
+    return String(string).replace(/[&<>"']/g, function (s) {
+      return entityMap[s];
+    });
+  }
+</script>
+</html>
