@@ -1,0 +1,333 @@
+# Technical Discovery
+
+## Product Surface
+
+- Responsive web application, Spanish-first UI with i18n-ready copy.
+- Member surface: onboarding, daily dashboard, training, nutrition, imports, AI review,
+  progress, settings, export, privacy, plan status.
+- Plans surface: seeded entitlement state shown in Ajustes and Perfil; no checkout.
+- Social surface: opt-in public profile, mutual friends, shared training streaks, and privacy controls.
+- Professional surface: invitations, client list, client detail limited by scopes, routine assignment, nutrition-target proposals.
+- Viewports: 390×844 mobile, 768×1024 tablet, 1280×800+ desktop. Touch and keyboard input both matter.
+- No native app, no offline-first requirement, no real-time collaboration.
+- Local Docker Compose is the acceptance and demo environment. Public production hardening is out of scope.
+
+## Candidate Stack
+
+The stack below is the committed direction. Versions are pinned at implementation time to current stable releases; they are not guessed here.
+
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Frontend | Next.js App Router + React + TypeScript | Responsive webapp, routing, server components, strong ecosystem. |
+| Styling | Tailwind CSS + shadcn/ui primitives | Semantic CSS variables and accessible components without a heavy design system. Light and dark themes share one component set. |
+| Typography | Newsreader + Geist via `next/font` | Editorial hierarchy with a precise interface sans; self-hosted fonts avoid layout shift. |
+| Frontend data | TanStack Query + typed API client | Explicit server-state handling and cache invalidation after writes. |
+| Forms/validation | React Hook Form + Zod | Shared client-side validation with clear field errors. |
+| i18n | next-intl (or equivalent) | Spanish-first with message catalogs ready for another locale. |
+| Charts | Recharts or visx | Accessible, composable progress charts without a charting platform. |
+| Backend | Python + FastAPI | Learning goal outside Spring Boot; strong typing, OpenAPI and async support. |
+| Validation | Pydantic v2 | Request/response contracts and parser output validation. |
+| ORM/migrations | SQLAlchemy 2 + Alembic | Explicit relational model and versioned schema. |
+| Database | PostgreSQL | Transactions, constraints, JSONB for provenance payloads. |
+| Files | MinIO (S3-compatible) | Self-hosted private object storage with presigned access. |
+| Auth | FastAPI-native JWT + Argon2id + Google OAuth | Full control and security learning; social login for general users. |
+| Email | Mailpit (local SMTP) | Verification and reset flows without external delivery. |
+| Reverse proxy | Caddy | Simple local routing and compression. |
+| Backend tests | pytest + httpx | Unit and integration tests, including API contracts. |
+| Frontend tests | Vitest + React Testing Library | Component and hook tests. |
+| E2E | Playwright | Browser journeys across the responsive matrix. |
+
+### Design token implementation
+
+`DESIGN.md` v1 ("Mineral Wellness") is the confirmed visual direction. Keep it isolated from application code:
+
+- Define CSS custom properties (or a single Tailwind theme extension) with three layers: raw palette, semantic roles, and component tokens.
+- Components and pages consume semantic tokens only; no hex values in feature components.
+- A palette change must be a theme-layer change plus contrast and visual checks, not a feature rewrite.
+- Semantic roles, accessibility rules, and responsive behavior are the stable contract; exact palette values may still be refined.
+- Light is the default theme. Dark is selected with a `class="dark"` strategy on `<html>`, following `prefers-color-scheme` and an explicit member setting. Persist the choice without a flash of the wrong theme.
+- Load Newsreader and Geist with `next/font` (self-hosted, `display: swap`) and expose them as CSS variables.
+- Charts must read the same semantic tokens and switch with the theme; no hard-coded light-mode chart colors.
+- Use lucide-react at a consistent stroke weight unless exact fidelity to the reference Material Symbols is required; pick one icon set.
+- Add a small visual regression check for the primary screens in both themes once the UI stabilizes.
+
+### Deliberate simplifications
+
+- **No Redis or Celery in the MVP.** Imports and AI extraction run synchronously with strict file-size and time limits. If processing exceeds the request budget, the import fails with a clear message rather than blocking indefinitely. A worker can be added later without changing the import contract.
+- **No pgvector initially.** The assistant uses structured, authorized queries. Semantic retrieval is added only when a concrete use case justifies it.
+- **No microservices.** A modular monolith keeps transactions and local operations manageable.
+- **No Kubernetes.** Docker Compose is sufficient for the local acceptance environment.
+- **No public file URLs for member data.** Imports, recipe sources, and original uploads are private and served through authorized, time-limited access. Only a resized avatar derivative for an opt-in profile may be served publicly.
+
+## Architecture
+
+```text
+Next.js (web)
+   │  typed REST client / OpenAPI
+   ▼
+Caddy ──> FastAPI (api)
+            ├── modules/users
+            ├── modules/professionals
+            ├── modules/training
+            ├── modules/nutrition
+            ├── modules/imports
+            ├── modules/ai
+            ├── modules/plans
+            ├── modules/social
+            ├── modules/audit
+            └── shared (auth, db, storage, config)
+   │
+   ├── PostgreSQL
+   ├── MinIO (private buckets)
+   └── Mailpit (local email)
+```
+
+Backend modules:
+
+- `users`: accounts, profiles, settings, export, deletion.
+- `plans`: plans, seeded subscriptions, entitlement predicates, import allowances, coach client cap, and grace-period evaluation.
+- `professionals`: professional profiles, invitations, relationships, grants, assignments.
+- `training`: exercises, aliases, routines, sessions, sets, progress queries.
+- `nutrition`: foods, nutrients, recipes, meals, snapshots, targets.
+- `imports`: upload, detection, parsers, intermediate model, normalization, duplicate detection, preview, persistence, revert.
+- `ai`: provider adapter, extraction, assistant tools, supervised actions, cost logging.
+- `social`: public profiles, handles, privacy settings, friend requests, friendships, blocks, streak projections, reports.
+- `audit`: append-only events and member-visible audit queries.
+
+API conventions:
+
+- REST/JSON under `/api/v1`.
+- OpenAPI schema is the contract; the frontend generates types from it.
+- Consistent error envelope with a machine-readable code and field-level details.
+- Pagination for history lists; explicit sort and filter parameters.
+- Idempotency via import-batch ids and explicit confirmation, not implicit retries.
+- Every mutating endpoint returns the affected resource and the audit event id where relevant.
+
+## Data and Storage
+
+- PostgreSQL as the system of record. UUID primary keys generated server-side.
+- `timestamptz` for all timestamps; UTC storage. Member timezone defaults to `Europe/Madrid` and is used for daily aggregation.
+- JSONB columns for `original_payload`, parser mapping, AI extraction metadata, and other provenance structures.
+- Check constraints for non-negative quantities, valid enums, and one active nutrition target per member.
+- Indexes on member id plus date for sessions/meals, relationship status, grant scope, import batch status, and external ids. Unique index on normalized handle; unique constraints on friendship pairs and block pairs; index on visibility and friendship status for profile reads.
+- Private MinIO buckets: `import-sources`, `recipe-sources`, `avatars` (optional). Object keys are namespaced by member id and random ids, never by user-supplied filenames.
+- Avatars are the only potentially public asset. Keep the bucket private, store a resized derivative, strip EXIF, and cap dimensions and size. The derivative is served through a public image route only while the profile visibility allows it; for a private profile it requires authorization.
+- Social tables: `public_profiles` (unique handle), `privacy_settings` (one row per member), `friend_requests`, `friendships` (normalized member pair), `blocks` (normalized pair), `reports`. Friendship and block pairs are unique and symmetric; store them once with a canonical ordering to avoid duplicate rows.
+- Nutrition tables: `meal_labels` (member, name, position; at most eight per member), `meals` (member, label, date/time), and `meal_items` (food, recipe, or quick-entry inline macros plus the snapshot). Enforce the quick-entry shape with a check constraint: either a food/recipe reference or inline required macros, never both.
+- Commercial tables: `plans` (code, display-only price metadata, client cap, import allowance), `subscriptions` (account, plan, status, period, `grace_until`, source), and `coach_benefits` derived from an active coach subscription plus an active relationship. The free import allowance is 3 batches or 5,000 rows per calendar month, whichever comes first. Entitlements are computed at request time, never trusted from the client. No payment provider ids, invoices, or webhook tables in the MVP.
+- Streaks are computed from sessions and the member's weekly target, not stored as source of truth. Cache only as a derived projection with an explicit invalidation rule.
+- Public profile responses re-check visibility and block status on every request. Any cache carries a short TTL and is invalidated on visibility change, block, or deletion.
+- Presigned GET URLs are short-lived (for example 5 minutes). Uploads are validated by MIME type, extension, size, and a content sniff.
+- Source files are retained for 90 days by default or until batch/member deletion; deleting a batch deletes its source file. Original payload JSONB is retained with the imported record for provenance.
+- Account deletion removes member-owned rows and objects, including public profile, privacy settings, friend requests, friendships, blocks, and reports. Initial stance: retain anonymized audit events for 12 months for security traceability; legal review may change this before real-user release.
+- Backups: `pg_dump` script plus MinIO volume backup; restore procedure documented. Backup encryption is an implementation-time decision.
+
+## Integrations
+
+### Open Food Facts
+
+- Product search and barcode lookup via the public API.
+- Cache responses locally to reduce calls and handle transient failures.
+- Data is collaborative and may be incomplete or wrong; the UI must show the source and allow correction/manual foods.
+- ODbL attribution and terms must be verified before any public distribution; keep attribution visible in the app and docs.
+- Rate limits and user-agent requirements are implementation-time checks.
+- Barcode lookup uses the product barcode endpoint; a not-found result offers manual food creation.
+
+### Barcode scanning
+
+- Mobile web camera scanning, with a typed-code fallback and a manual-entry path.
+- Camera access requires a secure context: HTTPS or localhost. Document the local demo path before implementation; a phone on plain HTTP over the LAN will not receive permission.
+- Request permission only after an explicit member action. Denial, unsupported browsers, and unreadable codes fall back without blocking the add flow.
+- Use a maintained scanning library with a feature-detect path; do not depend on a single browser API.
+- No image is uploaded or retained for barcode scanning. Decode locally and send only the code.
+- Desktop uses typed barcode lookup; webcam scanning is not in the MVP.
+
+### Hevy and Strong
+
+- File-based adapters only; no official API dependency.
+- Fixtures are synthetic; each fixture documents its assumed columns, units, and date
+  formats. No real member exports are used.
+- Parsers emit the intermediate import record; they never write to business tables.
+- Parser versions are recorded in the batch so a future format change is diagnosable.
+
+### MyFitnessPal
+
+- Included only if a reliable nutrition export format and fixture are confirmed.
+- Otherwise the generic CSV/JSON path is the supported route, with an explicit "unsupported format" message.
+
+### Google OAuth
+
+- Authorization Code flow with PKCE where supported.
+- Account linking only after verified email match or an explicit confirmation step; no silent linking by email alone.
+- Local callback URLs documented; production URLs out of scope.
+
+### AI provider
+
+- One server-only adapter in the FastAPI `ai` module. The browser never calls the
+  provider and never sees the key.
+- Reference default: DevExpert Inference, OpenAI-compatible at
+  `https://inference.devexpert.io/v1`. The adapter remains provider-agnostic; a
+  different OpenAI-compatible provider changes environment values, not domain code.
+- The app starts and all non-AI flows work without an API key. Missing key, invalid
+  key, exhausted quota, provider outage, and malformed output degrade to constant
+  safe messages.
+- No automatic retries. Explicit timeouts per operation.
+- Model output is untrusted: strict JSON, schema validation, size caps, and
+  server-side reconstruction of any user-visible entity.
+- AI proposes; the member confirms. Deterministic calculations stay in code. In the MVP
+  the assistant may propose only logging a meal, creating a routine, or adjusting a
+  nutrition target.
+- Assistant conversations are retained for 90 days and can be deleted by the member.
+- AI features require `member_pro` or an active coach benefit; free requests stop at the
+  entitlement layer with the upgrade state before any provider call.
+- Full contract, environment variables, extraction rules, and test strategy live in
+  `docs/ai/`.
+
+### Deferred integrations
+
+HealthKit, Health Connect, Strava, Garmin, Whoop, Apple Health exports, wearable sync, and provider APIs. The domain model leaves room for them, but the MVP does not implement them.
+
+## Authentication and Authorization
+
+### Authentication
+
+- Email/password with Argon2id hashing and per-user salts.
+- Short-lived JWT access token (for example 15 minutes) plus rotating refresh token.
+- Tokens stored in `HttpOnly`, `Secure` (where HTTPS), `SameSite=Lax` cookies; CSRF protection via origin checks and a double-submit token for state-changing requests.
+- Email verification and password reset use single-use, hashed tokens with short TTLs and Mailpit locally.
+- Google OAuth via Authlib; verified email required for linking.
+- Rate limiting on login, registration, reset, invitation acceptance, public profile reads, friend requests, and reports.
+- Password reset, email change, and account deletion revoke existing sessions.
+- Secrets live in `.env` locally, never in git; `.env.example` documents required values.
+
+### Authorization
+
+- Backend dependency/middleware resolves the actor and resource, then applies the rules in `docs/user-and-access-model.md`.
+- Relationship status and grants are read from the database on each request; JWT claims are not authoritative for access.
+- Deny by default; return 404/403 without leaking whether another member's resource exists.
+- `plans` entitlement checks run after authentication and before the handler for gated features (assistant, AI extraction, professional invitations, assignment, proposal). A free member after a lapsed coach benefit receives the standard upgrade state, not an authorization error.
+- Import allowance checks are atomic with batch creation so two concurrent uploads cannot exceed the free cap.
+- Coach client-cap checks run when an invitation is accepted and when a relationship is reactivated.
+- Professional endpoints require both an active relationship and the specific scope.
+- Assistant tools call the same authorization layer; no raw SQL tool is exposed to the model.
+- File endpoints verify member ownership or an active grant before issuing a presigned URL.
+- Social endpoints re-check visibility, friendship, and block status on every request. Blocking, removal, or a visibility downgrade takes effect immediately and invalidates cached projections.
+- No endpoint returns another member's training, nutrition, body, or import data through the social surface. Shared streak and consistency values are computed server-side from an allowlist.
+- `noindex` is set on public profile pages by default; no sitemap entry, no directory or search endpoint.
+
+## Deployment and Operations
+
+Docker Compose services:
+
+| Service | Purpose | Notes |
+| --- | --- | --- |
+| `db` | PostgreSQL | Named volume, healthcheck. |
+| `minio` | S3-compatible storage | Named volume, healthcheck. |
+| `minio-init` | Bucket creation/policies | One-shot job. |
+| `mailpit` | Local SMTP + web inbox | Development only. |
+| `backend` | FastAPI API | Runs migrations or waits for a migrate job. |
+| `frontend` | Next.js | Talks to backend through Caddy. |
+| `caddy` | Reverse proxy | Single entry point for the demo. |
+| `migrate` (optional) | Alembic upgrade | One-shot, ordered before backend. |
+| `seed` (optional) | Demo data | Explicit command, not automatic in production. |
+
+Operational rules:
+
+- One-command startup: `docker compose up --build`.
+- Healthchecks gate dependent services; no sleep-based startup.
+- Migrations are explicit and repeatable; seed data is idempotent.
+- Ports are documented and configurable to avoid collisions.
+- Logs go to stdout as structured JSON.
+- Local-only TLS is optional; Caddy handles routing. No public domain or certificate automation is required.
+- A `make demo-reset` or equivalent command rebuilds volumes and reseeds demo data.
+- Backups and restore are documented even in the local environment.
+
+## Testing and Verification
+
+### Backend
+
+- Unit tests for parsers, normalization, unit conversion, duplicate heuristics, nutrition calculations, target calculations, meal-label constraints, quick-entry shape, weight trend, adherence denominators, entitlement predicates, grace-period boundaries, and permission predicates.
+- Integration tests for entitlement enforcement: free vs pro assistant access, free import allowance, coach benefit inheritance, coach lapse during grace, and coach-cap rejection at invitation acceptance.
+- Golden-file tests for Hevy, Strong, and generic import fixtures.
+- Integration tests against a disposable PostgreSQL instance for imports, batch revert, meal snapshots, grants, revocation, and audit.
+- API contract tests from the OpenAPI schema.
+- Authorization matrix tests: every role × scope × resource combination, including IDOR attempts.
+- Social privacy matrix tests: private, friends, and public visibility crossed with friend, non-friend, blocked, and anonymous viewers; verify allowlisted fields only and immediate effect of blocking or visibility changes.
+- Friendship state-machine tests: request, accept, decline, cancel, remove, block, unblock, and duplicate requests.
+- AI tests use a fake provider; a small live smoke test is optional and never required for CI.
+
+### Frontend
+
+- Component tests for forms, validation, permission-aware navigation, and import review.
+- E2E Playwright journeys for the acceptance scenarios in `docs/build-brief.md`.
+- Responsive checks at 390×844, 768×1024, and 1280×800.
+- Theme checks for every primary screen in light and dark; no light-only charts, images, or borders.
+- Accessibility checks with axe on primary screens; keyboard-only pass on the main flows.
+
+### Data quality
+
+- Nutrition golden cases with known ingredients and expected macros.
+- Import fixtures cover missing ids, unknown exercises, unit variants, duplicates, malformed rows, and timezone offsets.
+- Revert tests cover manual edits, partial failures, and batch-level atomicity.
+
+## Observability
+
+- Structured JSON logs with request id, route, status, latency, and pseudonymous actor id.
+- Health endpoints: liveness and readiness (database and storage checks).
+- Audit events for security-relevant actions; member-visible audit view.
+- AI usage log: provider, model, operation, token counts, latency, estimated cost, and whether the result was accepted. No raw health data in logs unless required for debugging and documented.
+- Import metrics: batch size, parse duration, accepted/rejected counts, failure reason.
+- No full APM or distributed tracing in the MVP; add later if the local demo is stable.
+
+## Constraints
+
+- Solo developer, 8–12 weeks part-time.
+- Local Docker Compose only; no public deployment, SLA, or production hardening.
+- Synthetic import fixtures; no real Hevy/Strong/MyFitnessPal exports available at discovery time.
+- No Redis/Celery, no pgvector, no microservices, no Kubernetes.
+- Spanish-first UI; English project documents.
+- Health data is sensitive: privacy-by-design, least privilege, private files, and audit are required even locally.
+- Camera access requires a secure context; the local demo must use HTTPS or localhost for barcode scanning to work.
+- Legal/GDPR review is not part of the MVP but must happen before any real-user or public release.
+- Open Food Facts data quality and licensing must be verified before distribution.
+- AI output is untrusted: structured outputs, validation, confidence, and human confirmation are mandatory.
+- Google OAuth introduces an external dependency; local email/password must remain a complete fallback.
+
+## Open Technical Questions
+
+Implementation-time decisions:
+
+- Confirm the default AI provider and model tier. DevExpert Inference is the documented reference, not a lock-in; the adapter accepts any OpenAI-compatible gateway.
+- PDF parsing strategy: direct multimodal input versus text extraction plus multimodal fallback.
+- OCR needs for photographed recipes and the confidence threshold for review.
+- Exact Hevy/Strong/MyFitnessPal columns, units, and date formats for the synthetic
+  fixtures; no real member exports are collected or shipped.
+- Nutrition targets are manual in the MVP: the member enters daily calories and macros,
+  and a nutritionist may propose a target that the member accepts, overrides, or
+  rejects. No formula-based or activity-factor target calculation ships in the MVP.
+- Open Food Facts attribution placement, caching policy, and rate-limit handling.
+- File retention period and deletion behavior for source documents.
+- Password policy, rate-limit thresholds, and session durations.
+- Backup encryption and restore verification.
+- Chart library and i18n library final choice.
+- API client generation approach (openapi-typescript vs Orval).
+- Seed exercise dataset and its licensing.
+- Assistant conversation retention is 90 days in the MVP; confirm whether expired rows
+  are hard-deleted or anonymized.
+- Handle policy: allowed characters, length, reserved names, change frequency, and whether old handles are recycled.
+- Public profile rate limiting, caching, and abuse controls; how friend requests are throttled.
+- Avatar validation and moderation: size, format, EXIF stripping, and whether uploads require review.
+- Report handling: who reviews, what evidence is kept, and the retention period.
+- Notifications are in-app; professional invitations and security events also send email.
+  Friend-request notifications ship as in-app badges at `/app/notificaciones`.
+  Streak-pressure notifications are out.
+- Streak calculation: the target is member-set with a default of 3 sessions per week.
+  Still open: missed-week handling, timezone boundary, and whether a streak survives a
+  deleted session.
+
+Not blocking the harness, but blocking real-user release:
+
+- GDPR legal basis, consent wording, retention schedule, and data-processing agreements.
+- Open Food Facts commercial-use terms.
+- Google OAuth verification and privacy-policy requirements.
+- Security review of file upload, authentication, and authorization.
