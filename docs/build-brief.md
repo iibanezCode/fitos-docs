@@ -107,8 +107,8 @@ The target is the full dossier MVP, not a narrower import-only slice. It include
 - Generic CSV and JSON import with a mapping/preview step.
 - Hevy workout import adapter.
 - Strong workout import adapter.
-- Optional MyFitnessPal-style nutrition adapter only if a synthetic fixture can model a
-  reliable format; generic CSV covers the rest.
+- MyFitnessPal-style nutrition import adapter backed by a frozen synthetic fixture;
+  generic CSV covers unsupported formats.
 - Intermediate import model, normalization, duplicate detection, preview, explicit confirmation, provenance, and batch revert.
 - Import batches and imported-record audit trail.
 
@@ -122,10 +122,12 @@ The target is the full dossier MVP, not a narrower import-only slice. It include
   propose only logging a meal, creating a routine, or adjusting a nutrition target.
 - Assistant conversations are retained for 90 days after the last message and can be
   deleted by the member.
-- Provider-agnostic AI adapter with one default provider selected at implementation time.
-- AI features are a pro entitlement; free members see an upgrade explanation rather
-  than a broken assistant.
-- Server-only provider boundary, safe degradation, and no-retry policy; see `docs/ai/provider-boundary.md`.
+- Provider-agnostic AI adapter with DevExpert Inference as the default; model ids are
+  environment-configurable.
+- AI features are a pro entitlement; free members see a feature explanation and a link to
+  Ajustes > Plan rather than a broken assistant. There is no waitlist or request form.
+- Server-only provider boundary, safe degradation, and a no-automatic-retry policy; see
+  `docs/ai/provider-boundary.md`.
 
 ### Professional collaboration
 
@@ -153,7 +155,8 @@ The target is the full dossier MVP, not a narrower import-only slice. It include
   assignments or proposals.
 - A member linked to an active coach plan or its grace period inherits pro member
   entitlements.
-- Coach plan is a flat fee with an active-client cap of 20.
+- The coach plan is a single seeded plan with an active-client cap of 20; it is not a
+  pricing statement.
 - A lapsed coach plan keeps client pro access for 14 days, then ends the coach benefit
   while keeping data, relationships, and scopes.
 - Plan state is seeded for the demo; no card collection, payment provider, webhook, or
@@ -166,7 +169,7 @@ The target is the full dossier MVP, not a narrower import-only slice. It include
 - Mutual friend requests by handle or invite link; accept, decline, remove.
 - Shareable training streak and this week's session count; nutrition and body data stay
   private.
-- Block and report, with manual moderation and audit.
+- Block and report, with an operator email, manual out-of-band triage, and audit.
 - No public feed, leaderboard, challenge, or direct messaging in the MVP.
 - Social data included in export and account deletion.
 
@@ -176,12 +179,14 @@ blocking; see `docs/mvp-scope.md`.
 
 ### Portability and privacy
 
-- CSV/JSON export of member data, including provenance and social data where applicable.
+- CSV/JSON export of member data, including provenance, the member's own social graph,
+  reports they filed, and assistant conversations.
 - Private file storage with time-limited access.
 - Backend authorization on every resource and operation.
 - Audit events for access, imports, reverts, exports, grants, visibility changes, blocks, and deletion.
 - No public files, no cross-member data leakage, no assistant bypass of authorization.
-- Account deletion removes profile, social graph, and blocks, not just wellness records.
+- Account deletion removes profile, social graph, blocks, and assistant conversations, not
+  just wellness records, and anonymizes moderation reports.
 
 ### Platform and operations
 

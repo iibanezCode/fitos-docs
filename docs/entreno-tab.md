@@ -118,8 +118,8 @@ Monday; the current week keeps the target it started with, and the sheet says so
 
 ### 2. Routine detail
 
-- Header: name, exercise count, estimated duration when targets exist, last performed,
-  source (member-created or trainer-assigned).
+- Header: name, exercise count, approximate duration range when targets exist, last
+  performed, source (member-created or trainer-assigned).
 - Ordered exercise list with target sets, reps, and optional notes.
 - Actions: start, edit, duplicate, archive, delete.
 - Trainer-assigned routines show trainer name, assignment date, and a provenance note.
@@ -240,8 +240,8 @@ who lifts and runs logs two sessions.
   exercise, excluding the current session.
 - **Personal record:** the heaviest completed set for an exercise, with reps shown as
   context. No estimated-1RM formula in the MVP. PR detection is computed, not stored.
-- **Routine estimate:** based on target sets and an assumed per-set duration; label it
-  as an estimate and keep it simple.
+- **Routine estimate:** based on target sets and an assumed per-set duration; show a
+  rough range only on routine detail, label it as an estimate, and keep it simple.
 - **Units:** metric storage. Members can display weight and volume in kg or lb;
   distance stays km. Use the Spanish decimal comma in the UI. Display conversion is
   presentation-only; original values and units stay in provenance.

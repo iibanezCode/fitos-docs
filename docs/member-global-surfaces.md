@@ -97,7 +97,7 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 ### Jobs and flow
 
 1. Choose a file or drag it in.
-2. Detect the source (Hevy, Strong, generic CSV, generic JSON) or ask.
+2. Detect the source (Hevy, Strong, MyFitnessPal, generic CSV, generic JSON) or ask.
 3. Parse into the intermediate import model.
 4. Normalize names, units, dates, and timezones.
 5. Detect duplicates and low-confidence records.
@@ -165,9 +165,9 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 - It states when data is missing instead of guessing; missing days are not zero.
 - It never invents nutrients, weights, or sessions.
 - Conversation history is kept for 90 days after the last message, then hard-deleted with
-  its message content.
-  Only an audit event that the conversation expired remains. The member can delete a
-  conversation at any time, and deleting the account deletes all conversations.
+  its message content. Only an audit event that the conversation expired remains. The
+  member can delete a conversation at any time, and deleting the account deletes all
+  conversations.
 
 ### Plan gating
 
@@ -175,11 +175,13 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
   a link to Ajustes > Plan. The input is disabled, not hidden, and the rest of the app
   keeps working. There is no waitlist or request form in the MVP.
 - Pro members and members with an active coach benefit get the full assistant.
-- A coach benefit that lapses shows the grace state, then the upgrade state.
+- A coach benefit that lapses keeps access through the grace period, then the member sees
+  the feature explanation and a Plan link. The grace countdown is never shown to the
+  member.
 
 ### Degradation
 
-- Provider outage or missing key: inline message, retry action, and a link to the
+- Provider outage or missing key: inline message, manual retry action, and a link to the
   underlying data. The app never blocks on AI.
 - Exhausted provider quota: same state with a plain explanation.
 - Malformed output: discard and explain; never show a partial write as successful.
@@ -208,14 +210,15 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 
 - Private by default. Nothing is public until the member opts in per field.
 - Mutual friends only; no followers, no follower counts, no public metrics.
-- Sharable fields are an allowlist: handle, display name, generated initials avatar, bio,
-  training streak, and this week's completed session count. Never calories, macros, meals, weight, waist,
-  measurements, imports, professional data, or assistant conversations.
+- Shareable fields are an allowlist: handle, display name, generated initials avatar, bio,
+  training streak, and this week's completed session count. Never calories, macros, meals,
+  weight, waist, measurements, imports, professional data, or assistant conversations.
 - The public route is `noindex` and excluded from sitemaps.
 - Handle is unique, normalized, and change-controlled: lowercase, 3–30 characters,
   letters, numbers, underscore, and hyphen only, must start with a letter, reserved names
   blocked, changeable at most once per 30 days. Old links resolve to a safe not-found.
-- Blocking is symmetric and immediate; both profiles disappear from each other.
+- A block is created by one member and takes effect in both directions immediately; both
+  profiles disappear from each other.
 - Reports are rate-limited and audited, and email the operator on creation. Triage is
   manual and out-of-band; there is no admin console or admin role in the MVP.
 - Deleting an account removes the public profile, requests, friendships, and blocks, and
@@ -227,14 +230,13 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 - Notifications are in-app only, with one exception: professional invitations and
   security events also send email. There is no member-facing social email or digest in
   the MVP. A moderation report also emails the operator, which is an internal alert, not
-  a member notification. The bell
-  shows a single unread count; there are no per-type badges. Inside
-  `/app/notificaciones`, events are grouped by type (professional, imports, assistant,
-  social, security) and the member can mark all as read. In-app events are friend
-  requests and acceptances, professional invitations and relationship changes,
-  assignment or target proposals, assistant supervised actions awaiting confirmation,
-  import completion or failure, report outcomes, plan grace, and security events.
-  Streak-pressure notifications are out.
+  a member notification. The bell shows a single unread count; there are no per-type
+  badges. Inside `/app/notificaciones`, events are grouped by type (professional,
+  imports, assistant, social, security) and the member can mark all as read. In-app
+  events are friend requests and acceptances, professional invitations and relationship
+  changes, assignment or target proposals, assistant supervised actions awaiting
+  confirmation, import completion or failure, and security events. Report outcomes are
+  never sent to the reporter. Streak-pressure notifications are out.
 - No feed, leaderboard, challenge, comment, or direct message.
 
 ### States
@@ -256,10 +258,11 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 - **Profesionales**: active relationships, scopes, invitations, revoke.
 - **Privacidad social**: profile, streak, weekly summary visibility, blocked members,
   public profile preview.
-- **Plan**: current plan, entitlements, import allowance, AI availability, grace state,
-  and a calm upgrade explanation. Plans are seeded demo data labeled "Plan de
-  demostración — sin cobro", with no prices, checkout, or billing dates. When pro comes
-  from a coach, show "Pro por tu coach" and the grace state only on this screen.
+- **Plan**: current plan, entitlements, import allowance, AI availability, and a calm
+  upgrade explanation. Plans are seeded demo data labeled "Plan de demostración — sin
+  cobro", with no prices, checkout, or billing dates. When pro comes from a coach, show
+  "Pro por tu coach" only on this screen, with no countdown; the grace state is
+  professional-only.
 - **Privacidad y datos**: export, delete account, audit trail (`/app/ajustes/auditoria`),
   plain-language privacy summary, and the Open Food Facts attribution (ODbL).
 - **Auditoría**: read-only event list with date and type filters, pagination, and a link
@@ -272,8 +275,8 @@ Privacidad social, Plan, Privacidad y datos, and Auditoría live at their own ro
 
 - Export and deletion are always visible and always available, regardless of plan or
   professional relationship.
-- Deleting an account explains the relationship revocation, file deletion, and the
-  anonymized audit retention stance before confirmation.
+- Deleting an account explains the relationship revocation, file and assistant deletion,
+  report anonymization, and the pseudonymized audit retention stance before confirmation.
 - Professional grants can be changed or revoked here with immediate effect.
 - Social visibility changes take effect immediately and invalidate cached previews.
 - Theme preference is explicit; light is the default.

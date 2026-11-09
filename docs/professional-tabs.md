@@ -296,8 +296,8 @@ The business model is part of the product, but real billing is not in the MVP bu
   invitations or managing clients.
 - A member linked to an active coach inherits **pro member** entitlements through that
   coach, without paying separately.
-- The coach plan is a flat fee with an **active-client cap of 20** and
-  includes the professional shell.
+- The coach plan is a single seeded plan with an **active-client cap of 20**; it is not a
+  pricing statement. It includes the professional shell.
 - When the coach plan lapses, client pro access continues through a **14-day grace
   period**. After that, the coach benefit ends: clients revert to the free plan, keep
   all of their data, and keep the relationship and scopes. The professional loses the
@@ -333,7 +333,8 @@ Confirmed:
 - A professional needs an account and an active coach plan to accept invitations and
   manage clients. The account is created through a member invitation; independent
   professional sign-up is post-MVP.
-- The coach plan is a flat fee with an active-client cap of 20.
+- The coach plan is a single seeded plan with an active-client cap of 20; it is not a
+  pricing statement.
 - A linked member inherits pro member entitlements while the coach plan is active or in
   its grace period.
 - Plan gating is display and entitlement only: the AI assistant is the defining pro

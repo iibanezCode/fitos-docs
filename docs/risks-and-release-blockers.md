@@ -112,7 +112,7 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 - The stack is FastAPI + Next.js + PostgreSQL, self-hosted locally with Docker Compose.
 - Email/password and Google OAuth are both required.
 - Open Food Facts plus manual foods is sufficient for MVP nutrition data.
-- AI is accessed through a provider-agnostic adapter with one default provider.
+- AI is accessed through a provider-agnostic adapter with DevExpert Inference as the default.
 - Import fixtures are synthetic and documented; no real member exports are used.
 - The local Docker Compose environment is the acceptance and demo environment.
 - The updated Stitch set defines the visual direction ("Mineral Wellness"). Its clinical persona, telemetry, and security claims are mock content and must not expand product scope. The exact palette may still be refined through semantic tokens.
@@ -166,7 +166,7 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 
 ## Research Tasks
 
-1. Design synthetic Hevy, Strong, and optional MyFitnessPal-style fixtures with documented
+1. Design synthetic Hevy, Strong, and MyFitnessPal-style fixtures with documented
    assumptions; do not collect or ship real member exports.
 2. Verify Open Food Facts API terms, attribution, rate limits, and caching expectations.
 3. Verify whether BEDCA has an API or usable license; keep it out of MVP unless clear.

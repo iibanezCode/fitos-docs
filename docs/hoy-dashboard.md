@@ -118,7 +118,7 @@ module.
 | 6 | Highlights | What changed or needs attention? | Rule-based deltas and thresholds | 1–3 cards with severity, one sentence, mini metric | Relevant tab |
 | 7 | Professional card | Is anyone collaborating with me, and is something pending? | Active relationships, scopes, proposals | Initials avatar, role, scope chips, proposal summary | Ajustes > Profesionales or detail |
 | 8 | Data status | Can I trust the data, and is anything pending? | Last import, batch status, review count, provenance | Compact status card with badges | Importar |
-| 9 | Empty state | What do I do when there is nothing? | No data | Three domain rows with a one-line explanation | Entreno, Nutrición, Importar |
+| 9 | Empty state | What do I do when there is nothing? | No data | Three navigation rows with a one-line explanation, below the fixed domain tiles | Entreno, Nutrición, Importar |
 | 10 | Social card | What are my friends' streaks, and what am I sharing? | Opted-in friends' streaks, own visibility | Compact friend rows, streak, visibility chip | Comunidad |
 
 **Layout customization** is a mode, not a visible card: the member can show, hide,
@@ -283,9 +283,11 @@ Content:
 
 When the member has no training, nutrition, or progress data:
 
-- It replaces the data modules (2–8 and 10) rather than appearing alongside them.
+- It replaces modules 3–8 and 10 rather than appearing alongside them. The header and
+  the three domain tiles stay fixed.
 - One short explanation: "Tu resumen aparecerá aquí cuando empieces a registrar."
-- Three domain rows: Entreno, Nutrición, Importar.
+- Three navigation rows follow the fixed tiles: Entreno, Nutrición, Importar. Importar is
+  offered alongside Progreso because a new member often starts by importing history.
 - Each row explains what will appear and links to the relevant tab.
 - No logging action, no modal, no wizard on Hoy.
 

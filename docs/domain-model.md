@@ -54,7 +54,7 @@ The member is always the owner of wellness data. A professional relationship nev
 - An `Import Batch` contains `Imported Records`; each may reference one persisted entity (session, meal, or body measurement).
 - A `Routine Assignment` creates a member-owned routine snapshot with provenance to the assigning trainer.
 - A nutritionist-proposed `Nutrition Target` is a suggestion until the member accepts it; the active target is always member-owned.
-- `Audit Events` reference the actor, the affected entity, and the action; they are append-only.
+- `Audit Events` reference the actor, the affected entity, and the action; they are append-only, except for the account-deletion pseudonymization described below.
 
 ## States and Lifecycles
 
@@ -235,7 +235,7 @@ Rules:
 - Strong follows the same flow with its own adapter.
 - Generic CSV/JSON requires a member mapping step: choose record type, map columns/fields, preview, then confirm.
 - Unsupported structures fail with a clear message; they are never partially persisted.
-- MyFitnessPal nutrition import is included only if a reliable format and fixture are confirmed; otherwise it is documented as unsupported.
+- MyFitnessPal nutrition import uses its own adapter and a frozen synthetic fixture; the generic CSV/JSON path covers other nutrition exports.
 
 ### 4. Extract a recipe from a document
 
@@ -289,16 +289,26 @@ Rules:
 
 ### 10. Export data
 
-- Export includes profile, routines, sessions, meals, recipes, foods created by the member, targets, import batches, provenance, and relevant audit history.
+- Export includes the member's own profile, routines, sessions, meals, recipes, foods
+  created by the member, targets, import batches, provenance, the social graph
+  (friendships, friend requests, blocks, and reports the member filed), and assistant
+  conversations as text plus their supervised action state.
 - Export is generated as CSV and/or JSON in a downloadable archive.
-- Export never includes another member's data or professional credentials.
+- Export excludes another member's data, professional credentials, reports about the
+  member, operator notes, provider ids, token counts, and cost metadata.
 
 ### 11. Delete an account
 
 - Member confirms deletion with a strong confirmation step.
 - Active professional relationships are revoked.
 - Member-owned wellness data and private files are deleted.
-- Audit events are retained in anonymized form for security and legal traceability, or deleted according to the documented retention policy.
+- Assistant conversations are deleted immediately.
+- Moderation reports involving the member are reduced to an anonymized record: report id,
+  category, timestamps, and outcome, with no member identifiers, reported handle, profile
+  snapshot, or free-text note.
+- Audit events replace the member id with a random per-account pseudonym, keep event type
+  and timestamps for 12 months, and drop free-text details; the pseudonym cannot be
+  resolved back to the person.
 - The email/account identity is released or anonymized as defined in technical discovery.
 
 ### 12. Assistant query
@@ -439,5 +449,5 @@ Rules:
 - Meal items, imported records, and audit events preserve snapshots; later library changes do not rewrite history.
 - A member has at most eight meal labels; renaming regroups history by label, and removing a label requires moving or deleting its items. A quick entry cannot be used as a recipe ingredient.
 - Authorization is enforced in the backend for every read and write. Client-side checks are usability only.
-- Audit events are append-only and member-visible where they concern the member's data.
+- Audit events are append-only, except for the account-deletion pseudonymization, and member-visible where they concern the member's data.
 - Private files are never served publicly; access is time-limited and authorized.

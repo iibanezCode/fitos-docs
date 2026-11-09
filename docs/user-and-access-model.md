@@ -27,9 +27,9 @@ Backend jobs, migrations, and internal services. The system acts on behalf of a 
 | Member | Own account, profile, training, nutrition, progress, imports within the plan allowance, exports, grants; own public profile, privacy, friendships, blocks | Access another member's data; manage another member's account or social settings; bypass plan entitlements |
 | Professional | Own account/profile; read granted scopes of linked members; accept invitations and assign routines or propose targets where granted and the coach plan is active | Edit member logs; invite other professionals; export member data in bulk; access ungranted scopes; act without an active coach plan |
 | Social viewer | View allowlisted fields of an opted-in profile, subject to visibility and block rules | Discover members by email; access health data; enumerate private profiles |
-| System | Execute migrations, scheduled cleanup, and authorized internal operations | Bypass member authorization; expose data to operators |
+| System | Execute migrations, scheduled cleanup, and authorized internal operations | Bypass member authorization; provide an operator UI or bulk member-data access |
 
-A professional's specialty (`trainer` or `nutritionist`) determines which assignment action is available, but both specialties use the same relationship and grant model. A **Social viewer** may be signed in or anonymous; both see the same allowlisted fields.
+A professional's specialty (`trainer` or `nutritionist`) determines which assignment action is available, but both specialties use the same relationship and grant model. A **Social viewer** may be signed in or anonymous; both see the same allowlisted fields. The only operator-facing data path is the moderation email; report triage happens out-of-band, with no operator access to member wellness data.
 
 ## Plans and Entitlements
 
@@ -144,10 +144,10 @@ Scope rules:
 - Assignment requires the relevant write capability inside the scope; read access alone is not enough.
 - A professional may only act on members with an `active` relationship and an active grant.
 - Full meal-plan assignment is out of MVP scope; it is a later evolution. Nutritionists assign daily targets only.
-- The member may override or archive any professional-proposed artefact. The override
-  copy explains that the professional sees the final target, not intermediate changes:
-  "Has ajustado el objetivo propuesto. Tu profesional verá el objetivo final, no los
-  cambios intermedios."
+- The member may accept, override, or reject a proposed nutrition target, and may archive
+  an assigned routine. The override copy explains that the professional sees the final
+  target, not intermediate changes: "Has ajustado el objetivo propuesto. Tu profesional
+  verá el objetivo final, no los cambios intermedios."
 - Assignment and target proposals may carry a short one-way note. There is no reply
   thread, chat, or comment system in the MVP.
 - A professional sees only active relationships in the client list; finalized
@@ -277,6 +277,7 @@ Ownership rules:
 
 - Deleting a member account revokes all active relationships first.
 - Member-owned data and private files are deleted, including the public profile, privacy settings, friend requests, friendships, and blocks.
+- Assistant conversations are deleted immediately, including their message content.
 - Moderation reports involving the member are anonymized: the record keeps the report id, category, timestamps, and outcome, and drops member identifiers, the reported handle, the profile snapshot, and any free-text note.
 - Audit events replace the member id with a random per-account pseudonym, keep event type
   and timestamps for 12 months, and drop free-text details; the pseudonym cannot be

@@ -392,7 +392,7 @@ Rules:
 ### Mobile (< 768 px)
 
 - No sidebar. Top bar 56–64 px with wordmark, page context, and avatar.
-- Bottom navigation with four destinations: **Hoy, Entreno, Nutrición, Progreso**. Import, Comunidad, and settings live in the top bar or profile menu.
+- Bottom navigation with four destinations: **Hoy, Entreno, Nutrición, Progreso**. Import, assistant, Comunidad, notifications, and settings live in the top bar or profile menu.
 - Single column, 16 px margins, 16 px gutters.
 - Cards full width, 16–20 px padding.
 - Tables become stacked definition rows with visible labels.
@@ -693,7 +693,8 @@ Additional rules:
 
 ## Dark Mode
 
-- Light is the default; dark follows the system preference or an explicit member setting.
+- Light is the default; the member selects light or dark explicitly in Ajustes. The system
+  preference does not switch the theme automatically.
 - Dark uses the same component geometry and spacing; only color roles change.
 - Never auto-invert images, charts, or logos. Provide dark assets or token-aware charts.
 - Elevation is expressed with lighter surfaces (`#21262E` → `#272C35`), not brighter shadows.
@@ -775,6 +776,12 @@ Additional rules:
 
 ## Changelog
 
+- **v1.7 (2026-11-09) — Consistency pass.** Makes theme selection explicitly member-chosen
+  with no automatic system switch, keeps the Hoy header and domain tiles visible in the
+  empty state, and aligns import fixtures with the included MyFitnessPal adapter. Clarifies
+  no-automatic-retry wording, assistant plan gating, grace visibility, notification events,
+  export/deletion coverage, and the operator email as the only operator data path. No
+  palette or typography change.
 - **v1.6 (2026-11-09) — Design decisions closed.** Fixes the FitOS name with a typographic
   wordmark, lucide-react icons, Recharts with a four-series cap and table fallback, a
   compact professional table, no stock photography, sage wash only on the Hoy header and

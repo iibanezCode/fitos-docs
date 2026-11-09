@@ -23,7 +23,7 @@ The full dossier MVP is the target. The sequencing below protects the core loop 
 - Member profile: display name, timezone, locale, units (kg/lb display, metric
   storage).
 - Role-aware routing for member and professional surfaces.
-- Light and dark themes with semantic design tokens and base components from `DESIGN.md`; light is the default, dark follows the system preference or an explicit setting.
+- Light and dark themes with semantic design tokens and base components from `DESIGN.md`; light is the default and the member selects the theme explicitly in Ajustes.
 - Test harness: pytest, Vitest, Playwright, lint/type checks.
 
 **Acceptance:** a new member can register, verify, sign in, complete a profile, and reach an empty dashboard from a clean `docker compose up`.
@@ -65,15 +65,17 @@ The full dossier MVP is the target. The sequencing below protects the core loop 
 - Atomic persistence and provenance.
 - Batch revert, including the manual-edit edge case.
 - Generic CSV/JSON mapping flow.
-- Hevy and Strong adapters.
+- Hevy, Strong, and MyFitnessPal-style adapters.
 
-**Acceptance:** import a Hevy fixture and a Strong fixture, review mappings, confirm, inspect provenance, revert each batch, and verify manual records survive.
+**Acceptance:** import a Hevy fixture, a Strong fixture, and a MyFitnessPal fixture, review mappings, confirm, inspect provenance, revert each batch, and verify manual records survive.
 
 ### Epic 4 — AI supervision
 
-- Provider-agnostic AI adapter with one default provider.
-- AI features are a pro entitlement; free members see an upgrade explanation.
-- Server-only boundary, safe degradation, no retries, and untrusted-output validation per `docs/ai/`.
+- Provider-agnostic AI adapter with DevExpert Inference as the default.
+- AI features are a pro entitlement; free members see a feature explanation and a link to
+  Ajustes > Plan.
+- Server-only boundary, safe degradation, no automatic retries, and untrusted-output
+  validation per `docs/ai/`.
 - Recipe extraction from PDF/image with per-field confidence.
 - Review UI for low-confidence and estimated fields.
 - Deterministic nutrient calculation after confirmation.
@@ -256,7 +258,7 @@ Rules:
 
 ### Test data
 
-- Synthetic Hevy, Strong, and generic fixtures with documented assumptions.
+- Synthetic Hevy, Strong, MyFitnessPal, and generic fixtures with documented assumptions.
 - Golden nutrition cases with known ingredients and expected macros.
 - Seed demo member, professional, routines, sessions, foods, recipes, and meals.
 - Seed one `member_free`, one `member_pro`, and one `pro_coach` account so every gated

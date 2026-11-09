@@ -194,7 +194,7 @@ detail.
 - List: name, servings, kcal per serving, last cooked or logged, source.
 - Detail: per-serving kcal and macros, ingredient list with quantities, servings,
   total batch values, and a "Registrar" action.
-- Recipe source: member-created, imported, or AI-extracted and confirmed.
+- Recipe source: member-created or AI-extracted and confirmed.
 - Recipe actions: edit, duplicate, archive, delete. Deleting a recipe does not delete
   already logged meals; their snapshots remain.
 

@@ -45,7 +45,7 @@ The stack below is the committed direction. Versions are pinned at implementatio
 - Components and pages consume semantic tokens only; no hex values in feature components.
 - A palette change must be a theme-layer change plus contrast and visual checks, not a feature rewrite.
 - Semantic roles, accessibility rules, and responsive behavior are the stable contract; exact palette values may still be refined.
-- Light is the default theme. Dark is selected with a `class="dark"` strategy on `<html>`, following `prefers-color-scheme` and an explicit member setting. Persist the choice without a flash of the wrong theme.
+- Light is the default theme. Dark is selected with a `class="dark"` strategy on `<html>` from the member's explicit setting; there is no automatic `prefers-color-scheme` switch. Persist the choice without a flash of the wrong theme.
 - Load Newsreader and Geist with `next/font` (self-hosted, `display: swap`) and expose them as CSS variables.
 - Charts must read the same semantic tokens and switch with the theme; no hard-coded light-mode chart colors.
 - Use lucide-react at a fixed 1.5 px stroke. Do not mix icon sets.
@@ -120,7 +120,7 @@ API conventions:
 - Public profile responses re-check visibility and block status on every request. Any cache carries a short TTL and is invalidated on visibility change, block, or deletion.
 - Presigned GET URLs are short-lived (for example 5 minutes). Uploads are validated by MIME type, extension, size, and a content sniff.
 - Source files are retained for 90 days by default or until batch/member deletion; deleting a batch deletes its source file. Original payload JSONB is retained with the imported record for provenance.
-- Account deletion removes member-owned rows and objects, including public profile, privacy settings, friend requests, friendships, and blocks. Moderation reports are reduced to an anonymized record with the report id, category, timestamps, and outcome. Audit events replace the member id with a random per-account pseudonym, keep event type and timestamps for 12 months, and drop free-text details; the pseudonym cannot be resolved back to the person. Legal review may change this before real-user release.
+- Account deletion removes member-owned rows and objects, including public profile, privacy settings, friend requests, friendships, blocks, and assistant conversations with their message content. Moderation reports are reduced to an anonymized record with the report id, category, timestamps, and outcome. Audit events replace the member id with a random per-account pseudonym, keep event type and timestamps for 12 months, and drop free-text details; the pseudonym cannot be resolved back to the person. Legal review may change this before real-user release.
 - Moderation reports keep their public-profile snapshot for 12 months, then are purged. Report creation sends an email to the operator; there is no admin console or admin role in the MVP.
 - Backups: encrypted local `pg_dump` and MinIO archive using age, with a documented restore script verified once before the demo. No cloud storage or scheduler in the MVP.
 
@@ -159,8 +159,10 @@ API conventions:
 
 ### MyFitnessPal
 
-- Included only if a reliable nutrition export format and fixture are confirmed.
-- Otherwise the generic CSV/JSON path is the supported route, with an explicit "unsupported format" message.
+- Included with a dedicated adapter and a frozen synthetic fixture that documents its
+  assumed columns, units, and date formats.
+- The generic CSV/JSON path covers other nutrition exports, with an explicit "unsupported
+  format" message.
 
 ### Google OAuth
 
@@ -266,7 +268,7 @@ Operational rules:
 
 - Unit tests for parsers, normalization, unit conversion, duplicate heuristics, nutrition calculations, target calculations, meal-label constraints, quick-entry shape, weight trend, adherence denominators, entitlement predicates, grace-period boundaries, and permission predicates.
 - Integration tests for entitlement enforcement: free vs pro assistant access, free import allowance, coach benefit inheritance, coach lapse during grace, and coach-cap rejection at invitation acceptance.
-- Golden-file tests for Hevy, Strong, and generic import fixtures.
+- Golden-file tests for Hevy, Strong, MyFitnessPal, and generic import fixtures.
 - Integration tests against a disposable PostgreSQL instance for imports, batch revert, meal snapshots, grants, revocation, and audit.
 - API contract tests from the OpenAPI schema.
 - Authorization matrix tests: every role × scope × resource combination, including IDOR attempts.

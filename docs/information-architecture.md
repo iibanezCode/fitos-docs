@@ -20,8 +20,8 @@ the shells must be defined explicitly before feature slicing.
   setup flows live in the top bar, profile menu, or a contextual entry point.
 - Training and progress are separate primary tabs. Training is where the member
   acts; progress is where the member interprets.
-- Import, assistant, and settings are global tools, not tabs. They are reachable
-  from the top bar, the dashboard, and relevant empty states.
+- Import, assistant, community, and settings are global tools, not tabs. They are
+  reachable from the top bar, the dashboard, and relevant empty states.
 - Professionals get a different shell with their own destinations. They never see
   the member shell.
 - Every screen has an empty state with one primary navigation action, a loading
@@ -42,7 +42,7 @@ the shells must be defined explicitly before feature slicing.
 
 | Destination | Entry point | Route |
 | --- | --- | --- |
-| **Importar** | Top bar, Hoy import card, empty states | `/app/importar` |
+| **Importar** | Top bar, Hoy data-status card, empty states | `/app/importar` |
 | **Asistente** | Top bar, contextual "Preguntar" actions | `/app/asistente` |
 | **Comunidad** | Hoy social card, avatar menu | `/app/comunidad` |
 | **Ajustes y privacidad** | Avatar/profile menu | `/app/ajustes` |
@@ -150,8 +150,8 @@ Segments inside the tab:
 - **Nutrición**: calorie and macro adherence, weekly intake, target comparison.
 
 Shared controls: date range (7/30/90 days, adaptive to available history), chart plus
-accessible table alternative, and a text summary. No editing here except adding a body
-measurement.
+accessible table alternative, and a text summary. The only write is adding, editing, or
+deleting a body measurement.
 
 Empty state: "Aún no hay progreso" with "Registrar peso" and "Ver entrenos".
 
@@ -172,7 +172,7 @@ Importar, Asistente, Comunidad, and Ajustes are detailed in
 ### Asistente
 
 Available with a pro member plan or through an active coach benefit. Free members see
-an upgrade explanation instead of a broken screen.
+a feature explanation and a link to Ajustes > Plan instead of a broken screen.
 
 - Conversation with a scope statement and suggested questions.
 - Answer with date range and source summary.
@@ -180,8 +180,7 @@ an upgrade explanation instead of a broken screen.
   screen prefilled; the save there is the acceptance. The assistant may propose only
   logging a meal, creating a routine, or adjusting a nutrition target.
 - Conversation history is kept for 90 days after the last message, then hard-deleted with
-  its content; the
-  member can delete it at any time.
+  its content; the member can delete it at any time.
 - Denied state when a request exceeds available data or capability.
 - Clear degradation state when AI is unavailable; the rest of the app keeps working.
 
@@ -204,14 +203,16 @@ Sections:
 `/app/ajustes` is the index for Perfil and Preferencias. Seguridad, Profesionales,
 Privacidad social, Plan, Privacidad y datos, and Auditoría are subroutes.
 
-- **Perfil**: name, units (kg/lb display), timezone, locale.
+- **Perfil**: display name, generated initials avatar, bio, handle, units (kg/lb display),
+  timezone, locale.
 - **Preferencias**: theme, notifications.
 - **Seguridad**: password, connected accounts, active sessions.
 - **Profesionales**: relationships, scopes, invitations, revoke.
 - **Privacidad social**: profile visibility, streak visibility, weekly summary
   visibility, blocked members, public profile preview.
 - **Privacidad y datos**: export, delete account, audit trail entry point, plain-
-  language privacy summary with verifiable claims.
+  language privacy summary with verifiable claims, and the Open Food Facts attribution
+  (ODbL).
 - **Auditoría**: read-only event list with date/type filters, pagination, and a link to
   the affected object where safe.
 - **Plan**: current plan, entitlement summary, import allowance, AI availability, and
