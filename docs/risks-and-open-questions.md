@@ -11,9 +11,9 @@ The following block a **real-user or public release**, not the local MVP:
 - Google OAuth verification and privacy-policy requirements.
 - Security review of authentication, authorization, file upload, and deletion.
 
-## Implementation-Time Questions
+## Implementation Decisions
 
-These should be answered during implementation and recorded in the relevant doc or ADR:
+Resolved before implementation. Record each as a short ADR when its area starts:
 
 1. AI provider: resolved. DevExpert Inference is the default behind the provider-agnostic
    adapter; model ids come from environment variables and are chosen after a smoke test.
@@ -151,7 +151,7 @@ These should be answered during implementation and recorded in the relevant doc 
 | Coach plan lapse locks clients out of their own data | Medium | High | Pro gating never blocks reading or exporting existing data; linked clients keep access through the 14-day grace period, then lose only pro features. |
 | Free tier feels punitive or broken | Medium | Medium | Keep all tracking and Comunidad free; show an upgrade explanation instead of an error; seed both free and pro demo accounts. |
 | Import cap blocks a demo or evaluation | Medium | Medium | Seed a pro account for the demo, keep the free cap generous, and show the remaining allowance before upload. |
-| Seeded plans are mistaken for real billing | Low | Medium | Label the demo plan clearly, use display-only price text, never render a checkout, and document the post-MVP billing scope. |
+| Seeded plans are mistaken for real billing | Low | Medium | Label the demo plan clearly, render no prices, never render a checkout, and document the post-MVP billing scope. |
 | AI provider outage or missing key blocks core flows | Medium | High | AI is a pro feature but never a dependency for logging, imports, or history; provide an in-context fallback and a clear state; use a fake provider in tests. |
 | API key leaks to the browser, logs, or errors | Low | High | Server-only adapter, no `NEXT_PUBLIC_*` AI vars, constant error messages, secret review in every AI feature. |
 | AI cost grows unexpectedly | Medium | Medium | Token/cost logging, per-operation limits, small models for extraction where possible, usage caps. |

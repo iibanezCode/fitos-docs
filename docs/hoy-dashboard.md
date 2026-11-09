@@ -487,9 +487,9 @@ most members should see.
   adherence.
 - Timezone defaults to `Europe/Madrid`; weeks start on Monday.
 - If a target is missing, show the consumed value without a progress bar.
-- If there are fewer than two weight points, show the value without a trend. With
-  enough points, use the 7-day moving average with a 14-day fallback, never the raw
-  first-to-last delta.
+- If there are fewer than three weight points in the last 14 days, show the value without
+  a trend. Otherwise show the change over that 14-day window as a simple delta. The
+  smoothed moving average belongs to Progreso and is not shown here.
 - Historical calorie adherence uses the target that was active on each day, not
   today's target.
 - For a mostly cardio week, show duration or distance instead of strength volume.

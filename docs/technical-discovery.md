@@ -115,7 +115,7 @@ API conventions:
 - Avatars are generated initials rendered from the display name and a deterministic token color. Nothing is uploaded or stored, so there is no public image asset, processing pipeline, or moderation queue.
 - Social tables: `public_profiles` (unique handle), `privacy_settings` (one row per member), `friend_requests`, `friendships` (normalized member pair), `blocks` (normalized pair), and `reports` (reporter, reported member, reason, note, reported handle, public-profile snapshot, state, timestamps). Friendship and block pairs are unique and symmetric; store them once with a canonical ordering to avoid duplicate rows. Report states are `open`, `actioned`, and `dismissed`, changed only by the operator.
 - Nutrition tables: `meal_labels` (member, name, position; at most eight per member), `meals` (member, label, date/time), and `meal_items` (food, recipe, or quick-entry inline macros plus the snapshot). Enforce the quick-entry shape with a check constraint: either a food/recipe reference or inline required macros, never both.
-- Commercial tables: `plans` (code, display-only price metadata, client cap, import allowance), `subscriptions` (account, plan, status, period, `grace_until`, source), and `coach_benefits` derived from an active coach subscription plus an active relationship. The free import allowance is 3 batches or 5,000 rows per calendar month, whichever comes first. Entitlements are computed at request time, never trusted from the client. No payment provider ids, invoices, or webhook tables in the MVP.
+- Commercial tables: `plans` (code, client cap, import allowance), `subscriptions` (account, plan, status, period, `grace_until`, source), and `coach_benefits` derived from an active coach subscription plus an active relationship. The free import allowance is 3 batches or 5,000 rows per calendar month, whichever comes first. Entitlements are computed at request time, never trusted from the client. No payment provider ids, invoices, or webhook tables in the MVP.
 - Streaks are computed from completed training weeks and the target locked at each week's start, not stored as source of truth. Cache only as a derived projection with an explicit invalidation rule.
 - Public profile responses re-check visibility and block status on every request. Any cache carries a short TTL and is invalidated on visibility change, block, or deletion.
 - Presigned GET URLs are short-lived (for example 5 minutes). Uploads are validated by MIME type, extension, size, and a content sniff.
@@ -311,9 +311,9 @@ Operational rules:
 - AI output is untrusted: structured outputs, validation, confidence, and human confirmation are mandatory.
 - Google OAuth introduces an external dependency; local email/password must remain a complete fallback.
 
-## Open Technical Questions
+## Technical Decisions
 
-Implementation-time decisions:
+Resolved before implementation. Record each as a short ADR when its area starts:
 
 - AI provider: resolved. DevExpert Inference is the default behind the OpenAI-compatible
   adapter, with model ids from environment variables chosen after a smoke test. Provider

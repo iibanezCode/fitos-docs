@@ -310,12 +310,13 @@ Never descope:
 - Handle policy: resolved. Lowercase, 3–30 characters, letters, numbers, underscore, and
   hyphen only; must start with a letter; reserved names blocked; changeable at most once
   per 30 days; old links resolve to a safe not-found.
-- What moderation and report handling is required before a public profile ships, and
-  who performs it in the demo?
+- Moderation and report handling: resolved. Reports are emailed to the operator and
+  triaged out-of-band; the public profile is config-flagged off until the full
+  trust-and-safety gate is in place.
 - Coach active-client cap: resolved at 20 active clients for the MVP, with a Finalizados
   filter. It is a product limit, not a pricing decision.
 - Grace banner audience: resolved. The professional sees it in Perfil and a compact
   version in Clientes; the member sees "Pro por tu coach" in Ajustes > Plan without a
   countdown.
-- Does the free assistant upgrade state offer a waitlist, a demo request, or only an
-  explanation?
+- Free assistant state: resolved. A calm explanation of the feature and pro, with a link
+  to Ajustes > Plan; no waitlist or request form.
