@@ -32,6 +32,7 @@ vertical slice.
 | [`docs/technical-discovery.md`](docs/technical-discovery.md) | Architecture, storage, auth, AI boundary, tests |
 | [`docs/information-architecture.md`](docs/information-architecture.md) | Tabs, routes, global destinations |
 | [`docs/risks-and-release-blockers.md`](docs/risks-and-release-blockers.md) | Risks, release blockers, remaining research |
+| [`docs/release-readiness.md`](docs/release-readiness.md) | Pre-release GDPR and security checklists |
 | [`DESIGN.md`](DESIGN.md) | Mineral Wellness visual contract |
 | [`CONTEXT.md`](CONTEXT.md) | Glossary and rejected terms |
 

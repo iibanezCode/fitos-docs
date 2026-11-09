@@ -368,9 +368,16 @@ Resolved before implementation. Record each as a short ADR when its area starts:
   the member's timezone, session start time, strict reset on a missed week, immediate
   recompute after deletion or revert, and the target locked at week start.
 
+Resolved for the local MVP, with pre-release follow-ups only:
+
+- Open Food Facts: attribution, caching, and manual fallback are settled; commercial
+  distribution and derived-database obligations need review before a public release.
+- Google OAuth: localhost callback and test users are documented; production
+  consent-screen, privacy-policy, and verification requirements remain.
+
 Not blocking the harness, but blocking real-user release:
 
 - GDPR legal basis, consent wording, retention schedule, and data-processing agreements.
-- Open Food Facts commercial-use terms.
-- Google OAuth verification and privacy-policy requirements.
-- Security review of file upload, authentication, and authorization.
+- Independent security review of file upload, authentication, and authorization.
+
+See `docs/release-readiness.md` for the actionable checklists.

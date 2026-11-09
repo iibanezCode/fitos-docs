@@ -776,6 +776,10 @@ Additional rules:
 
 ## Changelog
 
+- **v1.8 (2026-11-09) — Release-readiness split.** Keeps the fixed Hoy domain tiles in the
+  empty state and replaces the duplicate navigation rows with a single **Importar**
+  action. Separates local-MVP decisions from pre-release legal and security gates. No
+  palette or typography change.
 - **v1.7 (2026-11-09) — Consistency pass.** Makes theme selection explicitly member-chosen
   with no automatic system switch, keeps the Hoy header and domain tiles visible in the
   empty state, and aligns import fixtures with the included MyFitnessPal adapter. Clarifies

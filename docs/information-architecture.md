@@ -77,8 +77,8 @@ Contents:
 - A layout customization mode to show, hide, and reorder modules. The header and the
   three domain tiles stay fixed; modules 3–8 and 10 are customizable.
 
-Empty state: a short explanation and three navigation rows to Entreno, Nutrición,
-and Importar. No logging action.
+Empty state: a short explanation and a single Importar action below the fixed domain
+tiles. No logging action.
 
 ### 2. Entreno
 

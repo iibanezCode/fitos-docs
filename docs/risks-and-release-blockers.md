@@ -8,12 +8,21 @@ research tasks.
 
 No item blocks creating the repository harness or starting the first vertical slice.
 
-The following block a **real-user or public release**, not the local MVP:
+Resolved for the local MVP, with pre-release follow-ups only:
+
+- **Open Food Facts:** ODbL attribution, the 24-hour product cache, no search cache, and
+  the manual-food fallback are settled for local use. Commercial distribution and any
+  derived-database obligations still need review before a public release.
+- **Google OAuth:** the localhost callback with test users is sufficient for the local
+  MVP. Production consent-screen, privacy-policy, and verification requirements remain
+  pre-release checks.
+
+The following still require external review before a real-user or public release:
 
 - GDPR legal basis, consent wording, retention schedule, and data-processing agreements.
-- Open Food Facts commercial-use terms and attribution requirements.
-- Google OAuth verification and privacy-policy requirements.
 - Security review of authentication, authorization, file upload, and deletion.
+
+See `docs/release-readiness.md` for the actionable GDPR and security checklists.
 
 ## Implementation Decisions
 
@@ -117,8 +126,13 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 - The local Docker Compose environment is the acceptance and demo environment.
 - The updated Stitch set defines the visual direction ("Mineral Wellness"). Its clinical persona, telemetry, and security claims are mock content and must not expand product scope. The exact palette may still be refined through semantic tokens.
 - Light is the default theme; dark is a supported alternative derived from `mineral_nocturnal_muted`. While dark is in scope, feature work is not complete until it has been checked in both themes.
-- Generated concept images are not available yet because the image provider failed authentication; `DESIGN.md` remains valid without them.
 - No real users, production traffic, or legal compliance review are part of MVP acceptance.
+
+## Accepted Limitations
+
+- Generated concept images are unavailable because the image provider failed
+  authentication. Tokens, screen patterns, and written design guidance are authoritative;
+  concept images were optional inspiration and do not block design or implementation.
 
 ## Risks
 
@@ -133,8 +147,8 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 | Revoked professional retains access through a token or cache | Medium | High | Database-backed grant checks on every request, re-check at commit, UI refetch, revocation tests. |
 | Self-hosted auth has a security flaw | Medium | High | Argon2id, short-lived tokens, rotation, CSRF/origin checks, rate limits, security review, no secrets in git. |
 | Health data triggers GDPR obligations | High | High | Privacy-by-design, least privilege, private files, deletion/export, audit; legal review before real users. |
-| Open Food Facts licensing or quality blocks use | Medium | Medium | Verify ODbL attribution and terms; cache; allow manual foods and corrections; do not rely on it as the only source. |
-| Google OAuth setup or verification blocks login | Medium | Medium | Keep email/password as a complete fallback; document local callback setup; test both paths. |
+| Open Food Facts licensing or quality blocks use | Medium | Medium | ODbL attribution and local-use caching are settled; allow manual foods and corrections; review commercial distribution and derived-database obligations before a public release. |
+| Google OAuth setup or verification blocks login | Medium | Medium | Keep email/password as a complete fallback; use test users locally; complete production consent-screen, privacy-policy, and verification checks before a public release. |
 | Synchronous imports time out on large files | Medium | Medium | Strict file-size limits, streaming parse where possible, clear error, worker as a later extension. |
 | File upload vulnerability | Medium | High | MIME/extension/size validation, content sniff, private buckets, no public URLs, authorized downloads, optional malware scan. |
 | Account deletion or export is incomplete | Medium | High | Explicit data inventory, cascade tests, object-storage cleanup tests, export completeness checklist; include social profiles, friendships, and blocks. |
@@ -149,7 +163,6 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 | Design direction changes late | Medium | Medium | Direction is confirmed in `DESIGN.md` v1; semantic roles stay stable and palette refinements are theme-only plus contrast/visual checks. |
 | Clinical content or security claims are copied from reference screens | Medium | High | `DESIGN.md` explicitly separates visual reference from product scope; privacy copy must match the implemented security model and pass review. |
 | Light and dark themes drift apart | Medium | Medium | One component set, two token mappings; both themes checked in feature acceptance; screenshot review of primary screens. |
-| Generated design concepts are unavailable | High | Low | Tokens, screens, and written guidance are authoritative; images are optional inspiration. |
 | Dependency or version churn breaks the build | Medium | Medium | Pin versions, lockfiles, Docker images, renovate/manual review, reproducible compose. |
 | Plan gating is enforced only in the UI | Medium | High | Resolve entitlements server-side on every gated operation; authorization matrix tests for the assistant, AI recipe extraction, invitations, and imports. |
 | Coach plan lapse locks clients out of their own data | Medium | High | Pro gating never blocks reading or exporting existing data; linked clients keep access through the 14-day grace period, then lose only pro features. |
@@ -168,13 +181,19 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 
 1. Design synthetic Hevy, Strong, and MyFitnessPal-style fixtures with documented
    assumptions; do not collect or ship real member exports.
-2. Verify Open Food Facts API terms, attribution, rate limits, and caching expectations.
+2. Open Food Facts: local attribution, rate limits, and caching are settled. Review
+   commercial distribution and any derived-database obligations before a public release.
 3. Verify whether BEDCA has an API or usable license; keep it out of MVP unless clear.
 4. Run the dossier's qualitative interviews before making pricing or market claims.
 5. Validate the uncertainty wording for estimated values and how members react to manual
    nutrition targets.
 6. Build a small AI evaluation set of recipes/documents with expected fields and acceptance thresholds.
-7. Obtain legal/privacy review before any real-user or public release.
-8. Set up and document Google OAuth credentials and account-linking behavior.
-9. Compare concrete competitor flows for import, export, and professional revocation.
-10. Test pricing hypotheses only after the MVP demonstrates the core loop.
+7. Obtain legal/privacy review before any real-user or public release, using the GDPR
+   checklist in `docs/release-readiness.md`.
+8. Google OAuth: the localhost callback and account-linking behavior are documented.
+   Complete production consent-screen, privacy-policy, and verification checks before a
+   public release.
+9. Complete the security checklist in `docs/release-readiness.md` and commission an
+   independent review before a public release.
+10. Compare concrete competitor flows for import, export, and professional revocation.
+11. Test pricing hypotheses only after the MVP demonstrates the core loop.
