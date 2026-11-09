@@ -31,6 +31,7 @@ vertical slice.
 | [`docs/user-and-access-model.md`](docs/user-and-access-model.md) | Roles, plans, privacy matrix, permissions |
 | [`docs/technical-discovery.md`](docs/technical-discovery.md) | Architecture, storage, auth, AI boundary, tests |
 | [`docs/information-architecture.md`](docs/information-architecture.md) | Tabs, routes, global destinations |
+| [`docs/risks-and-release-blockers.md`](docs/risks-and-release-blockers.md) | Risks, release blockers, remaining research |
 | [`DESIGN.md`](DESIGN.md) | Mineral Wellness visual contract |
 | [`CONTEXT.md`](CONTEXT.md) | Glossary and rejected terms |
 

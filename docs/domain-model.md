@@ -427,7 +427,8 @@ Rules:
 - Subscription status transitions: `active`, `grace`, `lapsed`, `cancelled`. Only
   `active` and `grace` grant benefits; no trial state is defined in the MVP.
 - The MVP must not fake a checkout or present a seeded entitlement as real billing.
-- Pricing, taxes, invoices, proration, and the payment provider are undecided.
+- Pricing, taxes, invoices, proration, and the payment provider are out of scope for the
+  MVP; no price is displayed and no checkout exists.
 
 ## Data Rules
 

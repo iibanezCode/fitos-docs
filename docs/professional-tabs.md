@@ -1,6 +1,6 @@
 # Professional Shell: Tabs and Content Model
 
-Status: draft for review. This defines the professional side of FitOS: **Clientes**,
+Status: settled for implementation. This defines the professional side of FitOS: **Clientes**,
 **Invitaciones**, **Perfil**, and the secondary screens they depend on. It follows the
 same method as the member tab docs.
 
@@ -85,6 +85,8 @@ the MVP, as defined in `docs/user-and-access-model.md`.
 - Row: initials avatar, member name, scope chips (`training`, `nutrition`,
   `progress`), last activity date within the granted scopes, and a badge when an
   assignment or proposal is pending or was recently accepted/rejected.
+- On desktop the rows form a compact table with a detail panel; on mobile they become
+  stacked rows. It must stay scannable at the 20-client cap.
 - No adherence score, no ranking, no risk flag, no revenue or package fields.
 
 ### Client detail
@@ -240,7 +242,7 @@ Rules:
 
 ## Mobile behavior
 
-- Clientes is a list plus drill-down; no data tables.
+- Clientes uses stacked rows with a detail panel, not a horizontally scrolling table.
 - Client detail uses scrollable internal tabs or a select, showing only granted scopes.
 - Assignment: pick template, preview, confirm. Keep it usable from a phone in a gym.
 - Target proposal: a short form with a numeric keypad and a preview step.

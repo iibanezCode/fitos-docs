@@ -48,7 +48,7 @@ The stack below is the committed direction. Versions are pinned at implementatio
 - Light is the default theme. Dark is selected with a `class="dark"` strategy on `<html>`, following `prefers-color-scheme` and an explicit member setting. Persist the choice without a flash of the wrong theme.
 - Load Newsreader and Geist with `next/font` (self-hosted, `display: swap`) and expose them as CSS variables.
 - Charts must read the same semantic tokens and switch with the theme; no hard-coded light-mode chart colors.
-- Use lucide-react at a consistent stroke weight unless exact fidelity to the reference Material Symbols is required; pick one icon set.
+- Use lucide-react at a fixed 1.5 px stroke. Do not mix icon sets.
 - Add a small visual regression check for the primary screens in both themes once the UI stabilizes.
 
 ### Deliberate simplifications
@@ -143,7 +143,7 @@ API conventions:
 ### Barcode scanning
 
 - Mobile web camera scanning, with a typed-code fallback and a manual-entry path.
-- Camera access requires a secure context: HTTPS or localhost. Document the local demo path before implementation; a phone on plain HTTP over the LAN will not receive permission.
+- Camera access requires a secure context: HTTPS or localhost. Document a trusted local HTTPS path (for example mkcert) for phone demos; a phone on plain HTTP over the LAN will not receive permission, and typed-code entry remains the fallback.
 - Request permission only after an explicit member action. Denial, unsupported browsers, and unreadable codes fall back without blocking the add flow.
 - Use a maintained scanning library with a feature-detect path; do not depend on a single browser API.
 - No image is uploaded or retained for barcode scanning. Decode locally and send only the code.
@@ -305,7 +305,7 @@ Operational rules:
 - No Redis/Celery, no pgvector, no microservices, no Kubernetes.
 - Spanish-first UI; English project documents.
 - Health data is sensitive: privacy-by-design, least privilege, private files, and audit are required even locally.
-- Camera access requires a secure context; the local demo must use HTTPS or localhost for barcode scanning to work.
+- Camera access requires a secure context; the local demo uses a trusted HTTPS certificate (for example mkcert) or localhost for barcode scanning, with typed-code entry as the fallback.
 - Legal/GDPR review is not part of the MVP but must happen before any real-user or public release.
 - Open Food Facts data quality and licensing must be verified before distribution.
 - AI output is untrusted: structured outputs, validation, confidence, and human confirmation are mandatory.
@@ -354,7 +354,11 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 - Assistant conversation retention is resolved: 90 days after the last message, then
   hard-deleted with content; only an expiry audit event remains. Member deletion is
   immediate.
-- Public profile and handle resolution: 60 requests per minute per IP. Friend requests: 10 per member per day and 3 per target per month. Reports: 5 per member per day, with at most one open report per reporter-target pair. Blocks are not rate-limited. Public profiles are disabled by default and enabled by config flag after the trust-and-safety gate passes.
+- Public profile and handle resolution: 60 requests per minute per IP. Friend requests:
+  10 per member per day and 3 per target per month. Reports: 5 per member per day, with at
+  most one open report per reporter-target pair. Blocks are not rate-limited. Public
+  profiles sit behind a config flag, off by default, and turn on after the trust-and-safety
+  gate passes; each member still opts in and starts private.
 - Notifications are in-app; professional invitations and security events also send email.
   Friend-request notifications appear in the notification center at
   `/app/notificaciones`. Streak-pressure notifications are out.

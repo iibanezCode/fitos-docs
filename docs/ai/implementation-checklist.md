@@ -68,7 +68,7 @@ transport, services load authorized data, the provider runs one operation.
 - Logs contain no key, raw health data, full prompt, or completion by default.
 - Degradation messages are constant, safe, and ready for i18n.
 
-## Open decisions at implementation time
+## Decisions and implementation checks
 
 - Provider and models are resolved: DevExpert Inference is the default, with model ids
   from environment variables after a smoke test. The adapter still allows another

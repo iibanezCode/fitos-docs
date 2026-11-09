@@ -1,6 +1,6 @@
 # Nutrición Tab: Content Model
 
-Status: draft for review. This defines what the **Nutrición** tab contains and how
+Status: settled for implementation. This defines what the **Nutrición** tab contains and how
 intake is logged. It follows the same method as `docs/hoy-dashboard.md` and
 `docs/entreno-tab.md`: proven tracker patterns first, then an explicit MVP cut.
 
@@ -329,7 +329,7 @@ Confirmed:
 - **Display rounding:** kcal whole numbers; macros one decimal with a Spanish comma.
 - **Duplicates:** flagged by food, quantity, meal, and a close timestamp; never blocked.
 
-Open details:
+Resolved details:
 
 1. **Favorites:** resolved. No favorites flag in the MVP; recent foods and recent recipes
    only.

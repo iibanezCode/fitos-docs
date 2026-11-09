@@ -1,6 +1,6 @@
 # Member Global Surfaces: Importar, Asistente, Comunidad, Ajustes
 
-Status: draft for review. These are the four destinations that sit outside the member
+Status: settled for implementation. These are the four destinations that sit outside the member
 tab bar. They are occasional surfaces, not daily tabs. This follows the same method as
 `docs/hoy-dashboard.md`, `docs/entreno-tab.md`, `docs/nutricion-tab.md`,
 `docs/progreso-tab.md`, and `docs/professional-tabs.md`.

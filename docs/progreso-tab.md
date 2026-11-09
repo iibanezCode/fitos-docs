@@ -1,6 +1,6 @@
 # Progreso Tab: Content Model
 
-Status: draft for review. This defines what the **Progreso** tab contains and how
+Status: settled for implementation. This defines what the **Progreso** tab contains and how
 trends are interpreted. It follows the same method as `docs/hoy-dashboard.md`,
 `docs/entreno-tab.md`, and `docs/nutricion-tab.md`.
 
@@ -239,7 +239,7 @@ Confirmed:
 - Measurements support add, edit, and delete in Progreso, one per date, with an audit
   entry per change.
 
-Open details:
+Resolved details:
 
 1. **Waist chart:** resolved. Chart waist separately when at least three measurements
    exist in the range; otherwise keep it in the history table.

@@ -251,9 +251,10 @@ Ownership rules:
   per member per day and 3 per target per month. Reports: 5 per member per day, with at
   most one open report per reporter-target pair. Blocks are not rate-limited.
 - Rate limits return a plain error without revealing whether the target profile exists.
-- Public profiles are disabled by default and enabled by a config flag only after
-  blocking, reporting, the privacy matrix, the preview, `noindex`, deletion and export
-  coverage, and rate limiting all work.
+- The public-profile feature sits behind a config flag, off by default, and is turned on
+  only after blocking, reporting, the privacy matrix, the preview, `noindex`, deletion and
+  export coverage, and rate limiting all work. Even then, each member opts in and starts
+  private.
 - Avatars are generated initials on a deterministic token color. There is no photo
   upload, image processing, or image moderation in the MVP.
 

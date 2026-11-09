@@ -84,7 +84,7 @@ and Importar. No logging action.
 
 Purpose: act on training.
 
-A member lands on a **Continuar sesión / Empezar rutina** card, a short week summary, and two segments. Detailed screens, rules, and open decisions are in `docs/entreno-tab.md`.
+A member lands on a **Continuar sesión / Empezar rutina** card, a short week summary, and two segments. Detailed screens, rules, and resolved decisions are in `docs/entreno-tab.md`.
 
 Segments:
 
@@ -111,7 +111,7 @@ Purpose: log intake and understand today's targets.
 
 The selected day is the entry point. The daily summary stays visible; meal sections
 use the member's own labels, defaulting to Desayuno, Comida, Cena, and Snacks. Detailed
-screens, rules, and open decisions are in `docs/nutricion-tab.md`.
+screens, rules, and resolved decisions are in `docs/nutricion-tab.md`.
 
 Segments inside the tab:
 
@@ -141,7 +141,7 @@ Empty state: "Aún no hay comidas" with "Buscar alimento", "Crear receta", and
 Purpose: interpret trends across domains.
 
 Three segments: Cuerpo, Entreno, and Nutrición. Detailed modules, chart rules, and
-open decisions are in `docs/progreso-tab.md`.
+resolved decisions are in `docs/progreso-tab.md`.
 
 Segments inside the tab:
 
@@ -221,7 +221,7 @@ Privacidad social, Plan, Privacidad y datos, and Auditoría are subroutes.
 
 The professional shell has three tabs and a secondary template destination. It requires
 an active coach plan; a member linked to the coach inherits pro member entitlements.
-Detailed screens, flows, and open decisions are in `docs/professional-tabs.md`.
+Detailed screens, flows, and resolved decisions are in `docs/professional-tabs.md`.
 
 ### Primary tabs (3)
 
@@ -317,8 +317,8 @@ count; they are the screens that were designed as desktop tables or long forms.
 
 - Date switcher plus macro summary at the top, meals below.
 - Food search is a full-screen route, not a modal inside a modal.
-- Quantity and unit entry use a bottom sheet with a numeric keypad and recent/favorite
-  foods.
+- Quantity and unit entry use a bottom sheet with a numeric keypad and recent foods.
+  There is no favorites flag in the MVP.
 - Recipe editor is the second-hardest screen. Use a step flow (ingredients, servings,
   review) rather than a dense desktop form; keep advanced editing for tablet/desktop
   if needed.

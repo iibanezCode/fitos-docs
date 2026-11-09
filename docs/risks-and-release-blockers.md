@@ -1,4 +1,8 @@
-# Risks and Open Questions
+# Risks and Release Blockers
+
+All product, technical, and design questions are resolved; the decisions live in the
+relevant documents. This file keeps the risks, the release blockers, and the remaining
+research tasks.
 
 ## Blocking Next Phase
 
@@ -172,6 +176,5 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 6. Build a small AI evaluation set of recipes/documents with expected fields and acceptance thresholds.
 7. Obtain legal/privacy review before any real-user or public release.
 8. Set up and document Google OAuth credentials and account-linking behavior.
-9. Confirm the license of any seed exercise dataset.
-10. Compare concrete competitor flows for import, export, and professional revocation.
-11. Test pricing hypotheses only after the MVP demonstrates the core loop.
+9. Compare concrete competitor flows for import, export, and professional revocation.
+10. Test pricing hypotheses only after the MVP demonstrates the core loop.

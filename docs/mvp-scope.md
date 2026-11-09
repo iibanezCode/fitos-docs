@@ -117,8 +117,9 @@ The full dossier MVP is the target. The sequencing below protects the core loop 
 - Notifications are in-app; only professional invitations and security events send email.
 - Social data included in export and account deletion; moderation reports are anonymized
   on deletion and retained for 12 months.
-- Public profiles are config-flagged off until blocking, reporting, the privacy matrix,
-  the preview, `noindex`, deletion and export coverage, and rate limiting all work.
+- The public-profile feature is config-flagged off until blocking, reporting, the privacy
+  matrix, the preview, `noindex`, deletion and export coverage, and rate limiting all
+  work. Even then, each member opts in and starts private.
 
 **Acceptance:** set the profile to private, verify it is not visible to a friend;
 change it to friends, verify only accepted friends see the opted-in fields; send,
@@ -302,7 +303,7 @@ Never descope:
 - Deterministic nutrition or estimate transparency.
 - Private files and audit for security-relevant actions.
 
-## Open Scope Questions
+## Scope Decisions
 
 - Streak formula: resolved. Training only, completed weeks only, Monday–Sunday in the
   member's timezone, session start time, strict reset on a missed week, immediate

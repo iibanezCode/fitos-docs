@@ -26,6 +26,10 @@ A professional whose specialty is training. A trainer may assign routines within
 
 A professional whose specialty is nutrition. A nutritionist may propose daily nutrition targets within a granted nutrition scope. Full meal-plan assignment is a later evolution, not part of the MVP.
 
+### Social Viewer
+
+A signed-in or anonymous person who views a member's opted-in public profile. Every social viewer sees the same allowlisted fields, subject to the member's visibility settings and any block. Plan tier never changes what a viewer sees.
+
 ### Professional Relationship
 
 The invitation-based link between one member and one professional. It has a status (`invited`, `active`, `declined`, `revoked`, `expired`) and owns the access grants for that pair. A member may have multiple professional relationships; a professional may have many members.
@@ -41,6 +45,10 @@ The member's authorization for one access scope inside a professional relationsh
 ### Revocation
 
 The member's act of ending a grant or an entire professional relationship. Revocation takes effect immediately on the next backend request, independently of token expiry.
+
+### Weekly Session Target
+
+The member's effective-dated weekly session goal, default 3, edited in the Entreno week summary. It is the shared input for weekly consistency and the training streak. It is read-only in Hoy and Progreso, and it is locked at each week's start.
 
 ### Streak
 

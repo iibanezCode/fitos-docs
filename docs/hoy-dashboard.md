@@ -1,6 +1,6 @@
 # Hoy Dashboard: Cross-App Inventory and FitOS Content Model
 
-Status: draft for review. This defines what the **Hoy** tab contains. It does not
+Status: settled for implementation. This defines what the **Hoy** tab contains. It does not
 define final layout, component code, or implementation.
 
 ## Purpose and constraint
@@ -509,7 +509,7 @@ most members should see.
 - Notifications. They belong in the notification surface.
 - Clinical or medical claims.
 
-## Part 8: Decisions and open details
+## Part 8: Decisions and resolved details
 
 ### Confirmed direction
 
@@ -529,7 +529,7 @@ most members should see.
 7. **Allowlisted public fields.** Handle, display name, generated initials avatar, bio,
    training streak, and weekly consistency only. No health data, ever.
 
-### Open details
+### Resolved details
 
 1. **Which modules can be hidden?** Resolved: the header and the three domain tiles are
    fixed; modules 3–8 and 10 are customizable; the empty state is automatic.
@@ -543,8 +543,8 @@ most members should see.
    deleted. Blocking and the rest of the trust-and-safety gate must ship before any
    public profile.
 4. **Social notifications:** resolved. Friend requests produce in-app notifications only;
-   there is no member-facing social email and no streak-pressure notification. A notification center at
-   `/app/notificaciones` is the durable list.
+   there is no member-facing social email and no streak-pressure notification. A
+   notification center at `/app/notificaciones` is the durable list.
 5. **Handle policy:** resolved. Lowercase, 3–30 characters, letters, numbers, underscore,
    and hyphen only, must start with a letter, reserved names blocked, changeable at most
    once per 30 days, and old links resolve to a safe not-found.

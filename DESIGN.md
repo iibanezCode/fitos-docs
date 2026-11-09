@@ -189,7 +189,7 @@ The direction is now confirmed. Execution details may still be refined, but chan
 
 - Exact hex values within the same mineral/sage/terracotta family.
 - Spacing rhythm, shadow depth, and component micro-layout.
-- Chart styling and icon set.
+- Chart styling and component micro-layout within the chosen libraries.
 - Screen composition, as long as hierarchy and provenance rules survive.
 
 ### Requires a versioned decision
@@ -752,7 +752,7 @@ Additional rules:
 - Don't hide revocation, export, or deletion in deep settings.
 - Don't present estimates as exact measurements.
 
-## Open Design Questions
+## Design Decisions
 
 1. Name and wordmark: resolved. FitOS stays the working name, with a typographic wordmark
    in Newsreader and no custom logo mark in the MVP.
@@ -796,8 +796,7 @@ Additional rules:
   Weeks run Monday–Sunday in the member's timezone, a session counts from its start time,
   a missed week resets the streak, deleted or reverted sessions recompute immediately, and
   the weekly target is locked at each week's start. The Hoy badge counts completed weeks
-  only; whether it gains a current-week progress ring is still open. No palette or
-  typography change.
+  only; the current-week progress ring is out. No palette or typography change.
 - **v1.2 (2026-11-09) — Decision alignment.** Removes global search and the sync/status
   pill from the top bar and adds a conditional “Revisión pendiente” badge. Fixes the Hoy
   header and three domain tiles, reorders the default modules, and moves routine duration
