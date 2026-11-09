@@ -129,11 +129,11 @@ Preferences persist per member and can be reset to the default.
 
 - Spanish date: "Martes, 10 de noviembre".
 - Time-based greeting: "Buenos días", "Buenas tardes", "Buenas noches".
-- One summary line, computed from today's data:
-  - With data: "2 comidas, 1 entreno y peso registrados hoy."
-  - Partial: "1 comida registrada hoy."
+- One summary line of neutral counts, computed from today's data:
+  - Full: "2 comidas · 1 sesión · peso".
+  - Partial: "1 comida".
   - Empty: "Aún no hay registros hoy."
-- No buttons. No "quick add".
+- Counts only for data that exists. No score, judgment, or "quick add" button.
 
 ### 2. Domain tiles
 
@@ -145,7 +145,9 @@ and a tiny visual. It never shows a full chart.
 - Primary: sessions this week, for example "2 sesiones".
 - Secondary: volume this week, for example "12.450 kg", or duration if volume is
   not meaningful for the week.
-- Context: "Última: Torso A · ayer" or "Última rutina: Full Body 3 días".
+- Context: "Última: Torso A · ayer" only when the most recently performed unarchived
+  routine was performed within the last 30 days. Older routines add no context, and the
+  tile still links to Entreno.
 - Visual: 7-day bar sparkline of volume.
 - Empty: "Sin sesiones esta semana".
 - Do not say "hoy toca" unless a routine is explicitly scheduled. FitOS has
@@ -163,8 +165,8 @@ and a tiny visual. It never shows a full chart.
 **Progreso**
 
 - Primary: latest weight, for example "78,4 kg".
-- Secondary: change over the last 7 days if there are at least three points;
-  otherwise over 14 days; otherwise "Sin tendencia todavía".
+- Secondary: change over the last 14 days when there are at least three points;
+  otherwise "Sin tendencia todavía".
 - Context: waist "84 cm" only if recorded.
 - Visual: weight sparkline.
 - Empty: "Sin mediciones".
@@ -254,8 +256,8 @@ Rules:
 Only when at least one relationship is active.
 
 - Professional name or initials, role (trainer/nutritionist), and granted scopes.
-- Pending item first: "Nueva rutina asignada", "Objetivo nutricional propuesto".
-- Otherwise: last shared update or "Sin novedades".
+- Pending action first: "Nueva rutina asignada", "Objetivo nutricional propuesto".
+- Otherwise: up to two active relationships with scope chips, then a "Ver todos" link.
 - Link to Ajustes > Profesionales, or to the relevant routine/target detail.
 - No messaging, chat, or video in the MVP.
 
@@ -545,23 +547,23 @@ most members should see.
 5. **Handle policy:** resolved. Lowercase, 3–30 characters, letters, numbers, underscore,
    and hyphen only, must start with a letter, reserved names blocked, changeable at most
    once per 30 days, and old links resolve to a safe not-found.
-6. **Week strip semantics:** logging consistency or goal adherence? Working default:
-   logging consistency on the strip; adherence in Highlights and Weekly pulse.
-7. **Charts:** both volume and calories, or one combined pulse? Working default: two
-   small multiples; hide when there are fewer than two days of data.
-8. **Timeline granularity:** every food item or meal summary? Working default: meal
-   summary, not individual foods.
-9. **Professional card:** only pending items or all active relationships? Working
-   default: pending first, then active relationships; hide when neither exists.
-10. **Data status:** always visible or only when relevant? Working default: only when
-    there is a recent import, a failure, or pending review.
-11. **Weight window:** 7 or 14 days? Working default: 7 days with at least three
-    points, otherwise 14; otherwise no trend.
-12. **Most recent routine:** show "hoy toca" or only a suggested routine? Working
-    default: the most recently performed unarchived routine, labelled as a suggestion.
-    There is no global active-routine flag and no weekly schedule.
-13. **Daily summary line:** include counts or keep it purely qualitative? Working
-    default: counts, because they are concrete and cheap to compute.
+6. **Week strip semantics:** resolved. Logging consistency on the strip; adherence lives
+   in Highlights and Weekly pulse.
+7. **Charts:** resolved. Two small multiples, hidden when there are fewer than two days
+   of data.
+8. **Timeline granularity:** resolved. Meal summary, not individual foods; at most six
+   events, then "Ver todo".
+9. **Professional card:** resolved. Pending action first, then up to two active
+   relationships plus "Ver todos"; hidden when neither exists.
+10. **Data status:** resolved. Only when there is a recent import, a failure, or pending
+    review.
+11. **Weight window:** resolved. A 14-day window with at least three points; otherwise no
+    trend.
+12. **Most recent routine:** resolved. The most recently performed unarchived routine,
+    shown only if performed within 30 days, labelled as last performed and never as a
+    schedule. There is no global active-routine flag and no weekly schedule.
+13. **Daily summary line:** resolved. Neutral counts when data exists, for example
+    "2 comidas · 1 sesión"; no score or judgment.
 
 ## Appendix: Sources
 
