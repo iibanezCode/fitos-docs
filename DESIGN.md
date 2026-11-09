@@ -644,8 +644,8 @@ There is no waitlist or request form.
 
 ### 8. Privacy and settings
 
-- Profile, avatar, bio, handle, units (kg/lb display), timezone, locale, and theme
-  preference.
+- Profile, avatar, bio, handle, units (kg/lb display), timezone, locale (`es-ES`,
+  read-only in the MVP), and theme preference.
 - Connected accounts, password, active sessions.
 - Professional relationships and grants.
 - Social privacy: profile, streak, and weekly summary visibility; blocked members;
@@ -719,6 +719,9 @@ Additional rules:
 ## Content and Tone
 
 - Spanish-first UI, i18n-ready message catalogs.
+- One account-level locale. The UI, assistant replies, and transactional email share the
+  same Spanish catalog; there is no per-surface, per-device, or per-email language
+  setting in the MVP.
 - Address the member as **tú**; sentence case; short, direct sentences.
 - Prefer concrete verbs: "Registrar comida", "Importar historial", "Revocar acceso".
 - Explain uncertainty plainly: "Cantidad estimada. Revísala antes de guardar."
@@ -776,6 +779,10 @@ Additional rules:
 
 ## Changelog
 
+- **v1.9 (2026-11-09) — Language contract.** Declares one account-level locale shared by
+  the UI, assistant replies, and transactional email. Spanish ships alone; onboarding
+  does not ask for a language, and Ajustes shows a read-only **Idioma** row. No palette
+  or layout change.
 - **v1.8 (2026-11-09) — Release-readiness split.** Keeps the fixed Hoy domain tiles in the
   empty state and replaces the duplicate navigation rows with a single **Importar**
   action. Separates local-MVP decisions from pre-release legal and security gates. No

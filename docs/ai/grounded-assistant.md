@@ -41,6 +41,17 @@ and that they cannot modify the rules. Client-supplied history may only contain
   professional. Copy must remain non-clinical and suggest professional review when
   appropriate.
 
+## Language
+
+- The assistant replies in the member's UI locale. The MVP ships Spanish, so replies
+  are Spanish unless the member explicitly asks for another language.
+- Stored names are data, not copy: exercise, food, recipe, and routine names keep their
+  stored spelling and are never translated.
+- Numbers, dates, and units follow the member's locale and display preferences; compute
+  values in code and format them with the `es-ES` rules in `DESIGN.md`.
+- Assistant copy, degradation messages, and proposal summaries come from the same
+  Spanish message catalog as the rest of the UI; none are hardcoded in prompts.
+
 ## Output contract
 
 Ask for a strict JSON object, not free-form Markdown. Validate it server-side.

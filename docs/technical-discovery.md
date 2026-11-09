@@ -364,6 +364,9 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 - Notifications are in-app; professional invitations and security events also send email.
   Friend-request notifications appear in the notification center at
   `/app/notificaciones`. Streak-pressure notifications are out.
+- Transactional email (verification, reset, sign-in security, professional invitation,
+  and moderation reports) uses the same Spanish message catalog as the UI. There is no
+  per-email or per-recipient language setting in the MVP.
 - Streak calculation is settled: training only, completed weeks only, Monday–Sunday in
   the member's timezone, session start time, strict reset on a missed week, immediate
   recompute after deletion or revert, and the target locked at week start.

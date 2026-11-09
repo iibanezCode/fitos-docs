@@ -204,8 +204,10 @@ Sections:
 Privacidad social, Plan, Privacidad y datos, and Auditoría are subroutes.
 
 - **Perfil**: display name, generated initials avatar, bio, handle, units (kg/lb display),
-  timezone, locale.
-- **Preferencias**: theme, notifications.
+  timezone, locale (`es-ES`, read-only).
+- **Preferencias**: theme, notifications, reduced motion, and a read-only **Idioma** row
+  showing "Español" with a short note that more languages are planned. No locale
+  switcher in the MVP.
 - **Seguridad**: password, connected accounts, active sessions.
 - **Profesionales**: relationships, scopes, invitations, revoke.
 - **Privacidad social**: profile visibility, streak visibility, weekly summary
@@ -264,8 +266,10 @@ the tab or action disappears. No stale cache is trusted for a new action.
 ## Authentication and onboarding (no tabs)
 
 - Sign in, register, verify email, forgot/reset password.
-- Onboarding: display name, units (kg/lb display), timezone, locale, theme, and an
-  optional first action (create routine, log meal, import history).
+- Onboarding: display name, units (kg/lb display), timezone, theme, and an optional first
+  action (create routine, log meal, import history). Locale is set to `es-ES`
+  automatically and shown read-only in Ajustes > Perfil; onboarding does not ask for a
+  language.
 - Invitation acceptance: sign in or register with the invited email, then accept or
   decline.
 

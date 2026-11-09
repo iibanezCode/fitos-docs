@@ -67,6 +67,8 @@ transport, services load authorized data, the provider runs one operation.
 - Deterministic numbers are computed in code.
 - Logs contain no key, raw health data, full prompt, or completion by default.
 - Degradation messages are constant, safe, and ready for i18n.
+- The assistant replies in the member's UI locale (Spanish in the MVP) and never
+  translates stored exercise, food, recipe, or routine names.
 
 ## Decisions and implementation checks
 

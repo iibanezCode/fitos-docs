@@ -252,8 +252,10 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 ### Structure
 
 - **Perfil**: display name, generated initials avatar, bio, handle, units (kg/lb display),
-  timezone, locale.
-- **Preferencias**: theme, notifications, reduced motion, language readiness.
+  timezone, locale (`es-ES`, read-only).
+- **Preferencias**: theme, notifications, reduced motion, and a read-only **Idioma** row
+  showing "Español" with a short note that more languages are planned. There is no locale
+  switcher in the MVP.
 - **Seguridad**: password, connected Google account, active sessions, sign out others.
 - **Profesionales**: active relationships, scopes, invitations, revoke.
 - **Privacidad social**: profile, streak, weekly summary visibility, blocked members,

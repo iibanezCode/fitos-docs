@@ -201,8 +201,8 @@ Rules:
 
 ## 5. Perfil
 
-- **Perfil**: display name, bio, professional specialty, account, locale, theme, and
-  plan status with active-client usage. No checkout in the MVP.
+- **Perfil**: display name, bio, professional specialty, account, locale (`es-ES`,
+  read-only), theme, and plan status with active-client usage. No checkout in the MVP.
 - Account email, password, connected Google account, and active sessions.
 - Invitation email notifications on or off.
 - Professional profile is visible only to linked members; there is no public page,

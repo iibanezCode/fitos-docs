@@ -76,7 +76,7 @@ The target is the full dossier MVP, not a narrower import-only slice. It include
 - Account creation with email/password and Google OAuth.
 - Email verification and password reset in the local environment.
 - Member profile: display name, units (kg/lb display, metric storage), timezone,
-  locale.
+  locale (`es-ES`, read-only in the MVP).
 - Account settings, data export, and account deletion.
 - Role-aware entry points for members and professionals.
 
