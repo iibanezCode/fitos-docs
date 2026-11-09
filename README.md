@@ -1,1 +1,53 @@
-# devExpert
+# devExpert — FitOS
+
+FitOS is a self-hosted fitness and nutrition workspace for people whose training and
+nutrition history is split across apps. The MVP combines training logging, deterministic
+nutrition tracking, imports with provenance, a supervised AI assistant, progress
+analysis, and scoped collaboration with trainers and nutritionists.
+
+## Status
+
+Discovery and product definition are complete. There is no application code yet; the
+repository currently contains the product dossier, surface content models, design
+system, and technical plan. The next planned step is the project startup harness
+(`AGENTS.md`, `init.sh`, `PROGRESS.md`, `feature_list.json`), followed by the training
+vertical slice.
+
+## Stack
+
+- FastAPI + PostgreSQL backend
+- Next.js frontend
+- Docker Compose for local development and demos
+- MinIO for private files, Mailpit for local email
+- Provider-agnostic AI adapter with DevExpert Inference as the documented reference
+
+## Start here
+
+| Document | What it covers |
+| --- | --- |
+| [`docs/build-brief.md`](docs/build-brief.md) | Product thesis, users, scope, and success criteria |
+| [`docs/mvp-scope.md`](docs/mvp-scope.md) | Epics, delivery sequence, validation, descope order |
+| [`docs/domain-model.md`](docs/domain-model.md) | Entities, lifecycles, commercial and social layers |
+| [`docs/user-and-access-model.md`](docs/user-and-access-model.md) | Roles, plans, privacy matrix, permissions |
+| [`docs/technical-discovery.md`](docs/technical-discovery.md) | Architecture, storage, auth, AI boundary, tests |
+| [`docs/information-architecture.md`](docs/information-architecture.md) | Tabs, routes, global destinations |
+| [`DESIGN.md`](DESIGN.md) | Mineral Wellness visual contract |
+| [`CONTEXT.md`](CONTEXT.md) | Glossary and rejected terms |
+
+Surface content models live in `docs/hoy-dashboard.md`, `docs/entreno-tab.md`,
+`docs/nutricion-tab.md`, `docs/progreso-tab.md`, `docs/professional-tabs.md`, and
+`docs/member-global-surfaces.md`. AI reference material is under `docs/ai/`.
+
+## Inputs
+
+`input_discovery/` keeps the original dossier and the Stitch reference screens that
+informed the design direction. Their clinical persona, telemetry, and security claims
+are mock content and do not define product scope.
+
+## Conventions
+
+- Project documents are written in English.
+- Product UI is Spanish-first and i18n-ready.
+- Canonical units are metric (kg, cm, km, kcal, grams).
+- The local Docker Compose environment is the acceptance and demo environment.
+- Pricing and real billing are post-MVP; plans and entitlements are seeded.
