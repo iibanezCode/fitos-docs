@@ -128,11 +128,16 @@ API conventions:
 
 ### Open Food Facts
 
-- Product search and barcode lookup via the public API.
-- Cache responses locally to reduce calls and handle transient failures.
+- Product search and barcode lookup via the public API, with an explicit user agent.
+- Product responses are cached locally for 24 hours; searches are not cached. A 429 or
+  timeout is honored with backoff and a clear unavailable state, never a silent empty
+  result.
+- Attribution "Datos de Open Food Facts (ODbL)" appears in food detail and in Ajustes >
+  Privacidad y datos.
 - Data is collaborative and may be incomplete or wrong; the UI must show the source and allow correction/manual foods.
 - ODbL attribution and terms must be verified before any public distribution; keep attribution visible in the app and docs.
-- Rate limits and user-agent requirements are implementation-time checks.
+- The public API's rate limits are verified at implementation time; the app always sends
+  an explicit user agent.
 - Barcode lookup uses the product barcode endpoint; a not-found result offers manual food creation.
 
 ### Barcode scanning
@@ -324,7 +329,9 @@ Implementation-time decisions:
 - Nutrition targets are manual in the MVP: the member enters daily calories and macros,
   and a nutritionist may propose a target that the member accepts, overrides, or
   rejects. No formula-based or activity-factor target calculation ships in the MVP.
-- Open Food Facts attribution placement, caching policy, and rate-limit handling.
+- Open Food Facts: resolved. Attribution in food detail and Ajustes > Privacidad y datos;
+  product responses cached for 24 hours, searches not cached; 429 and timeouts handled
+  with backoff.
 - File retention: resolved. Source files are kept for 90 days or until the batch or
   member is deleted; original payload JSONB stays with the imported record for
   provenance.

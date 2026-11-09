@@ -261,7 +261,7 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
   demostración — sin cobro", with no prices, checkout, or billing dates. When pro comes
   from a coach, show "Pro por tu coach" and the grace state only on this screen.
 - **Privacidad y datos**: export, delete account, audit trail (`/app/ajustes/auditoria`),
-  plain-language privacy summary.
+  plain-language privacy summary, and the Open Food Facts attribution (ODbL).
 - **Auditoría**: read-only event list with date and type filters, pagination, and a link
   to the affected object where safe.
 

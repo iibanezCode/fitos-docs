@@ -300,7 +300,8 @@ Rules:
 - Primary buttons are solid sage with white text in light (`#4D6E4A` / `#FFFFFF`, 5.8:1) and dark text in dark (`#6F966B` / `#132312`, 4.9:1). Never use white on the dark sage.
 - Terracotta is an attention signal, not an error color. Errors use `danger`.
 - Never communicate status with color alone; pair with text or an icon.
-- Do not gradient the base surfaces. The reference screens use a subtle sage wash on a few hero cards; keep it under 8% opacity and never behind body text.
+- Do not gradient base surfaces. Keep a subtle sage wash, under 8% opacity and never behind
+  body text, only on the Hoy header and the empty-state hero. All other cards are flat.
 
 ### Data visualization
 
@@ -313,7 +314,9 @@ Rules:
 | Grid | `#EAE2D5` | `#2D333D` | Grid lines and axes. |
 | Track | `#EAE2D5` | `#14171D` | Bar/ring background. |
 
-Series 3 and 4 may need pattern or dash variation in charts with more than three series.
+Charts cap at four series. Use semantic token colors and direct labels; do not add pattern
+fills in the MVP. Range charts use dash variation only for a target line, never for a
+series. Any chart too dense for four series falls back to the accessible table.
 
 ### Measured contrast
 
@@ -627,7 +630,9 @@ There is no waitlist or request form.
   not a fourth tab.
 - A coach plan row in Perfil states the plan, active-client usage against the cap, and
   any grace state. No checkout in the MVP.
-- Client list with active relationships and a finalized filter without health data.
+- Client list with active relationships and a finalized filter without health data. On
+  desktop it is a compact table with a detail panel; on mobile it becomes stacked rows.
+  It must stay scannable at the 20-client cap.
 - Client detail limited to granted scopes; logs are read-only and ungranted tabs do not
   exist in the DOM.
 - Trainer assigns a routine snapshot from their own template; nutritionist proposes
@@ -749,22 +754,32 @@ Additional rules:
 
 ## Open Design Questions
 
-1. Final wordmark and logo; FitOS is still a working name.
-2. Icon set: Material Symbols (reference fidelity) versus lucide-react (shadcn default). Pick one and fix stroke weight.
-3. Recharts is chosen; the final data-viz scale and a pattern strategy for four or more
-   series remain open.
-4. Density for the professional workspace; it may need a compact table variant.
-5. Photography versus illustration for onboarding and empty states.
-6. Whether the sage wash used on a few hero cards survives implementation or is dropped for flat surfaces.
-7. Theme selection is explicit in Ajustes, with light as the default. Dark is in scope and is the first descope if the schedule slips.
-8. Whether any screen needs a third "high-contrast" theme; not planned.
-9. Whether the Hoy streak badge adds a small progress ring for the current week, without
-   changing the completed-weeks count.
+1. Name and wordmark: resolved. FitOS stays the working name, with a typographic wordmark
+   in Newsreader and no custom logo mark in the MVP.
+2. Icons: resolved. lucide-react at a fixed 1.5 px stroke.
+3. Charts: resolved. Recharts, at most four series with direct labels, semantic token
+   colors, a table alternative, and no pattern fills. The final data-viz scale values
+   remain an implementation detail.
+4. Professional density: resolved. Compact table with a detail panel on desktop and
+   stacked rows on mobile.
+5. Imagery: resolved. No stock photography; typographic empty states with restrained
+   illustration and the sage wash.
+6. Sage wash: resolved. Header and empty-state hero only; all other cards are flat.
+7. Theme selection is explicit in Ajustes, with light as the default. Dark is in scope and
+   is the first descope if the schedule slips.
+8. High-contrast theme: resolved. Not in the MVP; light and muted dark only.
+9. Streak badge: resolved. Weeks only, no progress ring. Current-week progress appears in
+   the detail sheet.
 10. Avatar policy: resolved. Generated initials only; photo upload with moderation is
     deferred.
 
 ## Changelog
 
+- **v1.6 (2026-11-09) — Design decisions closed.** Fixes the FitOS name with a typographic
+  wordmark, lucide-react icons, Recharts with a four-series cap and table fallback, a
+  compact professional table, no stock photography, sage wash only on the Hoy header and
+  empty-state hero, two themes, and a weeks-only streak badge. No palette or typography
+  change.
 - **v1.5 (2026-11-09) — Assistant, export, and plan alignment.** Assistant conversations
   are hard-deleted after 90 days, keeping only an expiry audit event. Free members get an
   explanation with a Plan link, no waitlist. Export covers the member's own social graph,
