@@ -160,6 +160,8 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 | Harassment or unwanted contact through social features | Medium | Medium | Mutual friend requests, block and report, no direct messaging in the MVP, rate limits, manual moderation and audit. |
 | Social layer expands scope beyond the 8–12 week budget | High | High | Keep the privacy matrix and training streak first; follow the canonical descope order in `docs/mvp-scope.md`; defer friend requests and their in-app notifications before any privacy or blocking control. |
 | Design drifts between screens | High | Medium | Semantic tokens in one theme layer, shared components, visual review in feature acceptance, no raw hex in feature code. |
+| Mobile navigation chrome exceeds 390 px | Medium | Medium | Top bar capped at three trailing controls, no text badges, title truncates first; test at 390×844 with the longest Spanish labels. |
+| Tab state or back behavior is lost between screens | Medium | Medium | Per-tab stack and scroll restoration, URL-addressable in-tab state, push/replace rules, and the navigation acceptance checks in `docs/information-architecture.md`. |
 | Design direction changes late | Medium | Medium | Direction is confirmed in `DESIGN.md` v1; semantic roles stay stable and palette refinements are theme-only plus contrast/visual checks. |
 | Clinical content or security claims are copied from reference screens | Medium | High | `DESIGN.md` explicitly separates visual reference from product scope; privacy copy must match the implemented security model and pass review. |
 | Light and dark themes drift apart | Medium | Medium | One component set, two token mappings; both themes checked in feature acceptance; screenshot review of primary screens. |

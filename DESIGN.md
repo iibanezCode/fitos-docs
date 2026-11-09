@@ -377,27 +377,58 @@ Rules:
 ### Desktop shell (≥ 1024 px)
 
 - Fixed sidebar: **256 px** (`w-64`), full height, muted canvas background.
+- Sidebar order: wordmark, the four primary destinations, a **Herramientas** group
+  (Importar, Asistente, Comunidad), then the account row at the bottom. Do not hide the
+  global tools behind Hoy or the avatar on desktop; the sidebar is their canonical home.
 - Fixed top bar: **64 px** (`h-16`), offset by the sidebar, translucent canvas with blur and a 1 px bottom border.
+- Top bar content: notification bell only. No global search. The account entry is the
+  sidebar account row, not a second avatar in the top bar.
 - Content: padding 32 px, inner max-width **1240 px**, 12-column grid with 24 px gutters.
 - Common composition: 4 KPI cards on one row; then a 7/5 or 8/4 column split for primary and secondary panels.
 - Card padding 20–24 px; section gap 20–32 px.
 
-### Tablet (768–1023 px)
+### Tablet (768–1023 px, at least 600 px tall)
 
-- Sidebar collapses to an icon rail (72–80 px) or a drawer; do not keep a 256 px rail on a 768 px canvas.
-- Top bar remains 64 px with notifications and avatar; no global search.
+- Sidebar collapses to an **icon rail** (72–80 px) with the four primary destinations
+  and the account row at the bottom. Labels appear on hover and focus; every icon has an
+  accessible name. This is a decision, not an option: no drawer in the MVP.
+- Global tools move to a **Herramientas** overflow in the top bar. The top bar also holds
+  the bell, so the top bar has two trailing controls, not three. The avatar is not
+  duplicated in the bar.
+- Top bar remains 64 px; no global search.
 - Content uses an 8-column grid, 24 px margins, 20 px gutters.
 - KPI cards go 2×2; two-column panels become stacked or 1:1.
+- Viewports shorter than 600 px use the mobile shell even at tablet width, so landscape
+  phones keep the bottom bar.
 
 ### Mobile (< 768 px)
 
-- No sidebar. Top bar 56–64 px with wordmark, page context, and avatar.
-- Bottom navigation with four destinations: **Hoy, Entreno, Nutrición, Progreso**. Import, assistant, Comunidad, notifications, and settings live in the top bar or profile menu.
+- No sidebar. Top bar 56–64 px with back or page title, at most three trailing 44 px
+  controls (assistant for pro members, bell, avatar), and no text badge. The title
+  truncates before a control is dropped.
+- Bottom navigation with four destinations: **Hoy, Entreno, Nutrición, Progreso**.
+  Importar, Asistente, Comunidad, and Ajustes live in the avatar menu; notifications use
+  the bell. The assistant icon in the top bar is a pro shortcut, not the only entry.
+- Active bottom item uses `action.primary` for icon and label; inactive uses
+  `text.secondary`. No solid fill and no per-item pill.
 - Single column, 16 px margins, 16 px gutters.
 - Cards full width, 16–20 px padding.
 - Tables become stacked definition rows with visible labels.
 - Sticky primary action on long forms, with safe-area padding.
 - Charts simplify: fewer ticks, one series highlighted, text summary always visible.
+
+### Shell invariants
+
+These are non-negotiable; `docs/information-architecture.md` owns the full rule set.
+
+- Four primary destinations maximum for members; four for trainers, three for
+  nutritionists.
+- Global tools never take a tab and always have one canonical entry per viewport.
+- One segmented control per screen; range and filter controls are buttons or sheets.
+- Mobile top bar: three trailing controls maximum, no text badges.
+- Each tab preserves its stack and scroll; in-tab state is URL-addressable.
+- Focused flows hide the bottom bar; list/detail keeps it; back restores the exact
+  state.
 
 ### Spacing
 
@@ -430,10 +461,16 @@ Rules:
 
 ### Application shell
 
-- **Sidebar:** wordmark at top (serif, 20 px), vertical navigation at 14 px with 20 px icons, a status card near the bottom, then the user row.
+- **Sidebar:** wordmark at top (serif, 20 px), the four primary destinations, then a
+  **Herramientas** group (Importar, Asistente, Comunidad) at 14 px with 20 px icons,
+  then the account row at the bottom. No undefined status card.
 - **Active navigation:** solid `action.primary` fill with contrasting text, `lg` radius. Inactive: `text.secondary`, hover `surface.muted`.
-- **Top bar:** notifications and avatar. A conditional “Revisión pendiente” badge links to Importar when a batch needs review or failed. No global search field and no sync/status pill.
-- **Review badge:** compact label with an icon, no pulsing dot. It appears only for a pending import review or a failed batch and disappears when the batch is resolved.
+- **Top bar:** notification bell only; the account entry is the sidebar account row. The
+  bell carries a single unread count; an import needing review is a dot on the bell,
+  never a separate text badge.
+- **No global search field and no sync/status pill.**
+- **Mobile bottom bar:** icon plus label, active in `action.primary` without a fill; the
+  active item exposes `aria-current="page"`.
 
 ### Buttons
 
@@ -482,7 +519,12 @@ Rules:
 
 - Segmented control sits in a `surface.muted` tray with `lg` radius; the active segment is `surface.card` with a 1 px border and a subtle shadow.
 - Tabs use the same geometry as segmented controls; do not mix underline tabs and pill tabs in one screen.
+- **One segmented control per screen.** It switches views inside a tab. A date, range,
+  or filter is a compact button or a sheet, never a second row of pills.
+- Primary destinations live in the shell only. Never duplicate them as a segment.
 - Breadcrumbs only on deep detail pages.
+- Icon-only controls need an accessible name; the mobile top bar never exceeds three
+  trailing controls.
 
 ### Charts
 
@@ -559,9 +601,13 @@ These are structural, not wireframes. Layout may evolve; hierarchy, tokens, and 
 - Supporting modules: week strip, today timeline, weekly pulse, highlights,
   professional, data status, and social, in that default order.
 - Social and professional cards appear only when sharing or a relationship is active.
-- Maximum 3–4 primary cards above the fold on mobile; the domain rows always remain
-  visible. The layout is customizable, but the header and the three domain tiles stay
-  fixed.
+- On mobile the three domain tiles collapse into one compact 3-up strip (number, label,
+  delta), not three full navigation rows; the sparkline is dropped because the week
+  strip carries the shape. Desktop keeps the richer tiles.
+- Maximum 3–4 primary cards above the fold on mobile; the compact domain strip always
+  remains visible. The first screen must include at least one item the member does not
+  already know, such as a highlight, a pending proposal, or the next session. The layout
+  is customizable, but the header and the domain strip stay fixed.
 
 ### 2. Training
 
@@ -576,6 +622,9 @@ These are structural, not wireframes. Layout may evolve; hierarchy, tokens, and 
 
 ### 3. Nutrition
 
+- Segments **Día / Recetas / Objetivo** sit directly under the page title. The selected
+  day's date strip and macro summary follow inside Día. Segments never sit at the bottom
+  or beside the tab bar.
 - Daily energy and macro summary at the top; meals follow the member's labels.
 - Food search with barcode scanning on mobile and source labels (Open Food Facts,
   manual, imported).
@@ -586,8 +635,10 @@ These are structural, not wireframes. Layout may evolve; hierarchy, tokens, and 
 
 ### 4. Progress
 
-- Three segments: Cuerpo, Entreno, Nutrición.
-- Range control starts at 7 days; 30 and 90 days appear as history accumulates.
+- Three segments: Cuerpo, Entreno, Nutrición. This is the screen's only segmented
+  control.
+- Range control starts at 7 days; 30 and 90 days appear as history accumulates. It is a
+  compact "7 días ▾" button that opens a sheet, not a second segmented row.
 - Weight: latest value, change over the range, raw points plus smoothed trend. Waist
   is a separate chart in cm, never a dual axis with kg.
 - Training: weekly volume first, session frequency and exercise progression next;
@@ -626,8 +677,10 @@ There is no waitlist or request form.
 
 ### 7. Professional workspace
 
-- Three tabs: Clientes, Invitaciones, Perfil; templates are a secondary destination,
-  not a fourth tab.
+- Four tabs for trainers: Clientes, Plantillas, Invitaciones, Perfil. Nutritionists see
+  three: Clientes, Invitaciones, Perfil. Plantillas is a primary destination, not a
+  secondary screen.
+- Invitaciones carries a pending badge and stays the durable place for past invitations.
 - A coach plan row in Perfil states the plan, active-client usage against the cap, and
   any grace state. No checkout in the MVP.
 - Client list with active relationships and a finalized filter without health data. On
@@ -652,8 +705,9 @@ There is no waitlist or request form.
   a preview of exactly what others see.
 - Export data, delete account, and audit trail at `/app/ajustes/auditoria` (read-only
   list with date/type filters and pagination).
-- Settings uses a route-per-section structure, with `/app/ajustes` as the index for
-  Perfil and Preferencias.
+- Settings uses a route-per-section structure. `/app/ajustes` is a grouped menu; Perfil,
+  Preferencias, Seguridad, Profesionales, Privacidad social, Plan, Datos y privacidad, and
+  Auditoría are subroutes.
 - Plan: current plan, what it includes, import allowance, AI availability, and a calm
   upgrade explanation. Plans are seeded demo data labeled "Plan de demostración — sin
   cobro", with no prices, checkout, or billing dates. Data export is always shown as
@@ -779,6 +833,13 @@ Additional rules:
 
 ## Changelog
 
+- **v2.0 (2026-11-09) — Navigation contract.** Resolves the shell seams between web and
+  mobile: desktop sidebar gains a Herramientas group, tablet commits to an icon rail,
+  the mobile top bar is capped at three trailing controls with no text badge, Hoy
+  compresses its domain tiles to a 3-up strip, one segmented control per screen, and
+  trainers get Plantillas as a tab. Adds shell invariants, navigation state rules, and
+  future-screen navigation invariants. No palette or typography change.
+
 - **v1.9 (2026-11-09) — Language contract.** Declares one account-level locale shared by
   the UI, assistant replies, and transactional email. Spanish ships alone; onboarding
   does not ask for a language, and Ajustes shows a read-only **Idioma** row. No palette
@@ -816,7 +877,8 @@ Additional rules:
   the weekly target is locked at each week's start. The Hoy badge counts completed weeks
   only; the current-week progress ring is out. No palette or typography change.
 - **v1.2 (2026-11-09) — Decision alignment.** Removes global search and the sync/status
-  pill from the top bar and adds a conditional “Revisión pendiente” badge. Fixes the Hoy
+  pill from the top bar and adds a conditional “Revisión pendiente” badge (superseded in
+  v2.0 by the bell dot). Fixes the Hoy
   header and three domain tiles, reorders the default modules, and moves routine duration
   to detail only. Assistant cards use `Revisar` and `Descartar`. Adds the auditoría route,
   kg/lb display preference, and plan-neutral social visibility. No palette or typography

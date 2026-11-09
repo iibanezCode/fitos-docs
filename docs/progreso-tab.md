@@ -56,16 +56,17 @@ composite score with no defined formula, it is not in the MVP.
 
 ```text
 ┌ Progreso ────────────────────────────────────────────────────────────┐
-│ 7 días   30 días   90 días                         (+ Registrar peso) │
-│ Range options appear as the domain accumulates history.              │
+│ Cuerpo            Entreno            Nutrición                       │
 │ Resumen: "Peso estable · 2 sesiones/semana · 4 días registrados"     │
-├ Cuerpo ──────────────┬ Entreno ───────────────┬ Nutrición ──────────┤
-│ 78,4 kg   −0,6 kg    │ 12.450 kg esta semana  │ 1.980 kcal media    │
-│ [trend chart]        │ [volume bars]          │ [adherence bars]    │
-│ Historial            │ Frecuencia             │ Macro media         │
-│ Registros            │ Ejercicio              │ Constancia          │
-└──────────────────────┴────────────────────────┴─────────────────────┘
+│                                                   [30 días ▾]        │
+├ 78,4 kg   −0,6 kg                                                    │
+│ [trend chart]                                                        │
+│ Historial · Registros                                                │
+└──────────────────────────────────────────────────────────────────────┘
 ```
+
+Cuerpo is selected; one segment is visible at a time. The three-column view is not a
+dashboard and must not ship as one.
 
 Segments:
 
@@ -73,8 +74,9 @@ Segments:
 - **Entreno**: volume, frequency, exercise selector, records.
 - **Nutrición**: calorie and macro adherence, logging consistency.
 
-Shared header: date range and a one-line cross-domain summary. The range applies to
-all segments and persists for the session.
+Shared header: a one-line cross-domain summary and the range button. The range applies
+to all segments and persists for the session. It is a compact button that opens a sheet,
+not a second segmented control.
 
 ### Progreso modules
 
@@ -184,13 +186,14 @@ all segments and persists for the session.
 
 ## Mobile behavior
 
-- Domain selector as tabs or a select at the top; one chart visible at a time.
-- Range selector as a 3-option segmented control; no dropdown.
+- Domain selector (Cuerpo / Entreno / Nutrición) is the screen's only segmented control,
+  at the top; one chart visible at a time.
+- Range is a compact "30 días ▾" button that opens a sheet, not a second segmented row.
 - Each chart has a short text summary above it and a "Ver datos" table below.
 - Tables become stacked definition rows; never require horizontal scrolling.
 - Add measurement uses a bottom sheet with a numeric keypad and date picker.
 - Exercise selector is a full-screen searchable list.
-- Keep the range control sticky while scrolling within a segment.
+- Keep the range button sticky while scrolling within a segment.
 
 ## States and errors
 

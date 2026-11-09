@@ -1,8 +1,8 @@
 # Professional Shell: Tabs and Content Model
 
 Status: settled for implementation. This defines the professional side of FitOS: **Clientes**,
-**Invitaciones**, **Perfil**, and the secondary screens they depend on. It follows the
-same method as the member tab docs.
+**Plantillas**, **Invitaciones**, **Perfil**, and the secondary screens they depend on. It
+follows the same method as the member tab docs.
 
 ## Purpose and constraint
 
@@ -54,13 +54,19 @@ data, it is not in the MVP.
 
 ## Shell
 
-### Primary tabs (3)
+### Primary tabs (4)
 
 | # | Tab | Route | Job |
 | --- | --- | --- | --- |
 | 1 | **Clientes** | `/pro/clientes` | Find a linked member and open their scope-limited detail. |
-| 2 | **Invitaciones** | `/pro/invitaciones` | Accept, decline, or review pending and past invitations. |
-| 3 | **Perfil** | `/pro/perfil` | Specialty, bio, account, and preferences. |
+| 2 | **Plantillas** | `/pro/plantillas` | Build and reuse routine templates. Trainers only. |
+| 3 | **Invitaciones** | `/pro/invitaciones` | Accept, decline, or review pending and past invitations. |
+| 4 | **Perfil** | `/pro/perfil` | Specialty, bio, account, and preferences. |
+
+Plantillas is a primary destination because a trainer returns to it whenever they assign
+a routine; it is not a setup screen and must not be demoted to a menu entry. Nutritionists
+do not have templates, so they see three tabs: Clientes, Invitaciones, Perfil.
+Invitaciones keeps a tab and a pending badge because invitations arrive asynchronously.
 
 The professional never sees the member shell. A dual-role person uses two accounts in
 the MVP, as defined in `docs/user-and-access-model.md`.
@@ -68,9 +74,9 @@ the MVP, as defined in `docs/user-and-access-model.md`.
 ### Secondary screens
 
 - Client detail with internal tabs limited by grants.
+- Routine template editor (`/pro/plantillas/[id]`).
 - Routine assignment flow.
 - Nutrition target proposal flow.
-- Routine template list and editor for trainers.
 - Relationship end confirmation.
 
 ## 1. Clientes
@@ -122,11 +128,11 @@ Rules:
 - No pending items: a calm "Sin acciones pendientes".
 - Finalized filter with no rows: "Aún no hay relaciones finalizadas".
 
-## 2. Routine assignment (trainer)
+## 2. Plantillas and routine assignment (trainer)
 
-Trainers need their own templates before they can assign anything. The **Plantillas**
-destination at `/pro/plantillas` solves this; it is reachable from the assign flow and
-from Perfil. It is not a fourth primary tab.
+Trainers need their own templates before they can assign anything. **Plantillas** is a
+primary tab for trainers at `/pro/plantillas`; it is reachable in one tap and from the
+assign flow. It is not a secondary screen.
 
 ### Template list and editor
 
@@ -242,11 +248,14 @@ Rules:
 
 ## Mobile behavior
 
+- Four tabs fit the bottom bar for trainers: Clientes, Plantillas, Invitaciones, Perfil.
+  Nutritionists see three.
 - Clientes uses stacked rows with a detail panel, not a horizontally scrolling table.
-- Client detail uses scrollable internal tabs or a select, showing only granted scopes.
-- Assignment: pick template, preview, confirm. Keep it usable from a phone in a gym.
+- Client detail uses scrollable internal tabs, showing only granted scopes.
+- Plantillas is mobile-first and reachable in one tap; assignment is pick template,
+  preview, confirm.
 - Target proposal: a short form with a numeric keypad and a preview step.
-- Invitations: one-decision rows with accept/decline.
+- Invitations: one-decision rows with accept/decline and a pending badge on the tab.
 - Perfil: standard form; keep advanced account actions behind a secondary screen.
 - End-relationship confirmation is a destructive confirmation sheet.
 
@@ -322,12 +331,14 @@ The business model is part of the product, but real billing is not in the MVP bu
 
 Confirmed:
 
-- Three professional tabs: Clientes, Invitaciones, Perfil.
-- Invitaciones stays as the third tab.
+- Four professional tabs for trainers: Clientes, Plantillas, Invitaciones, Perfil.
+  Nutritionists see three: Clientes, Invitaciones, Perfil.
+- Plantillas is a primary tab, not a secondary destination. It is where trainers start
+  an assignment.
+- Invitaciones stays a tab with a pending badge; it no longer displaces Plantillas.
 - Scopes: `training`, `nutrition`, `progress`; tabs only for granted scopes.
 - Read-only member data; assignment and proposal are the only writes.
 - Assignment creates a member-owned snapshot; target proposals are member-approved.
-- Trainer templates live in a secondary `/pro/plantillas` destination.
 - Credentials are omitted; no verified badge and no clinical claims.
 - No chat, export, marketplace, or public directory.
 - A professional needs an account and an active coach plan to accept invitations and

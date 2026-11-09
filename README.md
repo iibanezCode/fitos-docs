@@ -30,7 +30,7 @@ vertical slice.
 | [`docs/domain-model.md`](docs/domain-model.md) | Entities, lifecycles, commercial and social layers |
 | [`docs/user-and-access-model.md`](docs/user-and-access-model.md) | Roles, plans, privacy matrix, permissions |
 | [`docs/technical-discovery.md`](docs/technical-discovery.md) | Architecture, storage, auth, AI boundary, tests |
-| [`docs/information-architecture.md`](docs/information-architecture.md) | Tabs, routes, global destinations |
+| [`docs/information-architecture.md`](docs/information-architecture.md) | Tabs, routes, navigation invariants |
 | [`docs/risks-and-release-blockers.md`](docs/risks-and-release-blockers.md) | Risks, release blockers, remaining research |
 | [`docs/release-readiness.md`](docs/release-readiness.md) | Pre-release GDPR and security checklists |
 | [`DESIGN.md`](DESIGN.md) | Mineral Wellness visual contract |

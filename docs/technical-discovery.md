@@ -51,6 +51,19 @@ The stack below is the committed direction. Versions are pinned at implementatio
 - Use lucide-react at a fixed 1.5 px stroke. Do not mix icon sets.
 - Add a small visual regression check for the primary screens in both themes once the UI stabilizes.
 
+### Navigation implementation
+
+- One shell component per viewport: desktop sidebar, tablet icon rail, mobile bottom
+  bar. They share the route table, not the layout.
+- Select the tablet rail with width **and** height (`min-width: 768px` and
+  `min-height: 600px`); short landscape keeps the mobile bottom bar.
+- Tab roots use `replaceState`; detail routes push. Each tab keeps its own scroll and
+  in-tab state.
+- In-tab state is URL-addressable (`?fecha`, `?rango`, `?dominio`, `?segmento`) so
+  refresh and deep links restore the same view.
+- Focused flows hide the bottom bar. Never render a second navigation row as segments.
+- Keep routes in one typed map; no hardcoded route strings in components.
+
 ### Deliberate simplifications
 
 - **No Redis or Celery in the MVP.** Imports and AI recipe extraction run synchronously with strict limits: a file may be at most 25 MB and 50,000 rows, and processing must finish within 5 minutes. If processing exceeds the budget, the import fails with a clear message rather than blocking indefinitely. A worker can be added later without changing the import contract.
@@ -133,7 +146,7 @@ API conventions:
   timeout is honored with backoff and a clear unavailable state, never a silent empty
   result.
 - Attribution "Datos de Open Food Facts (ODbL)" appears in food detail and in Ajustes >
-  Privacidad y datos.
+  Datos y privacidad.
 - Data is collaborative and may be incomplete or wrong; the UI must show the source and allow correction/manual foods.
 - ODbL attribution and terms must be verified before any public distribution; keep attribution visible in the app and docs.
 - The public API's rate limits are verified at implementation time; the app always sends
@@ -331,7 +344,7 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 - Nutrition targets are manual in the MVP: the member enters daily calories and macros,
   and a nutritionist may propose a target that the member accepts, overrides, or
   rejects. No formula-based or activity-factor target calculation ships in the MVP.
-- Open Food Facts: resolved. Attribution in food detail and Ajustes > Privacidad y datos;
+- Open Food Facts: resolved. Attribution in food detail and Ajustes > Datos y privacidad;
   product responses cached for 24 hours, searches not cached; 429 and timeouts handled
   with backoff.
 - File retention: resolved. Source files are kept for 90 days or until the batch or

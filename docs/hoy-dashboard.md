@@ -111,7 +111,7 @@ module.
 | # | Module | Question it answers | Primary data | Visual | Navigation |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Daily header | What day is it, and is there anything here yet? | Date, today's log counts, streak | Serif date, greeting, summary line, streak badge | Streak sheet |
-| 2 | Domain tiles | How am I doing in training, nutrition, and progress? | Sessions/volume, calories/macros, weight/waist | Three tiles with one big number, one secondary, one sparkline or bar | Entreno, Nutrición, Progreso |
+| 2 | Domain tiles | How am I doing in training, nutrition, and progress? | Sessions/volume, calories/macros, weight/waist | Three tiles with one big number, one secondary, one sparkline or bar; a compact 3-up strip on mobile | Entreno, Nutrición, Progreso |
 | 3 | Week strip | Did I show up this week? | 7 days × training, nutrition, weight | 3-row, 7-column filled/partial/empty grid | Progreso weekly |
 | 4 | Today timeline | What happened today, in order? | Sessions, meals, measurements, imports, proposals | Vertical timeline with time, icon, summary, source badge | Relevant detail |
 | 5 | Weekly pulse | Is the week trending in the right direction? | Volume by day, calories vs target by day | Two small-multiple charts with a text summary | Progreso |
@@ -123,7 +123,8 @@ module.
 
 **Layout customization** is a mode, not a visible card: the member can show, hide,
 and reorder modules 3–8 and 10, with the header and the three domain tiles fixed.
-Preferences persist per member and can be reset to the default.
+Preferences persist per member and can be reset to the default. On mobile the domain
+module renders as the compact 3-up strip described in Part 5; it stays one fixed module.
 
 ### 1. Daily header
 
@@ -318,8 +319,9 @@ A layout mode, not a content card.
 - Provide move-up/move-down controls and a keyboard-accessible reorder path. Do not
   rely on drag-only interaction.
 - Persist preferences per member, with a "Restablecer diseño" action.
-- The customization entry point lives in the avatar menu or a quiet "Editar Hoy"
-  control, not as a primary action on the dashboard.
+- The customization entry point is a quiet "Editar Hoy" control in the Hoy content
+  header, not a primary action on the dashboard and not in the avatar menu. The avatar
+  menu is reserved for global tools and account actions.
 - Hidden modules do not fetch or compute their data unnecessarily.
 
 ### Streak rules
@@ -460,8 +462,9 @@ without the privacy matrix, blocking, and deletion/export coverage.
 ### Mobile
 
 1. Header with streak badge.
-2. Three compact domain rows, stacked. Each row: icon, label, primary number,
-   secondary number, sparkline.
+2. One compact 3-up domain strip. Each cell: icon, label, primary number, delta. It is
+   one module, not three stacked navigation rows, and never a carousel. The sparkline is
+   dropped on mobile because the week strip carries the shape.
 3. Week strip.
 4. Today timeline.
 5. Weekly pulse, two stacked small charts.
@@ -470,10 +473,11 @@ without the privacy matrix, blocking, and deletion/export coverage.
 8. Data status card.
 9. Social card, if sharing is enabled and there are friends.
 
-Above the fold at 390×844: header, three domain rows, and the start of the week
-strip. No horizontal carousel that hides a domain. The layout is customizable, but
-the header and the three domain tiles stay fixed; the default order above is the one
-most members should see.
+Above the fold at 390×844: header, compact domain strip, week strip, and the start of
+the timeline. The first screen must include at least one item the member does not
+already know — a highlight, a pending proposal, or the next session. No horizontal
+carousel that hides a domain. The layout is customizable, but the header and the
+domain strip stay fixed; the default order above is the one most members should see.
 
 ## Part 6: Visual and data rules
 

@@ -74,8 +74,9 @@ Proposed default: a start surface, a weekly snapshot, and two segments.
   archived link.
 - **Sesiones**: reverse-chronological history, grouped by week or month.
 - The hero and week summary stay above the segments on mobile.
-- The exercise library is a secondary destination, reachable from the top bar, the
-  session logger, and the routine editor. It is not a third segment.
+- The exercise library is a secondary destination, reachable from the routine editor, the
+  session logger, and a link in the Rutinas segment. It is not a third segment and does
+  not take a top-bar slot.
 
 Why segments instead of a single long scroll: routines and history have different
 intents, and history grows without bound. A segment keeps the first screen stable.

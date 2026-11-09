@@ -10,6 +10,14 @@ The product UI is Spanish-first and i18n-ready. Project documents are written in
 
 The authentication identity used to sign in. An account is created with email/password or Google OAuth. One account maps to exactly one member or one professional profile in the MVP.
 
+### Primary Destination
+
+One of the four member tabs (Hoy, Entreno, Nutrición, Progreso) or one of the professional tabs (Clientes, Plantillas, Invitaciones, Perfil). A primary destination occupies the bottom bar on mobile and the sidebar or icon rail on larger screens; it is reserved for work the member or professional returns to routinely.
+
+### Global Surface
+
+A full-screen route outside the tab bar: Importar, Asistente, Comunidad, Ajustes, and Notificaciones. A global surface has one canonical entry per viewport and never consumes a primary destination slot.
+
 ### Member
 
 The person who owns their wellness data and uses FitOS autonomously. A member may invite professionals, but remains the owner of training, nutrition, progress, and profile data. UI: *usuario*.
@@ -80,7 +88,7 @@ The per-field social setting: `private` (only the member), `friends` (accepted f
 
 ### Community
 
-The social surface where a member manages friends, requests, their public profile preview, and privacy. It is a global destination, not a primary tab in the MVP. UI: *Comunidad*.
+The social surface where a member manages friends, requests, their public profile preview, and privacy. It is a global surface, not a primary tab in the MVP. UI: *Comunidad*.
 
 ### Exercise
 

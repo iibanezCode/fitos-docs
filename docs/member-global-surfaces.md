@@ -59,13 +59,19 @@ is not in the MVP.
 ## Surface structure
 
 ```text
-Avatar menu ──> Importar · Asistente · Comunidad · Ajustes
+Desktop sidebar > Herramientas ──> Importar · Asistente · Comunidad
+Tablet top-bar overflow ──> Importar · Asistente · Comunidad
+Mobile avatar menu > Herramientas ──> Importar · Asistente · Comunidad
+Mobile top bar (pro) ──> Asistente shortcut
 Hoy data card ──> Importar
 Contextual "Preguntar" ──> Asistente
-Profile/menu ──> Ajustes
+Avatar menu > Cuenta (mobile) / account row (desktop, tablet) ──> Ajustes
+Top-bar bell ──> Notificaciones
 ```
 
 Each surface is a full-screen route on mobile and a focused panel or page on desktop.
+The canonical entries above are fixed; discovery entries on Hoy and in empty states are
+additional, not replacements.
 
 - **Importar**: source status, upload, recent batches, review, batch detail, revert.
 - **Asistente**: conversation, suggested questions, answer with sources, supervised
@@ -251,27 +257,30 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 
 ### Structure
 
-- **Perfil**: display name, generated initials avatar, bio, handle, units (kg/lb display),
-  timezone, locale (`es-ES`, read-only).
-- **Preferencias**: theme, notifications, reduced motion, and a read-only **Idioma** row
-  showing "Español" with a short note that more languages are planned. There is no locale
-  switcher in the MVP.
-- **Seguridad**: password, connected Google account, active sessions, sign out others.
-- **Profesionales**: active relationships, scopes, invitations, revoke.
-- **Privacidad social**: profile, streak, weekly summary visibility, blocked members,
-  public profile preview.
-- **Plan**: current plan, entitlements, import allowance, AI availability, and a calm
-  upgrade explanation. Plans are seeded demo data labeled "Plan de demostración — sin
-  cobro", with no prices, checkout, or billing dates. When pro comes from a coach, show
-  "Pro por tu coach" only on this screen, with no countdown; the grace state is
-  professional-only.
-- **Privacidad y datos**: export, delete account, audit trail (`/app/ajustes/auditoria`),
-  plain-language privacy summary, and the Open Food Facts attribution (ODbL).
-- **Auditoría**: read-only event list with date and type filters, pagination, and a link
-  to the affected object where safe.
+- **Perfil** (`/app/ajustes/perfil`): display name, generated initials avatar, bio,
+  handle, units (kg/lb display), timezone, locale (`es-ES`, read-only).
+- **Preferencias** (`/app/ajustes/preferencias`): theme, notifications, reduced motion,
+  and a read-only **Idioma** row showing "Español" with a short note that more languages
+  are planned. There is no locale switcher in the MVP.
+- **Seguridad** (`/app/ajustes/seguridad`): password, connected Google account, active
+  sessions, sign out others.
+- **Profesionales** (`/app/ajustes/profesionales`): active relationships, scopes,
+  invitations, revoke.
+- **Privacidad social** (`/app/ajustes/privacidad-social`): profile, streak, weekly
+  summary visibility, blocked members, public profile preview.
+- **Plan** (`/app/ajustes/plan`): current plan, entitlements, import allowance, AI
+  availability, and a calm upgrade explanation. Plans are seeded demo data labeled "Plan
+  de demostración — sin cobro", with no prices, checkout, or billing dates. When pro
+  comes from a coach, show "Pro por tu coach" only on this screen, with no countdown; the
+  grace state is professional-only.
+- **Datos y privacidad** (`/app/ajustes/datos`): export, delete account, audit trail
+  (`/app/ajustes/auditoria`), plain-language privacy summary, and the Open Food Facts
+  attribution (ODbL).
+- **Auditoría** (`/app/ajustes/auditoria`): read-only event list with date and type
+  filters, pagination, and a link to the affected object where safe.
 
-`/app/ajustes` is the index for Perfil and Preferencias. Seguridad, Profesionales,
-Privacidad social, Plan, Privacidad y datos, and Auditoría live at their own routes.
+`/app/ajustes` is a grouped index and menu. Every section above is a subroute with its
+own title, back action, and saved-state feedback; none is a long form on the index.
 
 ### Rules
 
@@ -320,14 +329,18 @@ Privacidad social, Plan, Privacidad y datos, and Auditoría live at their own ro
 
 ## Mobile behavior
 
-- All four surfaces are full-screen routes with a back action.
-- **Importar**: upload and status work on a phone; complex mapping and duplicate review
-  use a one-decision-per-screen wizard or an explicit "revisar en escritorio" state.
+- All four surfaces are full-screen routes with a back action. The top bar keeps at most
+  three trailing controls and never shows a text badge; status is a dot on the bell plus
+  the owning card.
+- **Importar**: upload, validation, batch status, and revert work on every device. Hevy,
+  Strong, and MyFitnessPal batches complete on mobile through a one-decision-per-screen
+  wizard. Generic CSV column mapping is desktop/tablet only and shows an explicit handoff
+  state that keeps the batch saved.
 - **Asistente**: input anchored above the keyboard; messages scroll independently;
   action cards stack vertically.
 - **Comunidad**: friend rows with initials avatar, name, streak, and consistency; one decision per
   privacy row; block and report reachable from the row.
-- **Ajustes**: grouped sections, one decision per row, destructive actions in a
+- **Ajustes**: grouped index, one decision per subroute, destructive actions in a
   confirmation sheet.
 
 ## Out of scope
@@ -376,8 +389,9 @@ Resolved details:
 3. **Handle policy:** Resolved: lowercase, 3–30 characters, letters/numbers/underscore/
    hyphen, must start with a letter, reserved names blocked, change at most once per 30
    days, old links resolve to a safe not-found.
-4. **Ajustes density:** Resolved: route-per-section, with `/app/ajustes` as the index for
-   Perfil and Preferencias.
+4. **Ajustes density:** Resolved: route-per-section. `/app/ajustes` is a grouped index;
+   Perfil, Preferencias, Seguridad, Profesionales, Privacidad social, Plan, Datos y
+   privacidad, and Auditoría are subroutes.
 5. **Moderation model:** Resolved: reports are audited and emailed to the operator, who
    triages them out-of-band; states are `open`, `actioned`, and `dismissed`; the reporter
    is not told the outcome.

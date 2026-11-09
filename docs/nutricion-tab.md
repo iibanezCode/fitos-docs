@@ -58,7 +58,8 @@ micronutrient model, it is not in the MVP.
 
 ```text
 ┌ Nutrición ───────────────────────────────────────────────────────────┐
-│ L   M   X   J   V   S   D        (date strip, today selected)        │
+│ Día            Recetas            Objetivo                            │
+├ L   M   X   J   V   S   D        (date strip, today selected)        │
 │ 1.680 / 2.400 kcal        P 120/160 · C 180/240 · G 55/80            │
 ├ Desayuno ─────────────────────────────────────────────── + Añadir ───┤
 │ Avena con leche            320 kcal   P 14 · C 45 · G 9              │
@@ -70,7 +71,6 @@ micronutrient model, it is not in the MVP.
 ├ Snacks ───────────────────────────────────────────────── + Añadir ───┤
 │ Yogur natural              120 kcal   P 10 · C 8 · G 4               │
 └──────────────────────────────────────────────────────────────────────┘
- Día            Recetas            Objetivo
 ```
 
 Segments:
@@ -229,7 +229,8 @@ Routes: `/app/nutricion/recetas/nueva` for a new recipe and
 
 ### 10. Empty states
 
-- No entries for the day: "Aún no hay comidas" with search, recipe, and import routes.
+- No entries for the day: "Aún no hay comidas" with **Buscar alimento** as the primary
+  action and **Crear receta** / **Importar nutrición** as secondary links.
 - No recipes: explain recipe creation and offer the editor.
 - No target: show consumed values and a quiet target link.
 - No imported nutrition: normal; imports are optional.
@@ -270,11 +271,15 @@ Routes: `/app/nutricion/recetas/nueva` for a new recipe and
 
 ## Mobile behavior
 
+- Segments **Día / Recetas / Objetivo** sit directly under the page title. The date strip
+  belongs to Día and never appears above the segments or at the bottom beside the tab
+  bar.
 - Date strip horizontally scrollable but with today always reachable; no hidden
   selected day.
 - Daily summary remains visible while scrolling the meal list, collapsing to one line.
-- Add action per meal is a 44 px target; the global add action is a floating action or
-  a top-bar action, not both competing.
+- Add action per meal is a 44 px target. The single global add action is a floating
+  action above the bottom bar, hidden while the keyboard is open; it never moves into
+  the top bar.
 - Food search is a full-screen route.
 - Quantity and meal selection use a bottom sheet with a numeric keypad.
 - Recipe editor uses a step flow: ingredients, servings, review.
