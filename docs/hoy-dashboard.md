@@ -511,8 +511,8 @@ most members should see.
 1. **All modules in the table are in scope, including the empty state.** Keep them and
    remove a module only if implementation shows it does not fit; do not pre-emptively
    cut.
-2. **Customizable Hoy.** Show, hide, and reorder modules, header fixed, at least one
-   domain tile visible, preferences persisted, reset available.
+2. **Customizable Hoy.** Show, hide, and reorder modules 3–8 and 10; the header and the
+   three domain tiles are fixed; preferences persist and reset is available.
 3. **Streak included.** Weekly training consistency is the primary, shareable streak;
    nutrition and progress streaks stay private. This avoids rewarding overtraining or
    compulsive logging.
