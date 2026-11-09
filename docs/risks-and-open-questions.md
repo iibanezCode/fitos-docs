@@ -23,19 +23,29 @@ These should be answered during implementation and recorded in the relevant doc 
    field below 0.5 blocks confirmation.
 4. Import fixtures: resolved. Frozen synthetic Hevy and Strong workout CSVs plus a
    MyFitnessPal nutrition CSV with documented columns, units, and ISO dates.
-5. Nutrition targets are manual in the MVP. Confirm the exact copy for a professional
-   proposal the member overrides, and keep formula-based targets post-MVP.
-6. What is the source and license of the seed exercise dataset?
+5. Nutrition targets are manual in the MVP. The override copy is resolved: "Has ajustado
+   el objetivo propuesto. Tu profesional verá el objetivo final, no los cambios
+   intermedios." Formula-based targets stay post-MVP.
+6. Seed exercise dataset: resolved. An original hand-curated list of about 100 common
+   exercises, written in the repo; no licensed database or attribution dependency.
 7. File retention: resolved. Source files kept for 90 days or until the batch or member is
    deleted; original payload JSONB stays with the imported record after revert.
-8. What password policy, token lifetimes, and rate-limit thresholds apply?
-9. How are backups encrypted and restore-tested?
-10. Which i18n and chart libraries are used?
-11. Is the API client generated with openapi-typescript, Orval, or a hand-written typed client?
+8. Auth defaults: resolved. Password minimum 12 characters with no forced composition;
+   Argon2id; access token 15 minutes; refresh token 30 days with rotation; login 5
+   attempts per minute per IP and email.
+9. Backups: resolved. age-encrypted local `pg_dump` and MinIO archive, with a restore
+   script verified once before the demo.
+10. Libraries: resolved. Recharts for charts, next-intl for i18n with Spanish as the
+    default locale.
+11. API client: resolved. openapi-typescript for types plus openapi-fetch for calls.
 12. Assistant conversations: resolved. Retained for 90 days after the last message, then hard-deleted with
     their message content; only an expiry audit event remains. Member deletion is immediate.
-13. What is the exact local Google OAuth callback setup and account-linking UX?
-14. How does account deletion treat anonymized audit events?
+13. Google OAuth: resolved. Backend callback at
+    `http://localhost:8000/api/v1/auth/google/callback` with state and PKCE. Linking
+    requires a verified Google email matching a verified existing email; otherwise sign
+    in first and link from Ajustes > Seguridad.
+14. Audit deletion: resolved. Replace the member id with a random per-account pseudonym,
+    keep event type and timestamps for 12 months, and drop free-text details.
 15. Import limits: resolved. 25 MB and 50,000 rows per file, 5-minute processing ceiling per
     batch.
 16. Demo seed data: resolved. One rich member (8 weeks of training, 14 days of meals,

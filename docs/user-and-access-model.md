@@ -144,7 +144,10 @@ Scope rules:
 - Assignment requires the relevant write capability inside the scope; read access alone is not enough.
 - A professional may only act on members with an `active` relationship and an active grant.
 - Full meal-plan assignment is out of MVP scope; it is a later evolution. Nutritionists assign daily targets only.
-- The member may override or archive any professional-proposed artefact.
+- The member may override or archive any professional-proposed artefact. The override
+  copy explains that the professional sees the final target, not intermediate changes:
+  "Has ajustado el objetivo propuesto. Tu profesional verá el objetivo final, no los
+  cambios intermedios."
 - Assignment and target proposals may carry a short one-way note. There is no reply
   thread, chat, or comment system in the MVP.
 - A professional sees only active relationships in the client list; finalized
@@ -274,19 +277,29 @@ Ownership rules:
 - Deleting a member account revokes all active relationships first.
 - Member-owned data and private files are deleted, including the public profile, privacy settings, friend requests, friendships, and blocks.
 - Moderation reports involving the member are anonymized: the record keeps the report id, category, timestamps, and outcome, and drops member identifiers, the reported handle, the profile snapshot, and any free-text note.
-- Audit events are anonymized or deleted according to the documented retention policy.
+- Audit events replace the member id with a random per-account pseudonym, keep event type
+  and timestamps for 12 months, and drop free-text details; the pseudonym cannot be
+  resolved back to the person.
 - Deleting a professional account revokes their relationships; member data remains.
 
 ### Session and token handling
 
-- Access tokens are short-lived; refresh tokens are rotated.
+- Access tokens live 15 minutes; refresh tokens live 30 days and rotate. The absolute
+  session limit is 30 days.
+- Login is limited to 5 attempts per minute per IP and email, with a progressive delay.
 - Revocation is enforced by database state, not by waiting for token expiry.
 - A revoked professional with a valid token still fails authorization.
-- Password reset and email change revoke existing sessions.
+- Password reset, email change, and account deletion revoke existing sessions.
+- Google account linking requires a verified Google email that matches a verified existing
+  email. Otherwise the member signs in first and links from Ajustes > Seguridad; no silent
+  linking by email alone.
 
 ## Edge Cases
 
 - **Dual-role account:** a professional who also wants to track personal wellness data uses a separate member account in the MVP. Combining member and professional profiles in one account is out of scope.
+- **Google email already registered with a password:** sign in with the password first, then link Google from Seguridad. Never merge accounts purely on a matching email.
+- **Google account with an unverified email:** refuse linking and explain how to verify it.
+
 - **Invitation to an unregistered email:** store the invitation pending; allow acceptance after registration with the same verified email.
 - **Invitation accepted by the wrong account:** reject; require the invited person to verify the email or explicitly link the account.
 - **Duplicate invitation:** reuse the pending invitation instead of creating duplicates; resending refreshes delivery but not scope.

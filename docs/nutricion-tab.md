@@ -220,7 +220,9 @@ Routes: `/app/nutricion/recetas/nueva` for a new recipe and
 - History: previous targets with dates; adherence in Progreso uses the target active on
   each day.
 - Self-set: create or override immediately.
-- Professional proposal: preview, accept, reject, or override. The member's value wins.
+- Professional proposal: preview, accept, reject, or override. The member's value wins. On
+  override, show "Has ajustado el objetivo propuesto. Tu profesional verá el objetivo
+  final, no los cambios intermedios."
 - Manual values only in the MVP. No Mifflin–St Jeor or activity-factor calculation.
 - Validation keeps macros coherent with kcal; the app shows a warning, not a silent
   correction.

@@ -751,7 +751,8 @@ Additional rules:
 
 1. Final wordmark and logo; FitOS is still a working name.
 2. Icon set: Material Symbols (reference fidelity) versus lucide-react (shadcn default). Pick one and fix stroke weight.
-3. Chart library and the final data-viz scale, including a pattern strategy for four or more series.
+3. Recharts is chosen; the final data-viz scale and a pattern strategy for four or more
+   series remain open.
 4. Density for the professional workspace; it may need a compact table variant.
 5. Photography versus illustration for onboarding and empty states.
 6. Whether the sage wash used on a few hero cards survives implementation or is dropped for flat surfaces.

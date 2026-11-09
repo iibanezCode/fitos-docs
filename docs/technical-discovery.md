@@ -23,8 +23,8 @@ The stack below is the committed direction. Versions are pinned at implementatio
 | Typography | Newsreader + Geist via `next/font` | Editorial hierarchy with a precise interface sans; self-hosted fonts avoid layout shift. |
 | Frontend data | TanStack Query + typed API client | Explicit server-state handling and cache invalidation after writes. |
 | Forms/validation | React Hook Form + Zod | Shared client-side validation with clear field errors. |
-| i18n | next-intl (or equivalent) | Spanish-first with message catalogs ready for another locale. |
-| Charts | Recharts or visx | Accessible, composable progress charts without a charting platform. |
+| i18n | next-intl | Spanish-first with message catalogs ready for another locale. |
+| Charts | Recharts | Accessible, composable progress charts with a table alternative and no chart animation. |
 | Backend | Python + FastAPI | Learning goal outside Spring Boot; strong typing, OpenAPI and async support. |
 | Validation | Pydantic v2 | Request/response contracts and parser output validation. |
 | ORM/migrations | SQLAlchemy 2 + Alembic | Explicit relational model and versioned schema. |
@@ -97,7 +97,8 @@ Backend modules:
 API conventions:
 
 - REST/JSON under `/api/v1`.
-- OpenAPI schema is the contract; the frontend generates types from it.
+- OpenAPI schema is the contract; the frontend generates types with openapi-typescript and
+  calls the API through openapi-fetch.
 - Consistent error envelope with a machine-readable code and field-level details.
 - Pagination for history lists; explicit sort and filter parameters.
 - Idempotency via import-batch ids and explicit confirmation, not implicit retries.
@@ -119,9 +120,9 @@ API conventions:
 - Public profile responses re-check visibility and block status on every request. Any cache carries a short TTL and is invalidated on visibility change, block, or deletion.
 - Presigned GET URLs are short-lived (for example 5 minutes). Uploads are validated by MIME type, extension, size, and a content sniff.
 - Source files are retained for 90 days by default or until batch/member deletion; deleting a batch deletes its source file. Original payload JSONB is retained with the imported record for provenance.
-- Account deletion removes member-owned rows and objects, including public profile, privacy settings, friend requests, friendships, and blocks. Moderation reports are reduced to an anonymized record with the report id, category, timestamps, and outcome. Initial stance: retain anonymized audit events for 12 months for security traceability; legal review may change this before real-user release.
+- Account deletion removes member-owned rows and objects, including public profile, privacy settings, friend requests, friendships, and blocks. Moderation reports are reduced to an anonymized record with the report id, category, timestamps, and outcome. Audit events replace the member id with a random per-account pseudonym, keep event type and timestamps for 12 months, and drop free-text details; the pseudonym cannot be resolved back to the person. Legal review may change this before real-user release.
 - Moderation reports keep their public-profile snapshot for 12 months, then are purged. Report creation sends an email to the operator; there is no admin console or admin role in the MVP.
-- Backups: `pg_dump` script plus MinIO volume backup; restore procedure documented. Backup encryption is an implementation-time decision.
+- Backups: encrypted local `pg_dump` and MinIO archive using age, with a documented restore script verified once before the demo. No cloud storage or scheduler in the MVP.
 
 ## Integrations
 
@@ -198,8 +199,17 @@ HealthKit, Health Connect, Strava, Garmin, Whoop, Apple Health exports, wearable
 - Short-lived JWT access token (for example 15 minutes) plus rotating refresh token.
 - Tokens stored in `HttpOnly`, `Secure` (where HTTPS), `SameSite=Lax` cookies; CSRF protection via origin checks and a double-submit token for state-changing requests.
 - Email verification and password reset use single-use, hashed tokens with short TTLs and Mailpit locally.
-- Google OAuth via Authlib; verified email required for linking.
-- Rate limiting on login, registration, reset, invitation acceptance, public profile reads, friend requests, and reports.
+- Google OAuth via Authlib, backend-owned callback at
+  `http://localhost:8000/api/v1/auth/google/callback`, with state and PKCE, then a redirect
+  to the app. Link accounts only when the Google email is verified and matches a verified
+  existing email; otherwise the member signs in first and links from Ajustes > Seguridad.
+- Passwords are at least 12 characters with no forced composition. Argon2id uses library
+  defaults with per-user salts.
+- Access tokens live 15 minutes; refresh tokens live 30 days and rotate. Absolute session
+  limit is 30 days.
+- Login is limited to 5 attempts per minute per IP and email, with a progressive delay.
+  Registration, reset, invitation acceptance, public profile reads, friend requests, and
+  reports are also rate-limited.
 - Password reset, email change, and account deletion revoke existing sessions.
 - Secrets live in `.env` locally, never in git; `.env.example` documents required values.
 
@@ -318,19 +328,25 @@ Implementation-time decisions:
 - File retention: resolved. Source files are kept for 90 days or until the batch or
   member is deleted; original payload JSONB stays with the imported record for
   provenance.
-- Password policy, rate-limit thresholds, and session durations.
-- Backup encryption and restore verification.
-- Chart library and i18n library final choice.
-- API client generation approach (openapi-typescript vs Orval).
-- Seed exercise dataset and its licensing.
+- Password, token, and rate-limit defaults: resolved. Password minimum 12 characters with
+  no forced composition; Argon2id; access token 15 minutes; refresh token 30 days with
+  rotation; login 5 attempts per minute per IP and email.
+- Backup encryption: resolved. age-encrypted local dumps and MinIO archive, with a restore
+  script verified once before the demo.
+- Chart and i18n libraries: resolved. Recharts with accessible table alternatives;
+  next-intl with Spanish as the default locale.
+- API client: resolved. openapi-typescript for types plus openapi-fetch for calls.
+- Seed exercise dataset: resolved. An original, hand-curated list of about 100 common
+  exercises with factual attributes, written in the repo; no licensed database or
+  attribution dependency.
 - Import size and time limits: resolved. 25 MB and 50,000 rows per file, 5-minute
   processing ceiling per batch.
 - Demo seed data: resolved. One rich member with 8 weeks of training, 14 days of meals,
   measurements, an import, a public profile, a friend, and one professional relationship;
   plus a professional account and a second free member.
 - Assistant conversation retention is resolved: 90 days after the last message, then
-  hard-deleted with content;
-  only an expiry audit event remains. Member deletion is immediate.
+  hard-deleted with content; only an expiry audit event remains. Member deletion is
+  immediate.
 - Public profile and handle resolution: 60 requests per minute per IP. Friend requests: 10 per member per day and 3 per target per month. Reports: 5 per member per day, with at most one open report per reporter-target pair. Blocks are not rate-limited. Public profiles are disabled by default and enabled by config flag after the trust-and-safety gate passes.
 - Notifications are in-app; professional invitations and security events also send email.
   Friend-request notifications appear in the notification center at
