@@ -53,11 +53,11 @@ The stack below is the committed direction. Versions are pinned at implementatio
 
 ### Deliberate simplifications
 
-- **No Redis or Celery in the MVP.** Imports and AI recipe extraction run synchronously with strict file-size and time limits. If processing exceeds the request budget, the import fails with a clear message rather than blocking indefinitely. A worker can be added later without changing the import contract.
+- **No Redis or Celery in the MVP.** Imports and AI recipe extraction run synchronously with strict limits: a file may be at most 25 MB and 50,000 rows, and processing must finish within 5 minutes. If processing exceeds the budget, the import fails with a clear message rather than blocking indefinitely. A worker can be added later without changing the import contract.
 - **No pgvector initially.** The assistant uses structured, authorized queries. Semantic retrieval is added only when a concrete use case justifies it.
 - **No microservices.** A modular monolith keeps transactions and local operations manageable.
 - **No Kubernetes.** Docker Compose is sufficient for the local acceptance environment.
-- **No public file URLs for member data.** Imports, recipe sources, and original uploads are private and served through authorized, time-limited access. Only a resized avatar derivative for an opt-in profile may be served publicly.
+- **No public file URLs for member data.** Imports, recipe sources, and original uploads are private and served through authorized, time-limited access. No avatar asset is stored; initials render from the display name.
 
 ## Architecture
 
@@ -300,21 +300,34 @@ Operational rules:
 
 Implementation-time decisions:
 
-- Confirm the default AI provider and model tier. DevExpert Inference is the documented reference, not a lock-in; the adapter accepts any OpenAI-compatible gateway.
-- PDF parsing strategy: direct multimodal input versus text extraction plus multimodal fallback.
-- OCR needs for photographed recipes and the confidence threshold for review.
-- Exact Hevy/Strong/MyFitnessPal columns, units, and date formats for the synthetic
-  fixtures; no real member exports are collected or shipped.
+- AI provider: resolved. DevExpert Inference is the default behind the OpenAI-compatible
+  adapter, with model ids from environment variables chosen after a smoke test. Provider
+  choice remains swappable.
+- Recipe extraction input: resolved. PDFs use text extraction first, then multimodal
+  fallback when the text is empty, short, or garbled; photos and scans go directly to
+  multimodal input. No separate OCR pipeline is required.
+- Confidence: resolved. Per-field 0–1. Fields below 0.8 require explicit review, and a
+  required field below 0.5 blocks confirmation.
+- Import fixtures: resolved. Frozen synthetic Hevy and Strong workout CSVs plus a
+  MyFitnessPal nutrition CSV, with documented columns, units, and ISO dates. No real
+  member exports are collected or shipped.
 - Nutrition targets are manual in the MVP: the member enters daily calories and macros,
   and a nutritionist may propose a target that the member accepts, overrides, or
   rejects. No formula-based or activity-factor target calculation ships in the MVP.
 - Open Food Facts attribution placement, caching policy, and rate-limit handling.
-- File retention period and deletion behavior for source documents.
+- File retention: resolved. Source files are kept for 90 days or until the batch or
+  member is deleted; original payload JSONB stays with the imported record for
+  provenance.
 - Password policy, rate-limit thresholds, and session durations.
 - Backup encryption and restore verification.
 - Chart library and i18n library final choice.
 - API client generation approach (openapi-typescript vs Orval).
 - Seed exercise dataset and its licensing.
+- Import size and time limits: resolved. 25 MB and 50,000 rows per file, 5-minute
+  processing ceiling per batch.
+- Demo seed data: resolved. One rich member with 8 weeks of training, 14 days of meals,
+  measurements, an import, a public profile, a friend, and one professional relationship;
+  plus a professional account and a second free member.
 - Assistant conversation retention is resolved: 90 days after the last message, then
   hard-deleted with content;
   only an expiry audit event remains. Member deletion is immediate.

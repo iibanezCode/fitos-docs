@@ -19,6 +19,17 @@ without review.
 - Imports are not an AI use case. Hevy/Strong/MyFitnessPal-style files use deterministic
   parsers and manual mapping.
 
+## Input handling
+
+- PDFs use text extraction first. If the extracted text is empty, too short, or visibly
+  garbled, the same document falls back to multimodal input.
+- Photos and scanned documents go directly to multimodal input; OCR is not a separate
+  required pipeline.
+- The source file is never sent to the model together with member identity or unrelated
+  data. Only the document content and the extraction instructions are sent.
+- If the document exceeds the size or time limit, reject it before the provider call with
+  a clear message; do not process it partially.
+
 The model never invents ingredients, quantities, or nutrient totals, never selects a
 member, and never commits a write.
 
@@ -50,7 +61,12 @@ Validation rules:
 - Validate every field type and enum. Reject unknown fields that could later be
   trusted.
 - Quantities must be finite and non-negative. Units must come from an allowlist.
-- `confidence` is advisory for review order, not a substitute for validation.
+- `confidence` is per extracted field, on a 0–1 scale, and is advisory for review order,
+  not a substitute for validation.
+- A field below 0.8 is highlighted and requires explicit confirmation in the review
+  screen.
+- Confirmation is blocked when a required field is below 0.5; the member must correct it
+  or discard the extraction.
 - Keep `sourceRef` so the review UI can point back to the original page or line.
 - Drop invalid items into a rejected list with a reason; do not silently fix them.
 

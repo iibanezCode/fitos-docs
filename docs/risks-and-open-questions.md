@@ -15,14 +15,19 @@ The following block a **real-user or public release**, not the local MVP:
 
 These should be answered during implementation and recorded in the relevant doc or ADR:
 
-1. Confirm the default AI provider and model tier behind the provider-agnostic adapter. DevExpert Inference is the documented reference; the decision is still open.
-2. Is recipe extraction done by direct multimodal input, text extraction plus multimodal fallback, or OCR for photos?
-3. What confidence threshold sends an extracted field to manual review?
-4. What are the exact Hevy, Strong, and optional MyFitnessPal columns, units, and date formats?
+1. AI provider: resolved. DevExpert Inference is the default behind the provider-agnostic
+   adapter; model ids come from environment variables and are chosen after a smoke test.
+2. Recipe extraction input: resolved. Text extraction first for PDFs, multimodal fallback
+   when text is empty, short, or garbled; photos and scans go directly to multimodal.
+3. Confidence: resolved. Per-field 0–1; below 0.8 requires explicit review, and a required
+   field below 0.5 blocks confirmation.
+4. Import fixtures: resolved. Frozen synthetic Hevy and Strong workout CSVs plus a
+   MyFitnessPal nutrition CSV with documented columns, units, and ISO dates.
 5. Nutrition targets are manual in the MVP. Confirm the exact copy for a professional
    proposal the member overrides, and keep formula-based targets post-MVP.
 6. What is the source and license of the seed exercise dataset?
-7. How long are uploaded source files retained, and what happens to original payloads after batch revert?
+7. File retention: resolved. Source files kept for 90 days or until the batch or member is
+   deleted; original payload JSONB stays with the imported record after revert.
 8. What password policy, token lifetimes, and rate-limit thresholds apply?
 9. How are backups encrypted and restore-tested?
 10. Which i18n and chart libraries are used?
@@ -31,8 +36,11 @@ These should be answered during implementation and recorded in the relevant doc 
     their message content; only an expiry audit event remains. Member deletion is immediate.
 13. What is the exact local Google OAuth callback setup and account-linking UX?
 14. How does account deletion treat anonymized audit events?
-15. What file-size and processing-time limits keep synchronous imports safe?
-16. Which seed demo data is realistic enough for evaluation without implying real users?
+15. Import limits: resolved. 25 MB and 50,000 rows per file, 5-minute processing ceiling per
+    batch.
+16. Demo seed data: resolved. One rich member (8 weeks of training, 14 days of meals,
+    measurements, an import, a public profile, a friend, one professional relationship),
+    a professional account, and a second free member.
 17. Moderation owner: resolved. The operator is the solo developer; each report is
     emailed with its details and triaged out-of-band. There is no admin console or admin
     role in the MVP.
