@@ -110,7 +110,7 @@ module.
 
 | # | Module | Question it answers | Primary data | Visual | Navigation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Daily header | What day is it, and is there anything here yet? | Date, today's log counts, streak | Serif date, greeting, summary line, streak badge | Streak detail |
+| 1 | Daily header | What day is it, and is there anything here yet? | Date, today's log counts, streak | Serif date, greeting, summary line, streak badge | Streak sheet |
 | 2 | Domain tiles | How am I doing in training, nutrition, and progress? | Sessions/volume, calories/macros, weight/waist | Three tiles with one big number, one secondary, one sparkline or bar | Entreno, Nutrición, Progreso |
 | 3 | Week strip | Did I show up this week? | 7 days × training, nutrition, weight | 3-row, 7-column filled/partial/empty grid | Progreso weekly |
 | 4 | Today timeline | What happened today, in order? | Sessions, meals, measurements, imports, proposals | Vertical timeline with time, icon, summary, source badge | Relevant detail |
@@ -320,30 +320,29 @@ A layout mode, not a content card.
 ### Streak rules
 
 A daily streak that requires logging every day is easy to understand but can
-encourage overtraining, compulsive logging, or disordered eating. FitOS should use a
-streak that rewards consistency without punishing rest.
+encourage overtraining, compulsive logging, or disordered eating. FitOS therefore uses
+one streak: **weekly training consistency**.
 
-Recommended default:
-
-- **Racha de entrenamiento**: consecutive weeks in which the member meets their own
-  weekly session target (for example 3 sessions). Rest days are part of the plan and
-  do not break it. This is the only streak shareable with friends.
-- **Racha de registro nutricional**: consecutive days with at least one meal logged.
-  Private by default and not shareable in the MVP, because public nutrition streaks
-  can encourage unhealthy behavior.
-- **Racha de progreso**: consecutive weeks with at least one body measurement.
-  Private by default.
-
-If the member has no weekly target, use the default of 3 sessions per week. The target
-is member-editable in Entreno and is the same value used by weekly consistency and
-Progreso. Do not infer it from a routine.
-
-Display:
-
-- Header badge: the primary training streak, for example "4 semanas".
-- Detail on tap: current streak, best streak, this week's progress, and the rule in
-  plain language.
-- No countdown pressure, no "don't lose your streak" notification in the MVP.
+- **Definition:** consecutive completed weeks in which the member met the weekly session
+  target. Rest days inside a week are part of the plan and do not break it.
+- **Week:** Monday 00:00 to Sunday 23:59 in the member's profile timezone. A session
+  belongs to the week of its start time, even if it ends after midnight. A timezone
+  change can reclassify sessions near the boundary and recomputes the streak.
+- **Target:** member-set in Entreno, default 3. Each week uses the target in effect when
+  it started. A target change applies from the next Monday and never re-evaluates past
+  weeks.
+- **Missed week:** a completed week below target resets the streak to zero. There is no
+  grace week.
+- **Current week:** does not count until it is complete. The streak detail shows current
+  progress separately, for example "2 de 3".
+- **Deleted or reverted data:** recompute immediately from the remaining sessions. The
+  streak may shrink or reset. Shared projections and caches refresh on the same write.
+- **Display:** header badge shows completed weeks, for example "4 semanas". Detail on tap
+  opens a read-only sheet with the current streak, best streak, this week's progress, and
+  the rule in plain language.
+- **No target:** use the default of 3 sessions per week. Do not infer it from a routine.
+- **No pressure:** no countdown, no "don't lose your streak" notification, and no
+  nutrition or progress streak. Those would reward compulsive logging or scale checking.
 
 ### Social and privacy rules
 
@@ -409,8 +408,8 @@ This social layer adds:
 - `Friend Request` and `Friendship`: requester, recipient, status, timestamps.
 - `Block`: blocker, blocked member, reason (optional).
 - `Privacy Settings`: per-field visibility.
-- `Streak`: derived from training sessions and the member's weekly target. Treat it
-  as a computed projection; do not make it the source of truth.
+- `Streak`: derived from completed training weeks and the target locked at each week's
+  start. Treat it as a computed projection; do not make it the source of truth.
 - Public endpoints for profile lookup and friend summaries, with authorization and
   rate limiting.
 - Audit events for visibility changes, blocks, and reports.
@@ -424,14 +423,14 @@ with the core training, nutrition, import, AI, and professional epics.
 
 Sequencing in the MVP:
 
-1. Customizable Hoy and the private streak first.
+1. Customizable Hoy and the training streak first.
 2. Privacy settings, blocking, reporting, and the public profile preview.
 3. Opt-in public profile.
 4. Friends and shared streaks.
 5. In-app friend-request notifications, if they survive the schedule.
 
 If the schedule slips, defer friend requests and their in-app notifications first, keep
-the public profile, privacy matrix, blocking, and private streak. Do not ship a public profile
+the public profile, privacy matrix, blocking, and training streak. Do not ship a public profile
 without the privacy matrix, blocking, and deletion/export coverage.
 
 ## Part 5: Layout intent
@@ -513,9 +512,9 @@ most members should see.
    cut.
 2. **Customizable Hoy.** Show, hide, and reorder modules 3–8 and 10; the header and the
    three domain tiles are fixed; preferences persist and reset is available.
-3. **Streak included.** Weekly training consistency is the primary, shareable streak;
-   nutrition and progress streaks stay private. This avoids rewarding overtraining or
-   compulsive logging.
+3. **One streak: weekly training consistency.** It is the only streak and the only one
+   shareable. Nutrition and progress streaks are out, because they would reward
+   compulsive logging or scale checking.
 4. **Social in the MVP.** Opt-in public profile, friends' streaks, and
    user-configurable privacy are part of the MVP.
 5. **Comunidad is a global surface**, not a fifth tab.
@@ -528,9 +527,10 @@ most members should see.
 
 1. **Which modules can be hidden?** Resolved: the header and the three domain tiles are
    fixed; modules 3–8 and 10 are customizable; the empty state is automatic.
-2. **Streak rule details:** the weekly target is member-set with a default of 3 sessions
-   per week and is shared by Entreno, Hoy, and Progreso. Still open: missed-week
-   handling, timezone boundary, and whether a streak survives a deleted session.
+2. **Streak rule details:** resolved. Only training counts. Completed weeks only,
+   Monday–Sunday in the member's timezone, session start time, strict reset on a missed
+   week, immediate recompute after deletion or revert, and the target locked at week
+   start. Nutrition and progress streaks are out.
 3. **Moderation model:** who reviews reports in a solo project, what evidence is
    retained, and how long. Blocking must ship before any public profile.
 4. **Social notifications:** resolved. Friend requests produce in-app notifications only;

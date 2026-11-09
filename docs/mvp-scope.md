@@ -280,10 +280,10 @@ The full MVP plus self-hosted operations is ambitious for a solo, 8–12 week pa
 3. Professional routine/target assignment → keep read-only scopes, audit, and revocation.
 4. Contextual assistant → keep supervised recipe extraction.
 5. Recipe extraction → keep manual recipes and deterministic nutrition.
-6. Friend requests/notifications → keep the public profile, privacy controls, and private streak, and ship friends in the next phase.
+6. Friend requests/notifications → keep the public profile, privacy controls, and the training streak, and ship friends in the next phase.
 
 Do not descope the privacy matrix, blocking, export/deletion coverage, or the
-private training streak while keeping any public profile.
+training streak while keeping any public profile.
 
 Never descope:
 
@@ -295,8 +295,9 @@ Never descope:
 
 ## Open Scope Questions
 
-- Weekly streak formula: the target is member-set with a default of 3 sessions per week.
-  Still open: missed-week handling, timezone boundary, and deleted sessions.
+- Streak formula: resolved. Training only, completed weeks only, Monday–Sunday in the
+  member's timezone, session start time, strict reset on a missed week, immediate
+  recompute after deletion or revert, and the target locked at week start.
 - Handle policy: resolved. Lowercase, 3–30 characters, letters, numbers, underscore, and
   hyphen only; must start with a letter; reserved names blocked; changeable at most once
   per 30 days; old links resolve to a safe not-found.

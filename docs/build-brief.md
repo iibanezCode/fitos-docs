@@ -286,7 +286,7 @@ The full MVP plus self-hosted operations is ambitious for a solo, 8–12 week pa
 3. Professional routine/target assignment (keep read-only scopes, audit, and revocation).
 4. Contextual assistant (keep supervised recipe extraction).
 5. Recipe extraction (keep manual recipes and deterministic nutrition).
-6. Friend requests/notifications (keep the public profile, privacy controls, private streak,
+6. Friend requests/notifications (keep the public profile, privacy controls, training streak,
    and ship friends in the next phase).
 
 This is a risk-management order, not a change to the agreed MVP target.

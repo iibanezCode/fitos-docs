@@ -87,7 +87,7 @@ Backend modules:
 - `users`: accounts, profiles, settings, export, deletion.
 - `plans`: plans, seeded subscriptions, entitlement predicates, import allowances, coach client cap, and grace-period evaluation.
 - `professionals`: professional profiles, invitations, relationships, grants, assignments.
-- `training`: exercises, aliases, routines, sessions, sets, progress queries.
+- `training`: exercises, aliases, routines, sessions, sets, effective-dated weekly session targets, progress queries.
 - `nutrition`: foods, nutrients, recipes, meals, snapshots, targets.
 - `imports`: upload, detection, parsers, intermediate model, normalization, duplicate detection, preview, persistence, revert.
 - `ai`: provider adapter, extraction, assistant tools, supervised actions, cost logging.
@@ -115,7 +115,7 @@ API conventions:
 - Social tables: `public_profiles` (unique handle), `privacy_settings` (one row per member), `friend_requests`, `friendships` (normalized member pair), `blocks` (normalized pair), `reports`. Friendship and block pairs are unique and symmetric; store them once with a canonical ordering to avoid duplicate rows.
 - Nutrition tables: `meal_labels` (member, name, position; at most eight per member), `meals` (member, label, date/time), and `meal_items` (food, recipe, or quick-entry inline macros plus the snapshot). Enforce the quick-entry shape with a check constraint: either a food/recipe reference or inline required macros, never both.
 - Commercial tables: `plans` (code, display-only price metadata, client cap, import allowance), `subscriptions` (account, plan, status, period, `grace_until`, source), and `coach_benefits` derived from an active coach subscription plus an active relationship. The free import allowance is 3 batches or 5,000 rows per calendar month, whichever comes first. Entitlements are computed at request time, never trusted from the client. No payment provider ids, invoices, or webhook tables in the MVP.
-- Streaks are computed from sessions and the member's weekly target, not stored as source of truth. Cache only as a derived projection with an explicit invalidation rule.
+- Streaks are computed from completed training weeks and the target locked at each week's start, not stored as source of truth. Cache only as a derived projection with an explicit invalidation rule.
 - Public profile responses re-check visibility and block status on every request. Any cache carries a short TTL and is invalidated on visibility change, block, or deletion.
 - Presigned GET URLs are short-lived (for example 5 minutes). Uploads are validated by MIME type, extension, size, and a content sniff.
 - Source files are retained for 90 days by default or until batch/member deletion; deleting a batch deletes its source file. Original payload JSONB is retained with the imported record for provenance.
@@ -320,9 +320,9 @@ Implementation-time decisions:
 - Notifications are in-app; professional invitations and security events also send email.
   Friend-request notifications appear in the notification center at
   `/app/notificaciones`. Streak-pressure notifications are out.
-- Streak calculation: the target is member-set with a default of 3 sessions per week.
-  Still open: missed-week handling, timezone boundary, and whether a streak survives a
-  deleted session.
+- Streak calculation is settled: training only, completed weeks only, Monday–Sunday in
+  the member's timezone, session start time, strict reset on a missed week, immediate
+  recompute after deletion or revert, and the target locked at week start.
 
 Not blocking the harness, but blocking real-user release:
 

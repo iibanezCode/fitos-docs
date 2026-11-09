@@ -44,7 +44,7 @@ The member's act of ending a grant or an entire professional relationship. Revoc
 
 ### Streak
 
-A derived count of consecutive periods in which the member meets a personal consistency rule. The core streak is weekly training consistency: consecutive weeks meeting the member's own session target. It is computed from sessions and the target, never stored as the source of truth. Only this streak is shareable.
+A derived count of consecutive completed weeks in which the member met the weekly session target that was locked at the start of each week. Weeks run Monday–Sunday in the member's timezone, and a session counts from its start time. A completed week below target resets the streak to zero. Deleting or reverting a session recomputes it immediately. It is computed from sessions and targets, never stored as the source of truth. The training streak is the only streak in the MVP and the only shareable one.
 
 ### Public Profile
 

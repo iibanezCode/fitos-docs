@@ -35,9 +35,9 @@ These should be answered during implementation and recorded in the relevant doc 
 16. Which seed demo data is realistic enough for evaluation without implying real users?
 17. The public profile and friend graph scope is settled in `docs/user-and-access-model.md`
     and `docs/member-global-surfaces.md`; confirm the demo moderation owner.
-18. Weekly streak: the target is member-set with a default of 3 sessions per week. Still
-    open: missed-week handling, timezone boundary, and whether a streak survives a
-    deleted session.
+18. Weekly streak: resolved. Training only, completed weeks only, Monday–Sunday in the
+    member's timezone, session start time, strict reset on a missed week, immediate
+    recompute after deletion or revert, and the target locked at week start.
 19. Handle policy: resolved. Lowercase, 3–30 characters, letters, numbers, underscore,
     and hyphen only; must start with a letter; reserved names blocked; changeable at most
     once per 30 days; old links resolve to a safe not-found.
@@ -114,7 +114,7 @@ These should be answered during implementation and recorded in the relevant doc 
 | Weight trend framing causes anxiety or overreaction to noise | Medium | Medium | Show a smoothed trend with a plain-language method, no goal date or prediction, no good/bad labels, and never treat a missing day as zero. |
 | Friends' streaks encourage overtraining or disordered logging | Medium | High | Share weekly training consistency, not daily calorie/nutrition streaks; no leaderboard or loss pressure; allow hiding the social card. |
 | Harassment or unwanted contact through social features | Medium | Medium | Mutual friend requests, block and report, no direct messaging in the MVP, rate limits, manual moderation and audit. |
-| Social layer expands scope beyond the 8–12 week budget | High | High | Keep the privacy matrix and private streak first; follow the canonical descope order in `docs/mvp-scope.md`; defer friend requests and their in-app notifications before any privacy or blocking control. |
+| Social layer expands scope beyond the 8–12 week budget | High | High | Keep the privacy matrix and training streak first; follow the canonical descope order in `docs/mvp-scope.md`; defer friend requests and their in-app notifications before any privacy or blocking control. |
 | Design drifts between screens | High | Medium | Semantic tokens in one theme layer, shared components, visual review in feature acceptance, no raw hex in feature code. |
 | Design direction changes late | Medium | Medium | Direction is confirmed in `DESIGN.md` v1; semantic roles stay stable and palette refinements are theme-only plus contrast/visual checks. |
 | Clinical content or security claims are copied from reference screens | Medium | High | `DESIGN.md` explicitly separates visual reference from product scope; privacy copy must match the implemented security model and pass review. |

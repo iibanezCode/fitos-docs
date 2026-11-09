@@ -61,7 +61,7 @@ start, edit, or upload. Detailed content is defined in `docs/hoy-dashboard.md`.
 Contents:
 
 - Greeting, date, and one summary line computed from today's data.
-- A streak badge for the member's primary training streak.
+- A training-streak badge for the member.
 - Three domain tiles: **Entreno** (sessions/volume this week), **Nutrición**
   (calories and protein vs target, meals logged), **Progreso** (weight and trend).
   Each tile is a navigation shortcut, not an action.
@@ -466,7 +466,8 @@ Resolved:
   stay outside the tab bar.
 - Four tabs: Hoy, Entreno, Nutrición, Progreso.
 - Comunidad is a global surface, not a fifth tab, for the MVP.
-- Streak: weekly training consistency; nutrition and progress streaks stay private.
+- Streak: weekly training consistency is the only streak in the MVP; nutrition and
+  progress streaks are out.
 - Friend model: mutual friends, no followers.
 - Public profile defaults: private; sharing is opt-in per field.
 - The social layer is in the MVP. It adds a public route, a friend graph, a privacy

@@ -267,7 +267,7 @@ Ownership rules:
 - **Friendship with a deleted account:** the friendship and pending requests are removed when either account is deleted.
 - **Visibility change during a page view:** the fetched response may reflect the previous state, but the next request reflects the change; the UI must not offer actions based on stale visibility.
 - **Blocked member tries a public profile:** return the minimal private page, not a 403 that confirms the block.
-- **Shared streak after a revoked or deleted session:** recompute from the remaining sessions; a streak may shrink, and the UI must not cache the old value indefinitely.
+- **Shared streak after a revoked or deleted session:** recompute immediately from the remaining sessions; a streak may shrink or reset, and the UI and shared projection must not cache the old value.
 - **Free member reaches the import cap:** block confirmation before persistence with
   the exact remaining allowance and reset date; existing batches, data, and export stay
   untouched.

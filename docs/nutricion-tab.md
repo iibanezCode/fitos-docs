@@ -285,8 +285,7 @@ Routes: `/app/nutricion/recetas/nueva` for a new recipe and
 
 ## Out of scope
 
-- Water, fasting, habits, public nutrition streaks or gamification, and health scores.
-  The private nutrition-logging streak defined in `docs/hoy-dashboard.md` is kept.
+- Water, fasting, habits, nutrition streaks or gamification, and health scores.
 - Meal plans, diet generation, menu optimization, and grocery lists.
 - Photo-based calorie estimation.
 - Micronutrient dashboards and supplement tracking.

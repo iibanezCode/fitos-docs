@@ -100,7 +100,8 @@ otherwise it shows a one-line empty message.
 
 The week summary includes an **Editar objetivo** action that opens a small sheet with a
 number input for the weekly session target. The target defaults to 3 and is shown
-read-only in Progreso and Hoy.
+read-only in Progreso and Hoy. A change made during the week applies from the next
+Monday; the current week keeps the target it started with, and the sheet says so.
 
 ## Screens
 
@@ -226,6 +227,8 @@ who lifts and runs logs two sessions.
 - **Weekly session target:** member-set number of sessions per week, default 3,
   editable from the Entreno week summary. It is the shared input for the training
   streak, weekly consistency on Hoy, and Progreso. It is never inferred from a routine.
+  The target is locked at the start of each week; a change applies from the next Monday
+  and does not re-evaluate past weeks.
 - **Sets:** ordered by position; each set stores weight, reps, and completion. Only
   completed sets count toward volume and personal records.
 - **Previous performance:** latest non-deleted session with the same canonical

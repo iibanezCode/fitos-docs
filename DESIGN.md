@@ -753,11 +753,19 @@ Additional rules:
 6. Whether the sage wash used on a few hero cards survives implementation or is dropped for flat surfaces.
 7. Theme selection is explicit in Ajustes, with light as the default. Dark is in scope and is the first descope if the schedule slips.
 8. Whether any screen needs a third "high-contrast" theme; not planned.
-9. Whether the Hoy streak badge shows weeks only or adds a small progress ring.
+9. Whether the Hoy streak badge adds a small progress ring for the current week, without
+   changing the completed-weeks count.
 10. Avatar policy: initials-only for the MVP versus photo upload with moderation.
 
 ## Changelog
 
+- **v1.3 (2026-11-09) — Streak alignment.** Makes weekly training consistency the only
+  streak and the only shareable one; removes the private nutrition and progress streaks.
+  Weeks run Monday–Sunday in the member's timezone, a session counts from its start time,
+  a missed week resets the streak, deleted or reverted sessions recompute immediately, and
+  the weekly target is locked at each week's start. The Hoy badge counts completed weeks
+  only; whether it gains a current-week progress ring is still open. No palette or
+  typography change.
 - **v1.2 (2026-11-09) — Decision alignment.** Removes global search and the sync/status
   pill from the top bar and adds a conditional “Revisión pendiente” badge. Fixes the Hoy
   header and three domain tiles, reorders the default modules, and moves routine duration

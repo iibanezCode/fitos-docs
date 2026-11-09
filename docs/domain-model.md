@@ -18,6 +18,7 @@
 | Session Exercise | Exercise performed inside a session. | Member |
 | Set | Performed repetitions and weight inside a session exercise. | Member |
 | Body Measurement | Dated weight and optional waist measurement used for progress trends. | Member |
+| Weekly Session Target | Effective-dated weekly session goal used for weekly consistency and the streak. | Member |
 | Food | Canonical food item with nutrient data. | Shared library or member-created |
 | Food Nutrient | One nutrient amount per basis quantity for a food. | Food record |
 | Recipe | Reusable preparation made of ingredients. | Member |
@@ -326,7 +327,7 @@ Rules:
 
 This section records the concepts for the confirmed social layer. It ships in the MVP;
 if the schedule slips, friend requests and their in-app notifications are deferred
-before the privacy matrix, blocking, or the private streak.
+before the privacy matrix, blocking, or the streak.
 
 | Concept | Purpose | Owner |
 | --- | --- | --- |
@@ -335,7 +336,7 @@ before the privacy matrix, blocking, or the private streak.
 | Friend Request | One member asks another to become mutual friends. | Requester |
 | Friendship | Accepted mutual social link between two members. | Shared record; either member can remove |
 | Block | One member hides both profiles and prevents contact. | Blocker |
-| Streak | Derived count of consecutive periods meeting a personal consistency rule. | Member; computed projection |
+| Streak | Derived count of consecutive completed weeks meeting the weekly session target locked at week start. | Member; computed projection |
 
 Rules:
 
@@ -348,8 +349,14 @@ Rules:
   and this week's completed session count. Calories, macros, meals, weight, waist, body
   measurements, import data, professional relationships, and AI conversations are
   never shared.
-- The shareable streak is weekly training consistency, not a daily nutrition or
-  logging streak.
+- The shareable streak is weekly training consistency and the only streak in the MVP.
+  There is no daily nutrition or logging streak.
+- Weeks run Monday–Sunday in the member's profile timezone, and a session belongs to the
+  week of its start time.
+- A completed week below target resets the streak. The current week does not count until
+  it is complete.
+- Each week uses the target in effect at its start; a later target change applies to
+  future weeks only.
 - Sharing is decided by the member's privacy setting. Plan tier never changes
   visibility: every viewer sees the same allowlist. No plan unlocks additional fields.
 - A public profile is reachable by handle or link, is `noindex`, and has a preview that
