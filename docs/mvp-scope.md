@@ -20,7 +20,8 @@ The full dossier MVP is the target. The sequencing below protects the core loop 
 - Docker Compose with PostgreSQL, MinIO, Mailpit, FastAPI, Next.js, and Caddy.
 - Migrations, seed data, healthchecks, and `.env.example`.
 - Account registration, email/password login, Google OAuth, email verification, password reset, logout, session rotation.
-- Member profile: display name, timezone, locale, metric units.
+- Member profile: display name, timezone, locale, units (kg/lb display, metric
+  storage).
 - Role-aware routing for member and professional surfaces.
 - Light and dark themes with semantic design tokens and base components from `DESIGN.md`; light is the default, dark follows the system preference or an explicit setting.
 - Test harness: pytest, Vitest, Playwright, lint/type checks.
@@ -109,9 +110,8 @@ The full dossier MVP is the target. The sequencing below protects the core loop 
   private.
 - Block, report, and manual moderation basics.
 - Public profile route with `noindex`, no health data, and no email discovery.
-- Free viewers see the training streak and this week's session count; pro viewers also
-  see four-week counts and target context. The member's privacy settings still control
-  whether anything is shared at all.
+- Every viewer sees the same allowlist: training streak and this week's session count.
+  The member's privacy settings still control whether anything is shared at all.
 - Notifications are in-app; only professional invitations and security events send email.
 - Social data included in export and account deletion.
 
@@ -145,11 +145,10 @@ friendships, and blocks are removed.
   explanation.
 - Imports are available on every plan with a free allowance of 3 batches or 5,000 rows
   per calendar month, whichever comes first.
-- Comunidad, core logging, export, and account deletion are never gated; free viewers
-  see the streak and this week's session count, pro viewers also see four-week counts
-  and target context.
+- Comunidad, core logging, export, and account deletion are never gated; every viewer
+  sees the same social allowlist.
 - Professional coach requires an active coach plan to accept invitations and to create
-  assignments or proposals; active-client cap of 20 as a working default.
+  assignments or proposals; the active-client cap is 20 for the MVP.
 - Linked members inherit pro member entitlements while the coach plan is active or in its
   grace period.
 - A 14-day grace period after the coach plan lapses, then the benefit ends while data,
@@ -298,12 +297,15 @@ Never descope:
 
 - Weekly streak formula: the target is member-set with a default of 3 sessions per week.
   Still open: missed-week handling, timezone boundary, and deleted sessions.
-- What handle policy applies: allowed characters, reserved names, change frequency, and
-  old-link behavior?
+- Handle policy: resolved. Lowercase, 3–30 characters, letters, numbers, underscore, and
+  hyphen only; must start with a letter; reserved names blocked; changeable at most once
+  per 30 days; old links resolve to a safe not-found.
 - What moderation and report handling is required before a public profile ships, and
   who performs it in the demo?
-- What is the final coach active-client cap, and does it need a pricing rationale beyond
-  the working default of 20?
-- Should the grace-period banner be shown to clients, the coach, or both?
+- Coach active-client cap: resolved at 20 active clients for the MVP, with a Finalizados
+  filter. It is a product limit, not a pricing decision.
+- Grace banner audience: resolved. The professional sees it in Perfil and a compact
+  version in Clientes; the member sees "Pro por tu coach" in Ajustes > Plan without a
+  countdown.
 - Does the free assistant upgrade state offer a waitlist, a demo request, or only an
   explanation?

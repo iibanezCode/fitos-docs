@@ -119,7 +119,8 @@ all segments and persists for the session.
 - Volume chart: weekly bars. For a mostly cardio range, switch to duration or distance
   and say so in the summary.
 - Frequency: sessions per week and active days, with the member's weekly target as
-  context. The target comes from Entreno: member-set, default 3 sessions per week.
+  context. The target comes from Entreno: member-set, default 3 sessions per week, and
+  read-only here.
 - Exercise progression: choose a canonical exercise; chart the top completed set
   weight per session and the session volume. Show the latest sets and the best set.
 - Records: heaviest completed set per exercise, with reps as context. No estimated
@@ -144,12 +145,14 @@ all segments and persists for the session.
 
 ## Data rules
 
-- **Weight:** kg with one decimal; store canonical units. The latest measurement is the
-  most recent non-deleted date, not the most recently created row.
+- **Weight:** stored in kg with one decimal and displayed in the member's kg/lb
+  preference. The latest measurement is the most recent non-deleted date, not the most
+  recently created row.
 - **Trend:** a 7-day moving average when at least three points exist in the window;
   otherwise extend to 14 days; otherwise show no trend. Never draw a trend from two
   points. State the method in plain language.
-- **Waist:** cm with one decimal, charted separately from weight.
+- **Waist:** cm with one decimal, charted separately from weight. Waist stays cm even
+  when weight is displayed in lb.
 - **Volume:** sum of `weight × reps` for completed strength sets, as defined in the
   training model. Cardio ranges use duration or distance instead.
 - **Frequency:** completed sessions and distinct active days in the selected range.
@@ -220,7 +223,7 @@ Confirmed:
 - Nutrition averages use logged days only, with logging consistency shown separately.
 - Body measurements are the only write in the tab.
 - Weekly training target is the one defined in Entreno: member-set, default 3 sessions
-  per week, shared with Hoy.
+  per week, edited in Entreno, and read-only here.
 - Trend is a 7-day moving average with a 14-day fallback when there are too few points;
   no linear regression in the MVP.
 - No weight goal in the MVP.

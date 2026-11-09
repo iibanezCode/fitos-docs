@@ -10,7 +10,7 @@ Status: planning aid. Use when the AI epic starts, not before.
 3. Add `modules/ai/errors.py` or a shared dictionary for degradation codes and
    user-facing messages.
 4. Add a fake provider used by tests and local development without a key.
-5. Build the first real use case (grounded assistant or import extraction), not
+5. Build the first real use case (grounded assistant or recipe extraction), not
    both at once.
 6. Add routes with input validation, authorization, size limits, and safe errors.
 7. Add UI states: idle, loading, degraded, retry, and success.
@@ -75,6 +75,7 @@ transport, services load authorized data, the provider runs one operation.
 - Decide whether the assistant is a global panel, an inline review helper, or both.
 - Conversations persist for 90 days from the last message and are member-deletable;
   confirm whether expired rows are hard-deleted or anonymized.
-- Choose the first use case. Recommended: import extraction, because it has clear
-  fixtures and review states; the assistant can follow.
+- Choose the first use case. Recommended: recipe extraction, because it has clear
+  fixtures and review states; the assistant can follow. Imports are deterministic and
+  are not an AI use case.
 - Measure token and latency budgets before adding a second AI surface.

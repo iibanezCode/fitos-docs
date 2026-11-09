@@ -161,7 +161,7 @@ The origin of imported data, for example `hevy`, `strong`, `myfitnesspal`, `gene
 
 The preserved origin of a datum: provider, original name, original values, original units, timezone when known, import batch, applied canonical mapping, and extraction confidence.
 
-### AI Extraction
+### AI Recipe Extraction
 
 The supervised use of a multimodal model to read a recipe from a PDF or image and propose ingredients, quantities, and instructions. Extraction produces a proposal with per-field confidence; it never persists data without member confirmation.
 
@@ -171,7 +171,7 @@ A contextual assistant that answers questions using real member data through aut
 
 ### Supervised Action
 
-An AI-generated proposal that requires member review and confirmation before it changes data. Every supervised action records what was proposed, what was accepted, and what was rejected.
+An AI-generated proposal that requires member review and confirmation before it changes data. Every supervised action records what was proposed, what was accepted, and what was discarded.
 
 ### Deterministic Calculation
 

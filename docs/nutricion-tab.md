@@ -75,7 +75,8 @@ micronutrient model, it is not in the MVP.
 
 Segments:
 
-- **Día** (default): date strip, energy and macro summary, meals for the selected date.- **Recetas**: recipe list, detail, and editor entry point.
+- **Día** (default): date strip, energy and macro summary, meals for the selected date.
+- **Recetas**: recipe list, detail, and editor entry point.
 - **Objetivo**: active target, source, history, and accept/override/reject for a
   professional proposal.
 
@@ -184,6 +185,9 @@ strip stays visible when scrolling; it is not a carousel that hides today.
 
 ### 7. Recipe list and detail
 
+Routes: `/app/nutricion/recetas` for the list and `/app/nutricion/recetas/[id]` for
+detail.
+
 - List: name, servings, kcal per serving, last cooked or logged, source.
 - Detail: per-serving kcal and macros, ingredient list with quantities, servings,
   total batch values, and a "Registrar" action.
@@ -192,6 +196,9 @@ strip stays visible when scrolling; it is not a carousel that hides today.
   already logged meals; their snapshots remain.
 
 ### 8. Recipe editor
+
+Routes: `/app/nutricion/recetas/nueva` for a new recipe and
+`/app/nutricion/recetas/[id]/editar` for an existing one.
 
 - Name, servings produced, ingredient list.
 - Add ingredient through food search or manual food; quantity and unit.

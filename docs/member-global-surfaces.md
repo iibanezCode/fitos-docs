@@ -122,7 +122,8 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
   month). The UI shows the remaining count before upload, warns before an upload that
   would exceed it, and blocks confirmation. The allowance is consumed when the batch is
   confirmed.
-- Import never calls AI to invent values. AI extraction is a separate, pro-only path.
+- Import never calls AI to invent values. AI recipe extraction is a separate, pro-only
+  path.
 - No background sync, no provider connection, no OAuth to Hevy/Strong/MyFitnessPal.
 - Source files are private and deleted with the batch or after the retention window.
 
@@ -142,7 +143,8 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 
 - Header: "Asistente" plus the active scope statement ("tus datos de entrenamiento,
   nutrición y progreso").
-- Suggested questions based on available data, never on missing domains.
+- A static set of suggested questions per domain, filtered to domains with data, never
+  to missing domains.
 - Conversation with clear user/assistant turns.
 - Answers cite the data range and sources used; estimates are labeled.
 - Action cards for proposals that require confirmation.
@@ -151,10 +153,11 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 ### Behavior
 
 - Read-only answers are allowed within the member's own data.
-- A proposed write appears as a supervised action card with accept, edit, and discard.
-  Nothing is written before confirmation. In the MVP the assistant may propose logging a
-  meal, creating a routine, or adjusting a nutrition target. It may not delete records,
-  change privacy, change grants, or perform any other write.
+- A proposed write appears as a supervised action card with **Revisar** and
+  **Descartar**. Revisar opens the owning screen prefilled; the save there is the
+  acceptance. Nothing is written before confirmation. In the MVP the assistant may
+  propose logging a meal, creating a routine, or adjusting a nutrition target. It may
+  not delete records, change privacy, change grants, or perform any other write.
 - The assistant uses the same authorization layer as the app. It cannot query another
   member, a professional's data, or an ungranted scope.
 - The assistant refuses medical interpretation, diagnosis, or treatment advice and says
@@ -205,29 +208,26 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
   and this week's completed session count. Never calories, macros, meals, weight, waist,
   measurements, imports, professional data, or assistant conversations.
 - The public route is `noindex` and excluded from sitemaps.
-- Handle is unique, normalized, and change-controlled; old links resolve to a safe
-  not-found state.
+- Handle is unique, normalized, and change-controlled: lowercase, 3–30 characters,
+  letters, numbers, underscore, and hyphen only, must start with a letter, reserved names
+  blocked, changeable at most once per 30 days. Old links resolve to a safe not-found.
 - Blocking is symmetric and immediate; both profiles disappear from each other.
 - Reports are rate-limited and audited; manual moderation in the MVP.
 - Deleting an account removes the public profile, requests, friendships, blocks, and
   reports involving that member.
-- Comunidad is available on every plan. The member's privacy settings first decide
-  whether a field is shared at all, then the viewer's plan decides how much detail is
-  rendered:
-  - **Free viewer:** current training streak in weeks and this week's completed session
-    count (for example "2 sesiones"). No history, target, or trend.
-  - **Pro viewer:** the same summary plus four-week session counts and the friend's
-    weekly target context.
-  - Both are display differences, never access gates. Neither view ever exposes
-    nutrition, weight, waist, measurements, imports, professional data, or assistant
-    conversations.
+- Comunidad is available on every plan. Every viewer sees the same allowlisted fields;
+  plan tier never changes visibility. Neither the plan nor the viewer type exposes
+  nutrition, weight, waist, measurements, imports, professional data, or assistant
+  conversations.
 - Notifications are in-app only, with one exception: professional invitations and
-  security events also send email. There is no social email digest in the MVP. The
-  notification center is `/app/notificaciones` with an unread badge; events with an
-  in-app entry are friend requests and acceptances, professional invitations and
-  relationship changes, assignment or target proposals, assistant supervised actions
-  awaiting confirmation, import completion or failure, report outcomes, plan grace, and
-  security events. Streak-pressure notifications are out.
+  security events also send email. There is no social email digest in the MVP. The bell
+  shows a single unread count; there are no per-type badges. Inside
+  `/app/notificaciones`, events are grouped by type (professional, imports, assistant,
+  social, security) and the member can mark all as read. In-app events are friend
+  requests and acceptances, professional invitations and relationship changes,
+  assignment or target proposals, assistant supervised actions awaiting confirmation,
+  import completion or failure, report outcomes, plan grace, and security events.
+  Streak-pressure notifications are out.
 - No feed, leaderboard, challenge, comment, or direct message.
 
 ### States
@@ -242,16 +242,22 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 
 ### Structure
 
-- **Perfil**: display name, avatar, bio, handle, units, timezone, locale.
+- **Perfil**: display name, avatar, bio, handle, units (kg/lb display), timezone, locale.
 - **Preferencias**: theme, notifications, reduced motion, language readiness.
 - **Seguridad**: password, connected Google account, active sessions, sign out others.
 - **Profesionales**: active relationships, scopes, invitations, revoke.
 - **Privacidad social**: profile, streak, weekly summary visibility, blocked members,
   public profile preview.
 - **Plan**: current plan, entitlements, import allowance, AI availability, grace state,
-  and a calm upgrade explanation. No checkout.
-- **Privacidad y datos**: export, delete account, audit trail, plain-language privacy
-  summary.
+  and a calm upgrade explanation. No checkout. When pro comes from a coach, show
+  "Pro por tu coach" and the grace state only on this screen.
+- **Privacidad y datos**: export, delete account, audit trail (`/app/ajustes/auditoria`),
+  plain-language privacy summary.
+- **Auditoría**: read-only event list with date and type filters, pagination, and a link
+  to the affected object where safe.
+
+`/app/ajustes` is the index for Perfil and Preferencias. Seguridad, Profesionales,
+Privacidad social, Plan, Privacidad y datos, and Auditoría live at their own routes.
 
 ### Rules
 
@@ -278,7 +284,8 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 - **Allowances** are checked inside the transaction that creates a batch; concurrent
   uploads cannot exceed the cap.
 - **Assistant authorization** resolves the actor and data scope on every tool call.
-- **Assistant proposals** store proposed, accepted, edited, and rejected states.
+- **Assistant proposals** store proposed, accepted, and discarded states. Professional
+  target proposals use proposed, accepted, rejected, or overridden.
 - **Assistant history** expires after 90 days unless deleted sooner.
 - **Social visibility** is re-checked on every profile read and every cached projection;
   a block or downgrade invalidates immediately.
@@ -324,9 +331,8 @@ Confirmed:
 - Assistant conversations are kept for 90 days and can be deleted by the member.
 - The assistant may propose only three writes: log a meal, create a routine, adjust a
   nutrition target. Everything else is answer-only.
-- Comunidad and Ajustes are available on every plan; plan changes display detail only
-  (free: streak and this week's session count; pro: four-week counts and target
-  context).
+- Comunidad and Ajustes are available on every plan; plan tier never changes social
+  visibility.
 - Notifications are in-app only, plus email for professional invitations and security
   events.
 - Export and deletion are never gated.
@@ -334,13 +340,14 @@ Confirmed:
 - No feed, leaderboard, challenge, or messaging.
 - No checkout in the MVP; plan status is read-only.
 
-Open details:
+Resolved details:
 
-1. **Assistant suggested questions:** static per domain versus generated from the
-   member's recent data.
-2. **Supervised action editing:** inline edit before accept versus accept-then-edit in
-   the owning screen.
-3. **Handle policy:** allowed characters, reserved names, change frequency, and old-link
-   behavior.
-4. **Ajustes density:** single long settings page with sections versus the current
-   route-per-section structure.
+1. **Assistant suggested questions:** Resolved: static per domain, filtered by
+   available data.
+2. **Supervised action editing:** Resolved: `Revisar` opens the owning screen prefilled;
+   the save there is the acceptance.
+3. **Handle policy:** Resolved: lowercase, 3–30 characters, letters/numbers/underscore/
+   hyphen, must start with a letter, reserved names blocked, change at most once per 30
+   days, old links resolve to a safe not-found.
+4. **Ajustes density:** Resolved: route-per-section, with `/app/ajustes` as the index for
+   Perfil and Preferencias.

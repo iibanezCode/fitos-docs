@@ -3,8 +3,8 @@
 ## Product Surface
 
 - Responsive web application, Spanish-first UI with i18n-ready copy.
-- Member surface: onboarding, daily dashboard, training, nutrition, imports, AI review,
-  progress, settings, export, privacy, plan status.
+- Member surface: onboarding, daily dashboard, training, nutrition, imports, assistant,
+  recipe extraction, progress, settings, export, privacy, plan status.
 - Plans surface: seeded entitlement state shown in Ajustes and Perfil; no checkout.
 - Social surface: opt-in public profile, mutual friends, shared training streaks, and privacy controls.
 - Professional surface: invitations, client list, client detail limited by scopes, routine assignment, nutrition-target proposals.
@@ -30,7 +30,7 @@ The stack below is the committed direction. Versions are pinned at implementatio
 | ORM/migrations | SQLAlchemy 2 + Alembic | Explicit relational model and versioned schema. |
 | Database | PostgreSQL | Transactions, constraints, JSONB for provenance payloads. |
 | Files | MinIO (S3-compatible) | Self-hosted private object storage with presigned access. |
-| Auth | FastAPI-native JWT + Argon2id + Google OAuth | Full control and security learning; social login for general users. |
+| Auth | Argon2id + JWT access/refresh tokens in HttpOnly cookies + Google OAuth | Full control and security learning; social login for general users. |
 | Email | Mailpit (local SMTP) | Verification and reset flows without external delivery. |
 | Reverse proxy | Caddy | Simple local routing and compression. |
 | Backend tests | pytest + httpx | Unit and integration tests, including API contracts. |
@@ -53,7 +53,7 @@ The stack below is the committed direction. Versions are pinned at implementatio
 
 ### Deliberate simplifications
 
-- **No Redis or Celery in the MVP.** Imports and AI extraction run synchronously with strict file-size and time limits. If processing exceeds the request budget, the import fails with a clear message rather than blocking indefinitely. A worker can be added later without changing the import contract.
+- **No Redis or Celery in the MVP.** Imports and AI recipe extraction run synchronously with strict file-size and time limits. If processing exceeds the request budget, the import fails with a clear message rather than blocking indefinitely. A worker can be added later without changing the import contract.
 - **No pgvector initially.** The assistant uses structured, authorized queries. Semantic retrieval is added only when a concrete use case justifies it.
 - **No microservices.** A modular monolith keeps transactions and local operations manageable.
 - **No Kubernetes.** Docker Compose is sufficient for the local acceptance environment.
@@ -107,7 +107,7 @@ API conventions:
 
 - PostgreSQL as the system of record. UUID primary keys generated server-side.
 - `timestamptz` for all timestamps; UTC storage. Member timezone defaults to `Europe/Madrid` and is used for daily aggregation.
-- JSONB columns for `original_payload`, parser mapping, AI extraction metadata, and other provenance structures.
+- JSONB columns for `original_payload`, parser mapping, AI recipe extraction metadata, and other provenance structures.
 - Check constraints for non-negative quantities, valid enums, and one active nutrition target per member.
 - Indexes on member id plus date for sessions/meals, relationship status, grant scope, import batch status, and external ids. Unique index on normalized handle; unique constraints on friendship pairs and block pairs; index on visibility and friendship status for profile reads.
 - Private MinIO buckets: `import-sources`, `recipe-sources`, `avatars` (optional). Object keys are namespaced by member id and random ids, never by user-supplied filenames.
@@ -205,7 +205,7 @@ HealthKit, Health Connect, Strava, Garmin, Whoop, Apple Health exports, wearable
 - Backend dependency/middleware resolves the actor and resource, then applies the rules in `docs/user-and-access-model.md`.
 - Relationship status and grants are read from the database on each request; JWT claims are not authoritative for access.
 - Deny by default; return 404/403 without leaking whether another member's resource exists.
-- `plans` entitlement checks run after authentication and before the handler for gated features (assistant, AI extraction, professional invitations, assignment, proposal). A free member after a lapsed coach benefit receives the standard upgrade state, not an authorization error.
+- `plans` entitlement checks run after authentication and before the handler for gated features (assistant, AI recipe extraction, professional invitations, assignment, proposal). A free member after a lapsed coach benefit receives the standard upgrade state, not an authorization error.
 - Import allowance checks are atomic with batch creation so two concurrent uploads cannot exceed the free cap.
 - Coach client-cap checks run when an invitation is accepted and when a relationship is reactivated.
 - Professional endpoints require both an active relationship and the specific scope.
@@ -213,7 +213,7 @@ HealthKit, Health Connect, Strava, Garmin, Whoop, Apple Health exports, wearable
 - File endpoints verify member ownership or an active grant before issuing a presigned URL.
 - Social endpoints re-check visibility, friendship, and block status on every request. Blocking, removal, or a visibility downgrade takes effect immediately and invalidates cached projections.
 - No endpoint returns another member's training, nutrition, body, or import data through the social surface. Shared streak and consistency values are computed server-side from an allowlist.
-- `noindex` is set on public profile pages by default; no sitemap entry, no directory or search endpoint.
+- `noindex` is always set on public profile pages; no sitemap entry, no directory or search endpoint.
 
 ## Deployment and Operations
 
@@ -283,7 +283,7 @@ Operational rules:
 
 - Solo developer, 8–12 weeks part-time.
 - Local Docker Compose only; no public deployment, SLA, or production hardening.
-- Synthetic import fixtures; no real Hevy/Strong/MyFitnessPal exports available at discovery time.
+- Imports use synthetic fixtures; real Hevy/Strong/MyFitnessPal exports are out of scope for the MVP.
 - No Redis/Celery, no pgvector, no microservices, no Kubernetes.
 - Spanish-first UI; English project documents.
 - Health data is sensitive: privacy-by-design, least privilege, private files, and audit are required even locally.
@@ -314,13 +314,12 @@ Implementation-time decisions:
 - Seed exercise dataset and its licensing.
 - Assistant conversation retention is 90 days in the MVP; confirm whether expired rows
   are hard-deleted or anonymized.
-- Handle policy: allowed characters, length, reserved names, change frequency, and whether old handles are recycled.
 - Public profile rate limiting, caching, and abuse controls; how friend requests are throttled.
 - Avatar validation and moderation: size, format, EXIF stripping, and whether uploads require review.
 - Report handling: who reviews, what evidence is kept, and the retention period.
 - Notifications are in-app; professional invitations and security events also send email.
-  Friend-request notifications ship as in-app badges at `/app/notificaciones`.
-  Streak-pressure notifications are out.
+  Friend-request notifications appear in the notification center at
+  `/app/notificaciones`. Streak-pressure notifications are out.
 - Streak calculation: the target is member-set with a default of 3 sessions per week.
   Still open: missed-week handling, timezone boundary, and whether a streak survives a
   deleted session.

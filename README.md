@@ -48,6 +48,7 @@ are mock content and do not define product scope.
 
 - Project documents are written in English.
 - Product UI is Spanish-first and i18n-ready.
-- Canonical units are metric (kg, cm, km, kcal, grams).
+- Canonical units are metric (kg, cm, km, kcal, grams); weight and volume can be shown
+  in kg or lb.
 - The local Docker Compose environment is the acceptance and demo environment.
 - Pricing and real billing are post-MVP; plans and entitlements are seeded.

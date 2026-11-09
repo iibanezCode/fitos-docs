@@ -42,7 +42,8 @@ Clinical patients, high-performance teams, marketplace professionals, and platfo
 2. Make file-based import a first-class capability: detect, normalize, preview, confirm, persist, audit, and revert.
 3. Preserve provenance and original meaning for every imported record.
 4. Calculate nutrition deterministically from structured food and recipe data, and mark estimates as estimates.
-5. Use AI for supervised extraction and contextual answers, never for silent writes or invented values.
+5. Use AI for supervised recipe extraction and contextual answers, never for silent
+   writes or invented values.
 6. Enable optional professional collaboration with explicit, granular, revocable grants.
 7. Keep member data portable through CSV/JSON export.
 8. Deliver a responsive webapp that works at mobile, tablet, and desktop sizes.
@@ -74,7 +75,8 @@ The target is the full dossier MVP, not a narrower import-only slice. It include
 
 - Account creation with email/password and Google OAuth.
 - Email verification and password reset in the local environment.
-- Member profile: display name, units (metric first), timezone, locale.
+- Member profile: display name, units (kg/lb display, metric storage), timezone,
+  locale.
 - Account settings, data export, and account deletion.
 - Role-aware entry points for members and professionals.
 
@@ -142,16 +144,15 @@ The target is the full dossier MVP, not a narrower import-only slice. It include
   benefit. This is the defining pro feature.
 - Imports are available on every plan. The free allowance is 3 batches or 5,000 rows
   per calendar month, whichever comes first; pro has no monthly import cap.
-- Comunidad, core logging, export, and account deletion are never gated. Free viewers
-  see the training streak and this week's session count, while pro viewers also see
-  four-week counts and target context.
+- Comunidad, core logging, export, and account deletion are never gated. Every viewer
+  sees the same social allowlist; plan tier never changes visibility.
 - Notifications are in-app; only professional invitations and security events also send
   email.
 - A professional coach needs an active coach plan to accept invitations and to create
   assignments or proposals.
 - A member linked to an active coach plan or its grace period inherits pro member
   entitlements.
-- Coach plan is a flat fee with an active-client cap (working default: 20).
+- Coach plan is a flat fee with an active-client cap of 20.
 - A lapsed coach plan keeps client pro access for 14 days, then ends the coach benefit
   while keeping data, relationships, and scopes.
 - Plan state is seeded for the demo; no card collection, payment provider, webhook, or
@@ -245,7 +246,7 @@ The MVP is accepted when all of the following are true:
 - The UI is usable and coherent at mobile, tablet, and desktop sizes defined in `DESIGN.md`, in both light and dark themes.
 - Import preview, provenance, duplicate handling, and batch revert are demonstrably correct.
 - Nutrition calculations are deterministic, and estimates are visibly marked.
-- AI extraction never persists unconfirmed data, and the assistant cannot bypass authorization.
+- AI recipe extraction never persists unconfirmed data, and the assistant cannot bypass authorization.
 - Professional access is scope-limited, auditable, and revocable immediately.
 - Export produces a usable CSV/JSON archive with provenance.
 - No secrets are committed; uploaded files are private; cross-member access tests fail closed.

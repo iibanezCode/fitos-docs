@@ -50,7 +50,8 @@ the shells must be defined explicitly before feature slicing.
 
 The mobile bottom bar shows only the four primary tabs. Import, assistant, community,
 settings, and notifications are in the top bar or the avatar menu, as `DESIGN.md`
-already states.
+already states. A conditional “Revisión pendiente” badge appears in the top bar only
+when an import needs review or failed.
 
 ### 1. Hoy
 
@@ -69,12 +70,12 @@ Contents:
   proposals.
 - A weekly pulse with training volume and calories vs target, plus a text summary.
 - One to three rule-based highlights.
-- A social card with friends' streaks and the member's privacy status, when enabled.
 - Professional card only when a relationship is active: scopes, pending assignment
   or target proposal.
 - Data status card only when there is a recent import, a failure, or pending review.
-- A layout customization mode to show, hide, and reorder modules. The header stays
-  fixed and at least one domain tile remains visible.
+- A social card with friends' streaks and the member's privacy status, when enabled.
+- A layout customization mode to show, hide, and reorder modules. The header and the
+  three domain tiles stay fixed; modules 3–8 and 10 are customizable.
 
 Empty state: a short explanation and three navigation rows to Entreno, Nutrición,
 and Importar. No logging action.
@@ -88,7 +89,7 @@ A member lands on a **Continuar sesión / Empezar rutina** card, a short week su
 Segments:
 
 - **Rutinas**: most recently performed routine first, then the rest, plus an archived
-  link. Exercise count, estimated duration, last performed, start action.
+  link. Exercise count, last performed, start action.
 - **Sesiones**: history list with date, duration, volume, source, and provenance.
 
 Secondary screens:
@@ -97,6 +98,7 @@ Secondary screens:
 - Session logger (strength or cardio, sticky finish action, large targets).
 - Session detail with sets, notes, source, and provenance.
 - Exercise library and custom exercise creation.
+- Week summary **Editar objetivo** sheet for the weekly session target.
 
 Exercise-level progression is not duplicated here. It lives in Progreso with the
 training domain selected.
@@ -174,8 +176,9 @@ an upgrade explanation instead of a broken screen.
 
 - Conversation with a scope statement and suggested questions.
 - Answer with date range and source summary.
-- Supervised action cards with accept/discard. The assistant may propose only logging a
-  meal, creating a routine, or adjusting a nutrition target.
+- Supervised action cards with **Revisar** and **Descartar**. Revisar opens the owning
+  screen prefilled; the save there is the acceptance. The assistant may propose only
+  logging a meal, creating a routine, or adjusting a nutrition target.
 - Conversation history is kept for 90 days and the member can delete it.
 - Denied state when a request exceeds available data or capability.
 - Clear degradation state when AI is unavailable; the rest of the app keeps working.
@@ -188,15 +191,18 @@ an upgrade explanation instead of a broken screen.
 - Privacy controls: profile, streak, and weekly summary visibility; private by
   default; block and report.
 - No direct messaging, public feed, leaderboard, or challenge in the MVP.
-- Free viewers see the training streak and this week's completed session count; pro
-  viewers also see four-week counts and target context. Privacy settings always decide
+- Every viewer sees the same allowlist: training streak and this week's completed
+  session count. Plan tier never changes visibility; privacy settings always decide
   what is shared.
 
 ### Ajustes y privacidad
 
 Sections:
 
-- **Perfil**: name, units, timezone, locale.
+`/app/ajustes` is the index for Perfil and Preferencias. Seguridad, Profesionales,
+Privacidad social, Plan, Privacidad y datos, and Auditoría are subroutes.
+
+- **Perfil**: name, units (kg/lb display), timezone, locale.
 - **Preferencias**: theme, notifications.
 - **Seguridad**: password, connected accounts, active sessions.
 - **Profesionales**: relationships, scopes, invitations, revoke.
@@ -204,6 +210,8 @@ Sections:
   visibility, blocked members, public profile preview.
 - **Privacidad y datos**: export, delete account, audit trail entry point, plain-
   language privacy summary with verifiable claims.
+- **Auditoría**: read-only event list with date/type filters, pagination, and a link to
+  the affected object where safe.
 - **Plan**: current plan, entitlement summary, import allowance, AI availability, and
   the upgrade explanation. No checkout in the MVP.
 
@@ -222,8 +230,7 @@ Detailed screens, flows, and open decisions are in `docs/professional-tabs.md`.
 | 3 | **Perfil** | `/pro/perfil` | Bio, professional specialty, plan, account. |
 
 Invitations may also arrive by email; the tab is the durable place to see pending
-and past invitations. A badge can surface pending items on Clientes instead of a
-separate tab if the final count feels too high.
+and past invitations.
 
 ### Client detail
 
@@ -254,8 +261,8 @@ the tab or action disappears. No stale cache is trusted for a new action.
 ## Authentication and onboarding (no tabs)
 
 - Sign in, register, verify email, forgot/reset password.
-- Onboarding: display name, units, timezone, locale, theme, and an optional first
-  action (create routine, log meal, import history).
+- Onboarding: display name, units (kg/lb display), timezone, locale, theme, and an
+  optional first action (create routine, log meal, import history).
 - Invitation acceptance: sign in or register with the invited email, then accept or
   decline.
 
@@ -272,9 +279,10 @@ count; they are the screens that were designed as desktop tables or long forms.
 - Bottom bar: four items, icon plus 11–12 px label, 44 px minimum target, safe-area
   padding. Labels are **Hoy · Entreno · Nutrición · Progreso**. Do not use the
   longer Stitch label "Nutrición & IA".
-- Top bar: page title on the left, at most one contextual action, avatar menu on the
-  right. Do not put import, assistant, search, notifications, and settings all in
-  the bar; it will not fit at 390 px.
+- Top bar: page title on the left, at most one contextual action, notifications, and
+  avatar menu on the right. A conditional “Revisión pendiente” badge appears only when
+  an import needs review or failed. Do not put import, assistant, notifications, and
+  settings all in the bar; it will not fit at 390 px.
 - Put **Asistente** behind one top-bar icon and contextual "Preguntar" actions.
   Put **Importar** behind the Hoy data-status card, empty states, and the avatar
   menu.
@@ -342,7 +350,7 @@ compress.
 - Full-screen conversation with a back action, scope statement, and suggested
   questions.
 - Input anchored above the keyboard; messages scroll independently.
-- Supervised action cards stack vertically with accept/discard buttons.
+- Supervised action cards stack vertically with **Revisar** and **Descartar** buttons.
 - Degraded state is an inline message, not a blocking modal.
 
 ### Comunidad on mobile
@@ -396,12 +404,18 @@ compress.
 
 /app/hoy
 /app/entreno
+/app/entreno/rutinas/nueva
 /app/entreno/rutinas/[id]
+/app/entreno/rutinas/[id]/editar
+/app/entreno/sesiones/nueva
 /app/entreno/sesiones/[id]
 /app/entreno/ejercicios
 /app/nutricion
 /app/nutricion/alimentos
+/app/nutricion/recetas
+/app/nutricion/recetas/nueva
 /app/nutricion/recetas/[id]
+/app/nutricion/recetas/[id]/editar
 /app/nutricion/objetivo
 /app/progreso
 /app/importar
@@ -417,6 +431,7 @@ compress.
 /app/ajustes/privacidad
 /app/ajustes/privacidad-social
 /app/ajustes/plan
+/app/ajustes/auditoria
 
 /u/[handle]
 
@@ -461,12 +476,14 @@ Resolved:
   post-MVP.
 - Notifications are in-app, plus email for professional invitations and security events.
 
-Remaining details:
+Resolved details:
 
-1. The final coach active-client cap (working default: 20).
-2. Badge count semantics when several events group into one notification.
-3. Whether the professional sign-up is invitation-first or an independent account that
-   activates a coach plan before accepting clients.
+1. The final coach active-client cap: resolved at 20 active clients, with a Finalizados
+   filter.
+2. Badge count semantics: resolved. The bell shows one unread count, and the notification
+   center groups events by type. There are no per-type badges.
+3. Professional sign-up: resolved as invitation-first. An independent professional
+   account is post-MVP.
 
 Resolved elsewhere: the free import allowance resets per calendar month in the member's
 profile timezone and counts a batch when it is confirmed; see

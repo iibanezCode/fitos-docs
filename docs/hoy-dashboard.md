@@ -100,12 +100,13 @@ it does not go on Hoy in the MVP.
 
 ## Part 4: Proposed Hoy inventory
 
-Nine content modules (1–8 and 10), an empty state (9), and a layout customization
-mode. Modules 1–3 are always
-present; 4–10 are conditional or data-dependent. On a typical populated day, aim for
-six visible modules; professional, data-status, and social cards appear only when
-there is something to say. If the screen still feels dense, collapse Weekly pulse
-and Highlights into one section before removing a domain tile.
+Nine content modules (1–8 and 10), an automatic empty state (9), and a layout
+customization mode. Modules 1–2 are fixed: the daily header and the three domain
+tiles. Modules 3–8 and 10 are conditional, data-dependent, and customizable. On a
+typical populated day, aim for six visible modules; professional, data-status, and
+social cards appear only when there is something to say. If the screen still feels
+dense, collapse Weekly pulse and Highlights into one section before hiding another
+module.
 
 | # | Module | Question it answers | Primary data | Visual | Navigation |
 | --- | --- | --- | --- | --- | --- |
@@ -121,8 +122,8 @@ and Highlights into one section before removing a domain tile.
 | 10 | Social card | What are my friends' streaks, and what am I sharing? | Opted-in friends' streaks, own visibility | Compact friend rows, streak, visibility chip | Comunidad |
 
 **Layout customization** is a mode, not a visible card: the member can show, hide,
-and reorder modules 2–10, with the header fixed. Preferences persist per member and
-can be reset to the default.
+and reorder modules 3–8 and 10, with the header and the three domain tiles fixed.
+Preferences persist per member and can be reset to the default.
 
 ### 1. Daily header
 
@@ -144,7 +145,7 @@ and a tiny visual. It never shows a full chart.
 - Primary: sessions this week, for example "2 sesiones".
 - Secondary: volume this week, for example "12.450 kg", or duration if volume is
   not meaningful for the week.
-- Context: "Última: Torso A · ayer" or "Rutina activa: Full Body 3 días".
+- Context: "Última: Torso A · ayer" or "Última rutina: Full Body 3 días".
 - Visual: 7-day bar sparkline of volume.
 - Empty: "Sin sesiones esta semana".
 - Do not say "hoy toca" unless a routine is explicitly scheduled. FitOS has
@@ -290,9 +291,8 @@ When the member has no training, nutrition, or progress data:
 Only when the member has opted into sharing and has at least one friend.
 
 - Friend rows: initials/avatar, display name or handle, current streak, and this week's
-  completed session count. Free viewers see that summary; pro viewers also see
-  four-week counts and the friend's weekly target context. The member's privacy
-  settings still decide what is shared at all.
+  completed session count. Every viewer sees the same allowlisted fields; plan tier
+  never changes visibility. The member's privacy settings still decide what is shared.
 - The member's own row is shown first, with a visibility chip: "Privado", "Amigos",
   or "Público".
 - If the member has no friends or has sharing disabled, the card is hidden. A small
@@ -306,8 +306,9 @@ Only when the member has opted into sharing and has at least one friend.
 
 A layout mode, not a content card.
 
-- The member can show, hide, and reorder modules 2–10. The daily header is fixed.
-- At least one domain tile must remain visible; the other modules can be hidden.
+- The member can show, hide, and reorder modules 3–8 and 10. The daily header and the
+  three domain tiles are fixed.
+- The three domain tiles are one module and cannot be hidden.
 - Default order is the one in Part 4.
 - Provide move-up/move-down controls and a keyboard-accessible reorder path. Do not
   rely on drag-only interaction.
@@ -385,7 +386,7 @@ Public profile:
 - Route `/u/{handle}`.
 - Only opted-in fields are rendered. A private profile returns a minimal "perfil
   privado" page.
-- `noindex` by default; public does not mean search-engine indexed.
+- `noindex` always; public does not mean search-engine indexed.
 - No health data, no professional data, no import data.
 - The member can preview exactly what others see before publishing.
 
@@ -443,8 +444,9 @@ without the privacy matrix, blocking, and deletion/export coverage.
 ├ Week strip (7/12) ───────────────────────────┬ Today timeline (5/12) ┤
 ├ Weekly pulse: volume chart ──────────────────┬ Calories chart ───────┤
 ├ Highlights (1–3 cards) ──────────────────────────────────────────────┤
-├ Social card (opt-in) ────────────────────────┬ Professional card ────┤
-├ Data status card (conditional) ──────────────────────────────────────┤
+├ Professional card (conditional) ─────────────────────────────────────┤
+├ Data status card (conditional) ───────────────────────────────────────┤
+├ Social card (opt-in) ─────────────────────────────────────────────────┤
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -457,13 +459,14 @@ without the privacy matrix, blocking, and deletion/export coverage.
 4. Today timeline.
 5. Weekly pulse, two stacked small charts.
 6. Highlights.
-7. Social card, if sharing is enabled and there are friends.
-8. Professional card.
-9. Data status card.
+7. Professional card.
+8. Data status card.
+9. Social card, if sharing is enabled and there are friends.
 
 Above the fold at 390×844: header, three domain rows, and the start of the week
 strip. No horizontal carousel that hides a domain. The layout is customizable, but
-the default order above is the one most members should see.
+the header and the three domain tiles stay fixed; the default order above is the one
+most members should see.
 
 ## Part 6: Visual and data rules
 
@@ -523,19 +526,19 @@ the default order above is the one most members should see.
 
 ### Open details
 
-1. **Which modules can be hidden?** Working default: everything except the header and
-   at least one domain tile. Social, professional, data status, and weekly pulse can
-   all be hidden.
+1. **Which modules can be hidden?** Resolved: the header and the three domain tiles are
+   fixed; modules 3–8 and 10 are customizable; the empty state is automatic.
 2. **Streak rule details:** the weekly target is member-set with a default of 3 sessions
    per week and is shared by Entreno, Hoy, and Progreso. Still open: missed-week
    handling, timezone boundary, and whether a streak survives a deleted session.
 3. **Moderation model:** who reviews reports in a solo project, what evidence is
    retained, and how long. Blocking must ship before any public profile.
-4. **Social notifications:** resolved. Friend requests produce in-app badges only; there
-   is no social email and no streak-pressure notification. A notification center at
+4. **Social notifications:** resolved. Friend requests produce in-app notifications only;
+   there is no social email and no streak-pressure notification. A notification center at
    `/app/notificaciones` is the durable list.
-5. **Handle policy:** allowed characters, length, reserved names, change frequency,
-   and old-link behavior.
+5. **Handle policy:** resolved. Lowercase, 3–30 characters, letters, numbers, underscore,
+   and hyphen only, must start with a letter, reserved names blocked, changeable at most
+   once per 30 days, and old links resolve to a safe not-found.
 6. **Week strip semantics:** logging consistency or goal adherence? Working default:
    logging consistency on the strip; adherence in Highlights and Weekly pulse.
 7. **Charts:** both volume and calories, or one combined pulse? Working default: two
@@ -548,9 +551,9 @@ the default order above is the one most members should see.
     there is a recent import, a failure, or pending review.
 11. **Weight window:** 7 or 14 days? Working default: 7 days with at least three
     points, otherwise 14; otherwise no trend.
-12. **Next routine:** show "hoy toca" or only a suggested routine? Working default: the
-    most recently performed unarchived routine, labelled as a suggestion. There is no
-    global active-routine flag and no weekly schedule.
+12. **Most recent routine:** show "hoy toca" or only a suggested routine? Working
+    default: the most recently performed unarchived routine, labelled as a suggestion.
+    There is no global active-routine flag and no weekly schedule.
 13. **Daily summary line:** include counts or keep it purely qualitative? Working
     default: counts, because they are concrete and cheap to compute.
 

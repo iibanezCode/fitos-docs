@@ -382,7 +382,7 @@ Rules:
 ### Tablet (768–1023 px)
 
 - Sidebar collapses to an icon rail (72–80 px) or a drawer; do not keep a 256 px rail on a 768 px canvas.
-- Top bar remains 64 px with search collapsed to an icon.
+- Top bar remains 64 px with notifications and avatar; no global search.
 - Content uses an 8-column grid, 24 px margins, 20 px gutters.
 - KPI cards go 2×2; two-column panels become stacked or 1:1.
 
@@ -429,8 +429,8 @@ Rules:
 
 - **Sidebar:** wordmark at top (serif, 20 px), vertical navigation at 14 px with 20 px icons, a status card near the bottom, then the user row.
 - **Active navigation:** solid `action.primary` fill with contrasting text, `lg` radius. Inactive: `text.secondary`, hover `surface.muted`.
-- **Top bar:** search field (max 420 px), sync/status pill, notifications, avatar. Keep the search visible on desktop; collapse to an icon on mobile.
-- **Status pill:** white/dark surface, 1 px border, 8 px dot, 12 px medium text. The pulsing dot is allowed only for genuinely live state and must respect `prefers-reduced-motion`.
+- **Top bar:** notifications and avatar. A conditional “Revisión pendiente” badge links to Importar when a batch needs review or failed. No global search field and no sync/status pill.
+- **Review badge:** compact label with an icon, no pulsing dot. It appears only for a pending import review or a failed batch and disappears when the batch is resolved.
 
 ### Buttons
 
@@ -504,7 +504,9 @@ Rules:
 - Clear scope statement: answers use the member's data only.
 - Suggested prompts as chips.
 - Answers cite the data range used and link to the underlying record.
-- Proposed writes appear as a supervised action card with accept/discard; no silent writes.
+- Proposed writes appear as a supervised action card with **Revisar** and **Descartar**;
+  Revisar opens the owning screen prefilled, and the save there is the acceptance. No
+  silent writes.
 - Denied or out-of-scope requests explain the limit without leaking data.
 - Keep chat bubbles low-contrast and readable; the member's messages use `action.primary` with contrasting text, the assistant uses `surface.muted`.
 
@@ -551,18 +553,18 @@ These are structural, not wireframes. Layout may evolve; hierarchy, tokens, and 
   interactions are navigation shortcuts and a quiet layout customization control.
 - Page title, date, greeting, summary line, and a streak badge.
 - Three domain tiles: training, nutrition, progress. Each navigates; none is an action.
-- Supporting modules: week strip, today timeline, weekly pulse, highlights, social,
-  professional, and data status, in that default order.
+- Supporting modules: week strip, today timeline, weekly pulse, highlights,
+  professional, data status, and social, in that default order.
 - Social and professional cards appear only when sharing or a relationship is active.
 - Maximum 3–4 primary cards above the fold on mobile; the domain rows always remain
-  visible. The layout is customizable, but the header and at least one domain tile
-  stay fixed.
+  visible. The layout is customizable, but the header and the three domain tiles stay
+  fixed.
 
 ### 2. Training
 
 - Structure: start/continue hero, weekly summary, then Rutinas and Sesiones segments.
-- Routine cards with exercise count, estimated duration, last performed, and start
-  action.
+- Routine cards with exercise count, last performed, and start action. Duration appears
+  only on routine detail when targets exist.
 - Session logging with large touch targets, set rows, and a sticky finish action. No
   rest timer in the MVP.
 - Imported sessions are editable and keep a visible source badge and provenance link.
@@ -610,8 +612,9 @@ upgrade state with the input disabled, not hidden.
 
 - Conversation with scope statement and suggested questions.
 - Answer with data range and source summary.
-- Supervised action cards with accept/discard, limited to logging a meal, creating a
-  routine, or adjusting a nutrition target.
+- Supervised action cards with **Revisar** and **Descartar**, limited to logging a meal,
+  creating a routine, or adjusting a nutrition target. Revisar opens the owning screen
+  prefilled; the save there is the acceptance.
 - History is kept for 90 days and can be deleted by the member.
 - On the free plan the input is disabled, not hidden; the scope statement, explanation,
   and navigation stay visible.
@@ -634,24 +637,29 @@ upgrade state with the input disabled, not hidden.
 
 ### 8. Privacy and settings
 
-- Profile, avatar, bio, handle, units, timezone, locale, and theme preference.
+- Profile, avatar, bio, handle, units (kg/lb display), timezone, locale, and theme
+  preference.
 - Connected accounts, password, active sessions.
 - Professional relationships and grants.
 - Social privacy: profile, streak, and weekly summary visibility; blocked members;
   a preview of exactly what others see.
-- Export data, delete account, audit trail entry point.
+- Export data, delete account, and audit trail at `/app/ajustes/auditoria` (read-only
+  list with date/type filters and pagination).
+- Settings uses a route-per-section structure, with `/app/ajustes` as the index for
+  Perfil and Preferencias.
 - Plan: current plan, what it includes, import allowance, AI availability, and a calm
   upgrade explanation. No checkout in the MVP. Data export is always shown as available.
 - Plain-language privacy summary with verifiable claims.
-- Notifications at `/app/notificaciones`: a durable in-app list with an unread badge.
-  Email is sent only for professional invitations and security events.
+- Notifications at `/app/notificaciones`: a durable in-app list grouped by type, with a
+  single unread count on the bell and no per-type badges. Email is sent only for
+  professional invitations and security events.
 
 ### 9. Community and public profile
 
 - Friend list ordered by name or recency, never by streak rank.
-- Free viewers see the training streak and this week's completed session count; pro
-  viewers add four-week counts and target context. Privacy settings still decide what is
-  shared.
+- Every viewer sees the same allowlist: training streak and this week's completed
+  session count. Privacy settings still decide what is shared; plan tier never changes
+  visibility.
 - Friend requests as one-decision rows: accept, decline, block.
 - Public profile preview uses the same layout as `/u/{handle}`.
 - Visibility chips state the current setting at a glance.
@@ -707,7 +715,9 @@ Additional rules:
 - Never diagnose, prescribe, or imply medical supervision.
 - Never promise encryption, anonymity, or "medical grade" beyond what the implementation verifies.
 - Format numbers with the Spanish locale (`es-ES`): `1.940 kcal`, `13,5 g`, `09/11/2026`.
-- Units are metric by default; imperial values are converted and original units preserved in provenance.
+- Storage is metric; members can display weight and volume in kg or lb. Distance stays
+  km and waist stays cm. Imported imperial values are converted to metric and original
+  units preserved in provenance.
 
 ## Do and Don't
 
@@ -748,6 +758,12 @@ Additional rules:
 
 ## Changelog
 
+- **v1.2 (2026-11-09) — Decision alignment.** Removes global search and the sync/status
+  pill from the top bar and adds a conditional “Revisión pendiente” badge. Fixes the Hoy
+  header and three domain tiles, reorders the default modules, and moves routine duration
+  to detail only. Assistant cards use `Revisar` and `Descartar`. Adds the auditoría route,
+  kg/lb display preference, and plan-neutral social visibility. No palette or typography
+  change.
 - **v1.1 (2026-11-09) — Hoy and social alignment.** Marks Hoy as read-only with navigation and layout customization only; adds the streak badge, visibility chips, friend rows, and the community/public-profile screen pattern. No palette or typography change.
 - **v1 (2026-11-09) — Mineral Wellness.** Replaces Warm precision v0. Adopts the updated Stitch set: `#FAF6F0` canvas, `#4D6E4A` sage, `#D98A6C`/`#9E5538` terracotta, Newsreader + Geist, 256 px sidebar, 64 px top bar, 20 px cards. Adds the muted dark theme (`#1F232A`, `#7AA077`, `#B5967F`). Normalizes light shell drift and marks the bright mint dark variant as superseded. Defines measured contrast and forbids clinical/security claims from the mock content.
 - **v0 — Warm precision (superseded).** Provisional palette and layout used before the updated reference set; retained only as history.

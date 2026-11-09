@@ -30,7 +30,7 @@
 | Imported Record | One parsed record with payload, mapping, confidence, and status. | Member |
 | Intermediate Import Record | Provider-agnostic parser output contract. | Import pipeline |
 | Audit Event | Append-only record of security-relevant activity. | Member-visible; system-generated |
-| AI Extraction | Supervised recipe extraction proposal. | Member |
+| AI Recipe Extraction | Supervised recipe extraction proposal. | Member |
 | AI Assistant | Contextual assistant using authorized backend tools. | Member conversation |
 
 The member is always the owner of wellness data. A professional relationship never transfers ownership. A professional's access is a time-bound authorization, not a property right.
@@ -146,9 +146,9 @@ Rules:
 - Each record keeps its original payload, original units, external id (if any), mapping, confidence, and validation status.
 - A record without a reliable external id must go through duplicate detection and may require review.
 - Unknown exercises or foods are not silently discarded; they are flagged for mapping or manual creation.
-- AI-assisted mappings are proposals, not truth, until confirmed.
+- Parser mappings are deterministic. AI is not used to map import files.
 
-### AI Extraction
+### AI Recipe Extraction
 
 ```text
 uploaded ──extract──> processing ──review──> needs_review ──confirm──> persisted
@@ -168,13 +168,17 @@ Rules:
 ```text
 proposed ──accept──> active ──supersede──> superseded
     │                   │
+    ├──override──> overridden
     └──reject──> rejected
 ```
 
 Rules:
 
 - A self-set target becomes active immediately.
-- A nutritionist-proposed target is a suggestion until the member accepts it.
+- A nutritionist-proposed target is a suggestion until the member accepts it, overrides
+  it with their own values, or rejects it.
+- An override stores the member's values and marks the proposal `overridden`; only the
+  member's resulting target becomes active.
 - The member may override an active target at any time.
 - Only one target is active per member.
 
@@ -284,7 +288,8 @@ Rules:
    data, and ungranted scopes are unreachable.
 5. Assistant answers from the tool result and cites the data range and sources used.
 6. A proposed write appears as a supervised action; nothing is written before
-   confirmation. The MVP allows only logging a meal, creating a routine, or adjusting a
+   confirmation. `Revisar` opens the owning screen prefilled, and the save there is the
+   acceptance. The MVP allows only logging a meal, creating a routine, or adjusting a
    nutrition target.
 
 ## Edge Cases
@@ -309,7 +314,7 @@ Rules:
 - **Invitation accepted by a different email:** reject unless the account is verified and explicitly linked by the invited person.
 - **Revocation during an active professional session:** the next request fails; the UI shows access revoked.
 - **Multiple professionals:** each relationship has independent scopes; one professional cannot see another's grants or notes.
-- **Professional assigned routine after revocation:** assignment is blocked; the member's existing snapshot remains.
+- **Professional assigned routine after revocation:** assignment is blocked; the member's existing snapshot remains and appears in Rutinas with provenance and a neutral "Relación finalizada" note. The assigned-routine card is hidden.
 - **Member deletes account while a professional relationship is active:** revoke first, then delete member data and files; retain only the documented anonymized audit record.
 - **Professional deletes account:** revoke their relationships; member data remains; audit records the revocation.
 - **Cross-member IDOR attempt:** return not found or forbidden without leaking existence; log the attempt.
@@ -345,11 +350,10 @@ Rules:
   never shared.
 - The shareable streak is weekly training consistency, not a daily nutrition or
   logging streak.
-- Sharing is decided by the member's privacy setting first. After that, plan affects
-  display only: free viewers see the streak and this week's session count; pro viewers
-  also see four-week counts and target context. No plan unlocks additional fields.
-- A public profile is reachable by handle or link, is `noindex` by default, and has a
-  preview that shows exactly what others see.
+- Sharing is decided by the member's privacy setting. Plan tier never changes
+  visibility: every viewer sees the same allowlist. No plan unlocks additional fields.
+- A public profile is reachable by handle or link, is `noindex`, and has a preview that
+  shows exactly what others see.
 - Social data is included in export and account deletion.
 - Public endpoints re-check visibility and block status on every request; caches
   must not outlive a visibility change.
@@ -365,7 +369,7 @@ data, enforces them server-side, and seeds demo accounts so the gating is visibl
 | Subscription | An account's plan, status, period, and source. Billing provider fields are unused in the MVP. | Account holder |
 | Entitlement | A feature or limit granted by a plan or a coach benefit. | Account |
 | Coach Benefit | A linked member inherits pro member entitlements while the coach plan is active or in grace. | Shared relationship |
-| Coach Plan Limit | Maximum active clients for a coach plan; working default 20. | Account |
+| Coach Plan Limit | Maximum active clients for a coach plan; 20 in the MVP. | Account |
 
 Rules:
 
@@ -378,9 +382,8 @@ Rules:
   calendar month, whichever comes first; pro members have no monthly import cap. Imports
   are never cut off entirely.
 - Comunidad, core logging, export, and account deletion are never gated by plan. Plan
-  affects display only: free viewers see the training streak and this week's completed
-  session count; pro viewers also see four-week counts and target context. The member's
-  privacy settings still decide whether anything is shared.
+  tier never changes which social fields are visible; every viewer sees the same
+  allowlist. The member's privacy settings still decide whether anything is shared.
 - Entitlements are checked server-side on every gated operation; they are never trusted
   from JWT claims or client state.
 - A lapsed coach plan keeps client pro access for 14 days, then ends the coach benefit.
@@ -397,7 +400,7 @@ Rules:
 
 - IDs are UUIDs generated server-side.
 - Timestamps are stored in UTC; display defaults to the member's timezone (Europe/Madrid initially).
-- Canonical units are metric: kg, cm, km, minutes, kcal, grams. Original values and units are preserved in provenance.
+- Canonical units are metric: kg, cm, km, minutes, kcal, grams. Original values and units are preserved in provenance. Display conversion to kg or lb is presentation-only; stored values remain metric.
 - Nutrient calculations use structured food data and explicit quantities. Estimates are marked as estimates. A quick entry is always labeled and is never presented as a food or recipe.
 - Meal items, imported records, and audit events preserve snapshots; later library changes do not rewrite history.
 - A member has at most eight meal labels; renaming regroups history by label, and removing a label requires moving or deleting its items. A quick entry cannot be used as a recipe ingredient.

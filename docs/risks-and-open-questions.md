@@ -38,16 +38,21 @@ These should be answered during implementation and recorded in the relevant doc 
 18. Weekly streak: the target is member-set with a default of 3 sessions per week. Still
     open: missed-week handling, timezone boundary, and whether a streak survives a
     deleted session.
-19. What handle policy applies: allowed characters, reserved names, change frequency, and old-link behavior?
+19. Handle policy: resolved. Lowercase, 3–30 characters, letters, numbers, underscore,
+    and hyphen only; must start with a letter; reserved names blocked; changeable at most
+    once per 30 days; old links resolve to a safe not-found.
 20. What report handling is required before a public profile ships, and who reviews
     reports in the demo?
 21. How are social profiles, friendships, and blocks included in export and account deletion?
 22. The free import allowance is 3 batches or 5,000 accepted rows per calendar month in
     the member's timezone; batches count on confirmation. Confirm the exact copy shown
     when the cap is reached.
-23. The coach active-client cap is 20 as a working default; confirm the final value with pricing.
+23. The coach active-client cap is 20 for the MVP; revisit it only as a deliberate
+    product or pricing decision.
 24. Make the seeded plan visibly demo-only without implying real billing.
-25. Decide whether the grace-period banner is shown to clients, the coach, or both.
+25. Grace-period banner: resolved. The professional sees it in Perfil and a compact
+    banner in Clientes; the member sees "Pro por tu coach" in Ajustes > Plan without a
+    countdown.
 
 ## Later / Not MVP
 
@@ -116,7 +121,7 @@ These should be answered during implementation and recorded in the relevant doc 
 | Light and dark themes drift apart | Medium | Medium | One component set, two token mappings; both themes checked in feature acceptance; screenshot review of primary screens. |
 | Generated design concepts are unavailable | High | Low | Tokens, screens, and written guidance are authoritative; images are optional inspiration. |
 | Dependency or version churn breaks the build | Medium | Medium | Pin versions, lockfiles, Docker images, renovate/manual review, reproducible compose. |
-| Plan gating is enforced only in the UI | Medium | High | Resolve entitlements server-side on every gated operation; authorization matrix tests for the assistant, AI extraction, invitations, and imports. |
+| Plan gating is enforced only in the UI | Medium | High | Resolve entitlements server-side on every gated operation; authorization matrix tests for the assistant, AI recipe extraction, invitations, and imports. |
 | Coach plan lapse locks clients out of their own data | Medium | High | Pro gating never blocks reading or exporting existing data; linked clients keep access through the 14-day grace period, then lose only pro features. |
 | Free tier feels punitive or broken | Medium | Medium | Keep all tracking and Comunidad free; show an upgrade explanation instead of an error; seed both free and pro demo accounts. |
 | Import cap blocks a demo or evaluation | Medium | Medium | Seed a pro account for the demo, keep the free cap generous, and show the remaining allowance before upload. |

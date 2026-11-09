@@ -85,7 +85,7 @@ intents, and history grows without bound. A segment keeps the first screen stabl
 | # | Module | Question it answers | Content | Navigation |
 | --- | --- | --- | --- | --- |
 | 1 | Start hero | What do I do right now? | Continue draft, start the most recent routine, or start an empty session | Session logger |
-| 2 | Week summary | How is this week going? | Sessions completed, volume or duration, active days | Progreso |
+| 2 | Week summary | How is this week going? | Sessions completed, volume or duration, active days, **Editar objetivo** | Progreso; target sheet |
 | 3 | Assigned routine | Did my trainer give me something? | Trainer name, routine name, assigned date, exercise count | Routine detail |
 | 4 | Most recent routine | What am I following? | Routine name, exercise count, last performed, start | Routine detail |
 | 5 | Routine list | What else can I reuse? | Name, exercise count, last performed, overflow menu | Routine detail |
@@ -93,15 +93,21 @@ intents, and history grows without bound. A segment keeps the first screen stabl
 | 7 | Empty state | What if there is nothing? | Two routes: create a routine or import history | Routine editor, Importar |
 
 Assigned routine appears only when an active trainer relationship has assigned one.
+When the relationship ends, the card disappears; the routine remains in the routine
+list with provenance and a neutral "Relación finalizada" note.
 The hero is always present. Week summary appears once there is at least one session;
 otherwise it shows a one-line empty message.
+
+The week summary includes an **Editar objetivo** action that opens a small sheet with a
+number input for the weekly session target. The target defaults to 3 and is shown
+read-only in Progreso and Hoy.
 
 ## Screens
 
 ### 1. Routine list
 
-- Most recent routine: larger card with name, exercise count, estimated duration, last
-  performed, and a primary "Empezar" action.
+- Most recent routine: larger card with name, exercise count, last performed, and a
+  primary "Empezar" action.
 - Other routines: compact rows or cards with name, exercises, last performed, and an
   overflow menu: edit, duplicate, archive, delete.
 - Archived routines: separate screen or expandable section; read-only until restored.
@@ -111,8 +117,8 @@ otherwise it shows a one-line empty message.
 
 ### 2. Routine detail
 
-- Header: name, exercise count, estimated duration, last performed, source
-  (member-created or trainer-assigned).
+- Header: name, exercise count, estimated duration when targets exist, last performed,
+  source (member-created or trainer-assigned).
 - Ordered exercise list with target sets, reps, and optional notes.
 - Actions: start, edit, duplicate, archive, delete.
 - Trainer-assigned routines show trainer name, assignment date, and a provenance note.
@@ -120,6 +126,9 @@ otherwise it shows a one-line empty message.
 - Delete confirmation explains that past sessions are not deleted.
 
 ### 3. Routine editor
+
+Routes: `/app/entreno/rutinas/nueva` for a new routine and
+`/app/entreno/rutinas/[id]/editar` for an existing one.
 
 - Name, optional description, ordered exercise list.
 - Add exercise through a searchable full-screen picker.
@@ -131,6 +140,9 @@ otherwise it shows a one-line empty message.
   out of the MVP.
 
 ### 4. Session logger
+
+Routes: `/app/entreno/sesiones/nueva` for a new session. A draft resumes at
+`/app/entreno/sesiones/[id]`, which also serves as the completed-session detail.
 
 Entry modes:
 
@@ -208,11 +220,12 @@ who lifts and runs logs two sessions.
 ## Data rules
 
 - **Volume:** sum of `weight × reps` for completed strength sets. Bodyweight sets with
-  zero weight contribute reps but not volume. Show volume in kg.
+  zero weight contribute reps but not volume. Show volume in the member's chosen
+  display unit.
 - **Duration:** elapsed time from start to finish. No pause semantics in the MVP.
 - **Weekly session target:** member-set number of sessions per week, default 3,
-  editable in Entreno settings. It is the shared input for the training streak, weekly
-  consistency on Hoy, and Progreso. It is never inferred from a routine.
+  editable from the Entreno week summary. It is the shared input for the training
+  streak, weekly consistency on Hoy, and Progreso. It is never inferred from a routine.
 - **Sets:** ordered by position; each set stores weight, reps, and completion. Only
   completed sets count toward volume and personal records.
 - **Previous performance:** latest non-deleted session with the same canonical
@@ -221,8 +234,9 @@ who lifts and runs logs two sessions.
   context. No estimated-1RM formula in the MVP. PR detection is computed, not stored.
 - **Routine estimate:** based on target sets and an assumed per-set duration; label it
   as an estimate and keep it simple.
-- **Units:** kg and km only, with Spanish decimal comma in the UI. The member profile
-  does not offer an lb display toggle in the MVP; storage is metric.
+- **Units:** metric storage. Members can display weight and volume in kg or lb;
+  distance stays km. Use the Spanish decimal comma in the UI. Display conversion is
+  presentation-only; original values and units stay in provenance.
 - **Time zone:** sessions use the member's timezone for the displayed date and week
   grouping; timestamps stay UTC.
 - **Source:** every session and set carries `manual` or an import batch reference.
@@ -286,21 +300,22 @@ Confirmed:
    semantics that preserve local edits.
 4. **Rest timer:** not in the MVP.
 5. **Hero:** promote the most recently performed routine.
-6. **Weekly session target:** member-set, default 3, editable; shared by Hoy and
-   Progreso.
+6. **Weekly session target:** member-set, default 3, editable from the week summary;
+   shared by Hoy and Progreso.
 7. **Draft behavior:** one active draft per member, autosaved on every set change, with
    cross-device resume.
-8. **Units:** kg and km only; metric storage; no lb display toggle.
+8. **Units:** metric storage; kg/lb display preference; km for distance; original units
+   preserved in provenance.
 9. **Personal record:** heaviest completed set, with reps shown as context; no estimated
    1RM.
+10. **Trainer-assigned routine editing:** the member can edit their copy; the trainer's
+    template is unchanged.
+11. **Routine estimate:** duration appears only on routine detail; show a rough range
+    when targets exist, omit otherwise. Cards do not show duration.
 
 Open details:
 
-1. **Routine estimate:** show a duration estimate at all? Recommendation: show a
-   rough range only when the routine has targets, and label it as approximate.
-2. **Exercise library scope:** seed library plus custom exercises (recommended),
-   versus custom only.
-3. **Trainer-assigned routine editing:** member can edit their copy (recommended),
-   versus read-only with duplicate-to-edit.
-4. **Exercise order in a session:** allow reordering mid-session (recommended), versus
+1. **Exercise library scope:** seed library plus custom exercises (recommended), versus
+   custom only.
+2. **Exercise order in a session:** allow reordering mid-session (recommended), versus
    fixed routine order.

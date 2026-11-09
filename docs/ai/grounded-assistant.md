@@ -1,6 +1,6 @@
 # Grounded Assistant
 
-Status: reference pattern for the FitOS AI review and assistant surfaces.
+Status: reference pattern for the FitOS assistant and its supervised-proposal review.
 
 The assistant answers questions using fresh, authorized data fetched on the
 server. It does not browse, does not call arbitrary tools, and does not invent

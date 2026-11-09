@@ -29,7 +29,7 @@ Backend jobs, migrations, and internal services. The system acts on behalf of a 
 | Social viewer | View allowlisted fields of an opted-in profile, subject to visibility and block rules | Discover members by email; access health data; enumerate private profiles |
 | System | Execute migrations, scheduled cleanup, and authorized internal operations | Bypass member authorization; expose data to operators |
 
-A professional's specialty (`trainer` or `nutritionist`) determines which assignment action is available, but both specialties use the same relationship and grant model.
+A professional's specialty (`trainer` or `nutritionist`) determines which assignment action is available, but both specialties use the same relationship and grant model. A **Social viewer** may be signed in or anonymous; both see the same allowlisted fields.
 
 ## Plans and Entitlements
 
@@ -37,8 +37,8 @@ Plans control feature access, never data ownership or portability.
 
 | Plan | Grants | Does not grant |
 | --- | --- | --- |
-| `member_free` | Hoy, Entreno, Nutrición, Progreso, body measurements, Comunidad, export, account deletion, imports within the free allowance | AI assistant, AI extraction, uncapped imports |
-| `member_pro` | Everything in free, the AI assistant, AI extraction, and no monthly import cap | Professional shell |
+| `member_free` | Hoy, Entreno, Nutrición, Progreso, body measurements, Comunidad, export, account deletion, imports within the free allowance | AI assistant, AI recipe extraction, uncapped imports |
+| `member_pro` | Everything in free, the AI assistant, AI recipe extraction, and no monthly import cap | Professional shell |
 | `pro_coach` | The professional shell within scopes, invitation acceptance, assignment and proposal actions, up to the active-client cap | Member logs, member export, member data ownership |
 
 Rules:
@@ -46,9 +46,8 @@ Rules:
 - The coach benefit grants `member_pro` entitlements to a member with an active
   relationship to a `pro_coach` subscription that is active or in grace.
 - Export, deletion, and access to already-recorded data are never gated.
-- Comunidad is available on every plan. Plan affects display only: free viewers see the
-  training streak and this week's completed session count; pro viewers also see
-  four-week counts and target context. It is never an access gate.
+- Comunidad is available on every plan. Plan never changes which fields are visible:
+  every viewer sees the same allowlist. It is never an access gate.
 - Free imports are capped at 3 batches or 5,000 rows per calendar month, whichever comes
   first; pro has no monthly import cap. A capped member sees a clear upgrade explanation.
 - A free member who opens the assistant sees the upgrade state, not a permission error.
@@ -57,7 +56,7 @@ Rules:
   `member_free`.
 - A lapsed coach cannot accept new invitations or create new assignments or proposals;
   existing read grants remain until the member revokes them.
-- The active-client cap (working default: 20) is checked when an invitation is accepted.
+- The active-client cap (20) is checked when an invitation is accepted.
 - Entitlements are resolved server-side on every gated operation. A client-provided
   plan value is never trusted.
 - The MVP seeds plans and subscriptions. No checkout, payment provider, invoice, or tax
@@ -71,8 +70,8 @@ Rules:
 - Create, edit, archive, and delete their routines, sessions, meals, recipes, foods, and targets.
 - Search Open Food Facts and create custom foods.
 - Run imports, review mappings, confirm batches, and revert batches.
-- Run AI extraction and ask the assistant about their own data when the account has pro
-  entitlements; otherwise see the upgrade state.
+- Run AI recipe extraction and ask the assistant about their own data when the account
+  has pro entitlements; otherwise see the upgrade state.
 - Import data on every plan, within the free allowance; pro has no monthly cap.
 - Invite professionals, select scopes, change scopes, and revoke access.
 - View the audit trail for their data.
@@ -114,7 +113,8 @@ Rules:
 - A visibility downgrade or block invalidates any cached projection immediately.
 - The member can change or revoke visibility at any time without deleting the account.
 - No direct messaging, comments, or feed. Reports create an auditable moderation item.
-- Public profiles are `noindex` by default and expose no health data even when public.
+- Plan tier never changes visibility. The same allowlist applies to signed-in and anonymous viewers.
+- Public profiles are `noindex`, excluded from sitemaps, and expose no health data even when public.
 
 ### Professional capabilities by scope
 
@@ -262,7 +262,7 @@ Ownership rules:
 - **Deleted professional account with pending invitation:** invitation expires; no access is granted.
 - **Time-bound access:** not in the MVP. If added later, expiry must be enforced by the same grant check, not only by UI.
 - **Professional and social separation:** a professional sees only the professional scopes they were granted, even if the member has a public profile. The public view and the professional view never merge.
-- **Handle collision or rename:** handles are unique and case-insensitive; a rename frees the old handle only after a documented cooldown, and old links resolve to a minimal "perfil no disponible" page, never to another member.
+- **Handle collision or rename:** handles are unique and case-insensitive. A change is allowed at most once per 30 days; the old handle is retired, never recycled, and old links resolve to a minimal "perfil no disponible" page instead of another member.
 - **Duplicate friend request:** a pending request is reused; accepting twice is idempotent; a request from a blocked member is dropped without revealing block status.
 - **Friendship with a deleted account:** the friendship and pending requests are removed when either account is deleted.
 - **Visibility change during a page view:** the fetched response may reflect the previous state, but the next request reflects the change; the UI must not offer actions based on stale visibility.
@@ -275,8 +275,9 @@ Ownership rules:
   5,000 rows is rejected atomically at confirmation. The allowance is consumed only by a
   confirmed batch, so an abandoned preview consumes nothing.
 - **Coach plan past due:** the coach enters `grace`; clients keep pro for 14 days. A
-  client who was already free is unaffected. The grace banner audience is still an open
-  detail.
+  client who was already free is unaffected. The professional sees the grace banner in
+  Perfil and a compact banner in Clientes; the member sees "Pro por tu coach" in Ajustes
+  > Plan without a countdown.
 - **Coach plan lapses:** the coach cannot accept new invitations or create new
   assignments or proposals; existing relationships, grants, and member data remain.
 - **Coach at the client cap:** inviting is allowed but accepting a new client beyond the

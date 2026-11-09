@@ -166,8 +166,8 @@ Rules:
 
 - The active target is always member-owned.
 - A rejected or superseded proposal remains in history.
-- Only one pending proposal per member at a time (working default) to avoid pressure
-  and notification spam.
+- Only one pending proposal per member at a time, to avoid pressure and notification
+  spam.
 - No meal plans, menus, grocery lists, or diet generation in the MVP.
 - No calories-burned or exercise-compensation advice.
 
@@ -187,6 +187,16 @@ Rules:
 - No email body with health data. The invitation email contains the member's display
   name, the professional's name, and a link.
 
+### States
+
+- No pending invitations and no history: explain that a member must invite them; no
+  search or directory action.
+- Loading: skeleton rows that match the invitation list.
+- Error: keep the list and offer retry.
+- Expired, declined, or revoked: read-only rows with status and date; no accept action.
+- Coach plan inactive: explain the plan requirement and disable acceptance instead of
+  accepting and then failing.
+
 ## 5. Perfil
 
 - **Perfil**: display name, bio, professional specialty, account, locale, theme, and
@@ -200,6 +210,15 @@ Rules:
 - Invitation acceptance is blocked when the coach plan is not active; the screen explains
   the plan requirement instead of accepting and then failing.
 - Ending a relationship is done per client, not from the profile.
+
+### States
+
+- Saved: inline confirmation.
+- Validation error: field-level, keeps the rest of the form intact.
+- Plan inactive or in grace: show the plan state, the grace end date, and a calm
+  explanation. The professional sees the grace banner in Perfil and a compact banner in
+  Clientes; the member sees "Pro por tu coach" in Ajustes > Plan without a countdown.
+- Session revoked: signed out of other sessions and told why.
 
 ## Data and access rules
 
@@ -253,7 +272,7 @@ The business model is part of the product, but real billing is not in the MVP bu
 | Plan | Who | MVP behavior |
 | --- | --- | --- |
 | **Free member** | Default member account | Core logging, Progreso, Comunidad, export, and account management. Imports are available within the free allowance (no AI assistant). |
-| **Pro member** | Member with a pro subscription or an active coach benefit (seeded in the MVP) | Everything in free, no monthly import cap, and the AI assistant (including AI extraction). |
+| **Pro member** | Member with a pro subscription or an active coach benefit (seeded in the MVP) | Everything in free, no monthly import cap, and the AI assistant (including AI recipe extraction). |
 | **Pro coach** | Trainer or nutritionist with an active pro coach subscription (seeded in the MVP) | The professional shell, invitations, routine assignment, target proposals, and up to the plan's active-client cap. |
 
 ### Entitlements
@@ -262,9 +281,8 @@ The business model is part of the product, but real billing is not in the MVP bu
 - **Imports are not gated.** Every member can import; the free plan allows 3 batches or
   5,000 rows per calendar month, whichever comes first, and pro has no monthly cap.
 - **Comunidad is not gated.** Every member gets friends, the public profile, and privacy
-  controls. Free viewers see the training streak and this week's session count; pro
-  viewers also see four-week counts and target context. The member's privacy settings
-  still decide what is shared at all.
+  controls. Every viewer sees the same allowlist; plan tier never changes visibility.
+  The member's privacy settings still decide what is shared at all.
 - **Core logging is never gated.** Hoy, Entreno, Nutrición, Progreso, body
   measurements, and exports stay available on the free plan.
 - **Export and account deletion are never gated.** Subscription state never blocks data
@@ -276,13 +294,15 @@ The business model is part of the product, but real billing is not in the MVP bu
   invitations or managing clients.
 - A member linked to an active coach inherits **pro member** entitlements through that
   coach, without paying separately.
-- The coach plan is a flat fee with an **active-client cap** (working default: 20) and
+- The coach plan is a flat fee with an **active-client cap of 20** and
   includes the professional shell.
 - When the coach plan lapses, client pro access continues through a **14-day grace
   period**. After that, the coach benefit ends: clients revert to the free plan, keep
   all of their data, and keep the relationship and scopes. The professional loses the
   ability to accept new invitations and to perform new assignments or proposals until
-  the plan is active again.
+  the plan is active again. The grace banner is shown to the professional in Perfil and
+  as a compact banner in Clientes; the member sees "Pro por tu coach" in Ajustes > Plan
+  without a dashboard countdown.
 - Read access already granted remains a member-controlled grant; the plan never
   silently revokes a member's relationships.
 
@@ -309,8 +329,9 @@ Confirmed:
 - Credentials are omitted; no verified badge and no clinical claims.
 - No chat, export, marketplace, or public directory.
 - A professional needs an account and an active coach plan to accept invitations and
-  manage clients.
-- The coach plan is a flat fee with an active-client cap (working default: 20).
+  manage clients. The account is created through a member invitation; independent
+  professional sign-up is post-MVP.
+- The coach plan is a flat fee with an active-client cap of 20.
 - A linked member inherits pro member entitlements while the coach plan is active or in
   its grace period.
 - Plan gating is display and entitlement only: the AI assistant is the defining pro
@@ -320,17 +341,13 @@ Confirmed:
   ends; data, relationships, and scopes are kept.
 - The MVP seeds plans and entitlements; real billing is post-MVP.
 
-Open details:
+Resolved details:
 
-1. **Client cap value:** 20 active clients is a working default, not a pricing
-   decision.
-2. **Professional sign-up:** invitation-first only (recommended), versus allowing an
-   independent professional account that must activate a coach plan before accepting
-   clients. This is the remaining open commercial question.
-3. **Client list default:** active only with a Finalizados filter (recommended), versus
-   a single mixed list.
-4. **Assignment note:** include a one-way note (recommended) versus no note.
-5. **Pending proposal limit:** one pending target proposal per member (recommended)
-   versus multiple.
-6. **Ending relationships:** both sides can end (current domain rule), versus
-   member-only in the MVP. Confirm the UI copy for the professional side.
+1. **Client cap value:** Resolved: 20 active clients for the MVP.
+2. **Professional sign-up:** Resolved: invitation-first only. An independent professional
+   account is post-MVP.
+3. **Client list default:** Resolved: active only, with a Finalizados filter.
+4. **Assignment note:** Resolved: include an optional one-way note.
+5. **Pending proposal limit:** Resolved: one pending target proposal per member.
+6. **Ending relationships:** Resolved: both sides can end; write the professional-side UI
+   copy during implementation.

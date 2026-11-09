@@ -29,7 +29,7 @@ directly.
 | `provider-boundary.md` | Provider adapter contract, configuration, degradation codes, Python port shape. |
 | `environment.md` | Environment variables, defaults, status semantics, local setup, quota behavior. |
 | `grounded-assistant.md` | Grounded chat over member data, prompt-injection separation, output validation, limits. |
-| `extraction.md` | Structured extraction for imports and nutrition, confidence, human review, anti-hallucination rules. |
+| `extraction.md` | Structured recipe extraction and supervised assistant proposals, confidence, human review, anti-hallucination rules. |
 | `image-operations.md` | Image-edit call pattern and its limited, optional role in FitOS. |
 | `implementation-checklist.md` | Porting order, test strategy, and acceptance checks. |
 
