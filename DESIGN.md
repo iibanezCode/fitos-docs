@@ -524,8 +524,8 @@ Rules:
   no flame icon, no countdown, no loss-pressure copy.
 - **Visibility chip:** text chip using the status palette: "Privado" (neutral),
   "Amigos" (sage tint), "Público" (terracotta tint). Text always accompanies color.
-- **Avatar:** 32–40 px circle, initials fallback in Geist medium on a muted surface.
-  Never rely on the photo alone to identify a person.
+- **Avatar:** 32–40 px circle of generated initials in Geist medium on a deterministic
+  token color. There is no photo upload in the MVP, and the avatar never carries status.
 - **Friend row:** avatar, display name or handle, streak, weekly consistency, and an
   overflow action for remove, block, or report. No ranking position and no
   "ahead/behind" framing.
@@ -755,10 +755,17 @@ Additional rules:
 8. Whether any screen needs a third "high-contrast" theme; not planned.
 9. Whether the Hoy streak badge adds a small progress ring for the current week, without
    changing the completed-weeks count.
-10. Avatar policy: initials-only for the MVP versus photo upload with moderation.
+10. Avatar policy: resolved. Generated initials only; photo upload with moderation is
+    deferred.
 
 ## Changelog
 
+- **v1.4 (2026-11-09) — Trust and safety alignment.** Adds the moderation-report model:
+  operator email, out-of-band triage, `open`/`actioned`/`dismissed` states, a public-profile
+  snapshot retained for 12 months, and anonymization on account deletion. Sets profile and
+  handle rate limits, friend-request and report throttles, and a config-flagged
+  public-profile gate. Avatars are generated initials only. No palette or typography
+  change.
 - **v1.3 (2026-11-09) — Streak alignment.** Makes weekly training consistency the only
   streak and the only shareable one; removes the private nutrition and progress streaks.
   Weeks run Monday–Sunday in the member's timezone, a session counts from its start time,

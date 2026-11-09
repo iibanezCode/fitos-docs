@@ -110,16 +110,17 @@ API conventions:
 - JSONB columns for `original_payload`, parser mapping, AI recipe extraction metadata, and other provenance structures.
 - Check constraints for non-negative quantities, valid enums, and one active nutrition target per member.
 - Indexes on member id plus date for sessions/meals, relationship status, grant scope, import batch status, and external ids. Unique index on normalized handle; unique constraints on friendship pairs and block pairs; index on visibility and friendship status for profile reads.
-- Private MinIO buckets: `import-sources`, `recipe-sources`, `avatars` (optional). Object keys are namespaced by member id and random ids, never by user-supplied filenames.
-- Avatars are the only potentially public asset. Keep the bucket private, store a resized derivative, strip EXIF, and cap dimensions and size. The derivative is served through a public image route only while the profile visibility allows it; for a private profile it requires authorization.
-- Social tables: `public_profiles` (unique handle), `privacy_settings` (one row per member), `friend_requests`, `friendships` (normalized member pair), `blocks` (normalized pair), `reports`. Friendship and block pairs are unique and symmetric; store them once with a canonical ordering to avoid duplicate rows.
+- Private MinIO buckets: `import-sources` and `recipe-sources`. Object keys are namespaced by member id and random ids, never by user-supplied filenames.
+- Avatars are generated initials rendered from the display name and a deterministic token color. Nothing is uploaded or stored, so there is no public image asset, processing pipeline, or moderation queue.
+- Social tables: `public_profiles` (unique handle), `privacy_settings` (one row per member), `friend_requests`, `friendships` (normalized member pair), `blocks` (normalized pair), and `reports` (reporter, reported member, reason, note, reported handle, public-profile snapshot, state, timestamps). Friendship and block pairs are unique and symmetric; store them once with a canonical ordering to avoid duplicate rows. Report states are `open`, `actioned`, and `dismissed`, changed only by the operator.
 - Nutrition tables: `meal_labels` (member, name, position; at most eight per member), `meals` (member, label, date/time), and `meal_items` (food, recipe, or quick-entry inline macros plus the snapshot). Enforce the quick-entry shape with a check constraint: either a food/recipe reference or inline required macros, never both.
 - Commercial tables: `plans` (code, display-only price metadata, client cap, import allowance), `subscriptions` (account, plan, status, period, `grace_until`, source), and `coach_benefits` derived from an active coach subscription plus an active relationship. The free import allowance is 3 batches or 5,000 rows per calendar month, whichever comes first. Entitlements are computed at request time, never trusted from the client. No payment provider ids, invoices, or webhook tables in the MVP.
 - Streaks are computed from completed training weeks and the target locked at each week's start, not stored as source of truth. Cache only as a derived projection with an explicit invalidation rule.
 - Public profile responses re-check visibility and block status on every request. Any cache carries a short TTL and is invalidated on visibility change, block, or deletion.
 - Presigned GET URLs are short-lived (for example 5 minutes). Uploads are validated by MIME type, extension, size, and a content sniff.
 - Source files are retained for 90 days by default or until batch/member deletion; deleting a batch deletes its source file. Original payload JSONB is retained with the imported record for provenance.
-- Account deletion removes member-owned rows and objects, including public profile, privacy settings, friend requests, friendships, blocks, and reports. Initial stance: retain anonymized audit events for 12 months for security traceability; legal review may change this before real-user release.
+- Account deletion removes member-owned rows and objects, including public profile, privacy settings, friend requests, friendships, and blocks. Moderation reports are reduced to an anonymized record with the report id, category, timestamps, and outcome. Initial stance: retain anonymized audit events for 12 months for security traceability; legal review may change this before real-user release.
+- Moderation reports keep their public-profile snapshot for 12 months, then are purged. Report creation sends an email to the operator; there is no admin console or admin role in the MVP.
 - Backups: `pg_dump` script plus MinIO volume backup; restore procedure documented. Backup encryption is an implementation-time decision.
 
 ## Integrations
@@ -314,9 +315,7 @@ Implementation-time decisions:
 - Seed exercise dataset and its licensing.
 - Assistant conversation retention is 90 days in the MVP; confirm whether expired rows
   are hard-deleted or anonymized.
-- Public profile rate limiting, caching, and abuse controls; how friend requests are throttled.
-- Avatar validation and moderation: size, format, EXIF stripping, and whether uploads require review.
-- Report handling: who reviews, what evidence is kept, and the retention period.
+- Public profile and handle resolution: 60 requests per minute per IP. Friend requests: 10 per member per day and 3 per target per month. Reports: 5 per member per day, with at most one open report per reporter-target pair. Blocks are not rate-limited. Public profiles are disabled by default and enabled by config flag after the trust-and-safety gate passes.
 - Notifications are in-app; professional invitations and security events also send email.
   Friend-request notifications appear in the notification center at
   `/app/notificaciones`. Streak-pressure notifications are out.

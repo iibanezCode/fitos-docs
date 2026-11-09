@@ -48,7 +48,7 @@ A derived count of consecutive completed weeks in which the member met the weekl
 
 ### Public Profile
 
-The opt-in social identity of a member: handle, display name, avatar, optional bio, and only the allowlisted training streak and this week's completed session count. Private by default. UI: *perfil público*.
+The opt-in social identity of a member: handle, display name, generated initials avatar, optional bio, and only the allowlisted training streak and this week's completed session count. Private by default. UI: *perfil público*.
 
 ### Friendship
 
@@ -61,6 +61,10 @@ A pending request from one member to another to become friends. It can be accept
 ### Block
 
 A one-way action that removes any friendship, hides both profiles from each other, and prevents new requests. The other member is not told.
+
+### Moderation Report
+
+A member's report about a public profile or friend interaction, stored as an auditable moderation item. It records the reporter, the reported member, a reason, an optional note, a timestamp, the reported handle, and a snapshot of the public profile fields visible at report time. States are `open`, `actioned`, and `dismissed`; only the operator changes them, and the reporter is not told the outcome. Reports are retained for 12 months and then purged. When an account is deleted, the report is reduced to an anonymized record with no member identifiers or free-text note.
 
 ### Visibility
 

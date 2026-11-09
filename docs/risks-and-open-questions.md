@@ -33,17 +33,22 @@ These should be answered during implementation and recorded in the relevant doc 
 14. How does account deletion treat anonymized audit events?
 15. What file-size and processing-time limits keep synchronous imports safe?
 16. Which seed demo data is realistic enough for evaluation without implying real users?
-17. The public profile and friend graph scope is settled in `docs/user-and-access-model.md`
-    and `docs/member-global-surfaces.md`; confirm the demo moderation owner.
+17. Moderation owner: resolved. The operator is the solo developer; each report is
+    emailed with its details and triaged out-of-band. There is no admin console or admin
+    role in the MVP.
 18. Weekly streak: resolved. Training only, completed weeks only, Monday–Sunday in the
     member's timezone, session start time, strict reset on a missed week, immediate
     recompute after deletion or revert, and the target locked at week start.
 19. Handle policy: resolved. Lowercase, 3–30 characters, letters, numbers, underscore,
     and hyphen only; must start with a letter; reserved names blocked; changeable at most
     once per 30 days; old links resolve to a safe not-found.
-20. What report handling is required before a public profile ships, and who reviews
-    reports in the demo?
-21. How are social profiles, friendships, and blocks included in export and account deletion?
+20. Public-profile gate: resolved. Public profiles are disabled by default and enabled by
+    config flag only after blocking, reporting, the privacy matrix, the preview,
+    `noindex`, deletion and export coverage, and rate limiting all work. Reports keep a
+    public-profile snapshot for 12 months and are anonymized on account deletion.
+21. How are social profiles, friendships, and blocks included in export? Account deletion
+    is documented, including report anonymization; export fields for social data are still
+    open.
 22. The free import allowance is 3 batches or 5,000 accepted rows per calendar month in
     the member's timezone; batches count on confirmation. Confirm the exact copy shown
     when the cap is reached.

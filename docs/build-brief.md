@@ -160,7 +160,7 @@ The target is the full dossier MVP, not a narrower import-only slice. It include
 
 ### Social and sharing (in MVP)
 
-- Opt-in public profile with handle, display name, bio, avatar, and preview.
+- Opt-in public profile with handle, display name, bio, generated initials avatar, and preview.
 - Privacy matrix: profile, streak, and weekly summary visibility (private, friends, public).
 - Mutual friend requests by handle or invite link; accept, decline, remove.
 - Shareable training streak and this week's session count; nutrition and body data stay

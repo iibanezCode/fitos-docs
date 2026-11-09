@@ -76,7 +76,8 @@ Rules:
 - Invite professionals, select scopes, change scopes, and revoke access.
 - View the audit trail for their data.
 - Export their data and delete their account.
-- Create and maintain an opt-in public profile with handle, display name, bio, and avatar.
+- Create and maintain an opt-in public profile with handle, display name, bio, and a
+  generated initials avatar.
 - Set per-field visibility for profile, training streak, and weekly summary.
 - Send, accept, decline, cancel, and remove mutual friendships.
 - Block and report another member, and remove a friend.
@@ -86,7 +87,7 @@ Rules:
 
 Social sharing is opt-in and private by default. The only shareable values are:
 
-- Handle, display name, avatar or initials, and optional short bio.
+- Handle, display name, a generated initials avatar, and optional short bio.
 - Training streak and this week's completed session count (weekly consistency).
 
 Never shareable through the social surface:
@@ -112,7 +113,8 @@ Rules:
 - Blocking removes the friendship, hides both profiles in both directions, and prevents new requests. It applies immediately.
 - A visibility downgrade or block invalidates any cached projection immediately.
 - The member can change or revoke visibility at any time without deleting the account.
-- No direct messaging, comments, or feed. Reports create an auditable moderation item.
+- No direct messaging, comments, or feed. Reports create an auditable moderation item
+  and notify the operator by email.
 - Plan tier never changes visibility. The same allowlist applies to signed-in and anonymous viewers.
 - Public profiles are `noindex`, excluded from sitemaps, and expose no health data even when public.
 
@@ -220,6 +222,30 @@ Ownership rules:
 - Cached profile responses are invalidated; no stale public copy may survive a visibility change.
 - Reports remain in the moderation audit even if the profile is later made private.
 
+### Trust and safety
+
+- A report records the reporter, the reported member, a reason, an optional note, a
+  timestamp, the reported handle, and a snapshot of the public profile fields visible at
+  report time.
+- Report states are `open`, `actioned`, and `dismissed`. Only the operator changes them.
+  The reporter receives a generic confirmation and is never told the outcome or any
+  action taken.
+- Reports are retained for 12 months, then purged. A report never changes a profile's
+  visibility automatically; only the member or the operator can do that.
+- If either account is deleted, the report is anonymized as described under account
+  deletion; it never keeps an identifier of the deleted member.
+- The operator is notified by email with the report details. There is no admin console or
+  admin role in the MVP; triage happens out-of-band.
+- Public profile and handle resolution: 60 requests per minute per IP. Friend requests: 10
+  per member per day and 3 per target per month. Reports: 5 per member per day, with at
+  most one open report per reporter-target pair. Blocks are not rate-limited.
+- Rate limits return a plain error without revealing whether the target profile exists.
+- Public profiles are disabled by default and enabled by a config flag only after
+  blocking, reporting, the privacy matrix, the preview, `noindex`, deletion and export
+  coverage, and rate limiting all work.
+- Avatars are generated initials on a deterministic token color. There is no photo
+  upload, image processing, or image moderation in the MVP.
+
 ### Invitation expiry
 
 - Invitations expire after 7 days by default.
@@ -229,7 +255,8 @@ Ownership rules:
 ### Account deletion
 
 - Deleting a member account revokes all active relationships first.
-- Member-owned data and private files are deleted, including the public profile, privacy settings, friend requests, friendships, blocks, and reports.
+- Member-owned data and private files are deleted, including the public profile, privacy settings, friend requests, friendships, and blocks.
+- Moderation reports involving the member are anonymized: the record keeps the report id, category, timestamps, and outcome, and drops member identifiers, the reported handle, the profile snapshot, and any free-text note.
 - Audit events are anonymized or deleted according to the documented retention policy.
 - Deleting a professional account revokes their relationships; member data remains.
 
@@ -288,3 +315,16 @@ Ownership rules:
 - **Plan changes mid-session:** the next server request uses the new entitlement; cached
   UI must re-evaluate before showing pro-only actions.
 - **Member sets profile public while a report is open:** the profile stays visible unless moderation or the member changes it; the report remains auditable.
+- **Report filed against a profile that then turns private:** the report stays `open` with
+  its snapshot until the operator closes it; the profile's current visibility is never
+  copied into another member's view.
+- **Member reports the same person again:** reused only while a report between the pair is
+  `open`; otherwise a new report consumes the daily allowance.
+- **Report on a deleted account:** the report is anonymized and cannot be linked back to
+  the deleted member.
+- **Public profiles disabled by config:** the public route returns the minimal private
+  page, and only seeded demo accounts can be enabled for evaluation.
+- **Rate limit hit on a handle lookup:** return a generic throttling response without
+  confirming whether the handle exists.
+- **Avatar rendering:** initials are derived from the display name and colored from a
+  deterministic token; no upload path exists, so there is nothing to moderate.

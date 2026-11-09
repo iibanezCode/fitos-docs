@@ -82,7 +82,7 @@ the MVP, as defined in `docs/user-and-access-model.md`.
   date but no health data.
 - Search by member display name. No email search, no directory.
 - Sort: most recent activity in a granted scope first, then name.
-- Row: avatar or initials, member name, scope chips (`training`, `nutrition`,
+- Row: initials avatar, member name, scope chips (`training`, `nutrition`,
   `progress`), last activity date within the granted scopes, and a badge when an
   assignment or proposal is pending or was recently accepted/rejected.
 - No adherence score, no ranking, no risk flag, no revenue or package fields.

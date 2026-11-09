@@ -192,7 +192,8 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 
 ### Structure
 
-- Own profile summary: handle, display name, avatar, visibility chip, and a preview link.
+- Own profile summary: handle, display name, generated initials avatar, visibility chip,
+  and a preview link.
 - Friends list: opted-in friends, training streak, weekly consistency. No ranking.
 - Requests: incoming and outgoing, accept, decline, cancel.
 - Add friend: by handle or invite link. No email search, no directory.
@@ -204,23 +205,26 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 
 - Private by default. Nothing is public until the member opts in per field.
 - Mutual friends only; no followers, no follower counts, no public metrics.
-- Sharable fields are an allowlist: handle, display name, avatar, bio, training streak,
-  and this week's completed session count. Never calories, macros, meals, weight, waist,
+- Sharable fields are an allowlist: handle, display name, generated initials avatar, bio,
+  training streak, and this week's completed session count. Never calories, macros, meals, weight, waist,
   measurements, imports, professional data, or assistant conversations.
 - The public route is `noindex` and excluded from sitemaps.
 - Handle is unique, normalized, and change-controlled: lowercase, 3–30 characters,
   letters, numbers, underscore, and hyphen only, must start with a letter, reserved names
   blocked, changeable at most once per 30 days. Old links resolve to a safe not-found.
 - Blocking is symmetric and immediate; both profiles disappear from each other.
-- Reports are rate-limited and audited; manual moderation in the MVP.
-- Deleting an account removes the public profile, requests, friendships, blocks, and
-  reports involving that member.
+- Reports are rate-limited and audited, and email the operator on creation. Triage is
+  manual and out-of-band; there is no admin console or admin role in the MVP.
+- Deleting an account removes the public profile, requests, friendships, and blocks, and
+  anonymizes reports involving that member.
 - Comunidad is available on every plan. Every viewer sees the same allowlisted fields;
   plan tier never changes visibility. Neither the plan nor the viewer type exposes
   nutrition, weight, waist, measurements, imports, professional data, or assistant
   conversations.
 - Notifications are in-app only, with one exception: professional invitations and
-  security events also send email. There is no social email digest in the MVP. The bell
+  security events also send email. There is no member-facing social email or digest in
+  the MVP. A moderation report also emails the operator, which is an internal alert, not
+  a member notification. The bell
   shows a single unread count; there are no per-type badges. Inside
   `/app/notificaciones`, events are grouped by type (professional, imports, assistant,
   social, security) and the member can mark all as read. In-app events are friend
@@ -242,7 +246,8 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 
 ### Structure
 
-- **Perfil**: display name, avatar, bio, handle, units (kg/lb display), timezone, locale.
+- **Perfil**: display name, generated initials avatar, bio, handle, units (kg/lb display),
+  timezone, locale.
 - **Preferencias**: theme, notifications, reduced motion, language readiness.
 - **Seguridad**: password, connected Google account, active sessions, sign out others.
 - **Profesionales**: active relationships, scopes, invitations, revoke.
@@ -304,7 +309,7 @@ Privacidad social, Plan, Privacidad y datos, and Auditoría live at their own ro
   use a one-decision-per-screen wizard or an explicit "revisar en escritorio" state.
 - **Asistente**: input anchored above the keyboard; messages scroll independently;
   action cards stack vertically.
-- **Comunidad**: friend rows with avatar, name, streak, and consistency; one decision per
+- **Comunidad**: friend rows with initials avatar, name, streak, and consistency; one decision per
   privacy row; block and report reachable from the row.
 - **Ajustes**: grouped sections, one decision per row, destructive actions in a
   confirmation sheet.
@@ -317,7 +322,7 @@ Privacidad social, Plan, Privacidad y datos, and Auditoría live at their own ro
 - Follower counts and public popularity metrics.
 - Assistant-initiated writes without confirmation.
 - Assistant medical advice or diagnosis.
-- Admin backoffice or moderation console beyond manual handling.
+- Admin backoffice or moderation console; reports are triaged out-of-band.
 - Native share sheets that bypass the privacy allowlist.
 
 ## Decisions
@@ -351,3 +356,16 @@ Resolved details:
    days, old links resolve to a safe not-found.
 4. **Ajustes density:** Resolved: route-per-section, with `/app/ajustes` as the index for
    Perfil and Preferencias.
+5. **Moderation model:** Resolved: reports are audited and emailed to the operator, who
+   triages them out-of-band; states are `open`, `actioned`, and `dismissed`; the reporter
+   is not told the outcome.
+6. **Report retention:** Resolved: a snapshot of the reported public profile, retained for
+   12 months, then purged, and anonymized if either account is deleted.
+7. **Abuse limits:** Resolved: 60 profile/handle requests per minute per IP, 10 friend
+   requests per member per day and 3 per target per month, 5 reports per member per day
+   with one open report per pair, and no block limit.
+8. **Avatar policy:** Resolved: generated initials on a deterministic token color. No photo
+   upload in the MVP.
+9. **Public-profile gate:** Resolved: disabled by default and enabled by config flag only
+   after blocking, reporting, the privacy matrix, the preview, `noindex`, deletion and
+   export coverage, and rate limiting all work.

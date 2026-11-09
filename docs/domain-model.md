@@ -183,6 +183,29 @@ Rules:
 - The member may override an active target at any time.
 - Only one target is active per member.
 
+### Moderation Report
+
+```text
+open ──action──> actioned
+  └──dismiss──> dismissed
+```
+
+Rules:
+
+- A report records the reporter, the reported member, a reason, an optional note, a
+  timestamp, the reported handle, and a snapshot of the public profile fields visible at
+  report time.
+- Only the operator changes the state; there is no in-app admin console or admin role in
+  the MVP.
+- The reporter receives a generic confirmation and is never told the outcome or any action
+  taken.
+- Reports are retained for 12 months, then purged.
+- If either account is deleted, the record keeps the report id, category, timestamps, and
+  outcome, and drops member identifiers, the reported handle, the snapshot, and any
+  free-text note.
+- Reports never affect visibility automatically; only the member or the operator changes a
+  profile's state.
+
 ## Important Scenarios
 
 ### 1. Create a routine and log a manual session
@@ -331,11 +354,12 @@ before the privacy matrix, blocking, or the streak.
 
 | Concept | Purpose | Owner |
 | --- | --- | --- |
-| Public Profile | Opt-in handle, display name, bio, avatar, and visibility. | Member |
+| Public Profile | Opt-in handle, display name, bio, generated initials avatar, and visibility. | Member |
 | Privacy Settings | Per-field visibility for profile, streak, and weekly summary. | Member |
 | Friend Request | One member asks another to become mutual friends. | Requester |
 | Friendship | Accepted mutual social link between two members. | Shared record; either member can remove |
 | Block | One member hides both profiles and prevents contact. | Blocker |
+| Moderation Report | Member-filed report about a profile or interaction, with a public-profile snapshot and an operator-controlled outcome. | Reporter; operator-managed |
 | Streak | Derived count of consecutive completed weeks meeting the weekly session target locked at week start. | Member; computed projection |
 
 Rules:
@@ -345,16 +369,18 @@ Rules:
   MVP.
 - Blocking removes the friendship, hides both profiles from each other, and prevents
   new requests.
-- Shareable fields are limited to handle, display name, avatar, bio, training streak,
-  and this week's completed session count. Calories, macros, meals, weight, waist, body
-  measurements, import data, professional relationships, and AI conversations are
-  never shared.
+- Shareable fields are limited to handle, display name, generated initials avatar, bio,
+  training streak, and this week's completed session count. Calories, macros, meals,
+  weight, waist, body measurements, import data, professional relationships, and AI
+  conversations are never shared.
 - The shareable streak is weekly training consistency and the only streak in the MVP.
   There is no daily nutrition or logging streak.
 - Weeks run Monday–Sunday in the member's profile timezone, and a session belongs to the
   week of its start time.
 - A completed week below target resets the streak. The current week does not count until
   it is complete.
+- A report keeps a snapshot of the reported public profile, is retained for 12 months, and
+  is anonymized if either account is deleted. Only the operator changes its state.
 - Each week uses the target in effect at its start; a later target change applies to
   future weeks only.
 - Sharing is decided by the member's privacy setting. Plan tier never changes

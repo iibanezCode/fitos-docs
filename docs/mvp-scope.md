@@ -102,24 +102,30 @@ The full dossier MVP is the target. The sequencing below protects the core loop 
 
 ### Epic 6 — Social and sharing (in MVP)
 
-- Opt-in public profile with handle, display name, bio, avatar, and preview.
+- Opt-in public profile with handle, display name, bio, generated initials avatar, and
+  preview.
 - Privacy matrix: profile, streak, and weekly summary visibility (private, friends,
   public).
 - Mutual friend requests by handle or invite link; accept, decline, remove.
 - Shareable training streak and this week's session count; nutrition and body data stay
   private.
-- Block, report, and manual moderation basics.
+- Block and report, with operator email, manual out-of-band triage, and report states
+  `open`, `actioned`, and `dismissed`.
 - Public profile route with `noindex`, no health data, and no email discovery.
 - Every viewer sees the same allowlist: training streak and this week's session count.
   The member's privacy settings still control whether anything is shared at all.
 - Notifications are in-app; only professional invitations and security events send email.
-- Social data included in export and account deletion.
+- Social data included in export and account deletion; moderation reports are anonymized
+  on deletion and retained for 12 months.
+- Public profiles are config-flagged off until blocking, reporting, the privacy matrix,
+  the preview, `noindex`, deletion and export coverage, and rate limiting all work.
 
 **Acceptance:** set the profile to private, verify it is not visible to a friend;
 change it to friends, verify only accepted friends see the opted-in fields; send,
 accept, and remove a friend request; block a member and verify both profiles
-disappear from each other; export and delete a social account and verify profiles,
-friendships, and blocks are removed.
+disappear from each other; file a report and verify the operator email and audit record;
+export and delete a social account and verify profiles, friendships, and blocks are
+removed and reports are anonymized.
 
 ### Epic 7 — Portability and hardening
 

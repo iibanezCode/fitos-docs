@@ -116,7 +116,7 @@ module.
 | 4 | Today timeline | What happened today, in order? | Sessions, meals, measurements, imports, proposals | Vertical timeline with time, icon, summary, source badge | Relevant detail |
 | 5 | Weekly pulse | Is the week trending in the right direction? | Volume by day, calories vs target by day | Two small-multiple charts with a text summary | Progreso |
 | 6 | Highlights | What changed or needs attention? | Rule-based deltas and thresholds | 1–3 cards with severity, one sentence, mini metric | Relevant tab |
-| 7 | Professional card | Is anyone collaborating with me, and is something pending? | Active relationships, scopes, proposals | Initials/avatar, role, scope chips, proposal summary | Ajustes > Profesionales or detail |
+| 7 | Professional card | Is anyone collaborating with me, and is something pending? | Active relationships, scopes, proposals | Initials avatar, role, scope chips, proposal summary | Ajustes > Profesionales or detail |
 | 8 | Data status | Can I trust the data, and is anything pending? | Last import, batch status, review count, provenance | Compact status card with badges | Importar |
 | 9 | Empty state | What do I do when there is nothing? | No data | Three domain rows with a one-line explanation | Entreno, Nutrición, Importar |
 | 10 | Social card | What are my friends' streaks, and what am I sharing? | Opted-in friends' streaks, own visibility | Compact friend rows, streak, visibility chip | Comunidad |
@@ -290,7 +290,7 @@ When the member has no training, nutrition, or progress data:
 
 Only when the member has opted into sharing and has at least one friend.
 
-- Friend rows: initials/avatar, display name or handle, current streak, and this week's
+- Friend rows: initials avatar, display name or handle, current streak, and this week's
   completed session count. Every viewer sees the same allowlisted fields; plan tier
   never changes visibility. The member's privacy settings still decide what is shared.
 - The member's own row is shown first, with a visibility chip: "Privado", "Amigos",
@@ -358,7 +358,7 @@ Visibility tiers:
 
 Shareable fields in the MVP:
 
-- Handle, display name, avatar or initials, and optional short bio.
+- Handle, display name, a generated initials avatar, and optional short bio.
 - Training streak and this week's completed session count (weekly consistency). No
   health detail.
 
@@ -375,8 +375,8 @@ Friend model:
 - Mutual friend requests, not followers. A friendship exists only after both sides
   accept.
 - Discovery by handle or invite link. No email address search and no contact upload.
-- Block, remove, and report actions. Reporting creates an auditable moderation item;
-  the MVP can keep moderation manual.
+- Block, remove, and report actions. Reporting creates an auditable moderation item and
+  emails the operator. Reports are triaged manually; there is no admin console in the MVP.
 - No direct messaging in the MVP. That is a separate feature with its own safety
   requirements.
 
@@ -404,14 +404,17 @@ Privacy controls:
 
 This social layer adds:
 
-- `Member Profile`: handle, display name, bio, avatar, visibility.
+- `Member Profile`: handle, display name, bio, generated initials avatar, visibility.
+- `Moderation Report`: reporter, reported member, reason, note, timestamps, reported
+  handle, public-profile snapshot, and an `open`, `actioned`, or `dismissed` state.
 - `Friend Request` and `Friendship`: requester, recipient, status, timestamps.
 - `Block`: blocker, blocked member, reason (optional).
 - `Privacy Settings`: per-field visibility.
 - `Streak`: derived from completed training weeks and the target locked at each week's
   start. Treat it as a computed projection; do not make it the source of truth.
-- Public endpoints for profile lookup and friend summaries, with authorization and
-  rate limiting.
+- Public endpoints for profile lookup and friend summaries, with authorization and rate
+  limits: 60 requests per minute per IP for profile and handle resolution, 10 friend
+  requests per member per day, and 5 reports per member per day.
 - Audit events for visibility changes, blocks, and reports.
 
 ### Scope impact
@@ -520,8 +523,8 @@ most members should see.
 5. **Comunidad is a global surface**, not a fifth tab.
 6. **Mutual friends, private by default, block and report.** Followers, public feeds,
    leaderboards, challenges, and direct messaging stay out.
-7. **Allowlisted public fields.** Handle, display name, avatar, bio, training streak,
-   and weekly consistency only. No health data, ever.
+7. **Allowlisted public fields.** Handle, display name, generated initials avatar, bio,
+   training streak, and weekly consistency only. No health data, ever.
 
 ### Open details
 
@@ -531,10 +534,13 @@ most members should see.
    Monday–Sunday in the member's timezone, session start time, strict reset on a missed
    week, immediate recompute after deletion or revert, and the target locked at week
    start. Nutrition and progress streaks are out.
-3. **Moderation model:** who reviews reports in a solo project, what evidence is
-   retained, and how long. Blocking must ship before any public profile.
+3. **Moderation model:** resolved. Reports are audited and emailed to the operator, who
+   triages them manually with no in-app console. A report keeps a snapshot of the public
+   profile fields, is retained for 12 months, and is anonymized if the account is
+   deleted. Blocking and the rest of the trust-and-safety gate must ship before any
+   public profile.
 4. **Social notifications:** resolved. Friend requests produce in-app notifications only;
-   there is no social email and no streak-pressure notification. A notification center at
+   there is no member-facing social email and no streak-pressure notification. A notification center at
    `/app/notificaciones` is the durable list.
 5. **Handle policy:** resolved. Lowercase, 3–30 characters, letters, numbers, underscore,
    and hyphen only, must start with a letter, reserved names blocked, changeable at most
