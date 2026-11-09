@@ -608,14 +608,16 @@ These are structural, not wireframes. Layout may evolve; hierarchy, tokens, and 
 ### 6. Assistant
 
 Available with pro membership or an active coach benefit; free members see a calm
-upgrade state with the input disabled, not hidden.
+feature explanation with the input disabled, not hidden, and a link to Ajustes > Plan.
+There is no waitlist or request form.
 
 - Conversation with scope statement and suggested questions.
 - Answer with data range and source summary.
 - Supervised action cards with **Revisar** and **Descartar**, limited to logging a meal,
   creating a routine, or adjusting a nutrition target. Revisar opens the owning screen
   prefilled; the save there is the acceptance.
-- History is kept for 90 days and can be deleted by the member.
+- History is kept for 90 days after the last message, then hard-deleted with its content;
+  only an expiry audit event remains. The member can delete it at any time.
 - On the free plan the input is disabled, not hidden; the scope statement, explanation,
   and navigation stay visible.
 
@@ -648,7 +650,9 @@ upgrade state with the input disabled, not hidden.
 - Settings uses a route-per-section structure, with `/app/ajustes` as the index for
   Perfil and Preferencias.
 - Plan: current plan, what it includes, import allowance, AI availability, and a calm
-  upgrade explanation. No checkout in the MVP. Data export is always shown as available.
+  upgrade explanation. Plans are seeded demo data labeled "Plan de demostración — sin
+  cobro", with no prices, checkout, or billing dates. Data export is always shown as
+  available.
 - Plain-language privacy summary with verifiable claims.
 - Notifications at `/app/notificaciones`: a durable in-app list grouped by type, with a
   single unread count on the bell and no per-type badges. Email is sent only for
@@ -760,6 +764,11 @@ Additional rules:
 
 ## Changelog
 
+- **v1.5 (2026-11-09) — Assistant, export, and plan alignment.** Assistant conversations
+  are hard-deleted after 90 days, keeping only an expiry audit event. Free members get an
+  explanation with a Plan link, no waitlist. Export covers the member's own social graph,
+  reports they filed, and assistant text plus action state. Seeded plans show entitlements
+  only, labeled as demo data with no prices. No palette or typography change.
 - **v1.4 (2026-11-09) — Trust and safety alignment.** Adds the moderation-report model:
   operator email, out-of-band triage, `open`/`actioned`/`dismissed` states, a public-profile
   snapshot retained for 12 months, and anonymization on account deletion. Sets profile and

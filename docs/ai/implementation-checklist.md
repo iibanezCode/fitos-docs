@@ -73,8 +73,10 @@ transport, services load authorized data, the provider runs one operation.
 - Confirm the default provider and model tier. DevExpert Inference is the documented
   reference, but the adapter allows another OpenAI-compatible provider.
 - Decide whether the assistant is a global panel, an inline review helper, or both.
-- Conversations persist for 90 days from the last message and are member-deletable;
-  confirm whether expired rows are hard-deleted or anonymized.
+- Conversations persist for 90 days from the last message and are member-deletable.
+  Expired conversations are hard-deleted with their message content; only an expiry
+  audit event remains. Export includes the conversation text and supervised action
+  state, not provider or cost metadata.
 - Choose the first use case. Recommended: recipe extraction, because it has clear
   fixtures and review states; the assistant can follow. Imports are deterministic and
   are not an AI use case.

@@ -80,8 +80,8 @@ The full dossier MVP is the target. The sequencing below protects the core loop 
 - Contextual assistant with authorized backend tools.
 - Supervised actions: the assistant may propose logging a meal, creating a routine, or
   adjusting a nutrition target; all require confirmation.
-- Assistant conversation history is retained for 90 days and can be deleted by the
-  member.
+- Assistant conversation history is retained for 90 days after the last message and can
+  be deleted by the member.
 - AI usage and cost logging.
 
 **Acceptance:** extract a recipe, correct a low-confidence field, confirm, verify deterministic macros, ask a question against real history, and confirm no write happens without approval.
@@ -129,8 +129,9 @@ removed and reports are anonymized.
 
 ### Epic 7 — Portability and hardening
 
-- CSV/JSON export with provenance.
-- Account deletion with relationship revocation and file cleanup.
+- CSV/JSON export with provenance, including the member's own social graph and assistant
+  conversations.
+- Account deletion with relationship revocation, file cleanup, and report anonymization.
 - Audit coverage for security-relevant actions.
 - Authorization matrix tests, including IDOR and assistant bypass.
 - Responsive validation at 390×844, 768×1024, and 1280×800+.
@@ -160,10 +161,12 @@ removed and reports are anonymized.
 - A 14-day grace period after the coach plan lapses, then the benefit ends while data,
   relationships, and scopes are kept.
 - Plan status and entitlement summary in Ajustes (member) and Perfil (professional).
-- Seeded demo plans; no checkout, payment provider, webhook, invoice, or tax handling.
+- Seeded demo plans labeled "Plan de demostración — sin cobro", with names and
+  entitlements only; no prices, checkout, payment provider, webhook, invoice, or tax
+  handling.
 
-**Acceptance:** a free member sees the assistant upgrade state, can still import within
-the free allowance, and can use Comunidad; a pro member gets the assistant and uncapped
+**Acceptance:** a free member sees the assistant explanation, can still import within
+the free allowance with a cap message that names the reset date, and can use Comunidad; a pro member gets the assistant and uncapped
 imports; a coach accepts an invitation, assigns a routine, and a
 linked member inherits pro; after simulated lapse the client keeps pro through grace
 and then reverts to free with all data intact.

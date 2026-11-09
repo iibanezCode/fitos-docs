@@ -27,8 +27,8 @@ These should be answered during implementation and recorded in the relevant doc 
 9. How are backups encrypted and restore-tested?
 10. Which i18n and chart libraries are used?
 11. Is the API client generated with openapi-typescript, Orval, or a hand-written typed client?
-12. Assistant conversations persist for 90 days and are member-deletable. Confirm the
-    redaction rules and whether expired rows are hard-deleted or anonymized.
+12. Assistant conversations: resolved. Retained for 90 days after the last message, then hard-deleted with
+    their message content; only an expiry audit event remains. Member deletion is immediate.
 13. What is the exact local Google OAuth callback setup and account-linking UX?
 14. How does account deletion treat anonymized audit events?
 15. What file-size and processing-time limits keep synchronous imports safe?
@@ -46,15 +46,18 @@ These should be answered during implementation and recorded in the relevant doc 
     config flag only after blocking, reporting, the privacy matrix, the preview,
     `noindex`, deletion and export coverage, and rate limiting all work. Reports keep a
     public-profile snapshot for 12 months and are anonymized on account deletion.
-21. How are social profiles, friendships, and blocks included in export? Account deletion
-    is documented, including report anonymization; export fields for social data are still
-    open.
+21. Export coverage: resolved. The export includes the member's own profile, friendships,
+    friend requests, blocks, reports they filed, and assistant conversations as text plus
+    the supervised action state. It excludes reports about the member, operator notes,
+    provider ids, token counts, and cost metadata.
 22. The free import allowance is 3 batches or 5,000 accepted rows per calendar month in
-    the member's timezone; batches count on confirmation. Confirm the exact copy shown
-    when the cap is reached.
+    the member's timezone; batches count on confirmation. The cap message is resolved:
+    name the limit and reset date and confirm that existing data and export remain
+    available.
 23. The coach active-client cap is 20 for the MVP; revisit it only as a deliberate
     product or pricing decision.
-24. Make the seeded plan visibly demo-only without implying real billing.
+24. Seeded plans: resolved. Show plan names and entitlements labeled "Plan de
+    demostración — sin cobro", never prices, billing dates, or checkout controls.
 25. Grace-period banner: resolved. The professional sees it in Perfil and a compact
     banner in Clientes; the member sees "Pro por tu coach" in Ajustes > Plan without a
     countdown.

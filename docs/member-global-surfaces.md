@@ -164,13 +164,16 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
   why.
 - It states when data is missing instead of guessing; missing days are not zero.
 - It never invents nutrients, weights, or sessions.
-- Conversation history is kept for 90 days and can be deleted by the member at any time.
-  Deleting the account deletes all conversations.
+- Conversation history is kept for 90 days after the last message, then hard-deleted with
+  its message content.
+  Only an audit event that the conversation expired remains. The member can delete a
+  conversation at any time, and deleting the account deletes all conversations.
 
 ### Plan gating
 
-- Free members see a calm explanation of what the assistant does and what pro includes.
-  The input is disabled, not hidden, and the rest of the app keeps working.
+- Free members see a calm explanation of what the assistant does, what pro includes, and
+  a link to Ajustes > Plan. The input is disabled, not hidden, and the rest of the app
+  keeps working. There is no waitlist or request form in the MVP.
 - Pro members and members with an active coach benefit get the full assistant.
 - A coach benefit that lapses shows the grace state, then the upgrade state.
 
@@ -254,8 +257,9 @@ Each surface is a full-screen route on mobile and a focused panel or page on des
 - **Privacidad social**: profile, streak, weekly summary visibility, blocked members,
   public profile preview.
 - **Plan**: current plan, entitlements, import allowance, AI availability, grace state,
-  and a calm upgrade explanation. No checkout. When pro comes from a coach, show
-  "Pro por tu coach" and the grace state only on this screen.
+  and a calm upgrade explanation. Plans are seeded demo data labeled "Plan de
+  demostración — sin cobro", with no prices, checkout, or billing dates. When pro comes
+  from a coach, show "Pro por tu coach" and the grace state only on this screen.
 - **Privacidad y datos**: export, delete account, audit trail (`/app/ajustes/auditoria`),
   plain-language privacy summary.
 - **Auditoría**: read-only event list with date and type filters, pagination, and a link
@@ -273,7 +277,8 @@ Privacidad social, Plan, Privacidad y datos, and Auditoría live at their own ro
 - Professional grants can be changed or revoked here with immediate effect.
 - Social visibility changes take effect immediately and invalidate cached previews.
 - Theme preference is explicit; light is the default.
-- Plan is read-only in the MVP. There is no checkout, invoice, or payment method.
+- Plan is read-only in the MVP. There is no checkout, invoice, or payment method, and the
+  seeded plan shows entitlements only, never prices.
 - Every destructive action is confirmed with consequences, never a single tap.
 
 ### States
@@ -291,12 +296,18 @@ Privacidad social, Plan, Privacidad y datos, and Auditoría live at their own ro
 - **Assistant authorization** resolves the actor and data scope on every tool call.
 - **Assistant proposals** store proposed, accepted, and discarded states. Professional
   target proposals use proposed, accepted, rejected, or overridden.
-- **Assistant history** expires after 90 days unless deleted sooner.
+- **Assistant history** is hard-deleted 90 days after the last message, keeping only an
+  audit event that it expired. Member deletion is immediate. No message content survives
+  either case.
 - **Social visibility** is re-checked on every profile read and every cached projection;
   a block or downgrade invalidates immediately.
 - **Public field allowlist** is enforced server-side, not by hiding UI.
 - **Plan entitlements** are resolved server-side; JWT claims and client state are not
   authoritative.
+- **Export coverage:** the export includes the member's own profile, friendships, friend
+  requests, blocks, reports they filed, and assistant conversations as text plus the
+  supervised action state. It excludes reports about the member, operator notes, provider
+  ids, token counts, and cost metadata.
 - **Audit events** cover imports, reverts, exports, deletion, assistant confirmations,
   visibility changes, blocks, reports, and plan changes.
 - **Deletion** cascades across imports, assistant conversations, social graph, and
@@ -333,7 +344,9 @@ Confirmed:
 - Importar is available on every plan with a free allowance; Asistente is pro.
 - Free import allowance: 3 batches or 5,000 rows per calendar month, whichever comes
   first.
-- Assistant conversations are kept for 90 days and can be deleted by the member.
+- Assistant conversations are kept for 90 days after the last message, then hard-deleted
+  with their content; only an expiry audit event remains. The member can delete them at
+  any time.
 - The assistant may propose only three writes: log a meal, create a routine, adjust a
   nutrition target. Everything else is answer-only.
 - Comunidad and Ajustes are available on every plan; plan tier never changes social
@@ -343,7 +356,11 @@ Confirmed:
 - Export and deletion are never gated.
 - Public profile is opt-in, mutual-friend based, and allowlisted; `noindex`.
 - No feed, leaderboard, challenge, or messaging.
-- No checkout in the MVP; plan status is read-only.
+- No checkout in the MVP; plan status is read-only, plans are labeled as demo data, and no
+  prices are shown.
+- Export includes the member's own social graph, reports they filed, and assistant
+  conversations; it excludes reports about the member, operator notes, and provider/cost
+  metadata.
 
 Resolved details:
 

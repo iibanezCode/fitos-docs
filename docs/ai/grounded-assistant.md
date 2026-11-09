@@ -87,8 +87,9 @@ These are starting values; adjust only with a measured reason.
   member at any time. Account deletion removes them.
 - Store the minimum, scope by member, and include conversations in export and account
   deletion.
-- Expired conversations are hard-deleted unless a later legal review requires
-  anonymized retention.
+- Expired conversations are hard-deleted with their message content; only an audit event
+  that the conversation expired remains. A later legal review may revisit this before a
+  public release.
 - Never send failed turns as context. Keep only successful pairs.
 - Re-fetch grounding data on every turn; earlier assistant answers are not a source
   of truth.

@@ -179,7 +179,9 @@ an upgrade explanation instead of a broken screen.
 - Supervised action cards with **Revisar** and **Descartar**. Revisar opens the owning
   screen prefilled; the save there is the acceptance. The assistant may propose only
   logging a meal, creating a routine, or adjusting a nutrition target.
-- Conversation history is kept for 90 days and the member can delete it.
+- Conversation history is kept for 90 days after the last message, then hard-deleted with
+  its content; the
+  member can delete it at any time.
 - Denied state when a request exceeds available data or capability.
 - Clear degradation state when AI is unavailable; the rest of the app keeps working.
 

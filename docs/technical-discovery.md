@@ -178,7 +178,9 @@ API conventions:
 - AI proposes; the member confirms. Deterministic calculations stay in code. In the MVP
   the assistant may propose only logging a meal, creating a routine, or adjusting a
   nutrition target.
-- Assistant conversations are retained for 90 days and can be deleted by the member.
+- Assistant conversations are retained for 90 days after the last message, then
+  hard-deleted with their message content; only an expiry audit event remains. The member
+  can delete them at any time.
 - AI features require `member_pro` or an active coach benefit; free requests stop at the
   entitlement layer with the upgrade state before any provider call.
 - Full contract, environment variables, extraction rules, and test strategy live in
@@ -313,8 +315,9 @@ Implementation-time decisions:
 - Chart library and i18n library final choice.
 - API client generation approach (openapi-typescript vs Orval).
 - Seed exercise dataset and its licensing.
-- Assistant conversation retention is 90 days in the MVP; confirm whether expired rows
-  are hard-deleted or anonymized.
+- Assistant conversation retention is resolved: 90 days after the last message, then
+  hard-deleted with content;
+  only an expiry audit event remains. Member deletion is immediate.
 - Public profile and handle resolution: 60 requests per minute per IP. Friend requests: 10 per member per day and 3 per target per month. Reports: 5 per member per day, with at most one open report per reporter-target pair. Blocks are not rate-limited. Public profiles are disabled by default and enabled by config flag after the trust-and-safety gate passes.
 - Notifications are in-app; professional invitations and security events also send email.
   Friend-request notifications appear in the notification center at

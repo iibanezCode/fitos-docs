@@ -120,7 +120,8 @@ The target is the full dossier MVP, not a narrower import-only slice. It include
 - Contextual assistant that queries real member data through authorized backend tools.
 - Assistant proposals are supervised actions; no unilateral writes. In the MVP it may
   propose only logging a meal, creating a routine, or adjusting a nutrition target.
-- Assistant conversations are retained for 90 days and can be deleted by the member.
+- Assistant conversations are retained for 90 days after the last message and can be
+  deleted by the member.
 - Provider-agnostic AI adapter with one default provider selected at implementation time.
 - AI features are a pro entitlement; free members see an upgrade explanation rather
   than a broken assistant.

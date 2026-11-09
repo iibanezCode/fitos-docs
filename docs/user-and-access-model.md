@@ -49,8 +49,14 @@ Rules:
 - Comunidad is available on every plan. Plan never changes which fields are visible:
   every viewer sees the same allowlist. It is never an access gate.
 - Free imports are capped at 3 batches or 5,000 rows per calendar month, whichever comes
-  first; pro has no monthly import cap. A capped member sees a clear upgrade explanation.
-- A free member who opens the assistant sees the upgrade state, not a permission error.
+  first; pro has no monthly import cap. The cap message names the limit and reset date and
+  confirms that existing data and export remain available: "Has alcanzado el límite
+  mensual del plan gratuito: 3 lotes o 5.000 filas. Se renueva el 1 de diciembre. Tus
+  datos actuales y la exportación siguen disponibles." The date is computed from the
+  allowance window, not hard-coded.
+- A free member who opens the assistant sees an explanation of the feature and what pro
+  includes, with a link to Ajustes > Plan. There is no waitlist or request form, and the
+  rest of the app keeps working.
 - A lapsed coach plan keeps client pro access for 14 days (`grace`), then ends the
   benefit. The member keeps data, relationships, and scopes and reverts to
   `member_free`.
@@ -60,7 +66,8 @@ Rules:
 - Entitlements are resolved server-side on every gated operation. A client-provided
   plan value is never trusted.
 - The MVP seeds plans and subscriptions. No checkout, payment provider, invoice, or tax
-  handling exists in the build.
+  handling exists in the build. Plan screens show names and entitlements only, labeled
+  "Plan de demostración — sin cobro"; no prices are rendered.
 
 ## Permissions
 
@@ -196,6 +203,7 @@ Ownership rules:
 16. **No social path to health data.** A social endpoint must never return training sessions, nutrition logs, body measurements, imports, professional data, or AI content. The shared streak and consistency are computed server-side.
 17. **No enumeration.** Profile lookup is by exact handle only. List, search, and bulk endpoints are not exposed publicly. Rate limiting and `noindex` apply to public profiles.
 18. **Professional and social separation.** A professional relationship never reveals social data, and a friendship never reveals professional scope or assignments.
+19. **Export coverage.** The member export includes their own profile, friendships, friend requests, blocks, reports they filed, and assistant conversations as text plus the supervised action state. It excludes reports about the member, operator notes, provider ids, token counts, and cost metadata.
 
 ## Revocation / Expiry
 
@@ -245,6 +253,15 @@ Ownership rules:
   coverage, and rate limiting all work.
 - Avatars are generated initials on a deterministic token color. There is no photo
   upload, image processing, or image moderation in the MVP.
+
+### Assistant conversation expiry
+
+- Conversations are kept for 90 days after the last message, then hard-deleted with
+  their message content.
+- Only an audit event that the conversation expired remains; it carries no message text.
+- The member can delete a conversation at any time, and account deletion removes all of
+  them.
+- Expired or deleted conversations cannot be restored.
 
 ### Invitation expiry
 
@@ -315,6 +332,12 @@ Ownership rules:
 - **Plan changes mid-session:** the next server request uses the new entitlement; cached
   UI must re-evaluate before showing pro-only actions.
 - **Member sets profile public while a report is open:** the profile stays visible unless moderation or the member changes it; the report remains auditable.
+- **Assistant conversation reaches 90 days while open:** the next request returns an
+  expired state, offers a new conversation, and never shows partial history.
+- **Free member reaches the import cap:** the message names the limit and reset date,
+  states that existing data and export remain available, and offers no checkout.
+- **Demo plan screen:** plan names and entitlements appear with "Plan de demostración —
+  sin cobro"; no price, billing date, or checkout control is rendered.
 - **Report filed against a profile that then turns private:** the report stays `open` with
   its snapshot until the operator closes it; the profile's current visibility is never
   copied into another member's view.
