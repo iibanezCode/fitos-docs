@@ -84,12 +84,12 @@ all segments and persists for the session.
 | 2 | Cross-domain summary | What is the headline? | One sentence from the active domain, no score | Replaced by a domain-specific summary on scroll |
 | 3 | Body hero | Where is my weight? | Latest weight, change over the range, trend direction | Only when measurements exist |
 | 4 | Weight chart | Is the trend real? | Raw points plus smoothed trend, target-free | Text summary and table |
-| 5 | Waist chart | Is my waist moving? | Separate chart in cm when at least two points | Never a dual axis with kg |
+| 5 | Waist chart | Is my waist moving? | Separate chart in cm when at least three measurements exist | Never a dual axis with kg |
 | 6 | Measurement history | What did I record? | Date, weight, waist, source, edit/delete | Add measurement action |
 | 7 | Training summary | Am I training enough? | Sessions, active days, volume or duration | Depends on the week's mix |
 | 8 | Volume chart | How is volume trending? | Bars by week or day, text summary | Hide with fewer than two points |
 | 9 | Exercise progression | Am I lifting more? | Exercise selector, top-set weight and volume per session | No estimated 1RM |
-| 10 | Records | What are my best sets? | Heaviest completed set per exercise, reps as context | Computed, not stored |
+| 10 | Records | What are my best sets? | Heaviest completed set per exercise, best session volume, and longest training streak | Compact section; computed, not stored; no badges |
 | 11 | Nutrition summary | Am I hitting the target? | Average kcal and macros vs target, days logged | Missing days are not zero |
 | 12 | Adherence chart | Which days were on target? | Daily bars vs target line, text summary | Uses the target active that day |
 | 13 | Logging consistency | How often do I log? | Days with entries / days in range | Separate from adherence |
@@ -102,9 +102,10 @@ all segments and persists for the session.
 - Hero: latest weight, change over the selected range, and trend direction.
 - Weight chart: raw measurement points plus a smoothed trend. Show the trend only when
   there are enough points; otherwise show the points and "Sin tendencia todavía".
-- Waist: separate chart in cm, only when at least two measurements exist. Never plot kg
-  and cm on one axis.
-- Measurement history: date, weight, optional waist, source badge, edit and delete.
+- Waist: separate chart in cm only when at least three measurements exist in the range;
+  otherwise waist stays in the history table. Never plot kg and cm on one axis.
+- Measurement history: date, weight, optional waist, source badge, edit and delete. One
+  measurement per date; each edit or delete writes an audit entry.
 - Add measurement: date (default today, no future dates), weight required, waist
   optional, note optional.
 - Imported measurements are editable and keep their source badge, following the same
@@ -150,7 +151,9 @@ all segments and persists for the session.
   recently created row.
 - **Trend:** a 7-day moving average when at least three points exist in the window;
   otherwise extend to 14 days; otherwise show no trend. Never draw a trend from two
-  points. State the method in plain language.
+  points. State the method in plain language. This smoothed line belongs to Progreso;
+  the Hoy weight tile shows a simple 14-day delta and must not be described as the same
+  calculation.
 - **Waist:** cm with one decimal, charted separately from weight. Waist stays cm even
   when weight is displayed in lb.
 - **Volume:** sum of `weight × reps` for completed strength sets, as defined in the
@@ -229,13 +232,21 @@ Confirmed:
 - No weight goal in the MVP.
 - No estimated 1RM; progression uses actual top-set weight and volume.
 - Missing nutrition days are not zero.
+- Waist is charted separately when at least three measurements exist in the range;
+  otherwise it stays in the history table.
+- Records are a compact section: heaviest completed set per exercise, best session
+  volume, and longest training streak. No badges and no estimated 1RM.
+- Measurements support add, edit, and delete in Progreso, one per date, with an audit
+  entry per change.
 
 Open details:
 
-1. **Waist chart:** show it when data exists (recommended) versus keep waist in the
-   history table only.
-2. **Records list:** include a compact records section (recommended) versus charts only.
-3. **Measurement editing:** allow add, edit, and delete in Progreso (recommended),
-   versus add-only with edits in a separate history screen.
-4. **Range expansion:** the 30-day range becomes the default as soon as it unlocks
-   (working default) versus remaining available but not selected automatically.
+1. **Waist chart:** resolved. Chart waist separately when at least three measurements
+   exist in the range; otherwise keep it in the history table.
+2. **Records list:** resolved. Compact records section with heaviest completed set per
+   exercise, best session volume, and longest training streak. No estimated 1RM, no
+   achievement badges.
+3. **Measurement editing:** resolved. Add, edit, and delete in Progreso, one measurement
+   per date, with an audit entry per change.
+4. **Range expansion:** resolved. 30 days becomes the default as soon as it unlocks, and
+   90 days follows the same rule. The member can always switch manually.

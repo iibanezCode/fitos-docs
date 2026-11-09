@@ -128,7 +128,8 @@ strip stays visible when scrolling; it is not a carousel that hides today.
 ### 2. Food search
 
 - Search by name or brand; barcode lookup by camera scan with a typed fallback.
-- Tabs or filters: Open Food Facts, my foods, recent.
+- Tabs or filters: Open Food Facts, my foods, recent. There is no favorites flag in the
+  MVP; recency covers the common case.
 - Result row: name, brand, kcal per 100 g/ml, serving info when present, source.
 - Incomplete or suspicious Open Food Facts data is labeled; the member can correct it
   by creating a manual food from the result.
@@ -140,7 +141,9 @@ strip stays visible when scrolling; it is not a carousel that hides today.
   camera frame or photo is uploaded or retained.
 - The secure-context requirement is a browser rule for camera access, not a data-upload
   choice: even when only the digits leave the phone, the browser still needs HTTPS or
-  localhost to open the camera.
+  localhost to open the camera. Document a trusted local HTTPS path (for example
+  mkcert) for phone demos and keep typed-code entry as the fallback. There is no
+  photo-through-file-picker pipeline in the MVP.
 
 ### 3. Food detail
 
@@ -235,8 +238,12 @@ Routes: `/app/nutricion/recetas/nueva` for a new recipe and
   timezone. Future dates are read-only.
 - **Snapshots:** each logged entry stores kcal and macro values at logging time. Food,
   recipe, and target edits never rewrite history.
-- **Serving math:** entry quantity × per-unit values, rounded for display only. Store
-  unrounded values to keep totals stable.
+- **Serving math:** entry quantity × per-unit values, computed from unrounded values and
+  rounded only for display. Totals stay stable across views.
+- **Display rounding:** kcal as whole numbers; protein, carbs, and fat to one decimal with
+  a Spanish comma. Never show a fake decimal precision beyond that.
+- **Copy previous day:** copies food, recipe, and quick entries with their logged
+  snapshots. It never copies the target, notes, or the selected date.
 - **Calories vs macros:** kcal is the primary energy value; macros are stored
   separately. If kcal and 4/4/9 diverge beyond a tolerance, flag it on the food or
   recipe but do not auto-correct.
@@ -302,7 +309,7 @@ Routes: `/app/nutricion/recetas/nueva` for a new recipe and
 Confirmed:
 
 - Segments: Día, Recetas, Objetivo.
-- Macros: kcal, protein, carbs, fat; fiber optional.
+- Macros: kcal, protein, carbs, fat; fiber shown only when the food has it.
 - Deterministic calculation; no AI-invented nutrients.
 - Manual targets only; professional proposals are accepted, overridden, or rejected by
   the member.
@@ -310,25 +317,29 @@ Confirmed:
   training.
 - **Meals:** customizable labels shared across dates, defaulting to Desayuno, Comida,
   Cena, and Snacks; up to eight, reorderable, renameable.
-- **Barcode:** camera scanning on mobile with typed-code fallback.
-- **Convenience:** copy previous day and recent foods.
+- **Barcode:** camera scanning on mobile with typed-code fallback; trusted local HTTPS
+  documented for phone demos, and no photo-upload pipeline.
+- **Convenience:** copy previous day (entries with snapshots) and recent foods. No
+  favorites flag in the MVP.
 - **Quick entry:** free-text kcal and macros, always labeled as an entry without food
-  provenance.
+  provenance; kcal must be positive, macros non-negative, and coherence warnings do not
+  block saving.
+- **Display rounding:** kcal whole numbers; macros one decimal with a Spanish comma.
+- **Duplicates:** flagged by food, quantity, meal, and a close timestamp; never blocked.
 
 Open details:
 
-1. **Favorites:** defer and keep recent only (recommended), or add a favorite flag.
-2. **Fiber:** show it when present (recommended), or hide it entirely.
-3. **Rounding:** kcal as integers and macros to one decimal with Spanish comma
-   (recommended), or whole grams only.
-4. **Copy behavior:** copy food, recipe, and quick entries with their snapshots
-   (recommended); never copy the target or the date's notes.
-5. **Camera environment:** camera access needs a secure context. Document the local
-   HTTPS path or localhost demo before implementation; a phone on plain HTTP over the
-   LAN will not get camera permission. Optional fallback for that case: take a photo
-   through the OS file picker with `capture`, decode it locally, and send only the
-   digits. It works on plain HTTP but adds taps and image-decoding complexity.
-6. **Quick entry validation:** kcal must be greater than zero and macros non-negative;
-   a coherence warning is shown but not enforced (recommended).
-7. **Duplicate detection:** flag same food, quantity, meal, and a close timestamp
-   (recommended), without blocking the member.
+1. **Favorites:** resolved. No favorites flag in the MVP; recent foods and recent recipes
+   only.
+2. **Fiber:** resolved. Show it when the food has it; never render an empty row or a fake
+   zero.
+3. **Rounding:** resolved. kcal as whole numbers; protein, carbs, and fat to one decimal
+   with a Spanish comma, computed from unrounded values.
+4. **Copy behavior:** resolved. Copy food, recipe, and quick entries with their snapshots;
+   never copy the target, notes, or the selected date.
+5. **Camera environment:** resolved. Document a trusted local HTTPS path for phone demos,
+   keep typed-code entry as the fallback, and do not add a photo file-picker pipeline.
+6. **Quick entry validation:** resolved. Require kcal greater than zero and macros
+   non-negative; warn when macros exceed calories but allow saving.
+7. **Duplicate detection:** resolved. Flag the same food, quantity, meal, and a close
+   timestamp; never block the member.

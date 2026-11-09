@@ -166,7 +166,8 @@ and a tiny visual. It never shows a full chart.
 
 - Primary: latest weight, for example "78,4 kg".
 - Secondary: change over the last 14 days when there are at least three points;
-  otherwise "Sin tendencia todavía".
+  otherwise "Sin tendencia todavía". This is a simple delta; the smoothed line in
+  Progreso is a different calculation.
 - Context: waist "84 cm" only if recorded.
 - Visual: weight sparkline.
 - Empty: "Sin mediciones".
