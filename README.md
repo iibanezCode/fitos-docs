@@ -1,4 +1,4 @@
-# devExpert — FitOS
+# FitOS documentation
 
 FitOS is a self-hosted fitness and nutrition workspace for people whose training and
 nutrition history is split across apps. The MVP combines training logging, deterministic
@@ -7,11 +7,22 @@ analysis, and scoped collaboration with trainers and nutritionists.
 
 ## Status
 
-Discovery and product definition are complete. There is no application code yet; the
-repository currently contains the product dossier, surface content models, design
-system, and technical plan. The next planned step is the project startup harness
-(`AGENTS.md`, `init.sh`, `PROGRESS.md`, `feature_list.json`), followed by the training
-vertical slice.
+Discovery and product definition are complete. This repository contains the product
+dossier, surface content models, design system, and technical plan. The next step is
+to set up the backend and web repositories and verify that they run together locally.
+The training vertical slice follows the environment setup.
+
+## Repositories
+
+| Repository | Responsibility |
+| --- | --- |
+| `fitos-docs` | Product documentation, architecture decisions, feature specifications, and integrated local development setup. |
+| `fitos-backend` | FastAPI, the persistence model, migrations, backend tests, and the OpenAPI contract. |
+| `fitos-web` | Next.js, the user interface, the API client, and web tests. |
+| `delta-sdd-multirepo` | Reusable spec-driven development workflow, tooling, and adapters for AI agents. |
+
+See the [repository layout decision](docs/adr/0001-multirepo-layout.md) for how the
+repositories fit together.
 
 ## Stack
 

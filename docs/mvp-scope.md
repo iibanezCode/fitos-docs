@@ -16,7 +16,8 @@ The full dossier MVP is the target. The sequencing below protects the core loop 
 
 ### Epic 0 — Foundations and identity
 
-- Monorepo with `frontend/`, `backend/`, `infra/`, and documented commands.
+- Separate `fitos-backend`, `fitos-web`, and `fitos-docs` repositories with documented
+  commands for component development and integrated local startup.
 - Docker Compose with PostgreSQL, MinIO, Mailpit, FastAPI, Next.js, and Caddy.
 - Migrations, seed data, healthchecks, and `.env.example`.
 - Account registration, email/password login, Google OAuth, email verification, password reset, logout, session rotation.
