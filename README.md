@@ -8,8 +8,8 @@ analysis, and scoped collaboration with trainers and nutritionists.
 ## Status
 
 Discovery and product definition are complete. This repository contains the product
-dossier, surface content models, design system, and technical plan. The next step is
-to set up the backend and web repositories and verify that they run together locally.
+dossier, surface content models, design system, and technical plan. Use the local
+development instructions to verify the initial backend and web scaffolds together.
 The training vertical slice follows the environment setup.
 
 ## Repositories
@@ -31,6 +31,11 @@ repositories fit together.
 - Docker Compose for local development and demos
 - MinIO for private files, Mailpit for local email
 - Provider-agnostic AI adapter with DevExpert Inference as the documented reference
+
+## Local development
+
+See [Local development](docs/local-development.md) to build the stack and verify
+that the Next.js web app can reach FastAPI.
 
 ## Start here
 
