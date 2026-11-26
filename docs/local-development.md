@@ -11,6 +11,9 @@ docker compose up --build --wait
 ./scripts/smoke.sh
 ```
 
+The first startup builds MinIO from a pinned upstream source release. Subsequent
+starts can reuse the cached build.
+
 Open [FitOS](http://127.0.0.1:8080), [API docs](http://127.0.0.1:8080/api/docs),
 the [Mailpit inbox](http://127.0.0.1:8025), or the
 [MinIO console](http://127.0.0.1:9001). The FitOS page fetches backend health
