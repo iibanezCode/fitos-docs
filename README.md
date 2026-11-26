@@ -70,3 +70,5 @@ are mock content and do not define product scope.
   in kg or lb.
 - The local Docker Compose environment is the acceptance and demo environment.
 - Pricing and real billing are post-MVP; plans and entitlements are seeded.
+
+See [Delta SDD Multirepo in FitOS](docs/dsdd.md) for the shared workflow.

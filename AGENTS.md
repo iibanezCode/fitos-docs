@@ -93,3 +93,9 @@ test(imports): cover duplicate detection in the Hevy fixture
 chore(deps): bump fastapi to 0.115
 docs: settle the language contract
 ```
+
+## FitOS delivery process
+
+Use the Delta SDD Multirepo bootstrap in [docs/dsdd.md](docs/dsdd.md).
+Register the current behavior in `specs/` and agreed changes in `propose/`.
+Each affected implementation repository owns a plan for its portion of a feature.

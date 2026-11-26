@@ -30,3 +30,5 @@ health endpoint only checks the FastAPI process.
 
 Run `docker compose down` to stop the services. The database and object
 storage volumes persist between starts.
+
+See [Delta SDD Multirepo in FitOS](dsdd.md) for the shared workflow.

@@ -8,11 +8,14 @@ The backend owns the OpenAPI contract. The web app consumes a compatible version
 of that contract. The documentation repository holds shared feature specs and
 provides the entry point for integrated Docker Compose development and demos.
 
-Delta SDD Multirepo lives in an independent repository so other projects can use
-the same spec-driven development workflow. FitOS can set up its environment and
-track features through shared specs while Delta is being adapted. A spec identifies
+FitOS bootstraps Delta SDD Multirepo from a local workspace tool. The documented
+CLI and product manifest provide the same entry point across agent runtimes.
+An independent versioned distribution is the destination after the pilot and
+confirmation of the reuse terms. A spec identifies
 the repositories involved and links their pull requests and acceptance evidence.
 
 Migrate the product dossier from `devExpert` with its Git history. Archive the
 original repository after the new clones and the integrated local startup have
 been verified.
+
+See [Delta SDD Multirepo in FitOS](../dsdd.md) for the shared workflow.

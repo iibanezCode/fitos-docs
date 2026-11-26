@@ -1,0 +1,16 @@
+schema: 1
+tests:
+  - repo: fitos-backend
+    classname: tests.test_health
+    name: test_health_reports_backend_status
+    class: one-case
+    action: link
+    approved: true
+    cases: [SYS-001]
+  - repo: fitos-backend
+    classname: tests.test_health
+    name: test_openapi_describes_the_health_endpoint
+    class: one-case
+    action: link
+    approved: true
+    cases: [SYS-002]
