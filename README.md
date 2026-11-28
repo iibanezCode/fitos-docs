@@ -43,6 +43,7 @@ that the Next.js web app can reach FastAPI.
 | --- | --- |
 | [`docs/build-brief.md`](docs/build-brief.md) | Product thesis, users, scope, and success criteria |
 | [`docs/mvp-scope.md`](docs/mvp-scope.md) | Epics, delivery sequence, validation, descope order |
+| [`docs/proposal-backlog.md`](docs/proposal-backlog.md) | Agreed scope for the first delivery and topics for later DSDD proposals |
 | [`docs/domain-model.md`](docs/domain-model.md) | Entities, lifecycles, commercial and social layers |
 | [`docs/user-and-access-model.md`](docs/user-and-access-model.md) | Roles, plans, privacy matrix, permissions |
 | [`docs/technical-discovery.md`](docs/technical-discovery.md) | Architecture, storage, auth, AI boundary, tests |
