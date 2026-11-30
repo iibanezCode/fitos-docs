@@ -15,12 +15,12 @@ Expose current FitOS service availability.
 #### SYS-001 · Backend reports available
 - **Type:** Success
 - **Priority:** High
-- **Given** the backend is running
+- **Given** a client can call the FastAPI application
 - **When** a caller requests GET /api/health
 - **Then** the backend responds with HTTP 200 and reports service fitos-backend and status ok
 - **Verification:** Backend: Automated · Infra: Manual
 - **Verification points** (internal):
-  - Infra: GET /api/health through Caddy returns HTTP 200 with the expected JSON
+  - Infra: In the available environment, GET /api/health through Caddy returns HTTP 200 with the expected JSON
 
 ### SYS-R02 · OpenAPI document
 - **Statement:** The backend MUST describe GET /api/health in its OpenAPI document.
@@ -28,7 +28,7 @@ Expose current FitOS service availability.
 
 #### SYS-002 · Health route in OpenAPI
 - **Type:** Success
-- **Given** the backend is running
+- **Given** a client can call the FastAPI application
 - **When** a caller requests GET /api/openapi.json
 - **Then** the response describes a GET operation at /api/health
 - **Verification:** Backend: Automated
@@ -45,4 +45,4 @@ Expose current FitOS service availability.
 - **Then** the page displays «API conectada»
 - **Verification:** Web: Manual
 - **Verification points** (internal):
-  - Web: The HTTP response from the home route through Caddy contains «API conectada»
+  - Web: In the available environment, the home route through Caddy displays «API conectada»

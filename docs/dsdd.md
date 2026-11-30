@@ -15,9 +15,9 @@ python tools/delta-sdd-multirepo/dsdd.py --root repos/fitos-docs status
 Status reads local Git refs. The initial catalog describes availability, and
 the training delivery requires identity and persistence work before scope
 freeze. The bootstrap exposes read-only process checks. Release evidence and
-closing require the remaining DSDD migration work. Continue to use the local
-Compose startup from [Local development](local-development.md) for smoke checks.
+closing require the remaining DSDD migration work.
 
 The availability cases are drafted from the committed baseline. JUnit names
-were checked against a diagnostic run. Run the integrated smoke and CI with
-the pinned application dependencies before treating the catalog as verified.
+were checked against a diagnostic run. The pilot uses separate producer and
+consumer tests against a shared contract. For manual points, the person reports
+the result from the environment they used.

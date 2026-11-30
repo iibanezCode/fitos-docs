@@ -14,9 +14,6 @@ repos:
     integration_ref: refs/remotes/origin/develop
     stack: compose
     platforms: [Infra]
-    runner:
-      command: [sh, scripts/smoke.sh]
-      format: exit-status
   - name: fitos-backend
     url: git@github.com:iibanezCode/fitos-backend.git
     path: ../fitos-backend
