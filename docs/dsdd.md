@@ -1,23 +1,16 @@
 # Delta SDD Multirepo in FitOS
 
-The current workspace tool is `../../tools/delta-sdd-multirepo/` from this
-repository root. It is a local adaptation of Batura Quality 0.6.0. Keep the
-three repository paths declared in `product.yaml` aligned with their checkouts.
+Start a session at the FitOS workspace root and use its shared DSDD skills.
+Use `dsdd-status` to see the current stage and `dsdd-setup` to incorporate
+the product. The workflow helpers and reference model live in
+`../../tools/dsdd/` relative to this repository.
 
-From the workspace root, with Python and the pinned tooling requirements installed:
+The FitOS manifest still uses the bootstrap schema. Agree on the decision
+identity and local integration branches, and review the manifest migration
+with `dsdd-setup` before using the workflow to freeze a proposal.
 
-```sh
-python tools/delta-sdd-multirepo/dsdd.py --root repos/fitos-docs doctor
-python tools/delta-sdd-multirepo/dsdd.py --root repos/fitos-docs validate
-python tools/delta-sdd-multirepo/dsdd.py --root repos/fitos-docs status
-```
-
-Status reads local Git refs. The initial catalog describes availability, and
-the training delivery requires identity and persistence work before scope
-freeze. The bootstrap exposes read-only process checks. Release evidence and
-closing require the remaining DSDD migration work.
-
-The availability cases are drafted from the committed baseline. JUnit names
-were checked against a diagnostic run. The pilot uses separate producer and
-consumer tests against a shared contract. For manual points, the person reports
-the result from the environment they used.
+Use `dsdd-specs` to review the draft SYS module. Consult the identifiers
+you need with `tools/dsdd/scripts/show.py` from the workspace root.
+The pilot uses separate producer and consumer tests against a shared
+contract. For manual points, the person reports the result from the
+environment they used.
