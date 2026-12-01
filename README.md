@@ -8,18 +8,18 @@ analysis, and scoped collaboration with trainers and nutritionists.
 ## Status
 
 Discovery and product definition are complete. This repository contains the product
-dossier, surface content models, design system, and technical plan. Use the local
-development instructions to verify the initial backend and web scaffolds together.
-The training vertical slice follows the environment setup.
+dossier, surface content models, design system, and technical plan. The training
+vertical slice follows the environment setup.
 
 ## Repositories
 
 | Repository | Responsibility |
 | --- | --- |
-| `fitos-docs` | Product documentation, architecture decisions, feature specifications, and integrated local development setup. |
+| `fitos-docs` | Product documentation, architecture decisions, shared feature specifications. |
 | `fitos-backend` | FastAPI, the persistence model, migrations, backend tests, and the OpenAPI contract. |
 | `fitos-web` | Next.js, the user interface, the API client, and web tests. |
-| `delta-sdd-multirepo` | Reusable spec-driven development workflow, tooling, and adapters for AI agents. |
+| `fitos-infra` | Integrated local environment, Caddy, infrastructure images, and operations runbook. |
+| `delta-sdd-multirepo` | Reusable spec-driven development workflow, shared agent skills, and helper scripts. |
 
 See the [repository layout decision](docs/adr/0001-multirepo-layout.md) for how the
 repositories fit together.
@@ -34,8 +34,7 @@ repositories fit together.
 
 ## Local development
 
-See [Local development](docs/local-development.md) to build the stack and verify
-that the Next.js web app can reach FastAPI.
+The integrated environment and its runbook live in the sibling `fitos-infra` checkout.
 
 ## Start here
 

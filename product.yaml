@@ -12,6 +12,11 @@ repos:
     path: .
     remote: origin
     integration_ref: refs/remotes/origin/develop
+    stack: documentation
+    platforms: []
+  - name: fitos-infra
+    path: ../fitos-infra
+    integration_ref: refs/heads/develop
     stack: compose
     platforms: [Infra]
   - name: fitos-backend

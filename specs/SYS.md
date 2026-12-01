@@ -10,7 +10,9 @@ Expose current FitOS service availability.
 
 ### SYS-R01 · Backend health
 - **Statement:** The public health endpoint MUST report which service responded and its availability status.
-- **Evidence** (internal): fitos-backend@b8f6181ef00d6f16455bdb709e288e92906e9efa app/main.py:21 · health
+- **Evidence** (internal):
+  - fitos-backend@b8f6181ef00d6f16455bdb709e288e92906e9efa app/main.py:21 · health
+  - fitos-infra@3dbb839c6f49f494180b4a89823bf5502ce852ba infra/Caddyfile:5 · reverse_proxy
 
 #### SYS-001 · Backend reports available
 - **Type:** Success
@@ -35,7 +37,9 @@ Expose current FitOS service availability.
 
 ### SYS-R03 · Connected web status
 - **Statement:** The FitOS home page MUST display the Spanish connected status when the configured backend returns the expected health document.
-- **Evidence** (internal): fitos-web@5a40c983eb7cf91008df1edc1871656ae1683b88 app/page.tsx:28 · Home
+- **Evidence** (internal):
+  - fitos-web@5a40c983eb7cf91008df1edc1871656ae1683b88 app/page.tsx:28 · Home
+  - fitos-infra@3dbb839c6f49f494180b4a89823bf5502ce852ba infra/Caddyfile:9 · reverse_proxy
 
 #### SYS-003 · Web reports the connected status
 - **Type:** Success

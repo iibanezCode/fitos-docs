@@ -96,6 +96,7 @@ docs: settle the language contract
 
 ## FitOS delivery process
 
-Use the Delta SDD Multirepo bootstrap in [docs/dsdd.md](docs/dsdd.md).
+Use the shared DSDD instructions in [docs/dsdd.md](docs/dsdd.md).
+Operational infrastructure belongs to the sibling `fitos-infra` repository.
 Register the current behavior in `specs/` and agreed changes in `propose/`.
 Each affected implementation repository owns a plan for its portion of a feature.
