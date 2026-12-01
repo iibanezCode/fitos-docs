@@ -1,44 +1,28 @@
 schema: 1
 product: fitos
-name: FitOS
-profile: internal
-owner: FitOS product owner
-language: en
-team_language: en
-spec_format: 2
+docs: fitos-docs
+actor: Igor Ibañez
 repos:
-  - name: fitos-docs
-    url: git@github.com:iibanezCode/fitos-docs.git
-    path: .
-    remote: origin
-    integration_ref: refs/remotes/origin/develop
-    stack: documentation
-    platforms: []
-  - name: fitos-infra
-    path: ../fitos-infra
-    integration_ref: refs/heads/develop
-    stack: compose
-    platforms: [Infra]
-  - name: fitos-backend
-    url: git@github.com:iibanezCode/fitos-backend.git
-    path: ../fitos-backend
-    remote: origin
-    integration_ref: refs/remotes/origin/develop
-    stack: fastapi
-    platforms: [Backend]
-    runner:
-      command: [python, -m, pytest, --junitxml=artifacts/backend-tests.xml]
-      format: junit
-  - name: fitos-web
-    url: git@github.com:iibanezCode/fitos-web.git
-    path: ../fitos-web
-    remote: origin
-    integration_ref: refs/remotes/origin/develop
-    stack: nextjs
-    platforms: [Web]
-    runner:
-      command: [npm, run, build]
-      format: exit-status
-modules:
-  - prefix: SYS
-    name: System availability
+- name: fitos-docs
+  path: .
+  integration: develop
+  stack: documentation
+  platforms: []
+- name: fitos-infra
+  path: ../fitos-infra
+  integration: develop
+  stack: compose
+  platforms:
+  - Infra
+- name: fitos-backend
+  path: ../fitos-backend
+  integration: develop
+  stack: fastapi
+  platforms:
+  - Backend
+- name: fitos-web
+  path: ../fitos-web
+  integration: develop
+  stack: nextjs
+  platforms:
+  - Web
