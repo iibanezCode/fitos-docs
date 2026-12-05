@@ -17,6 +17,13 @@ repos:
   integration: develop
   stack: fastapi
   platform: Backend
+  suites:
+    default:
+      command: [python, -m, pytest, --junitxml=artifacts/backend-tests.xml]
+      complete: [0, 1]
+      junit: [artifacts/backend-tests.xml]
+      requires: [python]
+      regression: true
 - name: fitos-web
   path: ../fitos-web
   integration: develop

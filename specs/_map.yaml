@@ -4,42 +4,5 @@ baseline:
   fitos-backend: b8f6181ef00d6f16455bdb709e288e92906e9efa
   fitos-web: 5a40c983eb7cf91008df1edc1871656ae1683b88
   fitos-infra: 3dbb839c6f49f494180b4a89823bf5502ce852ba
-modules:
-  - prefix: SYS
-    state: draft
-entries:
-  - id: "fitos-backend:GET /api/health"
-    repo: fitos-backend
-    kind: endpoint
-    where: app/main.py:21
-    symbol: health
-    module: SYS
-    requirements: [SYS-R01]
-  - id: "fitos-backend:GET /api/openapi.json"
-    repo: fitos-backend
-    kind: endpoint
-    where: app/main.py:12
-    symbol: app
-    module: SYS
-    requirements: [SYS-R02]
-  - id: "fitos-web:/"
-    repo: fitos-web
-    kind: route
-    where: app/page.tsx:28
-    symbol: Home
-    module: SYS
-    requirements: [SYS-R03]
-  - id: "fitos-infra:/api/* via Caddy"
-    repo: fitos-infra
-    kind: route
-    where: infra/Caddyfile:5
-    symbol: reverse_proxy
-    module: SYS
-    requirements: [SYS-R01]
-  - id: "fitos-infra:/ via Caddy"
-    repo: fitos-infra
-    kind: route
-    where: infra/Caddyfile:9
-    symbol: reverse_proxy
-    module: SYS
-    requirements: [SYS-R03]
+spec_modules: {}
+entries: []
