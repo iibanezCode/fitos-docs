@@ -110,25 +110,3 @@ entries:
   spec_module: SYS
   sha: c0b070b42e9b0ae4c655d569d8bf8529e38b5554
   state: inferred
-- id: fitos-infra:/api/* via Caddy
-  repo: fitos-infra
-  kind: route
-  path: infra/Caddyfile
-  symbol: reverse_proxy
-  requirements:
-  - SYS-R01
-  - SYS-R03
-  spec_module: SYS
-  sha: 3dbb839c6f49f494180b4a89823bf5502ce852ba
-  state: inferred
-- id: fitos-infra:/ via Caddy
-  repo: fitos-infra
-  kind: route
-  path: infra/Caddyfile
-  symbol: reverse_proxy
-  requirements:
-  - SYS-R01
-  - SYS-R03
-  spec_module: SYS
-  sha: 3dbb839c6f49f494180b4a89823bf5502ce852ba
-  state: inferred

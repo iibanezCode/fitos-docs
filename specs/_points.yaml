@@ -13,15 +13,6 @@ points:
     suite: default
     classname: tests.test_health
     name: test_health_reports_backend_status
-- case: SYS-001
-  id: infra-health
-  mode: manual
-  platform: Infra
-  steps: In the available environment, request GET /api/health through Caddy.
-  expected: Caddy returns HTTP 200 with the expected JSON.
-  participants:
-  - fitos-infra
-  tests: []
 - case: SYS-002
   id: backend-openapi
   mode: automated
@@ -39,8 +30,19 @@ points:
   id: web-connected
   mode: manual
   platform: Web
-  steps: In the available environment, open the home route through Caddy.
+  steps: In the available environment, open the home page with the web app configured
+    to use a backend returning the expected healthy response.
   expected: The page displays «API conectada».
+  participants:
+  - fitos-web
+  tests: []
+- case: SYS-004
+  id: web-unavailable
+  mode: manual
+  platform: Web
+  steps: In the available environment, configure the web app to use an unavailable
+    backend and open the home page.
+  expected: The page displays «API no disponible».
   participants:
   - fitos-web
   tests: []
