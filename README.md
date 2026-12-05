@@ -19,7 +19,6 @@ vertical slice follows the environment setup.
 | `fitos-backend` | FastAPI, the persistence model, migrations, backend tests, and the OpenAPI contract. |
 | `fitos-web` | Next.js, the user interface, the API client, and web tests. |
 | `fitos-infra` | Integrated local environment, Caddy, infrastructure images, and operations runbook. |
-| `delta-sdd-multirepo` | Reusable spec-driven development workflow, shared agent skills, and helper scripts. |
 
 See the [repository layout decision](docs/adr/0001-multirepo-layout.md) for how the
 repositories fit together.
