@@ -7,22 +7,18 @@ repos:
   path: .
   integration: develop
   stack: documentation
-  platforms: []
 - name: fitos-infra
   path: ../fitos-infra
   integration: develop
   stack: compose
-  platforms:
-  - Infra
+  platform: Infra
 - name: fitos-backend
   path: ../fitos-backend
   integration: develop
   stack: fastapi
-  platforms:
-  - Backend
+  platform: Backend
 - name: fitos-web
   path: ../fitos-web
   integration: develop
   stack: nextjs
-  platforms:
-  - Web
+  platform: Web
