@@ -1,8 +1,134 @@
 schema: 1
 baseline:
-  fitos-docs: 27a5d34dc925517cc8e472e31cbff8912f96cd3d
-  fitos-backend: b8f6181ef00d6f16455bdb709e288e92906e9efa
-  fitos-web: 5a40c983eb7cf91008df1edc1871656ae1683b88
+  fitos-docs: c8cf1a3c7755bf0fd307456142a138171e532698
+  fitos-backend: f425b728296e27f8baf7d0a9c950e086c64e7d69
+  fitos-web: c0b070b42e9b0ae4c655d569d8bf8529e38b5554
   fitos-infra: 3dbb839c6f49f494180b4a89823bf5502ce852ba
-spec_modules: {}
-entries: []
+spec_modules:
+  SYS:
+    name: System availability
+    state: draft
+    sources:
+      fitos-docs: c8cf1a3c7755bf0fd307456142a138171e532698
+      fitos-infra: 3dbb839c6f49f494180b4a89823bf5502ce852ba
+      fitos-backend: f425b728296e27f8baf7d0a9c950e086c64e7d69
+      fitos-web: c0b070b42e9b0ae4c655d569d8bf8529e38b5554
+entries:
+- id: fitos-infra:service backend @compose.yaml
+  repo: fitos-infra
+  sha: 3dbb839c6f49f494180b4a89823bf5502ce852ba
+  path: compose.yaml
+  line: null
+  symbol: backend
+  state: inferred
+  requirements: []
+- id: fitos-infra:service frontend @compose.yaml
+  repo: fitos-infra
+  sha: 3dbb839c6f49f494180b4a89823bf5502ce852ba
+  path: compose.yaml
+  line: null
+  symbol: frontend
+  state: inferred
+  requirements: []
+- id: fitos-infra:service caddy @compose.yaml
+  repo: fitos-infra
+  sha: 3dbb839c6f49f494180b4a89823bf5502ce852ba
+  path: compose.yaml
+  line: null
+  symbol: caddy
+  state: inferred
+  requirements: []
+- id: fitos-infra:service db @compose.yaml
+  repo: fitos-infra
+  sha: 3dbb839c6f49f494180b4a89823bf5502ce852ba
+  path: compose.yaml
+  line: null
+  symbol: db
+  state: inferred
+  requirements: []
+- id: fitos-infra:service minio @compose.yaml
+  repo: fitos-infra
+  sha: 3dbb839c6f49f494180b4a89823bf5502ce852ba
+  path: compose.yaml
+  line: null
+  symbol: minio
+  state: inferred
+  requirements: []
+- id: fitos-infra:service mailpit @compose.yaml
+  repo: fitos-infra
+  sha: 3dbb839c6f49f494180b4a89823bf5502ce852ba
+  path: compose.yaml
+  line: null
+  symbol: mailpit
+  state: inferred
+  requirements: []
+- id: fitos-backend:GET /api/health @app/main.py
+  repo: fitos-backend
+  sha: f425b728296e27f8baf7d0a9c950e086c64e7d69
+  path: app/main.py
+  line: 21
+  symbol: health
+  state: inferred
+  requirements:
+  - SYS-R01
+  spec_module: SYS
+- id: fitos-web:page /
+  repo: fitos-web
+  sha: c0b070b42e9b0ae4c655d569d8bf8529e38b5554
+  path: app/page.tsx
+  line: 1
+  symbol: null
+  state: inferred
+  requirements: []
+- id: fitos-backend:GET /api/health
+  repo: fitos-backend
+  kind: endpoint
+  path: app/main.py
+  symbol: health
+  requirements:
+  - SYS-R01
+  spec_module: SYS
+  sha: f425b728296e27f8baf7d0a9c950e086c64e7d69
+  state: inferred
+- id: fitos-backend:GET /api/openapi.json
+  repo: fitos-backend
+  kind: endpoint
+  path: app/main.py
+  symbol: app
+  requirements:
+  - SYS-R02
+  spec_module: SYS
+  sha: f425b728296e27f8baf7d0a9c950e086c64e7d69
+  state: inferred
+- id: fitos-web:/
+  repo: fitos-web
+  kind: route
+  path: app/page.tsx
+  symbol: Home
+  requirements:
+  - SYS-R03
+  spec_module: SYS
+  sha: c0b070b42e9b0ae4c655d569d8bf8529e38b5554
+  state: inferred
+- id: fitos-infra:/api/* via Caddy
+  repo: fitos-infra
+  kind: route
+  path: infra/Caddyfile
+  symbol: reverse_proxy
+  requirements:
+  - SYS-R01
+  - SYS-R03
+  spec_module: SYS
+  sha: 3dbb839c6f49f494180b4a89823bf5502ce852ba
+  state: inferred
+- id: fitos-infra:/ via Caddy
+  repo: fitos-infra
+  kind: route
+  path: infra/Caddyfile
+  symbol: reverse_proxy
+  requirements:
+  - SYS-R01
+  - SYS-R03
+  spec_module: SYS
+  sha: 3dbb839c6f49f494180b4a89823bf5502ce852ba
+  state: inferred

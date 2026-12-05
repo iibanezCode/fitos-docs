@@ -1,0 +1,46 @@
+points:
+- case: SYS-001
+  id: backend-health
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which calls GET /api/health on the FastAPI application.
+  expected: The backend responds with HTTP 200 and reports service fitos-backend and
+    status ok.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_health
+    name: test_health_reports_backend_status
+- case: SYS-001
+  id: infra-health
+  mode: manual
+  platform: Infra
+  steps: In the available environment, request GET /api/health through Caddy.
+  expected: Caddy returns HTTP 200 with the expected JSON.
+  participants:
+  - fitos-infra
+  tests: []
+- case: SYS-002
+  id: backend-openapi
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which requests GET /api/openapi.json.
+  expected: The response describes a GET operation at /api/health.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_health
+    name: test_openapi_describes_the_health_endpoint
+- case: SYS-003
+  id: web-connected
+  mode: manual
+  platform: Web
+  steps: In the available environment, open the home route through Caddy.
+  expected: The page displays «API conectada».
+  participants:
+  - fitos-web
+  tests: []
