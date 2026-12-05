@@ -1,15 +1,15 @@
 schema: 1
 baseline:
-  fitos-docs: c8cf1a3c7755bf0fd307456142a138171e532698
+  fitos-docs: 7654ed43c9a963f33ead2d32e6f7033db0701649
   fitos-backend: f425b728296e27f8baf7d0a9c950e086c64e7d69
   fitos-web: c0b070b42e9b0ae4c655d569d8bf8529e38b5554
   fitos-infra: 3dbb839c6f49f494180b4a89823bf5502ce852ba
 spec_modules:
   SYS:
     name: System availability
-    state: draft
+    state: closed
     sources:
-      fitos-docs: c8cf1a3c7755bf0fd307456142a138171e532698
+      fitos-docs: 7654ed43c9a963f33ead2d32e6f7033db0701649
       fitos-infra: 3dbb839c6f49f494180b4a89823bf5502ce852ba
       fitos-backend: f425b728296e27f8baf7d0a9c950e086c64e7d69
       fitos-web: c0b070b42e9b0ae4c655d569d8bf8529e38b5554
@@ -68,7 +68,7 @@ entries:
   path: app/main.py
   line: 21
   symbol: health
-  state: inferred
+  state: verified
   requirements:
   - SYS-R01
   spec_module: SYS
@@ -89,7 +89,7 @@ entries:
   - SYS-R01
   spec_module: SYS
   sha: f425b728296e27f8baf7d0a9c950e086c64e7d69
-  state: inferred
+  state: verified
 - id: fitos-backend:GET /api/openapi.json
   repo: fitos-backend
   kind: endpoint
@@ -99,7 +99,7 @@ entries:
   - SYS-R02
   spec_module: SYS
   sha: f425b728296e27f8baf7d0a9c950e086c64e7d69
-  state: inferred
+  state: verified
 - id: fitos-web:/
   repo: fitos-web
   kind: route
@@ -109,4 +109,4 @@ entries:
   - SYS-R03
   spec_module: SYS
   sha: c0b070b42e9b0ae4c655d569d8bf8529e38b5554
-  state: inferred
+  state: verified
