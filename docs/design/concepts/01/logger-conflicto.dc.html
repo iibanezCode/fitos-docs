@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sesión de entreno con conflicto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#FAF6F0;--rail:#F2ECE1;--card:#FFFFFF;--muted:#F7F2E9;--sunken:#EAE2D5;--text:#1E2124;--text2:#635C53;--text3:#6E665C;--border:#E5DCCE;--strong:#D6CBB8;--action:#4D6E4A;--action-text:#3B5838;--on-action:#FFFFFF;--soft:#E5EFE3;--attn:#D98A6C;--attn-soft:#FDF1EB;--attn-text:#9E5538}
+body{margin:0;font-family:'Geist',system-ui,sans-serif;color:var(--text);background:var(--canvas)}
+.serif{font-family:'Newsreader',Georgia,serif}
+.num{font-variant-numeric:tabular-nums}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--strong);border-radius:20px;box-sizing:border-box;padding:16px}
+.set{display:grid;grid-template-columns:28px 1fr 1fr 44px;gap:8px;align-items:center;padding:4px;border-radius:14px}
+.set.done{background:var(--soft)}
+.set.unsaved{background:var(--attn-soft)}
+.in{box-sizing:border-box;height:44px;border-radius:14px;border:1px solid var(--strong);background:var(--card);display:flex;align-items:center;justify-content:center;font:500 17px 'Geist',sans-serif;font-variant-numeric:tabular-nums;color:var(--text)}
+.in.ph{color:var(--text3)}
+.n{font:500 14px 'Geist',sans-serif;color:var(--text2);text-align:center;font-variant-numeric:tabular-nums}
+.chk{width:44px;height:44px;box-sizing:border-box;border-radius:9999px;border:1.5px solid var(--strong);background:transparent;color:var(--text3);display:flex;align-items:center;justify-content:center;padding:0}
+.chk.on{background:var(--action);border-color:var(--action);color:var(--on-action)}
+.lbl{font-size:12px;line-height:16px;font-weight:600;color:var(--text2);text-align:center}
+.ghost{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;border-radius:14px;border:1px dashed var(--strong);background:transparent;color:var(--action-text);font:600 14px 'Geist',sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:var(--canvas);position:relative;overflow:hidden">
+
+  <header style="height:60px;box-sizing:border-box;padding:0 16px 0 4px;display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--border)">
+    <a href="entreno-home.dc.html" aria-label="Volver a Entreno" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--text)">
+      <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+    </a>
+    <div style="flex:1;min-width:0">
+      <h1 class="serif" style="margin:0;font-size:20px;line-height:24px;font-weight:500">Torso A</h1>
+      <div class="num" style="font-size:12px;line-height:16px;color:var(--text2)">4 de 9 series</div>
+    </div>
+    <div class="num" style="font:500 15px 'Geist',sans-serif;color:var(--text);font-variant-numeric:tabular-nums">00:51:38</div>
+  </header>
+
+  <div role="alert" style="margin:12px 16px 0;box-sizing:border-box;padding:14px 16px;border-radius:14px;background:var(--attn-soft);border:1px solid var(--attn)">
+    <div style="display:flex;gap:10px;align-items:flex-start;color:var(--attn-text)">
+      <svg class="i" style="flex:none;margin-top:1px" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+      <div>
+        <div style="font:600 14px/20px 'Geist',sans-serif">Esta sesión cambió en otro dispositivo</div>
+        <div style="margin-top:4px;font:400 13px/20px 'Geist',sans-serif;color:var(--text)">No hemos guardado tus últimos cambios para no pisar la versión más reciente. Siguen aquí, en pantalla, hasta que decidas.</div>
+      </div>
+    </div>
+    <button type="button" style="margin-top:12px;width:100%;height:44px;border-radius:14px;border:1px solid var(--strong);background:var(--card);color:var(--text);font:600 14px 'Geist',sans-serif">Cargar la última versión</button>
+    <div style="margin-top:8px;font:400 12px/18px 'Geist',sans-serif;color:var(--text2)">Al cargarla, tus cambios sin guardar se sustituyen.</div>
+  </div>
+
+  <div style="height:36px;box-sizing:border-box;padding:0 16px;margin-top:4px;display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--attn-text);font-weight:500">
+    <svg class="i" style="width:16px;height:16px" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+    Sin guardar · 2 cambios solo en este dispositivo
+  </div>
+
+  <main style="padding:0 16px;display:flex;flex-direction:column;gap:16px">
+    <section class="card" aria-label="Press banca con barra">
+      <h2 style="margin:0;font:600 16px/24px 'Geist',sans-serif">Press banca con barra</h2>
+      <div class="num" style="font-size:13px;line-height:20px;color:var(--text2)">Última vez: 80 kg × 8 · 80 kg × 7 · 77,5 kg × 8</div>
+
+      <div class="set" style="margin-top:12px;padding-top:0;padding-bottom:0;height:20px">
+        <div class="lbl">Serie</div><div class="lbl">kg</div><div class="lbl">Reps</div><div class="lbl" style="visibility:hidden">ok</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:4px">
+        <div class="set done">
+          <div class="n">1</div><div class="in">80</div><div class="in">8</div>
+          <button type="button" class="chk on" aria-label="Serie 1 completada" aria-pressed="true"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button>
+        </div>
+        <div class="set done">
+          <div class="n">2</div><div class="in">80</div><div class="in">7</div>
+          <button type="button" class="chk on" aria-label="Serie 2 completada" aria-pressed="true"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button>
+        </div>
+        <div class="set unsaved">
+          <div class="n">3</div><div class="in">82,5</div><div class="in">8</div>
+          <button type="button" class="chk on" aria-label="Serie 3 completada, sin guardar" aria-pressed="true"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button>
+        </div>
+        <div class="set unsaved">
+          <div class="n">4</div><div class="in">82,5</div><div class="in">6</div>
+          <button type="button" class="chk on" aria-label="Serie 4 completada, sin guardar" aria-pressed="true"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button>
+        </div>
+      </div>
+
+      <button type="button" class="ghost" style="margin-top:12px">
+        <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Añadir serie
+      </button>
+    </section>
+  </main>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;padding:12px 16px 28px;background:var(--canvas);border-top:1px solid var(--border)">
+    <button type="button" aria-disabled="true" style="width:100%;height:48px;border-radius:14px;border:1px solid var(--strong);background:var(--sunken);color:var(--text2);font:600 14px 'Geist',sans-serif">Terminar sesión</button>
+    <div style="margin-top:8px;text-align:center;font:400 12px/18px 'Geist',sans-serif;color:var(--text2)">Carga la última versión para poder terminar.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

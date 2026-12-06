@@ -1,0 +1,42 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-06T10:00:00Z" },
+  "title": "FitOS conceptos 01",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "Acceso · iniciar sesión", "radius": 24 },
+    "auth-registro.dc.html": { "x": 470, "y": 0, "w": 390, "h": 844, "title": "Acceso · crear cuenta", "radius": 24 },
+    "auth-correo.dc.html": { "x": 940, "y": 0, "w": 390, "h": 844, "title": "Acceso · revisa tu correo", "radius": 24 },
+    "entreno-home.dc.html": { "x": 0, "y": 1250, "w": 390, "h": 844, "title": "Entreno · claro", "radius": 24 },
+    "entreno-home-oscuro.dc.html": { "x": 470, "y": 1250, "w": 390, "h": 844, "title": "Entreno · oscuro", "radius": 24 },
+    "logger.dc.html": { "x": 0, "y": 2500, "w": 390, "h": 844, "title": "Logger · claro", "radius": 24 },
+    "logger-oscuro.dc.html": { "x": 470, "y": 2500, "w": 390, "h": 844, "title": "Logger · oscuro", "radius": 24 },
+    "logger-conflicto.dc.html": { "x": 940, "y": 2500, "w": 390, "h": 844, "title": "Logger · conflicto de versión", "radius": 24 },
+    "logger-resumen.dc.html": { "x": 1410, "y": 2500, "w": 390, "h": 844, "title": "Logger · terminar sesión", "radius": 24 }
+  },
+  "order": [
+    "Main.dc.html",
+    "auth-registro.dc.html",
+    "auth-correo.dc.html",
+    "entreno-home.dc.html",
+    "entreno-home-oscuro.dc.html",
+    "logger.dc.html",
+    "logger-oscuro.dc.html",
+    "logger-conflicto.dc.html",
+    "logger-resumen.dc.html"
+  ],
+  "notes": {
+    "t-auth": { "x": 0, "y": -300, "text": "Acceso", "kind": "title1", "maxW": 1330 },
+    "t-entreno": { "x": 0, "y": 950, "text": "Entreno", "kind": "title1", "maxW": 860 },
+    "t-logger": { "x": 0, "y": 2200, "text": "Logger de series", "kind": "title1", "maxW": 1800 },
+    "s-supuestos": {
+      "x": 940,
+      "y": 1250,
+      "w": 360,
+      "fill": "orange",
+      "text": "Decisiones aceptadas (detalle en docs/design/concepts/01/README.md)\n\n1. La barra inferior muestra 3 destinos (Hoy, Entreno, Progreso); Nutrición se añade con la propose 10.\n2. El logger oculta la barra inferior (flujo enfocado) y fija «Terminar sesión» abajo.\n3. Con un borrador activo, «Empezar» en otra rutina pasa a secundario y pediría continuar o descartar.\n4. Sin pasos de peso/reps: teclado numérico del sistema.\n5. Sin cronómetro de descanso."
+    }
+  },
+  "designSystems": []
+}

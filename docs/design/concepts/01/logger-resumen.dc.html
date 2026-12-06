@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Terminar sesión</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#FAF6F0;--card:#FFFFFF;--muted:#F7F2E9;--sunken:#EAE2D5;--text:#1E2124;--text2:#635C53;--text3:#6E665C;--border:#E5DCCE;--strong:#D6CBB8;--action:#4D6E4A;--action-text:#3B5838;--on-action:#FFFFFF;--soft:#E5EFE3;--danger:#BA1A1A}
+body{margin:0;font-family:'Geist',system-ui,sans-serif;color:var(--text);background:var(--canvas)}
+.serif{font-family:'Newsreader',Georgia,serif}
+.num{font-variant-numeric:tabular-nums}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:var(--canvas);position:relative;overflow:hidden">
+
+  <header style="height:60px;box-sizing:border-box;padding:0 16px 0 4px;display:flex;align-items:center;border-bottom:1px solid var(--border)">
+    <a href="logger.dc.html" style="height:44px;padding:0 12px 0 8px;display:flex;align-items:center;gap:4px;color:var(--text);text-decoration:none;font:500 14px 'Geist',sans-serif">
+      <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>Seguir editando
+    </a>
+  </header>
+
+  <main style="padding:24px 16px 0">
+    <div style="font-size:11px;line-height:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3)">Torso A</div>
+    <h1 class="serif" style="margin:6px 0 0;font-size:30px;line-height:36px;font-weight:400">Terminar sesión</h1>
+
+    <section aria-label="Resumen" style="margin-top:20px;background:var(--card);border:1px solid var(--strong);border-radius:20px;padding:20px;box-sizing:border-box">
+      <div style="font-size:12px;line-height:16px;font-weight:600;color:var(--text2)">Volumen total</div>
+      <div class="serif num" style="margin-top:4px;font-size:48px;line-height:50px;letter-spacing:-0.02em">5.140 <span style="font:500 14px 'Geist',sans-serif;color:var(--text2);letter-spacing:0">kg</span></div>
+      <div style="margin-top:16px;display:flex;gap:24px">
+        <div><div class="num" style="font:500 18px/24px 'Geist',sans-serif">52:14</div><div style="font-size:12px;line-height:16px;color:var(--text2)">duración</div></div>
+        <div><div class="num" style="font:500 18px/24px 'Geist',sans-serif">9</div><div style="font-size:12px;line-height:16px;color:var(--text2)">series completadas</div></div>
+      </div>
+    </section>
+
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--muted);border:1px solid var(--border);color:var(--text2)">
+      <svg class="i" style="flex:none;margin-top:1px" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <div style="font:400 13px/20px 'Geist',sans-serif">Hay 3 series sin completar. No se guardan ni suman volumen.</div>
+    </div>
+
+    <section aria-label="Por ejercicio" style="margin-top:20px">
+      <h2 class="serif" style="margin:0 0 4px;font-size:20px;line-height:28px;font-weight:500">Por ejercicio</h2>
+      <div class="row" style="border-top:0">
+        <div style="flex:1"><div style="font:600 15px/22px 'Geist',sans-serif">Press banca con barra</div><div class="num" style="font-size:13px;line-height:20px;color:var(--text2)">3 series</div></div>
+        <div class="num" style="font:500 14px 'Geist',sans-serif">1.840 kg</div>
+      </div>
+      <div class="row">
+        <div style="flex:1"><div style="font:600 15px/22px 'Geist',sans-serif">Sentadilla trasera</div><div class="num" style="font-size:13px;line-height:20px;color:var(--text2)">3 series</div></div>
+        <div class="num" style="font:500 14px 'Geist',sans-serif">1.500 kg</div>
+      </div>
+      <div class="row">
+        <div style="flex:1"><div style="font:600 15px/22px 'Geist',sans-serif">Remo con barra</div><div class="num" style="font-size:13px;line-height:20px;color:var(--text2)">3 series</div></div>
+        <div class="num" style="font:500 14px 'Geist',sans-serif">1.800 kg</div>
+      </div>
+    </section>
+
+    <div style="margin-top:8px;border-top:1px solid var(--border);padding-top:4px">
+      <button type="button" style="height:44px;border:0;background:transparent;color:var(--danger);font:600 14px 'Geist',sans-serif;padding:0">Descartar sesión</button>
+    </div>
+  </main>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;padding:12px 16px 28px;background:var(--canvas);border-top:1px solid var(--border)">
+    <button type="button" style="width:100%;height:48px;border-radius:14px;border:0;background:var(--action);color:var(--on-action);font:600 14px 'Geist',sans-serif">Guardar sesión</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

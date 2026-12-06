@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Entreno (oscuro)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#1F232A;--rail:#181B21;--card:#21262E;--muted:#272C35;--sunken:#14171D;--text:#F3F1EC;--text2:#A7ADB8;--text3:#8B929E;--border:#2D333D;--strong:#38404D;--action:#6F966B;--action-text:#AAD1A5;--on-action:#132312;--soft:#2C352F;--pill:#26332A;--shadow:0 1px 2px rgba(0,0,0,0.25),0 8px 24px -4px rgba(0,0,0,0.30)}
+body{margin:0;font-family:'Geist',system-ui,sans-serif;color:var(--text);background:var(--canvas)}
+.serif{font-family:'Newsreader',Georgia,serif}
+.num{font-variant-numeric:tabular-nums}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--strong);border-radius:20px;box-sizing:border-box}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:44px;border-radius:14px;font:600 14px 'Geist',sans-serif;cursor:pointer;padding:0 16px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;font-size:11px;line-height:14px;font-weight:500;color:var(--text2)}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:var(--canvas);position:relative;overflow:hidden">
+
+  <header style="height:60px;box-sizing:border-box;padding:0 8px 0 16px;display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--border);background:var(--rail)">
+    <h1 class="serif" style="margin:0;flex:1;font-size:24px;line-height:32px;font-weight:500">Entreno</h1>
+    <button type="button" aria-label="Notificaciones" style="width:44px;height:44px;border:0;background:transparent;color:var(--text2);display:flex;align-items:center;justify-content:center">
+      <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    </button>
+    <button type="button" aria-label="Cuenta" style="width:36px;height:36px;margin:0 4px;border-radius:9999px;border:0;background:var(--soft);color:var(--action-text);font:600 13px 'Geist',sans-serif">AN</button>
+  </header>
+
+  <main style="padding:16px 16px 0;display:flex;flex-direction:column;gap:16px">
+
+    <section class="card" style="padding:20px;box-shadow:var(--shadow)" aria-label="Sesión en curso">
+      <div style="font-size:11px;line-height:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3)">Sesión en curso</div>
+      <div class="serif" style="margin-top:8px;font-size:28px;line-height:32px;font-weight:400">Torso A</div>
+      <div class="num" style="margin-top:6px;font-size:13px;line-height:20px;color:var(--text2)">3 de 9 series · guardado hace 12 min</div>
+      <div style="margin-top:6px;height:6px;border-radius:9999px;background:var(--sunken);overflow:hidden"><div style="width:33%;height:100%;background:var(--action)"></div></div>
+      <button type="button" class="btn" style="width:100%;margin-top:16px;background:var(--action);color:var(--on-action);border:0">
+        <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        Continuar sesión
+      </button>
+    </section>
+
+    <section aria-label="Resumen de la semana" style="display:flex;align-items:center;padding:4px 4px 0">
+      <div style="flex:1">
+        <div class="serif num" style="font-size:24px;line-height:28px">2</div>
+        <div style="font-size:12px;line-height:16px;color:var(--text2)">sesiones</div>
+      </div>
+      <div style="flex:1.4">
+        <div class="serif num" style="font-size:24px;line-height:28px">12.450 <span style="font:500 12px 'Geist',sans-serif;color:var(--text2)">kg</span></div>
+        <div style="font-size:12px;line-height:16px;color:var(--text2)">volumen</div>
+      </div>
+      <div style="flex:1.2;text-align:right">
+        <div style="font-size:11px;line-height:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3)">Esta semana</div>
+        <div style="font-size:12px;line-height:16px;color:var(--text2);margin-top:4px">lun 30 – dom 6</div>
+      </div>
+    </section>
+
+    <div role="tablist" aria-label="Vista" style="display:flex;padding:4px;gap:4px;background:var(--sunken);border-radius:14px;border:1px solid var(--border)">
+      <a role="tab" aria-selected="true" href="#" style="flex:1;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--muted);border:1px solid var(--strong);font:600 13px 'Geist',sans-serif;color:var(--text);text-decoration:none">Rutinas</a>
+      <a role="tab" aria-selected="false" href="#" style="flex:1;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;font:500 13px 'Geist',sans-serif;color:var(--text2);text-decoration:none">Sesiones</a>
+    </div>
+
+    <section aria-label="Rutinas" style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2 class="serif" style="margin:0;font-size:20px;line-height:28px;font-weight:500">Tus rutinas</h2>
+        <button type="button" style="height:44px;margin-right:-8px;padding:0 8px;border:0;background:transparent;color:var(--action-text);font:600 14px 'Geist',sans-serif;display:flex;align-items:center;gap:6px">
+          <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nueva
+        </button>
+      </div>
+
+      <article class="card" style="padding:16px;display:flex;align-items:center;gap:12px">
+        <div style="flex:1;min-width:0">
+          <div style="font:600 15px/22px 'Geist',sans-serif">Torso A</div>
+          <div style="font-size:13px;line-height:20px;color:var(--text2)">6 ejercicios · hecha hoy</div>
+        </div>
+        <button type="button" class="btn" style="background:var(--card);color:var(--text);border:1px solid var(--strong)">Empezar</button>
+      </article>
+
+      <article class="card" style="padding:16px;display:flex;align-items:center;gap:12px">
+        <div style="flex:1;min-width:0">
+          <div style="font:600 15px/22px 'Geist',sans-serif">Pierna B</div>
+          <div style="font-size:13px;line-height:20px;color:var(--text2)">5 ejercicios · hace 5 días</div>
+        </div>
+        <button type="button" class="btn" style="background:var(--card);color:var(--text);border:1px solid var(--strong)">Empezar</button>
+      </article>
+
+      <article class="card" style="padding:16px;display:flex;align-items:center;gap:12px">
+        <div style="flex:1;min-width:0">
+          <div style="font:600 15px/22px 'Geist',sans-serif">Empuje ligero</div>
+          <div style="font-size:13px;line-height:20px;color:var(--text2)">4 ejercicios · hace 9 días</div>
+        </div>
+        <button type="button" class="btn" style="background:var(--card);color:var(--text);border:1px solid var(--strong)">Empezar</button>
+      </article>
+    </section>
+  </main>
+
+  <nav aria-label="Navegación principal" style="position:absolute;left:0;right:0;bottom:0;height:72px;box-sizing:border-box;padding-bottom:8px;display:flex;background:var(--rail);border-top:1px solid var(--border)">
+    <a class="tab" href="#" style="text-decoration:none">
+      <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Hoy
+    </a>
+    <a class="tab" href="#" aria-current="page" style="text-decoration:none;color:var(--action);font-weight:600">
+      <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entreno
+    </a>
+    <a class="tab" href="#" style="text-decoration:none">
+      <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>Progreso
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

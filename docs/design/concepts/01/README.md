@@ -1,0 +1,32 @@
+# Concepts for propose 01
+
+Accepted concept screens for member identity and routine-based strength logging. Mobile only (390×844). Built from the Mineral Wellness tokens in [`DESIGN.md`](../../../../DESIGN.md), light and dark where noted.
+
+Canvas (private, owner access): https://claude.ai/artifact/WX3eYLajaaQ6LpHsz8WPHM
+
+| File | Screen | Theme |
+| --- | --- | --- |
+| `Main.dc.html` | Sign in | light |
+| `auth-registro.dc.html` | Create account, with password length indicator | light |
+| `auth-correo.dc.html` | Check your email, with resend cooldown | light |
+| `entreno-home.dc.html` | Entreno home: draft hero, week summary, Rutinas | light |
+| `entreno-home-oscuro.dc.html` | Entreno home | dark |
+| `logger.dc.html` | Session logger, active set | light |
+| `logger-oscuro.dc.html` | Session logger | dark |
+| `logger-conflicto.dc.html` | Logger with a stale-version conflict | light |
+| `logger-resumen.dc.html` | Finish session summary | light |
+
+`canvas.json` holds the board layout. The `.dc.html` files load `./support.js`, which the design canvas provides, so they render only inside the canvas.
+
+## Assumptions accepted with these concepts
+
+1. The bottom bar shows three destinations (Hoy, Entreno, Progreso). Settled: Nutrición joins with propose 10, with no placeholder (`information-architecture.md`, `DESIGN.md` v2.1).
+2. The logger hides the bottom bar (focused flow) and pins "Terminar sesión" at the bottom. Settled: `entreno-tab.md` and `information-architecture.md` now say the same. The detail of a finished session at the same route keeps the bar.
+3. With an active draft, "Empezar" on other routines is secondary. Settled: tapping it opens a sheet with Continuar, Descartar y empezar, and Cancelar (see `entreno-tab.md`). The sheet itself has no concept yet.
+4. In the conflict state only "Cargar la última versión" is offered, and "Terminar sesión" is disabled until the latest version is loaded. Settled: loading keeps the unsaved input as a read-only list, "Tus cambios sin guardar" (see `entreno-tab.md`). The concept shows the state before loading; the state after loading has no concept yet, and its banner copy "se sustituyen" must change to say the changes are kept as a list.
+5. No weight or reps steppers (settled; `entreno-tab.md` and `information-architecture.md` corrected) and no rest timer. Weight and reps use the system numeric keypad.
+6. Figures in the summary (5.140 kg, 9 series, 52:14) are illustrative.
+
+## Not covered yet
+
+Desktop (1280 px) and tablet (768 px) layouts, onboarding, forgot and reset password, Hoy, routine detail and editor, exercise picker, Sesiones and session detail, Progreso, Ajustes. Propose 01's plan stays open until these have concepts (see the design gates in [`docs/proposes.md`](../../../proposes.md)).
