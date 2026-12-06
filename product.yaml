@@ -29,3 +29,10 @@ repos:
   integration: develop
   stack: nextjs
   platform: Web
+  suites:
+    default:
+      command: [npx, vitest, run, --reporter=junit, --outputFile=artifacts/web-tests.xml]
+      complete: [0, 1]
+      junit: [artifacts/web-tests.xml]
+      requires: [node, npx]
+      regression: true
