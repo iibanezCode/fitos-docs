@@ -16,6 +16,9 @@ the shells must be defined explicitly before feature slicing.
 
 - Four primary member destinations, maximum. Mobile bottom navigation cannot carry
   more without becoming a menu.
+- A destination appears only when it has behavior. Propose 01 ships three: Hoy, Entreno
+  and Progreso. Nutrición joins the bar, sidebar and rail with propose 10; no disabled or
+  empty placeholder destination ships before then.
 - A destination is a tab only if the member returns to it routinely. One-off or
   setup flows live in the top bar, profile menu, or a contextual entry point.
 - Global tools never take a tab. Import, assistant, community, settings, and
@@ -297,10 +300,12 @@ the tab or action disappears. No stale cache is trusted for a new action.
 ## Authentication and onboarding (no tabs)
 
 - Sign in, register, verify email, forgot/reset password.
-- Onboarding: display name, units (kg/lb display), timezone, theme, and an optional first
-  action (create routine, log meal, import history). Locale is set to `es-ES`
-  automatically and shown read-only in Ajustes > Perfil; onboarding does not ask for a
-  language.
+- Onboarding: one step that asks only for the display name, then opens Hoy. The timezone
+  is proposed from the browser (falling back to `Europe/Madrid` when it is missing or
+  not a valid IANA zone); units default to kg and the theme to light. All three are
+  changed in Ajustes. Later proposes may add an optional first action (create routine,
+  log meal, import history). Locale is set to `es-ES` automatically and shown read-only
+  in Ajustes > Perfil; onboarding does not ask for a language.
 - Invitation acceptance: sign in or register with the invited email, then accept or
   decline.
 
@@ -354,7 +359,8 @@ count; they are the screens that were designed as desktop tables or long forms.
 
 - Routine cards and history lists are naturally mobile-friendly.
 - The session logger is the hardest screen: one set per card row, numeric keypads,
-  large steppers, no horizontal table, sticky finish action above the bottom bar.
+  large touch targets (no steppers in the MVP), no horizontal table, sticky finish action pinned to the bottom edge
+  (the bottom bar is hidden in this focused flow).
   There is no rest timer in the MVP.
 - Exercise selection uses a searchable full-screen list, not a nested dropdown.
 - Do not hide the finish action behind the keyboard or a scroll position.

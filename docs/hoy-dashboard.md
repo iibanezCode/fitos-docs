@@ -594,3 +594,16 @@ domain strip stay fixed; the default order above is the one most members should 
 - Strava Training Log: https://communityhub.strava.com/insider-journal-9/spotlight-on-the-training-log-1497
 - Samsung Health: https://www.samsung.com/us/apps/samsung-health/
 - Cronometer: https://cronometer.com/
+
+## Delivery staging: propose 01
+
+Hoy ships in stages, like the rest of the shell (see `information-architecture.md`). Propose 01 has strength sessions and weekly volume only: no nutrition, streak, imports, professionals or community.
+
+Included in propose 01:
+
+- Daily header: Spanish date, time-based greeting and the summary line of neutral counts (for example "1 sesión"). No streak badge until the streak exists.
+- Domain strip with two tiles, Entreno and Progreso. There is no Nutrición tile or placeholder. Each tile navigates; none is an action.
+- Today timeline, with sessions only, each linking to its detail.
+- Empty state: "Tu resumen aparecerá aquí cuando registres tu primera sesión." with one navigation shortcut, **Crear tu primera rutina**, that opens Entreno. Hoy stays read-only: the shortcut is a link, not a form. Importar is not offered until it exists (propose 11).
+
+Not included: week strip, weekly pulse, highlights, professional, data status and social cards, and layout customization. Each arrives with the propose that provides its data. The tile for Nutrición and the streak badge join with proposes 10 and 08b.

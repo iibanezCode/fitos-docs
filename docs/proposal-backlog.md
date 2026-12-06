@@ -15,7 +15,7 @@ These statuses describe the backlog. DSDD tracks formal proposal and release sta
 
 One `propose` and one `deliver` cover the full journey from creating an account to seeing a completed strength session in History and Progress.
 
-- **Identity.** Register with email and password, verify email, sign in, sign out, and reset the password. Mailpit handles verification and reset emails in local acceptance. After verification, onboarding asks for a display name and opens Today. Defaults are `Europe/Madrid`, kg, Spanish (`es-ES`), and light theme. Settings lets the member change the timezone, units, and theme.
+- **Identity.** Register with email and password, verify email, sign in, sign out, and reset the password. Mailpit handles verification and reset emails in local acceptance. After verification, onboarding asks for a display name and opens Today. Defaults are the browser timezone (`Europe/Madrid` when it is missing or invalid), kg, Spanish (`es-ES`), and light theme. Settings lets the member change the timezone, units, and theme.
 - **Navigation.** Show Hoy, Entreno, and Progreso. Open Ajustes from the profile.
 - **Routines.** Create and edit routines using the initial strength-exercise catalog. Each strength session starts from a routine. Routine edits apply to sessions started after the edit. Existing sessions retain their exercises and recorded sets.
 - **Drafts.** Autosave one active draft per member and let the member resume it on another device. If a device attempts to save an outdated version, keep the saved version, alert the member, and preserve their unsaved input on screen while offering to load the latest version.

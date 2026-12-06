@@ -15,11 +15,11 @@ Ordered list of proposes derived from the [proposal backlog](proposal-backlog.md
 
 | # | Propose | Status | Depends on | Design coverage | Scope |
 | --- | --- | --- | --- | --- | --- |
-| 01 | Member identity and routine-based strength logging | `decided` | none | `none` | Register, verify email, sign in/out, reset password; onboarding; Hoy/Entreno/Progreso navigation and Ajustes; routines; one autosaved draft per member with conflict handling; completion rules; History; weekly Progress (sessions and volume). One propose and one deliver. |
+| 01 | Member identity and routine-based strength logging | `decided` | none | `partial` | Register, verify email, sign in/out, reset password; onboarding; Hoy/Entreno/Progreso navigation and Ajustes; routines; one autosaved draft per member with conflict handling; completion rules; History; weekly Progress (sessions and volume). One propose and one deliver. |
 | 02 | Google OAuth | `preliminary` | 01 | `none` | Google sign-in and explicit linking to an existing account. Settle the callback for the Compose environment. |
 | 03 | Strength logging from scratch | `preliminary` | 01 | `none` | Start a strength session without a routine. |
 | 04 | Custom exercises | `preliminary` | 01 | `none` | Member-owned exercises usable in routines and sessions. |
-| 05 | Routine archive and deletion | `preliminary` | 01 | `none` | Routine lifecycle that preserves session history. |
+| 05 | Routine archive and deletion | `preliminary` | 01 | `none` | Routine lifecycle that preserves session history. Includes duplicate. |
 | 06 | Edit completed sessions | `preliminary` | 01 | `none` | Correct a saved session and update derived metrics. |
 | 07 | Manual cardio | `preliminary` | 01 | `none` | Session type, duration, optional distance and heart rate, History, cardio metrics. |
 | 08 | Extended progress | `preliminary` | 01 (07 for cardio metrics) | `none` | Personal records, training streaks, body measurements. Split to define as specified. |
@@ -48,12 +48,13 @@ The Stitch set depicts a clinical performance dashboard (HRV, TSS, CGM, electrol
 
 | Propose 01 surface | Reference screen | Pattern in `DESIGN.md` |
 | --- | --- | --- |
-| Sign in, register, verify email, forgot and reset password | none | one line in `information-architecture.md` |
+| Sign in, register, check-your-email | mobile concept in `docs/design/concepts/01` | one line in `information-architecture.md` |
+| Forgot and reset password | none | one line in `information-architecture.md` |
 | Onboarding | none | one line |
 | Hoy (reduced) and its empty state | the dashboard is the closest, with clinical content | "Screen Patterns 1", detailed |
-| Entreno: hero, Rutinas, Sesiones | none | "Screen Patterns 2", detailed; ASCII sketch in `entreno-tab.md` |
+| Entreno: hero, Rutinas, Sesiones | Rutinas segment, light and dark, mobile in `docs/design/concepts/01`; Sesiones none | "Screen Patterns 2", detailed; ASCII sketch in `entreno-tab.md` |
 | Routine editor and exercise picker | none | `entreno-tab.md` |
-| Session logger (hardest screen) | none | ASCII sketch in `entreno-tab.md` |
+| Session logger (hardest screen) | mobile concepts in `docs/design/concepts/01`: light, dark, version conflict, finish summary | ASCII sketch in `entreno-tab.md` |
 | Session detail and History | none | `entreno-tab.md` |
 | Progreso, weekly figures | none | ASCII sketch in `progreso-tab.md` |
 | Ajustes index and Preferencias | privacy screens are the closest | `member-global-surfaces.md` |
@@ -135,7 +136,7 @@ Google OAuth (02), sessions without a routine (03), custom exercises (04), routi
 | --- | --- |
 | Auth | Sign in, register, check-your-email, verification result, forgot password, reset password |
 | Onboarding | Display name |
-| Hoy | Reduced header, week summary, next-session hint |
+| Hoy | Header, Entreno and Progreso tiles, today timeline, empty state |
 | Entreno | Hero (continue or start routine), week summary, Rutinas, Sesiones |
 | Rutinas | List, detail, editor (`/app/entreno/rutinas/nueva`, `/app/entreno/rutinas/[id]/editar`), exercise picker |
 | Sesiones | Logger (`/app/entreno/sesiones/nueva`, `/app/entreno/sesiones/[id]`), finish summary, detail |
@@ -157,16 +158,42 @@ Google OAuth (02), sessions without a routine (03), custom exercises (04), routi
 
 ### Open questions
 
-1. **Navigation tabs.** The backlog says three tabs; `DESIGN.md` and `information-architecture.md` fix four for members (Hoy, Entreno, Nutrición, Progreso). Does the bottom bar show Nutrición as disabled, hide it until propose 10, or ship with three? The shell invariants say "four maximum", not "four exactly".
-2. **Onboarding fields.** The backlog asks display name only. `information-architecture.md` lists display name, units, timezone, theme and an optional first action. Settle which, since onboarding is the first screen anyone sees.
-3. **Hoy scope.** `hoy-dashboard.md` defines nine modules and a fixed header with three domain tiles and a streak badge. Which subset ships when nutrition and streaks do not exist, and what does the empty state offer? Its single action is Importar, which arrives in propose 11.
-4. **Weekly session target.** `entreno-tab.md` defaults it to 3 with an "Editar objetivo" sheet, feeding Hoy and Progreso. It is not in the backlog. Is the target in 01, or does Progreso show sessions without a target for now?
-5. **Entreno hero.** The hero offers "Entreno libre", which is propose 03. In 01 it should only offer continue and start-routine; confirm the empty state when no routine exists.
-6. **Routine overflow menu.** The spec lists edit, duplicate, archive, delete. 01 covers create and edit. Duplicate, archive and delete are 05 or later.
-7. **Draft conflict UX.** What does "preserve unsaved input and offer to load the latest" look like when the member is mid-set? Needs a concept before the plan.
-8. **Seed catalog.** Size, naming (Spanish or English), and whether muscle group is shown. Names used in 11 for alias mapping should be stable.
-9. **Units.** The kg/lb display preference changes how the logger parses input. Is the toggle in 01 or fixed to kg?
-10. **Timezone.** How `Europe/Madrid` is changed in Ajustes, and how a week boundary behaves when the member changes it mid-week.
+1. **Navigation tabs.** Settled: three tabs (Hoy, Entreno, Progreso). Nutrición joins with propose 10, with no placeholder. Recorded in `information-architecture.md` and `DESIGN.md` v2.1; the concepts show three.
+2. **Onboarding fields.** Settled: one step, display name only. Timezone is proposed from the browser with `Europe/Madrid` as fallback; kg and light theme by default; all editable in Ajustes. Recorded in `information-architecture.md` and `proposal-backlog.md`. Add a case for an invalid or missing browser zone.
+3. **Hoy scope.** Settled: minimal Hoy. Header without streak badge, Entreno and Progreso tiles, today timeline with sessions, and an empty state with the shortcut "Crear tu primera rutina". No week strip, pulse or customization. Recorded in `hoy-dashboard.md`, "Delivery staging: propose 01". Needs a concept.
+4. **Weekly session target.** Settled: deferred to 08b with the streak. Propose 01 shows sessions and volume with no target. Recorded in `entreno-tab.md`, "Delivery staging: propose 01".
+5. **Entreno hero.** Settled: three states (continue draft, start most recent routine, create first routine), no "Entreno libre". Recorded in `entreno-tab.md`, "Delivery staging: propose 01". The empty-state hero has no concept yet.
+6. **Routine overflow menu.** Settled: edit only in 01, with no overflow menu. Duplicate, archive and delete go to 05. Recorded in `entreno-tab.md`, "Delivery staging: propose 01".
+7. **Draft conflict UX.** Settled in `entreno-tab.md`: unsaved input stays on screen, Terminar is disabled until the member loads the latest version, and loading keeps the unsaved input as a read-only list. The concept for the state before loading exists; the state after loading still needs one, and the banner copy must be corrected.
+8. **Seed catalog.** Settled: about 60 strength exercises, Spanish names with a stable English `slug`, muscle group and equipment stored but not shown; the product owner reviews the list before the migration. Recorded in `entreno-tab.md`, "Delivery staging: propose 01".
+9. **Units.** Settled by the backlog: the kg/lb toggle is in 01 (Ajustes > Perfil), kg by default, metric storage. Recorded in `entreno-tab.md`.
+10. **Timezone.** Settled: weeks and dates are derived at read time from UTC and the current zone; changing the zone recalculates history and Ajustes warns before saving. Recorded in `entreno-tab.md`. Add a case for a session near a Monday boundary after a zone change.
+
+### Decisions already settled for 01
+
+Settled with the product owner on 2026-12-06 and written into the documents below. A propose draft should read them as decided and not ask them again.
+
+| Decision | Recorded in |
+| --- | --- |
+| Logger hides the bottom bar while a draft; finished-session detail keeps it | `entreno-tab.md`, `information-architecture.md`, `DESIGN.md` v2.1 |
+| Starting a routine with a draft opens a sheet: continue, discard and start, cancel | `entreno-tab.md` |
+| Stale save: Terminar disabled until the latest version is loaded; unsaved input kept as a read-only list | `entreno-tab.md` |
+| No weight/reps steppers; numeric keypad and copy-previous-set | `entreno-tab.md`, `information-architecture.md` |
+| Three tabs (Hoy, Entreno, Progreso); Nutrición joins with propose 10 | `information-architecture.md`, `DESIGN.md` v2.1 |
+| Onboarding asks only the display name; timezone from the browser | `information-architecture.md`, `proposal-backlog.md` |
+| Minimal Hoy: header, Entreno and Progreso tiles, today timeline, empty-state shortcut | `hoy-dashboard.md` |
+| Weekly session target deferred to 08b with the streak | `entreno-tab.md` |
+| Hero with three states, no free session | `entreno-tab.md` |
+| Routines only have Editar; duplicate, archive and delete go to 05 | `entreno-tab.md` |
+| Seed catalog: about 60 exercises, Spanish names, English slug | `entreno-tab.md` |
+| kg/lb toggle in 01 | `entreno-tab.md` |
+| Timezone change recalculates weeks at read time | `entreno-tab.md` |
+
+Concept screens for propose 01 are in `docs/design/concepts/01/`.
+
+Instruction for the `propose` skill:
+
+> Read this section and the documents it links. These decisions are settled; do not ask them again, and record them in `decisions.md`. Ask only what is still missing.
 
 ### Acceptance journey
 
@@ -288,7 +315,7 @@ A routine can leave the active list without losing the sessions performed from i
 - Delete confirmation says that past sessions are not deleted. Sessions keep the routine name as a snapshot.
 - A draft started from a routine that is then archived or deleted continues.
 - Archived routines link and restore flow; sort order (unarchived first, then last performed, then name).
-- Duplicate can ship here or earlier; decide.
+- Duplicate ships here (settled in 01: routines have only Editar). Define the copy's name and what it inherits.
 
 ### Cases to write
 
@@ -360,7 +387,7 @@ Records, training streaks and body measurements in Progreso.
 | Part | Content | Depends on |
 | --- | --- | --- |
 | 08a Body measurements | Add, edit, delete weight and optional waist; one per date; weight trend; waist chart | 01 |
-| 08b Records and streaks | Heaviest set per exercise, best session volume, longest streak, streak badge in Hoy | 01 |
+| 08b Records and streaks | Weekly session target (default 3, locked per week, edited in Entreno), heaviest set per exercise, best session volume, longest streak, streak badge in Hoy | 01 |
 | 08c Range and cardio | 7/30/90 range unlock, cardio metrics | 07 |
 
 ### Scope to settle

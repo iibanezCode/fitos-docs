@@ -27,7 +27,8 @@ designAssets:
   superseded:
     - input_discovery/stitch_fitos_wellness_hub/nocturnal_mineral/DESIGN.md
     - dashboard_general_mineral_wellness_limpio_2 (bright mint dark palette)
-  generatedConcepts: []
+  generatedConcepts:
+    - docs/design/concepts/01 (propose 01: auth, Entreno home, session logger; mobile, accepted 2026-12-06)
 colors:
   light:
     canvas: "#FAF6F0"
@@ -833,6 +834,10 @@ Additional rules:
 
 ## Changelog
 
+- **v2.1 (2026-12-06) — Staged destinations.** The four member destinations are the target
+  shell. A destination ships only once it has behavior: propose 01 shows Hoy, Entreno and
+  Progreso, and Nutrición joins with propose 10, with no disabled placeholder. The logger
+  hides the bottom bar while a session is a draft. No palette or typography change.
 - **v2.0 (2026-11-09) — Navigation contract.** Resolves the shell seams between web and
   mobile: desktop sidebar gains a Herramientas group, tablet commits to an icon rail,
   the mobile top bar is capped at three trailing controls with no text badge, Hoy
