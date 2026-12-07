@@ -1452,5 +1452,30 @@ points:
 opened: '2026-12-07'
 schema: 1
 state: frozen
-base: b8d757e6a65bae59cfc8de8db0ac151b9b1e4b3a
+base: ca426305854e4ad531492697b24cc1001b6ae955
 approved_by: Igor Ibañez
+decisions:
+- finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
+  decision: deferred
+  reason: Update the versioned fitos-web/default suite to install locked dependencies
+    in the isolated checkout before running Vitest and producing the existing JUnit
+    report. Then explicitly start a new verification against that manifest commit
+    and resolve this finding after the suite succeeds. The task cases, points, and
+    product scope are unchanged; preserve T01 code and its historical attempts.
+  actor: Igor Ibañez
+review:
+  reason: Record the isolated web suite dependency finding and its remediation without
+    changing the product scope.
+  actor: Igor Ibañez
+  proposal_changed: false
+  affected:
+  - task: T01
+    repo: fitos-web
+    reason: Its isolated suite cannot resolve dependencies; adopt the updated suite
+      definition with a new verification while preserving the task code and historical
+      attempts.
+    source: declared
+  decisions:
+  - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
+    decision: deferred
+previous: ca426305854e4ad531492697b24cc1001b6ae955
