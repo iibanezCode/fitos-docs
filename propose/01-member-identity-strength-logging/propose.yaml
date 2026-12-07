@@ -274,8 +274,8 @@ contracts:
     sha256: a57781c314c1b1c3365197ea252811f5229d8a03d4cd51bd74df70ea6bf40fd0
   progress-api:
     path: progress-api.md
-    revision: b8d757e6a65bae59cfc8de8db0ac151b9b1e4b3a
-    sha256: a7592747fd140c987e4c55c219f1e71171c6f4db187bb6d793fb846f4f30f823
+    revision: 9aa8f20988487be2db5f2702b59d811e334f527c
+    sha256: 93e318f9795940f8f0db1ed671911c071034b6b7ba0745585c21df9ec2ca19d4
 points:
 - case: AUT-001
   id: contract
@@ -1477,11 +1477,6 @@ points:
     generatedConcepts.
   participants:
   - fitos-web
-opened: '2026-12-07'
-schema: 1
-state: frozen
-base: 2342f8e5936b95457c3761ca0287576aa6324d31
-approved_by: Igor Ibañez
 decisions:
 - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
   decision: resolved
@@ -1505,72 +1500,22 @@ decisions:
     email-link behavior. T09/fitos-backend re-accredits the integrated producer against
     this revision; T02/fitos-web consumes it.
   actor: Igor Ibañez
-previous: 634e004e0ade06db331a0d4815123d009e790499
+opened: '2026-12-07'
+previous: eaa917881fb6ec21701321efd6497b105f36bff4
 review:
-  reason: Clarify the auth contract and include web password recovery; accredit the
-    existing producer
+  reason: 'Clarify the progress contract: week_start and week_end are local YYYY-MM-DD
+    dates (Monday and Sunday); sessions/today is ordered by started_at ascending then
+    id. Affects T08 backend and web.'
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T02
+  - task: T08
     repo: fitos-backend
     reason: shared contract changed
     source: derived
-  - task: T02
-    repo: fitos-web
-    reason: shared contract changed; task definition changed
-    source: derived
-  - task: T03
-    repo: fitos-backend
-    reason: depends on affected task T02
-    source: derived
-  - task: T03
-    repo: fitos-web
-    reason: depends on affected task T02
-    source: derived
-  - task: T04
-    repo: fitos-backend
-    reason: depends on affected task T03
-    source: derived
-  - task: T04
-    repo: fitos-web
-    reason: depends on affected task T03
-    source: derived
-  - task: T05
-    repo: fitos-backend
-    reason: depends on affected task T04
-    source: derived
-  - task: T05
-    repo: fitos-web
-    reason: depends on affected task T04
-    source: derived
-  - task: T06
-    repo: fitos-backend
-    reason: depends on affected task T05
-    source: derived
-  - task: T06
-    repo: fitos-web
-    reason: depends on affected task T05
-    source: derived
-  - task: T07
-    repo: fitos-backend
-    reason: depends on affected task T06
-    source: derived
-  - task: T07
-    repo: fitos-web
-    reason: depends on affected task T06
-    source: derived
-  - task: T08
-    repo: fitos-backend
-    reason: depends on affected task T07
-    source: derived
   - task: T08
     repo: fitos-web
-    reason: depends on affected task T07
-    source: derived
-  - task: T09
-    repo: fitos-backend
-    reason: depends on affected task T02; shared contract changed; task added in review
+    reason: shared contract changed
     source: derived
   decisions:
   - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
@@ -1579,3 +1524,7 @@ review:
     decision: resolved
   - finding: fitos-web-T02-F6e0c960d3b7c4eda8d5882053fa5fc2a
     decision: resolved
+schema: 1
+state: frozen
+base: 9aa8f20988487be2db5f2702b59d811e334f527c
+approved_by: Igor Ibañez
