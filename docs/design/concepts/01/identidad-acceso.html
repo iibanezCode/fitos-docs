@@ -1,0 +1,118 @@
+<!doctype html><html lang="es" class="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FitOS · Concepto de acceso</title><style>:root {
+  color-scheme: light;
+  --bg-canvas: #FAF6F0;
+  --bg-canvas-muted: #F2ECE1;
+  --surface-card: #FFFFFF;
+  --surface-muted: #F7F2E9;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: #EAE2D5;
+  --text-primary: #1E2124;
+  --text-secondary: #635C53;
+  --text-tertiary: #6E665C;
+  --border-subtle: #E5DCCE;
+  --border-strong: #D6CBB8;
+  --action-primary: #4D6E4A;
+  --action-hover: #3B5838;
+  --action-text: #3B5838;
+  --on-action: #FFFFFF;
+  --action-soft: #E5EFE3;
+  --action-pill: #EDF5EB;
+  --attention: #D98A6C;
+  --attention-text: #9E5538;
+  --attention-soft: #FDF1EB;
+  --caution: #B45309;
+  --caution-soft: #FEF5E7;
+  --danger: #BA1A1A;
+  --focus-ring: #3B5838;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+  --bg-canvas: #1F232A;
+  --bg-canvas-muted: #181B21;
+  --surface-card: #21262E;
+  --surface-muted: #272C35;
+  --surface-raised: #272C35;
+  --surface-sunken: #14171D;
+  --text-primary: #F3F1EC;
+  --text-secondary: #A7ADB8;
+  --text-tertiary: #8B929E;
+  --border-subtle: #2D333D;
+  --border-strong: #38404D;
+  --action-primary: #6F966B;
+  --action-hover: #7AA077;
+  --action-text: #AAD1A5;
+  --on-action: #132312;
+  --action-soft: #2C352F;
+  --action-pill: #26332A;
+  --attention: #B5967F;
+  --attention-text: #D3B49A;
+  --attention-soft: #3A2E25;
+  --caution: #C5B59B;
+  --caution-soft: #3A3327;
+  --danger: #FFB4AB;
+  --focus-ring: #AAD1A5;
+  }
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #1F232A;
+  --bg-canvas-muted: #181B21;
+  --surface-card: #21262E;
+  --surface-muted: #272C35;
+  --surface-raised: #272C35;
+  --surface-sunken: #14171D;
+  --text-primary: #F3F1EC;
+  --text-secondary: #A7ADB8;
+  --text-tertiary: #8B929E;
+  --border-subtle: #2D333D;
+  --border-strong: #38404D;
+  --action-primary: #6F966B;
+  --action-hover: #7AA077;
+  --action-text: #AAD1A5;
+  --on-action: #132312;
+  --action-soft: #2C352F;
+  --action-pill: #26332A;
+  --attention: #B5967F;
+  --attention-text: #D3B49A;
+  --attention-soft: #3A2E25;
+  --caution: #C5B59B;
+  --caution-soft: #3A3327;
+  --danger: #FFB4AB;
+  --focus-ring: #AAD1A5;
+}
+
+.light {
+  color-scheme: light;
+  --bg-canvas: #FAF6F0;
+  --bg-canvas-muted: #F2ECE1;
+  --surface-card: #FFFFFF;
+  --surface-muted: #F7F2E9;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: #EAE2D5;
+  --text-primary: #1E2124;
+  --text-secondary: #635C53;
+  --text-tertiary: #6E665C;
+  --border-subtle: #E5DCCE;
+  --border-strong: #D6CBB8;
+  --action-primary: #4D6E4A;
+  --action-hover: #3B5838;
+  --action-text: #3B5838;
+  --on-action: #FFFFFF;
+  --action-soft: #E5EFE3;
+  --action-pill: #EDF5EB;
+  --attention: #D98A6C;
+  --attention-text: #9E5538;
+  --attention-soft: #FDF1EB;
+  --caution: #B45309;
+  --caution-soft: #FEF5E7;
+  --danger: #BA1A1A;
+  --focus-ring: #3B5838;
+}
+
+*{box-sizing:border-box} body{margin:0;background:var(--bg-canvas);color:var(--text-primary);font:16px/1.5 system-ui,sans-serif} .review{padding:12px 20px;background:var(--bg-canvas-muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center} .review label{font-size:13px;font-weight:600} select,.review button{font:inherit;padding:8px;border:1px solid var(--border-strong);border-radius:8px;color:var(--text-primary);background:var(--surface-card)} header{max-width:1100px;margin:auto;padding:28px 24px;font:500 27px Georgia,serif} main{max-width:460px;margin:6vh auto;padding:0 20px 70px} .eyebrow{color:var(--action-text);text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700} h1{font:400 38px/1.1 Georgia,serif;margin:12px 0 16px} p{color:var(--text-secondary)} .card{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:20px;padding:28px;margin-top:28px} label.field{display:block;font-weight:600;font-size:14px;margin:18px 0} input{display:block;width:100%;margin-top:7px;min-height:48px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-primary);border-radius:10px;padding:12px;font:inherit} .primary{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--action-primary);color:var(--on-action);font:600 16px system-ui;cursor:pointer} .primary:disabled{opacity:.65} a{color:var(--action-text);font-weight:600} .back{display:inline-block;margin-top:25px} .hint{font-size:14px}.error{color:var(--danger);font-size:14px} :focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px} [hidden]{display:none} @media(max-width:500px){header{padding:24px 20px} main{margin:3vh auto} h1{font-size:32px}.card{padding:22px}}
+</style></head><body><div class="review"><strong>Revisión del concepto</strong><label for="screen">Pantalla</label><select id="screen"><option value="login">Iniciar sesión</option><option value="register">Crear cuenta</option><option value="email">Revisa tu correo</option></select><label for="state">Estado</label><select id="state"><option value="empty">Inicial</option><option value="loading">Enviando</option><option value="error">Error</option><option value="saved">Confirmación</option></select><button id="theme" type="button">Cambiar tema</button></div><header>FitOS</header><main><span class="eyebrow">Tu espacio personal</span><div id="content"></div><a class="back" href="#">← Volver a iniciar sesión</a></main><script>
+const screen=document.querySelector('#screen'),state=document.querySelector('#state'), content=document.querySelector('#content'); const templates={login:{empty:`<h1>Tu entrenamiento, a tu ritmo</h1><p>Inicia sesión para volver a tu espacio personal.</p><div class="card"><label class="field">Correo electrónico<input type="email" autocomplete="email" placeholder="tu@correo.es"></label><label class="field">Contraseña<input type="password" autocomplete="current-password"></label><button class="primary">Iniciar sesión</button><p><a href="#">¿Has olvidado tu contraseña?</a></p><p>¿Todavía no tienes cuenta? <a href="#">Crear cuenta</a></p></div>`,loading:`<h1>Iniciando sesión</h1><p>Estamos comprobando tus datos.</p><div class="card"><button class="primary" disabled>Iniciando sesión…</button></div>`,error:`<h1>No hemos podido iniciar sesión</h1><p>Comprueba tus datos e inténtalo de nuevo.</p><div class="card"><label class="field">Correo electrónico<input type="email" value="lucia@correo.es"></label><label class="field">Contraseña<input type="password" autocomplete="current-password"></label><p class="error" role="alert">El correo o la contraseña no coinciden.</p><button class="primary">Volver a intentar</button><p><a href="#">Recuperar contraseña</a></p></div>`,saved:`<h1>Sesión iniciada</h1><p>Tu espacio personal está preparado.</p><div class="card"><button class="primary">Ir a Hoy</button></div>`},register:{empty:`<h1>Crea tu espacio</h1><p>Guarda tus rutinas y sesiones en tu espacio personal.</p><div class="card"><label class="field">Correo electrónico<input type="email" autocomplete="email" placeholder="tu@correo.es"></label><label class="field">Contraseña<input type="password" autocomplete="new-password" aria-describedby="password-help"></label><p id="password-help" class="hint">Usa al menos 12 caracteres.</p><button class="primary">Crear cuenta</button><p>¿Ya tienes cuenta? <a href="#">Iniciar sesión</a></p></div>`,loading:`<h1>Creando tu cuenta</h1><p>Estamos preparando tu solicitud.</p><div class="card"><button class="primary" disabled>Creando cuenta…</button></div>`,error:`<h1>Crea tu espacio</h1><p>Revisa los datos e inténtalo de nuevo.</p><div class="card"><label class="field">Correo electrónico<input type="email" value="lucia@correo.es"></label><label class="field">Contraseña<input type="password" autocomplete="new-password" aria-describedby="password-error"></label><p id="password-error" class="error" role="alert">La contraseña debe tener al menos 12 caracteres.</p><button class="primary">Crear cuenta</button></div>`,saved:`<h1>Revisa tu correo</h1><p>Si podemos procesar la solicitud, recibirás un enlace para confirmar tu dirección.</p><div class="card"><p>Revisa también la carpeta de correo no deseado.</p></div>`},email:{empty:`<h1>Revisa tu correo</h1><p>Si podemos procesar la solicitud, recibirás un enlace para confirmar tu dirección.</p><div class="card"><p>Revisa también la carpeta de correo no deseado.</p><button class="primary">Reenviar enlace</button></div>`,loading:`<h1>Enviando el enlace</h1><p>Estamos preparando el correo de confirmación.</p><div class="card"><button class="primary" disabled>Enviando…</button></div>`,error:`<h1>Revisa tu correo</h1><p>No se ha podido reenviar el enlace. Inténtalo de nuevo.</p><div class="card"><p class="error" role="alert">Espera un momento antes de volver a intentarlo.</p><button class="primary">Reenviar enlace</button></div>`,saved:`<h1>Revisa tu correo</h1><p>Si podemos procesar la solicitud, recibirás un nuevo enlace de confirmación.</p><div class="card"><button class="primary" disabled>Podrás reenviar en 60 s</button></div>`},forgot:{empty:`<h1>Recupera tu acceso</h1><p>Introduce tu correo y te enviaremos instrucciones para crear una nueva contraseña.</p><div class="card"><label class="field">Correo electrónico<input type="email" placeholder="tu@correo.es" autocomplete="email"></label><button class="primary">Enviar instrucciones</button></div>`,loading:`<h1>Recupera tu acceso</h1><p>Estamos preparando las instrucciones.</p><div class="card"><label class="field">Correo electrónico<input value="lucia@correo.es" disabled></label><button class="primary" disabled>Enviando…</button></div>`,error:`<h1>Recupera tu acceso</h1><p>No hemos podido enviar la solicitud. Comprueba tu conexión e inténtalo de nuevo.</p><div class="card"><label class="field">Correo electrónico<input type="email" value="lucia@correo.es"></label><p class="error" role="alert">No se ha podido completar la solicitud.</p><button class="primary">Volver a intentar</button></div>`,saved:`<h1>Revisa tu correo</h1><p>Si existe una cuenta con ese correo, recibirás un enlace para crear una contraseña nueva.</p><div class="card"><p>El enlace caduca. Si no encuentras el correo, revisa también la carpeta de correo no deseado.</p></div>`},reset:{empty:`<h1>Crea una contraseña nueva</h1><p>Elige una contraseña de al menos 12 caracteres.</p><div class="card"><label class="field">Nueva contraseña<input type="password" autocomplete="new-password" aria-describedby="help"></label><p id="help" class="hint">Usa al menos 12 caracteres.</p><button class="primary">Guardar contraseña</button></div>`,loading:`<h1>Crea una contraseña nueva</h1><p>Estamos guardando tu contraseña.</p><div class="card"><label class="field">Nueva contraseña<input type="password" value="123456789012" disabled></label><button class="primary" disabled>Guardando…</button></div>`,error:`<h1>Este enlace ya no sirve</h1><p>El enlace ha caducado o ya se ha utilizado. Solicita uno nuevo para recuperar el acceso.</p><div class="card"><button class="primary" data-forgot>Solicitar otro enlace</button></div>`,saved:`<h1>Contraseña actualizada</h1><p>Ya puedes iniciar sesión con tu nueva contraseña. Las sesiones anteriores se han cerrado.</p><div class="card"><button class="primary">Ir a iniciar sesión</button></div>`},verify:{empty:`<h1>Confirmar tu correo</h1><p>Vamos a confirmar tu dirección de correo para activar tu cuenta.</p><div class="card"><button class="primary">Confirmar correo</button></div>`,loading:`<h1>Confirmando tu correo</h1><p>Estamos comprobando tu enlace de confirmación.</p><div class="card"><button class="primary" disabled>Confirmando…</button></div>`,error:`<h1>Este enlace ya no sirve</h1><p>El enlace ha caducado o ya se ha utilizado. Puedes solicitar uno nuevo.</p><div class="card"><label class="field">Correo electrónico<input type="email" placeholder="tu@correo.es"></label><button class="primary">Reenviar enlace</button></div>`,saved:`<h1>Correo confirmado</h1><p>Tu cuenta está verificada. Ya puedes iniciar sesión.</p><div class="card"><button class="primary">Ir a iniciar sesión</button></div>`}};function render(){document.querySelector('.back').hidden=screen.value==='login';content.innerHTML=templates[screen.value][state.value];content.querySelector('[data-forgot]')?.addEventListener('click',()=>{screen.value='forgot';state.value='empty';render()})} screen.onchange=state.onchange=render; document.querySelector('#theme').onclick=()=>document.documentElement.className=document.documentElement.className==='light'?'dark':'light';render();
+</script></body></html>

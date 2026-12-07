@@ -29,6 +29,7 @@ designAssets:
     - dashboard_general_mineral_wellness_limpio_2 (bright mint dark palette)
   generatedConcepts:
     - docs/design/concepts/01 (propose 01: auth, Entreno home, session logger; mobile, accepted 2026-12-06)
+    - docs/design/concepts/01/identidad-acceso.html (sign in, register and check email; 390 and 1280 px, light and dark; visual base accepted 2026-12-07)
     - docs/design/concepts/01/identidad-recuperacion.html (verification and password recovery; 390 and 1280 px, light and dark; visual base accepted 2026-12-07)
 colors:
   light:
