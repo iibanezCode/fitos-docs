@@ -31,8 +31,8 @@ repos:
   platform: Web
   suites:
     default:
-      command: [npx, vitest, run, --reporter=junit, --outputFile=artifacts/web-tests.xml]
+      command: [sh, -c, "npm ci --no-audit --no-fund && npx vitest run --reporter=junit --outputFile=artifacts/web-tests.xml"]
       complete: [0, 1]
       junit: [artifacts/web-tests.xml]
-      requires: [node, npx]
+      requires: [sh, node, npm, npx]
       regression: true
