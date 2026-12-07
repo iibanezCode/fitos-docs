@@ -1452,7 +1452,7 @@ points:
 opened: '2026-12-07'
 schema: 1
 state: frozen
-base: 72328b13407374b2942eabeb8870a5d2ae2ddef9
+base: 9ad085b84bcc5b7601ab0ef8c6a13570442e321e
 approved_by: Igor Ibañez
 decisions:
 - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
@@ -1463,19 +1463,27 @@ decisions:
     manifest; historical attempts remain preserved. Node 22.23.5 is below the package
     declared Node >=24 and produced an engine warning.
   actor: Igor Ibañez
+- finding: fitos-web-T01-F750fcf514f6241399dd84ec96f082aed
+  decision: resolved
+  reason: In fitos-web commit cd7f743 the NAV-004 test clicks real shell tab links,
+    asserts router destinations including query strings and verifies scrollTo after
+    each simulated route render for Entreno and a Progreso detail. The targeted test,
+    the full ten-test suite and typecheck pass. Repeat DSDD verification and assessment
+    against this commit.
+  actor: Igor Ibañez
 review:
-  reason: Resolve the suite dependency finding using the updated manifest and a successful
-    clean-checkout run.
+  reason: Resolve NAV-004 test coverage finding without changing proposal scope.
   actor: Igor Ibañez
   proposal_changed: false
   affected:
   - task: T01
     repo: fitos-web
-    reason: Its isolated suite cannot resolve dependencies; adopt the updated suite
-      definition with a new verification while preserving the task code and historical
-      attempts.
+    reason: NAV-004 task verification was strengthened and must be rerun and assessed
+      against the updated task commit.
     source: declared
   decisions:
   - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
     decision: resolved
-previous: 3ab585568ec147a3fe6378b09e175a4c07b52eb5
+  - finding: fitos-web-T01-F750fcf514f6241399dd84ec96f082aed
+    decision: resolved
+previous: 9ad085b84bcc5b7601ab0ef8c6a13570442e321e
