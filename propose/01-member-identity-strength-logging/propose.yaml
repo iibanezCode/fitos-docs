@@ -41,12 +41,15 @@ tasks:
   - AUT-015
 - id: T02
   repo: fitos-web
-  title: Identity screens
+  title: Identity screens and password recovery
   cases:
   - AUT-001
   - AUT-003
   - AUT-005
   - AUT-007
+  - AUT-013
+  - AUT-014
+  - AUT-015
   depends_on:
   - T01
 - id: T03
@@ -188,6 +191,29 @@ tasks:
   - NAV-009
   depends_on:
   - T07
+- id: T09
+  repo: fitos-backend
+  title: Accredit identity against the clarified auth contract
+  cases:
+  - AUT-001
+  - AUT-002
+  - AUT-003
+  - AUT-004
+  - AUT-005
+  - AUT-006
+  - AUT-007
+  - AUT-008
+  - AUT-009
+  - AUT-010
+  - AUT-011
+  - AUT-012
+  - AUT-013
+  - AUT-014
+  - AUT-015
+  depends_on:
+  - T02
+  addresses:
+  - T02
 sprints:
 - id: S1
   tasks:
@@ -201,6 +227,8 @@ sprints:
     repo: fitos-backend
   - task: T03
     repo: fitos-web
+  - task: T09
+    repo: fitos-backend
 - id: S2
   tasks:
   - task: T04
@@ -226,8 +254,8 @@ sprints:
 contracts:
   auth-api:
     path: auth-api.md
-    revision: b8d757e6a65bae59cfc8de8db0ac151b9b1e4b3a
-    sha256: b24a9c3e1a437eb8fb98eb1a1075340cc1be79ee00ef3ee21fcc81f5cfcbcaa4
+    revision: 2342f8e5936b95457c3761ca0287576aa6324d31
+    sha256: de8abaf5b32e19334a658fd142f4b8cb682edc80565bfa3072e669fe9a69fe63
   profile-api:
     path: profile-api.md
     revision: b8d757e6a65bae59cfc8de8db0ac151b9b1e4b3a
@@ -1452,7 +1480,7 @@ points:
 opened: '2026-12-07'
 schema: 1
 state: frozen
-base: 9ad085b84bcc5b7601ab0ef8c6a13570442e321e
+base: 2342f8e5936b95457c3761ca0287576aa6324d31
 approved_by: Igor Ibañez
 decisions:
 - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
@@ -1471,19 +1499,83 @@ decisions:
     the full ten-test suite and typecheck pass. Repeat DSDD verification and assessment
     against this commit.
   actor: Igor Ibañez
-review:
-  reason: Resolve NAV-004 test coverage finding without changing proposal scope.
+- finding: fitos-web-T02-F6e0c960d3b7c4eda8d5882053fa5fc2a
+  decision: resolved
+  reason: The auth contract records the existing origin, CSRF, malformed-request and
+    email-link behavior. T09/fitos-backend re-accredits the integrated producer against
+    this revision; T02/fitos-web consumes it.
   actor: Igor Ibañez
-  proposal_changed: false
+previous: 634e004e0ade06db331a0d4815123d009e790499
+review:
+  reason: Clarify the auth contract and include web password recovery; accredit the
+    existing producer
+  actor: Igor Ibañez
+  proposal_changed: true
   affected:
-  - task: T01
+  - task: T02
+    repo: fitos-backend
+    reason: shared contract changed
+    source: derived
+  - task: T02
     repo: fitos-web
-    reason: NAV-004 task verification was strengthened and must be rerun and assessed
-      against the updated task commit.
-    source: declared
+    reason: shared contract changed; task definition changed
+    source: derived
+  - task: T03
+    repo: fitos-backend
+    reason: depends on affected task T02
+    source: derived
+  - task: T03
+    repo: fitos-web
+    reason: depends on affected task T02
+    source: derived
+  - task: T04
+    repo: fitos-backend
+    reason: depends on affected task T03
+    source: derived
+  - task: T04
+    repo: fitos-web
+    reason: depends on affected task T03
+    source: derived
+  - task: T05
+    repo: fitos-backend
+    reason: depends on affected task T04
+    source: derived
+  - task: T05
+    repo: fitos-web
+    reason: depends on affected task T04
+    source: derived
+  - task: T06
+    repo: fitos-backend
+    reason: depends on affected task T05
+    source: derived
+  - task: T06
+    repo: fitos-web
+    reason: depends on affected task T05
+    source: derived
+  - task: T07
+    repo: fitos-backend
+    reason: depends on affected task T06
+    source: derived
+  - task: T07
+    repo: fitos-web
+    reason: depends on affected task T06
+    source: derived
+  - task: T08
+    repo: fitos-backend
+    reason: depends on affected task T07
+    source: derived
+  - task: T08
+    repo: fitos-web
+    reason: depends on affected task T07
+    source: derived
+  - task: T09
+    repo: fitos-backend
+    reason: depends on affected task T02; shared contract changed; task added in review
+    source: derived
   decisions:
   - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
     decision: resolved
   - finding: fitos-web-T01-F750fcf514f6241399dd84ec96f082aed
     decision: resolved
-previous: 9ad085b84bcc5b7601ab0ef8c6a13570442e321e
+  - finding: fitos-web-T02-F6e0c960d3b7c4eda8d5882053fa5fc2a
+    decision: resolved
