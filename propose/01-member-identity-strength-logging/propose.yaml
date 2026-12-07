@@ -214,6 +214,21 @@ tasks:
   - T02
   addresses:
   - T02
+- id: T10
+  repo: fitos-backend
+  title: Accredit weekly progress against the clarified progress contract
+  cases:
+  - HIS-005
+  - HIS-006
+  - HIS-007
+  - HIS-008
+  - HIS-009
+  - HIS-010
+  - HIS-011
+  depends_on:
+  - T08
+  addresses:
+  - T08
 sprints:
 - id: S1
   tasks:
@@ -251,6 +266,8 @@ sprints:
     repo: fitos-backend
   - task: T08
     repo: fitos-web
+  - task: T10
+    repo: fitos-backend
 contracts:
   auth-api:
     path: auth-api.md
@@ -1501,21 +1518,17 @@ decisions:
     this revision; T02/fitos-web consumes it.
   actor: Igor Ibañez
 opened: '2026-12-07'
-previous: eaa917881fb6ec21701321efd6497b105f36bff4
+previous: b92ca2edbe5c235122cf48f42e82d9e8e7d1dbd7
 review:
-  reason: 'Clarify the progress contract: week_start and week_end are local YYYY-MM-DD
-    dates (Monday and Sunday); sessions/today is ordered by started_at ascending then
-    id. Affects T08 backend and web.'
+  reason: Add T10/fitos-backend to accredit the already implemented weekly progress
+    (T08) against the clarified progress contract (local YYYY-MM-DD week dates, today
+    ordered by started_at then id).
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T08
+  - task: T10
     repo: fitos-backend
-    reason: shared contract changed
-    source: derived
-  - task: T08
-    repo: fitos-web
-    reason: shared contract changed
+    reason: task added in review
     source: derived
   decisions:
   - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
@@ -1526,5 +1539,5 @@ review:
     decision: resolved
 schema: 1
 state: frozen
-base: 9aa8f20988487be2db5f2702b59d811e334f527c
+base: b92ca2edbe5c235122cf48f42e82d9e8e7d1dbd7
 approved_by: Igor Ibañez
