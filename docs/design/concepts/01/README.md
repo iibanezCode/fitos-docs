@@ -27,6 +27,10 @@ Canvas (private, owner access): https://claude.ai/artifact/WX3eYLajaaQ6LpHsz8WPH
 5. No weight or reps steppers (settled; `entreno-tab.md` and `information-architecture.md` corrected) and no rest timer. Weight and reps use the system numeric keypad.
 6. Figures in the summary (5.140 kg, 9 series, 52:14) are illustrative.
 
+## Verification and recovery concept
+
+`identidad-recuperacion.html` is the accepted visual base for verification, forgot password and reset password at 390 and 1280 px in light and dark. Its review controls show initial, loading, error and saved states. It uses the semantic web token values. The concept shows no member shell: access remains outside the authenticated shell. Email confirmation is deliberately generic and the used/expired token state offers recovery. Product behavior and real email delivery remain subject to task and delivery verification.
+
 ## Not covered yet
 
-Desktop (1280 px) and tablet (768 px) layouts, onboarding, forgot and reset password, Hoy, routine detail and editor, exercise picker, Sesiones and session detail, Progreso, Ajustes. Propose 01's plan stays open until these have concepts (see the design gates in [`docs/proposes.md`](../../../proposes.md)).
+Desktop (1280 px) and tablet (768 px) layouts for the other listed concepts, onboarding, Hoy, routine detail and editor, exercise picker, Sesiones and session detail, Progreso, Ajustes. Propose 01's plan stays open until these have concepts (see the design gates in [`docs/proposes.md`](../../../proposes.md)).
