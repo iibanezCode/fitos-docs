@@ -12,6 +12,13 @@ repos:
   integration: develop
   stack: compose
   platform: Infra
+  suites:
+    default:
+      command: [sh, scripts/test-ai-env.sh]
+      complete: [0, 1]
+      junit: [artifacts/infra-tests.xml]
+      requires: [sh, docker, python3]
+      regression: true
 - name: fitos-backend
   path: ../fitos-backend
   integration: develop
