@@ -37,13 +37,13 @@
 - SES-017/web: pending
 - SYS-003/web-connected: pending
 - SYS-004/web-unavailable: pending
-- fitos-web/default: unlinked failure tests/draft-start.test.tsx/the_sheet_traps_focus_and_cancels_without_mutating_the_draft
+- fitos-web/default: unlinked failure tests/session-logger.test.tsx/loading empty error retry and failed autosave retain input with unload guard
 
 ## Attempts and exceptions
 
 - fitos-backend/default: 3e027fd137cd4b08 (finished)
-- fitos-web/default: ddcb6315b72a46fc (finished)
-- fitos-web/default · tests/draft-start.test.tsx/the_sheet_traps_focus_and_cancels_without_mutating_the_draft: failed (attempt ddcb6315b72a46fc)
+- fitos-web/default: 1903316ac1b14c4d (finished)
+- fitos-web/default · tests/session-logger.test.tsx/loading empty error retry and failed autosave retain input with unload guard: failed (attempt 1903316ac1b14c4d)
 
 ## Attempt history
 
@@ -52,3 +52,4 @@
 - fitos-backend/default 3e027fd137cd4b08: complete
 - fitos-web/default ed35130bc66b430f: complete
 - fitos-web/default ddcb6315b72a46fc: failed
+- fitos-web/default 1903316ac1b14c4d: failed
