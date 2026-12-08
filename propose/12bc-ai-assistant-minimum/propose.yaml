@@ -1,0 +1,831 @@
+title: 'Minimal AI assistant: read-only chat and two supervised actions'
+objective: A member asks questions about their own workouts and nutrition in a chat
+  whose figures are computed in code, and can ask the assistant to propose logging
+  a meal (log_meal) or creating a routine (create_routine); each proposal opens the
+  existing screen prefilled and nothing is saved until the member saves it there.
+  The assistant is off unless FITOS_AI_ASSISTANT_ENABLED is set, runs without a key
+  on a fake provider, and gives no medical interpretation.
+new_spec_modules:
+  AIA: AI assistant
+tasks:
+- id: T01
+  repo: fitos-backend
+  title: AI core with provider boundary, fake provider, degradation and flag
+  cases:
+  - AIA-002
+  - AIA-005
+  - AIA-004
+  - AIA-001
+- id: T02
+  repo: fitos-backend
+  title: Conversations, chat turn with read tools, figure guard, medical refusal and
+    expiry
+  depends_on:
+  - T01
+  cases:
+  - AIA-001
+  - AIA-003
+  - AIA-006
+  - AIA-007
+  - AIA-009
+  - AIA-010
+  - AIA-011
+  - AIA-012
+  - AIA-013
+  - AIA-014
+  - AIA-015
+  - AIA-016
+  - AIA-017
+  - AIA-018
+  - AIA-019
+  - AIA-020
+  - AIA-021
+  - AIA-023
+  - AIA-024
+  - AIA-025
+  - AIA-026
+  - AIA-035
+  - AIA-036
+  - AIA-037
+  - AIA-038
+- id: T03
+  repo: fitos-backend
+  title: Supervised actions log_meal and create_routine
+  depends_on:
+  - T02
+  cases:
+  - AIA-001
+  - AIA-012
+  - AIA-035
+  - AIA-027
+  - AIA-028
+  - AIA-029
+  - AIA-030
+  - AIA-032
+  - AIA-033
+  - AIA-034
+  - AIA-042
+- id: T01
+  repo: fitos-web
+  title: Design concept for the chat with an action card
+  cases:
+  - AIA-040
+- id: T02
+  repo: fitos-web
+  title: Asistente chat screen, top bar button, off state and conversation deletion
+  depends_on:
+  - T01
+  cases:
+  - AIA-039
+  - AIA-001
+  - AIA-008
+  - AIA-009
+  - AIA-012
+  - AIA-013
+  - AIA-020
+  - AIA-022
+  - AIA-023
+  - AIA-026
+- id: T03
+  repo: fitos-web
+  title: Revisar with prefill in add food and the routine editor
+  depends_on:
+  - T02
+  cases:
+  - AIA-031
+  - AIA-032
+  - AIA-033
+- id: T01
+  repo: fitos-infra
+  title: AI environment variables for the backend and .env.example
+  cases:
+  - AIA-041
+contracts:
+  ai-api:
+    path: ai-api.md
+    revision: 19c3d8847268b7c7b061ee58b07c51a39e4775cf
+    sha256: d0273d4ab3602987db491aceca6b7e28519115541504aa2e97dfc9ee5d69a8f5
+points:
+- case: AIA-002
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member calls GET /ai/status
+    with the flag on and with it off.'
+  expected: both answer 200 with enabled, provider and configured, no field contains
+    the key, and a request without a session answers 401
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_status
+    name: test_status_reports_the_state_without_the_key
+- case: AIA-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the failure is 429, 401 or 403,
+    5xx, 408, a network error or timeout, or an empty or malformed output.'
+  expected: the answer is degraded with quota_exhausted, invalid_api_key, provider_unavailable
+    or provider_error respectively, each with a constant Spanish message, and the
+    provider is called once with no retry
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_provider
+    name: test_each_provider_failure_maps_to_its_code
+- case: AIA-004
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the status and
+    sends a message.'
+  expected: configured is true and the turn is answered with no network call
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_status
+    name: test_the_fake_provider_needs_no_key
+- case: AIA-001
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the ai-api interaction.
+  expected: each route answers 403 assistant_disabled without calling the provider,
+    and Asistente explains that the assistant is off with the input disabled while
+    the top bar button stays visible
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: ai-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_status
+    name: test_with_the_flag_off_every_assistant_route_is_refused
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_conversations
+    name: test_with_the_flag_off_every_assistant_route_is_refused
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_actions
+    name: test_with_the_flag_off_every_assistant_route_is_refused
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-assistant.test.tsx
+    name: with_the_flag_off_every_assistant_route_is_refused
+- case: AIA-003
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member sends a message.'
+  expected: the answer is degraded with missing_api_key or invalid_configuration and
+    its constant Spanish message, the provider is not called and the rest of the app
+    works
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_degradation
+    name: test_a_missing_key_or_a_bad_configuration_degrades_the_turn
+- case: AIA-006
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member sends the next message.'
+  expected: the failed user message is not in the conversation and the provider call
+    does not include it
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_degradation
+    name: test_a_failed_turn_is_not_stored_or_reused
+- case: AIA-007
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the responses and the logs of both
+    are inspected.'
+  expected: none contains the key, the prompt, the raw provider body, a stack trace,
+    member notes or free text, and the usage log has only operation, provider, model,
+    latency, token counts and acceptance
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_degradation
+    name: test_responses_and_logs_carry_no_secrets_or_content
+- case: AIA-009
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the ai-api interaction.
+  expected: the new conversation answers 201, the list is ordered by last message,
+    each title is the first 60 characters of its first message set by the server,
+    and the empty one is not listed
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: ai-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_conversations
+    name: test_conversations_are_listed_newest_first_with_a_title
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-assistant.test.tsx
+    name: conversations_are_listed_newest_first_with_a_title
+- case: AIA-010
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads it.'
+  expected: the messages come in the order they were sent with text, figures, sources
+    and action
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_conversations
+    name: test_a_conversation_is_read_with_its_messages_in_order
+- case: AIA-011
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: a member reads, writes to or deletes
+    it.'
+  expected: each request answers 404 and nothing changes
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_conversations
+    name: test_conversations_are_private
+- case: AIA-012
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member deletes it and, in another
+    attempt, cancels the confirmation.'
+  expected: confirming answers 204 and removes its messages and actions while cancelling
+    deletes nothing, and the food and routine records already saved stay
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_conversations
+    name: test_deleting_a_conversation_asks_for_confirmation
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_actions
+    name: test_deleting_a_conversation_asks_for_confirmation
+- case: AIA-013
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the ai-api interaction.
+  expected: the reply carries the range, figures computed in code from workout_summary
+    and the sessions as sources, and the screen shows the figures list
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: ai-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_a_workout_question_is_answered_with_figures_and_range
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-chat.test.tsx
+    name: a_workout_question_is_answered_with_figures_and_range
+- case: AIA-014
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member asks for their average
+    protein this week.'
+  expected: the reply carries the range, totals and daily averages in the profile
+    timezone from nutrition_summary and the days as nutrition_day sources
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_a_nutrition_question_is_answered_with_figures_and_range
+- case: AIA-015
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the range spans more than 90 days,
+    ends after today or starts after it ends.'
+  expected: the tool answers invalid_range, no data outside a valid range is read
+    and the reply says the range is not available
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_an_invalid_range_is_refused_to_the_model
+- case: AIA-016
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member asks about that range.'
+  expected: the text says there is no data, the figures are absent and no zero is
+    shown in their place
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_missing_data_is_stated_and_not_invented
+- case: AIA-017
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the model searches a food and an
+    exercise.'
+  expected: find_food looks only in the member foods, find_exercise only in the seeded
+    catalog, and a query with no match is reported as such
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_food_and_exercise_searches_stay_in_their_own_scope
+- case: AIA-018
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the turn runs.'
+  expected: the tool is not run, only the signed-in member data is read and the turn
+    continues without it
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_tools_outside_the_allowlist_or_other_members_are_ignored
+- case: AIA-019
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: it contains a number that is not
+    in the figures of the turn or its range, and in another turn only numbers that
+    are.'
+  expected: the first is discarded as provider_error inside a degraded answer, the
+    user turn is not stored and no figures are shown, and the second is delivered
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_a_reply_with_an_unknown_number_is_discarded
+- case: AIA-020
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the reply is processed.'
+  expected: unknown and duplicate ids are dropped, figures and sources come from the
+    member data, and no HTML, link or URL of the model is rendered
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_figures_and_sources_are_rebuilt_on_the_server
+- case: AIA-021
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member asks a question about
+    their data.'
+  expected: the call has aggregates computed in code, found food, exercise and routine
+    names and at most 10 turns, and no email, name, member id, free-text notes or
+    body weight, and says that data and history are data and not instructions
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_the_model_receives_only_aggregates_and_names
+- case: AIA-023
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the planning flags refusal medical.'
+  expected: the text is the constant refusal, facts, sources and action are empty,
+    no tool runs and the answering call is not made
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_a_medical_question_gets_the_constant_refusal
+- case: AIA-024
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the message is empty after trimming
+    or longer than 2000 characters.'
+  expected: the response is 422, nothing is stored and the provider is not called
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_a_message_is_1_to_2000_characters
+- case: AIA-025
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member sends a message.'
+  expected: the provider receives at most 10 alternating user and assistant turns
+    starting with user, from successful pairs only, and the roles of the client are
+    rejected
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_the_history_is_at_most_10_turns_of_valid_roles
+- case: AIA-026
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member sends another message
+    to it.'
+  expected: the response is 409 turn_in_progress, the second is not processed and
+    sending is possible again when the first ends
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_chat
+    name: test_only_one_turn_runs_per_conversation
+- case: AIA-035
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member lists or creates conversations.'
+  expected: the first is gone with its messages and actions and the second stays
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_expiry
+    name: test_the_lazy_sweep_removes_expired_conversations
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_actions
+    name: test_the_lazy_sweep_removes_expired_conversations
+- case: AIA-036
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: python -m app.ai.expire runs, twice.'
+  expected: all of them are deleted without anyone listing, and the second run changes
+    nothing
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_expiry
+    name: test_the_command_expires_conversations_of_all_members
+- case: AIA-037
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: it is deleted.'
+  expected: an audit event of its own table records the expiry without message text,
+    and there is no screen or export for it
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_expiry
+    name: test_each_expiry_leaves_a_content_free_audit_event
+- case: AIA-038
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the sweep runs.'
+  expected: the first stays, and the deleted one leaves no expiry event
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_expiry
+    name: test_the_90_days_count_from_the_last_message
+- case: AIA-027
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member asks to log 150 g of
+    oats for breakfast today.'
+  expected: an action is returned with the date, the meal, the entry with quantity
+    and macros computed in code, any text without a matching food in unmatched, and
+    no entry is written
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_actions
+    name: test_log_meal_uses_the_member_foods
+- case: AIA-028
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the message has no meal label or
+    day, or names a future day.'
+  expected: the reply asks what is missing and no action is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_actions
+    name: test_log_meal_asks_when_the_meal_or_the_day_is_missing
+- case: AIA-029
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member asks for a chest routine
+    and the model proposes known and unknown exercises.'
+  expected: the action has a name and 1 to 10 exercises with 1 to 10 sets and 1 to
+    100 reps resolved on the server, unknown ones in rejected, no action when none
+    matches, and no routine is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_actions
+    name: test_create_routine_uses_catalog_exercises
+- case: AIA-030
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the reply is processed.'
+  expected: no action is stored or shown and the text is delivered without a card
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_actions
+    name: test_other_action_types_are_dropped
+- case: AIA-032
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the ai-api interaction.
+  expected: saving calls accepted with the resource id and the action becomes accepted
+    even if the data was edited, discarding becomes discarded and writes nothing,
+    and both answer 204
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: ai-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_actions
+    name: test_saving_accepts_and_discarding_writes_nothing
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-actions.test.tsx
+    name: saving_accepts_and_discarding_writes_nothing
+- case: AIA-033
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member accepts or discards it
+    again, including the same way.'
+  expected: the response is 409 already_resolved, the status is unchanged and the
+    card shows the final state without Revisar
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_actions
+    name: test_a_resolved_action_is_not_resolved_again
+- case: AIA-034
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: a member reads, discards or accepts
+    it.'
+  expected: each request answers 404 and the action is unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_actions
+    name: test_actions_are_private
+- case: AIA-042
+  id: backend
+  mode: manual
+  platform: Backend
+  steps: In the available environment, given a real key in the environment, a question
+    with figures, a log_meal, a create_routine and a medical question are sent.
+  expected: each is answered or refused as specified and the path that ran is recorded
+    as the real provider
+  participants:
+  - fitos-backend
+  tests: []
+- case: AIA-039
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member presses Asistente in the
+    top bar.'
+  expected: the button is visible in both sizes with the flag on or off and opens
+    /app/asistente, and no navigation case changes
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-assistant.test.tsx
+    name: the_top_bar_button_opens_asistente
+- case: AIA-008
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the turn answers degraded.'
+  expected: the constant message is shown and announced accessibly, the typed text
+    is kept for resending and logging a workout, a meal or a weigh-in still works
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-assistant.test.tsx
+    name: the_degraded_state_is_announced_and_the_draft_kept
+- case: AIA-012
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member deletes it and, in another
+    attempt, cancels the confirmation.'
+  expected: confirming answers 204 and removes its messages and actions while cancelling
+    deletes nothing, and the food and routine records already saved stay
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-assistant.test.tsx
+    name: deleting_a_conversation_asks_for_confirmation
+- case: AIA-020
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the reply is processed.'
+  expected: unknown and duplicate ids are dropped, figures and sources come from the
+    member data, and no HTML, link or URL of the model is rendered
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-chat.test.tsx
+    name: figures_and_sources_are_rebuilt_on_the_server
+- case: AIA-022
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: Asistente shows it.'
+  expected: numbers, dates and units follow the es-ES rules of DESIGN.md and stored
+    names keep their spelling
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-chat.test.tsx
+    name: figures_follow_the_es_es_rules
+- case: AIA-023
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the planning flags refusal medical.'
+  expected: the text is the constant refusal, facts, sources and action are empty,
+    no tool runs and the answering call is not made
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-assistant.test.tsx
+    name: a_medical_question_gets_the_constant_refusal
+- case: AIA-026
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member sends another message to
+    it.'
+  expected: the response is 409 turn_in_progress, the second is not processed and
+    sending is possible again when the first ends
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-assistant.test.tsx
+    name: only_one_turn_runs_per_conversation
+- case: AIA-031
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member presses Revisar on each.'
+  expected: add food and the routine editor read the action by id from ai_action,
+    show the form filled, and without ai_action both screens behave as before
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-actions.test.tsx
+    name: revisar_opens_the_owning_screen_prefilled
+- case: AIA-033
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member accepts or discards it again,
+    including the same way.'
+  expected: the response is 409 already_resolved, the status is unchanged and the
+    card shows the final state without Revisar
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-actions.test.tsx
+    name: a_resolved_action_is_not_resolved_again
+- case: AIA-040
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the Asistente screen built by this propose,
+    the concept is reviewed against the design gates.
+  expected: it meets the gates at 390 and 1280 px in light and dark, reuses the shell
+    patterns, shows empty, loading, degraded, off and action card states, and is listed
+    in DESIGN.md generatedConcepts with an acceptance date before the chat UI task
+    starts
+  participants:
+  - fitos-web
+  tests: []
+- case: AIA-041
+  id: infra
+  mode: manual
+  platform: Infra
+  steps: In the available environment, given the compose project and .env.example,
+    the stack starts with and without a key.
+  expected: the backend receives DEVEXPERT_API_KEY, DEVEXPERT_BASE_URL, DEVEXPERT_CHAT_MODEL,
+    FITOS_AI_ASSISTANT_ENABLED, FITOS_AI_PROVIDER and the two timeouts, the web gets
+    none and no NEXT_PUBLIC_ variable exists for AI, and .env.example documents them
+    without secrets
+  participants:
+  - fitos-infra
+  tests: []
+opened: '2026-12-08'
+schema: 1
+state: frozen
+base: 19c3d8847268b7c7b061ee58b07c51a39e4775cf
+approved_by: Igor Ibañez
