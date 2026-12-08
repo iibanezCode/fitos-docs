@@ -1495,49 +1495,33 @@ points:
   participants:
   - fitos-web
 decisions:
-- finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
+- finding: fitos-web-T04-F9a16178f016a4cf2b188ee939484298b
   decision: resolved
-  reason: Manifest commit 72328b1 installs locked dependencies before Vitest. On a
-    clean archive of b92262f, the exact suite command installed 107 packages, exited
-    0 and wrote the JUnit report. Run a new DSDD verification pinned to the updated
-    manifest; historical attempts remain preserved. Node 22.23.5 is below the package
-    declared Node >=24 and produced an engine warning.
+  reason: The producer bounds (target_sets 20, target_reps 100, 40 routine exercises,
+    name and notes lengths) stay as a producer detail that the routines-api contract
+    does not state. T04/fitos-web keeps the server 422 as validation authority and
+    preserves editor state with a form error; no shared scope change is required.
   actor: Igor Ibañez
-- finding: fitos-web-T01-F750fcf514f6241399dd84ec96f082aed
+- finding: fitos-web-T05-Fed32dac134aa4e579071a0ffcfede5de
   decision: resolved
-  reason: In fitos-web commit cd7f743 the NAV-004 test clicks real shell tab links,
-    asserts router destinations including query strings and verifies scrollTo after
-    each simulated route render for Entreno and a Progreso detail. The targeted test,
-    the full ten-test suite and typecheck pass. Repeat DSDD verification and assessment
-    against this commit.
-  actor: Igor Ibañez
-- finding: fitos-web-T02-F6e0c960d3b7c4eda8d5882053fa5fc2a
-  decision: resolved
-  reason: The auth contract records the existing origin, CSRF, malformed-request and
-    email-link behavior. T09/fitos-backend re-accredits the integrated producer against
-    this revision; T02/fitos-web consumes it.
+  reason: The T06 producer dependency is met. T06/fitos-backend is integrated at 8b8e9ff
+    and serves POST /sessions/draft/finish, so session finish is available end to
+    end; no shared scope change is required.
   actor: Igor Ibañez
 opened: '2026-12-07'
-previous: b92ca2edbe5c235122cf48f42e82d9e8e7d1dbd7
+previous: 191dde75405a47e518ee8aeac4314825382b09b0
 review:
-  reason: Add T10/fitos-backend to accredit the already implemented weekly progress
-    (T08) against the clarified progress contract (local YYYY-MM-DD week dates, today
-    ordered by started_at then id).
+  reason: Record decisions for the open T04/fitos-web and T05/fitos-web findings;
+    no scope change
   actor: Igor Ibañez
-  proposal_changed: true
-  affected:
-  - task: T10
-    repo: fitos-backend
-    reason: task added in review
-    source: derived
+  proposal_changed: false
+  affected: []
   decisions:
-  - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
+  - finding: fitos-web-T04-F9a16178f016a4cf2b188ee939484298b
     decision: resolved
-  - finding: fitos-web-T01-F750fcf514f6241399dd84ec96f082aed
-    decision: resolved
-  - finding: fitos-web-T02-F6e0c960d3b7c4eda8d5882053fa5fc2a
+  - finding: fitos-web-T05-Fed32dac134aa4e579071a0ffcfede5de
     decision: resolved
 schema: 1
 state: frozen
-base: b92ca2edbe5c235122cf48f42e82d9e8e7d1dbd7
+base: 191dde75405a47e518ee8aeac4314825382b09b0
 approved_by: Igor Ibañez
