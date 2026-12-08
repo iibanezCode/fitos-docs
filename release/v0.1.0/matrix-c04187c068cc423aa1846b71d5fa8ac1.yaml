@@ -1,0 +1,1328 @@
+schema: 1
+release: v0.1.0
+results: results/
+rows:
+- case: ACC-001
+  platform: Backend
+  points:
+  - key: ACC-001/contract
+    mode: automated
+    steps: Run both suites, which exercise the profile-api interaction.
+    expected: GET /api/auth/me reports onboarded true and the web opens Hoy.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_acc_profile
+      name: test_acc_001_saving_the_display_name_completes_onboarding
+    - repo: fitos-web
+      suite: default
+      classname: tests/acc.test.ts
+      name: saving_the_display_name_completes_onboarding
+- case: ACC-001
+  platform: Web
+  points:
+  - key: ACC-001/web
+    mode: manual
+    steps: In the available environment, given a verified member who is not onboarded,
+      the member saves a display name.
+    expected: GET /api/auth/me reports onboarded true and the web opens Hoy.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: ACC-002
+  platform: Backend
+  points:
+  - key: ACC-002/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member saves a blank name.'
+    expected: The response is 422 and the member stays in onboarding.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_acc_profile
+      name: test_acc_002_blank_display_name_is_rejected
+- case: ACC-003
+  platform: Web
+  points:
+  - key: ACC-003/web
+    mode: automated
+    steps: 'Run the web suite, which exercises: the member finishes onboarding.'
+    expected: The saved timezone is Europe/Madrid.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-web
+      suite: default
+      classname: tests/acc.test.ts
+      name: a_missing_or_invalid_browser_zone_falls_back_to_madrid
+- case: ACC-004
+  platform: Backend
+  points:
+  - key: ACC-004/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the profile is read.'
+    expected: Units are kg, locale is es-ES and theme is light.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_acc_profile
+      name: test_acc_004_new_profiles_get_defaults
+- case: ACC-005
+  platform: Backend
+  points:
+  - key: ACC-005/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member saves a new name, timezone
+      and unit.'
+    expected: The response is 200 and the profile returns the new values.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_acc_profile
+      name: test_acc_005_member_updates_profile
+- case: ACC-006
+  platform: Backend
+  points:
+  - key: ACC-006/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member saves a timezone that
+      is not IANA.'
+    expected: The response is 422 and the profile is unchanged.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_acc_profile
+      name: test_acc_006_unknown_timezone_is_rejected
+- case: ACC-007
+  platform: Web
+  points:
+  - key: ACC-007/web
+    mode: automated
+    steps: 'Run the web suite, which exercises: the member logs a set of 45 lb.'
+    expected: The API receives about 20.41 kg and the screen shows 45 lb.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-web
+      suite: default
+      classname: tests/acc.test.ts
+      name: pounds_are_shown_and_kilograms_stored
+- case: ACC-008
+  platform: Web
+  points:
+  - key: ACC-008/web
+    mode: manual
+    steps: In the available environment, given a member in Ajustes > Perfil, the member
+      changes the timezone and presses save.
+    expected: A warning that weeks and dates will be recalculated appears before the
+      change is saved.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: ACC-009
+  platform: Backend
+  points:
+  - key: ACC-009/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member chooses the dark theme.'
+    expected: The response is 200, the profile returns dark and the web applies it
+      on the next visit.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_acc_profile
+      name: test_acc_009_theme_choice_is_kept
+- case: ACC-009
+  platform: Web
+  points:
+  - key: ACC-009/web
+    mode: manual
+    steps: In the available environment, given a signed-in member, the member chooses
+      the dark theme.
+    expected: The response is 200, the profile returns dark and the web applies it
+      on the next visit.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: ACC-010
+  platform: Backend
+  points:
+  - key: ACC-010/contract
+    mode: automated
+    steps: Run both suites, which exercise the profile-api interaction.
+    expected: The response is 204, the first session still works and the second answers
+      401.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_acc_security
+      name: test_acc_010_password_change_keeps_current_session_and_revokes_others
+    - repo: fitos-web
+      suite: default
+      classname: tests/acc.test.ts
+      name: changing_the_password_revokes_the_other_sessions
+- case: ACC-011
+  platform: Backend
+  points:
+  - key: ACC-011/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member changes the password
+      with a wrong current password.'
+    expected: The response is 403 wrong_current_password and nothing changes.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_acc_security
+      name: test_acc_011_wrong_current_password_is_refused
+- case: ACC-012
+  platform: Backend
+  points:
+  - key: ACC-012/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member ends the other session
+      from the list.'
+    expected: The response is 204, the list marks the current one and the ended one
+      answers 401.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_acc_security
+      name: test_acc_012_member_ends_another_session
+- case: ACC-013
+  platform: Web
+  points:
+  - key: ACC-013/web
+    mode: manual
+    steps: In the available environment, given a member in Ajustes, the member opens
+      Datos y privacidad.
+    expected: Each entry that is not yet available says so.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: AUT-001
+  platform: Backend
+  points:
+  - key: AUT-001/contract
+    mode: automated
+    steps: Run both suites, which exercise the auth-api interaction.
+    expected: The response is 202 check_email, one single-use verification email reaches
+      Mailpit and the web shows check-your-email.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_register
+      name: test_aut_001_new_email_gets_check_email_and_one_mail
+    - repo: fitos-web
+      suite: default
+      classname: tests/aut.test.ts
+      name: a_new_email_gets_the_check_your_email_response
+- case: AUT-002
+  platform: Backend
+  points:
+  - key: AUT-002/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: a visitor registers again with
+      that email.'
+    expected: The response is identical to a new registration, no second account is
+      created and the existing owner is not revealed.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_register
+      name: test_aut_002_existing_email_gets_identical_response
+- case: AUT-003
+  platform: Backend
+  points:
+  - key: AUT-003/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: they submit a password of 11 characters.'
+    expected: The response is 422 password_too_short, no account is created and the
+      form shows the error.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_register
+      name: test_aut_003_short_password_is_rejected
+- case: AUT-003
+  platform: Web
+  points:
+  - key: AUT-003/web
+    mode: manual
+    steps: In the available environment, given a visitor on the register form, they
+      submit a password of 11 characters.
+    expected: The response is 422 password_too_short, no account is created and the
+      form shows the error.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: AUT-004
+  platform: Backend
+  points:
+  - key: AUT-004/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the visitor opens the verification
+      link.'
+    expected: The response is 200 verified and the member can sign in.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_verify
+      name: test_aut_004_valid_link_verifies_the_account
+- case: AUT-005
+  platform: Backend
+  points:
+  - key: AUT-005/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the visitor opens the link.'
+    expected: The response is 410 token_expired_or_used and the web offers to resend
+      the link.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_verify
+      name: test_aut_005_expired_or_used_link_is_410
+- case: AUT-005
+  platform: Web
+  points:
+  - key: AUT-005/web
+    mode: manual
+    steps: In the available environment, given a verification token that is expired
+      or already used, the visitor opens the link.
+    expected: The response is 410 token_expired_or_used and the web offers to resend
+      the link.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: AUT-006
+  platform: Backend
+  points:
+  - key: AUT-006/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the visitor asks to resend again
+      before the cooldown ends.'
+    expected: The response is 429 resend_cooldown with retry_after_s.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_verify
+      name: test_aut_006_resend_is_limited_by_cooldown
+- case: AUT-007
+  platform: Backend
+  points:
+  - key: AUT-007/contract
+    mode: automated
+    steps: Run both suites, which exercise the auth-api interaction.
+    expected: The response is 200 with the member and the session cookie is HttpOnly
+      and SameSite=Lax.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_session
+      name: test_aut_007_verified_member_signs_in_with_httponly_samesite_lax_cookie
+    - repo: fitos-web
+      suite: default
+      classname: tests/aut.test.ts
+      name: a_verified_member_signs_in
+- case: AUT-008
+  platform: Backend
+  points:
+  - key: AUT-008/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: each is used to sign in with a
+      wrong password.'
+    expected: Both answer 401 invalid_credentials with the same body.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_session
+      name: test_aut_008_wrong_credentials_are_generic
+- case: AUT-009
+  platform: Backend
+  points:
+  - key: AUT-009/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member signs in with the right
+      credentials.'
+    expected: The response is 403 email_unverified and no session is created.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_session
+      name: test_aut_009_unverified_account_gets_403_and_no_session
+- case: AUT-010
+  platform: Backend
+  points:
+  - key: AUT-010/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: a sixth attempt is made in the
+      same minute.'
+    expected: The response is 429 rate_limited.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_session
+      name: test_aut_010_sixth_attempt_in_a_minute_is_limited
+- case: AUT-011
+  platform: Backend
+  points:
+  - key: AUT-011/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member signs out.'
+    expected: The response is 204, the cookie is cleared and GET /api/auth/me then
+      answers 401.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_session
+      name: test_aut_011_sign_out_ends_the_session
+- case: AUT-012
+  platform: Backend
+  points:
+  - key: AUT-012/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: it requests an authenticated route.'
+    expected: The response is 401.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_session
+      name: test_aut_012_authenticated_route_needs_a_session
+- case: AUT-013
+  platform: Backend
+  points:
+  - key: AUT-013/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: each is submitted to forgot-password.'
+    expected: Both answer 202 with the same body.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_reset
+      name: test_aut_013_forgot_password_answers_the_same
+- case: AUT-014
+  platform: Backend
+  points:
+  - key: AUT-014/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member resets the password.'
+    expected: The response is 200, the new password works and both earlier sessions
+      answer 401.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_reset
+      name: test_aut_014_reset_sets_password_and_revokes_every_session
+- case: AUT-015
+  platform: Backend
+  points:
+  - key: AUT-015/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: it is used again.'
+    expected: The response is 410 token_expired_or_used.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_auth_reset
+      name: test_aut_015_used_reset_link_is_rejected
+- case: HIS-001
+  platform: Backend
+  points:
+  - key: HIS-001/contract
+    mode: automated
+    steps: Run both suites, which exercise the history-api interaction.
+    expected: They appear newest first with routine, duration, sets and volume.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_his
+      name: test_finished_sessions_are_listed_newest_first
+    - repo: fitos-web
+      suite: default
+      classname: tests/his.test.ts
+      name: finished_sessions_are_listed_newest_first
+- case: HIS-002
+  platform: Backend
+  points:
+  - key: HIS-002/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member opens its detail.'
+    expected: Completed sets, volume per exercise and notes are shown.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_his
+      name: test_the_detail_shows_exercises_and_sets
+- case: HIS-003
+  platform: Backend
+  points:
+  - key: HIS-003/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: a member requests each.'
+    expected: Both answer 404.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_his
+      name: test_another_member_s_or_a_deleted_session_is_not_found
+- case: HIS-004
+  platform: Backend
+  points:
+  - key: HIS-004/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member confirms deleting it.'
+    expected: The response is 204 and history, last-time and weekly figures exclude
+      it; without confirmation nothing is deleted.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_his
+      name: test_deleting_a_session_needs_confirmation
+- case: HIS-004
+  platform: Web
+  points:
+  - key: HIS-004/web
+    mode: manual
+    steps: In the available environment, given a finished session, the member confirms
+      deleting it.
+    expected: The response is 204 and history, last-time and weekly figures exclude
+      it; without confirmation nothing is deleted.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: HIS-005
+  platform: Backend
+  points:
+  - key: HIS-005/contract
+    mode: automated
+    steps: Run both suites, which exercise the progress-api interaction.
+    expected: Only this week's sessions and volume are returned, with no target and
+      no streak.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_progress
+      name: test_the_week_counts_only_this_weeks_sessions
+    - repo: fitos-web
+      suite: default
+      classname: tests/his.test.ts
+      name: the_weekly_figures_count_the_week_s_sessions
+- case: HIS-006
+  platform: Backend
+  points:
+  - key: HIS-006/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member reads the weekly progress.'
+    expected: The session adds 500 kg of volume.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_progress
+      name: test_volume_sums_load_times_reps_of_completed_sets
+- case: HIS-007
+  platform: Backend
+  points:
+  - key: HIS-007/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member reads the weekly progress.'
+    expected: The session counts in that week and not in the next.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_progress
+      name: test_sunday_2330_in_madrid_stays_in_that_week
+- case: HIS-008
+  platform: Backend
+  points:
+  - key: HIS-008/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member changes the timezone
+      to Europe/Helsinki.'
+    expected: The session now counts in the following week.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_progress
+      name: test_a_timezone_change_recalculates_the_week
+- case: HIS-009
+  platform: Backend
+  points:
+  - key: HIS-009/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member deletes it.'
+    expected: The weekly progress and today's sessions no longer include it.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_progress
+      name: test_deleting_a_session_updates_both_weekly_figures
+- case: HIS-010
+  platform: Backend
+  points:
+  - key: HIS-010/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member reads the weekly progress.'
+    expected: Sessions and volume are 0.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_progress
+      name: test_an_empty_week_shows_zeros
+- case: HIS-011
+  platform: Backend
+  points:
+  - key: HIS-011/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member reads today''s sessions.'
+    expected: Only those started on the member's current local day are listed.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_progress
+      name: test_today_s_sessions_follow_the_local_day
+- case: HIS-012
+  platform: Web
+  points:
+  - key: HIS-012/web
+    mode: manual
+    steps: In the available environment, given a member with sessions this week, the
+      member opens Progreso.
+    expected: The Entreno segment shows sessions and volume for the week with no target.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: NAV-001
+  platform: Web
+  points:
+  - key: NAV-001/web
+    mode: manual
+    steps: In the available environment, given a signed-in member on a 1280 px screen,
+      the member opens the app.
+    expected: The sidebar shows Hoy, Entreno and Progreso and the profile opens Ajustes.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: NAV-002
+  platform: Web
+  points:
+  - key: NAV-002/web
+    mode: manual
+    steps: In the available environment, given a signed-in member on a 768 px screen,
+      the member opens the app.
+    expected: An icon rail shows the three tabs.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: NAV-003
+  platform: Web
+  points:
+  - key: NAV-003/web
+    mode: manual
+    steps: In the available environment, given a signed-in member on a 390 px screen,
+      the member opens the app.
+    expected: A bottom bar shows the three tabs.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: NAV-004
+  platform: Web
+  points:
+  - key: NAV-004/web
+    mode: manual
+    steps: In the available environment, given a member who scrolled one tab and opened
+      a detail in another, the member switches between tabs.
+    expected: Each tab returns to its own place.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: NAV-005
+  platform: Web
+  points:
+  - key: NAV-005/web
+    mode: automated
+    steps: 'Run the web suite, which exercises: the member opens ?segmento=sesiones
+      and reloads.'
+    expected: Sesiones is shown both times.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-web
+      suite: default
+      classname: tests/nav.test.ts
+      name: the_segment_is_addressable_by_url
+- case: NAV-006
+  platform: Web
+  points:
+  - key: NAV-006/web
+    mode: manual
+    steps: In the available environment, given a member with a draft on a 390 px screen,
+      the member opens the logger and then a finished session.
+    expected: The logger hides the bottom bar and the finished session detail shows
+      it.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: NAV-007
+  platform: Web
+  points:
+  - key: NAV-007/web
+    mode: manual
+    steps: In the available environment, given a member with no completed sessions,
+      the member opens Hoy.
+    expected: The empty state shows the shortcut Crear tu primera rutina.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: NAV-008
+  platform: Web
+  points:
+  - key: NAV-008/web
+    mode: manual
+    steps: In the available environment, given a member with completed sessions but
+      none today, the member opens Hoy.
+    expected: The timeline shows a short «sin sesiones hoy» line and not the empty
+      state.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: NAV-009
+  platform: Web
+  points:
+  - key: NAV-009/web
+    mode: automated
+    steps: 'Run the web suite, which exercises: the member opens Hoy.'
+    expected: The timeline lists that session and the tiles show the weekly figures.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-web
+      suite: default
+      classname: tests/nav.test.ts
+      name: hoy_lists_today_s_completed_sessions
+- case: NAV-010
+  platform: Web
+  points:
+  - key: NAV-010/concept-01
+    mode: manual
+    steps: Open docs/design/concepts/01 and review the concept for the auth set (sign
+      in, register, check your email) at 390 and 1280 px in light and dark.
+    expected: The auth set (sign in, register, check your email) concept meets the
+      design gates and is listed in DESIGN.md generatedConcepts.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+  - key: NAV-010/concept-02
+    mode: manual
+    steps: Open docs/design/concepts/01 and review the concept for the onboarding
+      at 390 and 1280 px in light and dark.
+    expected: The onboarding concept meets the design gates and is listed in DESIGN.md
+      generatedConcepts.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+  - key: NAV-010/concept-03
+    mode: manual
+    steps: Open docs/design/concepts/01 and review the concept for the Hoy empty state
+      at 390 and 1280 px in light and dark.
+    expected: The Hoy empty state concept meets the design gates and is listed in
+      DESIGN.md generatedConcepts.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+  - key: NAV-010/concept-04
+    mode: manual
+    steps: Open docs/design/concepts/01 and review the concept for the Entreno home
+      at 390 and 1280 px in light and dark.
+    expected: The Entreno home concept meets the design gates and is listed in DESIGN.md
+      generatedConcepts.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+  - key: NAV-010/concept-05
+    mode: manual
+    steps: Open docs/design/concepts/01 and review the concept for the routine editor
+      at 390 and 1280 px in light and dark.
+    expected: The routine editor concept meets the design gates and is listed in DESIGN.md
+      generatedConcepts.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+  - key: NAV-010/concept-06
+    mode: manual
+    steps: Open docs/design/concepts/01 and review the concept for the session logger
+      with the conflict state at 390 and 1280 px in light and dark.
+    expected: The session logger with the conflict state concept meets the design
+      gates and is listed in DESIGN.md generatedConcepts.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+  - key: NAV-010/concept-07
+    mode: manual
+    steps: Open docs/design/concepts/01 and review the concept for the session detail
+      at 390 and 1280 px in light and dark.
+    expected: The session detail concept meets the design gates and is listed in DESIGN.md
+      generatedConcepts.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+  - key: NAV-010/concept-08
+    mode: manual
+    steps: Open docs/design/concepts/01 and review the concept for the Progreso Entreno
+      segment at 390 and 1280 px in light and dark.
+    expected: The Progreso Entreno segment concept meets the design gates and is listed
+      in DESIGN.md generatedConcepts.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+  - key: NAV-010/concept-09
+    mode: manual
+    steps: Open docs/design/concepts/01 and review the concept for the Ajustes index
+      at 390 and 1280 px in light and dark.
+    expected: The Ajustes index concept meets the design gates and is listed in DESIGN.md
+      generatedConcepts.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: RTN-001
+  platform: Backend
+  points:
+  - key: RTN-001/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: a member searches for press in
+      lower case.'
+    expected: The result includes Press banca.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_rtn
+      name: test_search_matches_the_spanish_name_ignoring_case
+- case: RTN-002
+  platform: Backend
+  points:
+  - key: RTN-002/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: a member searches triceps without
+      the accent.'
+    expected: The Extensión de tríceps exercise is not returned and a search with
+      the accent returns it.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_rtn
+      name: test_search_does_not_ignore_accents
+- case: RTN-003
+  platform: Backend
+  points:
+  - key: RTN-003/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the exercises are listed.'
+    expected: Every slug is unique and no item exposes muscle group or equipment.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_rtn
+      name: test_the_seed_has_unique_slugs_and_hides_muscle_and_equipment
+- case: RTN-004
+  platform: Backend
+  points:
+  - key: RTN-004/contract
+    mode: automated
+    steps: Run both suites, which exercise the routines-api interaction.
+    expected: The response is 201 with the routine in the same order.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_rtn
+      name: test_a_member_creates_a_routine
+    - repo: fitos-web
+      suite: default
+      classname: tests/rtn.test.ts
+      name: a_member_creates_a_routine
+- case: RTN-005
+  platform: Backend
+  points:
+  - key: RTN-005/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member saves a routine without
+      exercises.'
+    expected: The response is 422.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_rtn
+      name: test_a_routine_needs_an_exercise
+- case: RTN-006
+  platform: Backend
+  points:
+  - key: RTN-006/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member edits the routine.'
+    expected: The finished session keeps its exercises and sets and the next session
+      starts from the edited routine.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_rtn
+      name: test_editing_a_routine_does_not_change_a_finished_session
+- case: RTN-007
+  platform: Backend
+  points:
+  - key: RTN-007/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: a member requests it.'
+    expected: The response is 404.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_rtn
+      name: test_another_member_s_routine_is_not_found
+- case: RTN-008
+  platform: Backend
+  points:
+  - key: RTN-008/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member lists routines.'
+    expected: The most recently performed come first, then the rest by name.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_rtn
+      name: test_routines_are_ordered_by_last_performed_then_name
+- case: RTN-009
+  platform: Web
+  points:
+  - key: RTN-009/web
+    mode: automated
+    steps: 'Run the web suite, which exercises: the member adds, reorders and removes
+      exercises and saves.'
+    expected: The request carries the exercises in the final order.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-web
+      suite: default
+      classname: tests/rtn.test.ts
+      name: the_editor_saves_the_exercises_in_order
+- case: RTN-010
+  platform: Web
+  points:
+  - key: RTN-010/web
+    mode: manual
+    steps: In the available environment, given a member viewing a routine, the member
+      looks for actions.
+    expected: Only Editar is offered, with no duplicate, archive or delete.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: SES-001
+  platform: Backend
+  points:
+  - key: SES-001/contract
+    mode: automated
+    steps: Run both suites, which exercise the session-api interaction.
+    expected: The response is 201 with one pending set per target set, target reps
+      and no load.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_starting_a_routine_creates_the_draft
+    - repo: fitos-web
+      suite: default
+      classname: tests/ses.test.ts
+      name: starting_a_routine_creates_the_draft
+- case: SES-002
+  platform: Backend
+  points:
+  - key: SES-002/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member starts a routine.'
+    expected: The response is 409 draft_exists with the draft.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_starting_with_an_existing_draft_conflicts
+- case: SES-003
+  platform: Web
+  points:
+  - key: SES-003/web
+    mode: automated
+    steps: 'Run the web suite, which exercises: the web asks.'
+    expected: A sheet offers continue, discard and start, or cancel.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-web
+      suite: default
+      classname: tests/ses.test.ts
+      name: the_member_chooses_what_to_do_with_the_draft
+- case: SES-004
+  platform: Backend
+  points:
+  - key: SES-004/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member opens device B.'
+    expected: Device B loads the same draft and version.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_a_draft_saved_on_one_device_resumes_on_another
+- case: SES-004
+  platform: Web
+  points:
+  - key: SES-004/web
+    mode: manual
+    steps: In the available environment, given a draft saved from device A, the member
+      opens device B.
+    expected: Device B loads the same draft and version.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: SES-005
+  platform: Backend
+  points:
+  - key: SES-005/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: a save with base_version n is
+      accepted.'
+    expected: The response is 200 with version n+1.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_each_accepted_save_raises_the_version
+- case: SES-006
+  platform: Backend
+  points:
+  - key: SES-006/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member discards it.'
+    expected: The response is 204 and no draft remains.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_the_member_discards_the_draft
+- case: SES-007
+  platform: Backend
+  points:
+  - key: SES-007/contract
+    mode: automated
+    steps: Run both suites, which exercise the session-api interaction.
+    expected: The response is 409 version_conflict with version 3 and the draft is
+      unchanged.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_a_stale_save_keeps_the_saved_version
+    - repo: fitos-web
+      suite: default
+      classname: tests/ses.test.ts
+      name: a_stale_save_keeps_the_saved_version
+- case: SES-008
+  platform: Web
+  points:
+  - key: SES-008/web
+    mode: automated
+    steps: 'Run the web suite, which exercises: the web handles the conflict.'
+    expected: The unsaved input stays on screen and loading the latest version is
+      offered.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-web
+      suite: default
+      classname: tests/ses.test.ts
+      name: the_web_keeps_the_input_and_offers_the_latest
+- case: SES-009
+  platform: Web
+  points:
+  - key: SES-009/web
+    mode: automated
+    steps: 'Run the web suite, which exercises: the member has not loaded the latest
+      version.'
+    expected: Terminar is disabled and, after loading, the unsaved input is shown
+      as a read-only list.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-web
+      suite: default
+      classname: tests/ses.test.ts
+      name: terminar_waits_for_the_latest_version
+- case: SES-010
+  platform: Backend
+  points:
+  - key: SES-010/contract
+    mode: automated
+    steps: Run both suites, which exercise the session-api interaction.
+    expected: The response is 201 with duration, sets and volume, and the draft is
+      deleted.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_finishing_returns_the_summary
+    - repo: fitos-web
+      suite: default
+      classname: tests/ses.test.ts
+      name: finishing_returns_the_summary
+- case: SES-011
+  platform: Backend
+  points:
+  - key: SES-011/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member finishes it.'
+    expected: The response is 422 no_completed_set.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_a_session_without_completed_sets_is_blocked
+- case: SES-012
+  platform: Backend
+  points:
+  - key: SES-012/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member finishes it.'
+    expected: The response is 422 invalid_set with reason reps and its position.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_a_completed_set_with_zero_reps_blocks_completion
+- case: SES-013
+  platform: Backend
+  points:
+  - key: SES-013/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member finishes it.'
+    expected: The session is created and that set adds 0 to the volume.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_a_zero_load_set_completes_and_adds_zero_volume
+- case: SES-014
+  platform: Backend
+  points:
+  - key: SES-014/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member finishes it.'
+    expected: Only completed sets appear in the detail, the volume and the weekly
+      figures.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_pending_sets_never_reach_history_or_progreso
+- case: SES-015
+  platform: Backend
+  points:
+  - key: SES-015/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member finishes with the old
+      base_version.'
+    expected: The response is 409 version_conflict and no session is created.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_finishing_a_stale_draft_conflicts
+- case: SES-016
+  platform: Backend
+  points:
+  - key: SES-016/backend
+    mode: automated
+    steps: 'Run the backend suite, which exercises: the member asks for last time.'
+    expected: The sets and date come from the newest non-deleted session, or 204 if
+      none.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_ses
+      name: test_ltima_vez_uses_the_latest_finished_session
+- case: SES-017
+  platform: Web
+  points:
+  - key: SES-017/web
+    mode: manual
+    steps: In the available environment, given a member logging an exercise with one
+      set, the member adds a set.
+    expected: The new set copies reps and load of the previous set, and weight and
+      reps use a numeric keypad with no steppers.
+    inclusion: approved proposal
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: SES-018
+  platform: Web
+  points:
+  - key: SES-018/web
+    mode: automated
+    steps: 'Run the web suite, which exercises: the member reorders, removes and adds
+      an exercise.'
+    expected: The draft saves the exercises in the new order.
+    inclusion: approved proposal
+    tests:
+    - repo: fitos-web
+      suite: default
+      classname: tests/ses.test.ts
+      name: exercises_change_during_the_session
+- case: SYS-001
+  platform: Backend
+  points:
+  - key: SYS-001/backend-health
+    mode: automated
+    steps: Run the backend suite, which calls GET /api/health on the FastAPI application.
+    expected: The backend responds with HTTP 200 and reports service fitos-backend
+      and status ok.
+    inclusion: automated regression
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_health
+      name: test_health_reports_backend_status
+- case: SYS-002
+  platform: Backend
+  points:
+  - key: SYS-002/backend-openapi
+    mode: automated
+    steps: Run the backend suite, which requests GET /api/openapi.json.
+    expected: The response describes a GET operation at /api/health.
+    inclusion: automated regression
+    tests:
+    - repo: fitos-backend
+      suite: default
+      classname: tests.test_health
+      name: test_openapi_describes_the_health_endpoint
+- case: SYS-003
+  platform: Web
+  points:
+  - key: SYS-003/web-connected
+    mode: manual
+    steps: In the available environment, open the home page with the web app configured
+      to use a backend returning the expected healthy response.
+    expected: The page displays «API conectada».
+    inclusion: High priority
+    tests: []
+    manual:
+      result: null
+      reason: null
+- case: SYS-004
+  platform: Web
+  points:
+  - key: SYS-004/web-unavailable
+    mode: manual
+    steps: In the available environment, configure the web app to use an unavailable
+      backend and open the home page.
+    expected: The page displays «API no disponible».
+    inclusion: candidate changes affect the case
+    tests: []
+    manual:
+      result: null
+      reason: null
+exceptions: []
