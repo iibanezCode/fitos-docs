@@ -1273,6 +1273,637 @@ points:
   participants:
   - fitos-web
   tests: []
+- case: NUT-001
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the nutrition-api interaction.
+  expected: the response is 201 with the food marked manual and it appears in the
+    member's foods.
+  participants:
+  - fitos-backend
+  - fitos-web
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_foods
+    name: test_a_manual_food_is_created_with_its_macros
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-foods.test.tsx
+    name: a_manual_food_is_created_with_its_macros
+  contract: nutrition-api
+- case: NUT-002
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member saves a food with no
+    name, a missing macro or a negative value.'
+  expected: the response is 422 with the offending fields, no food is created and
+    the form shows the error.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_foods
+    name: test_a_food_without_its_required_macros_is_rejected
+- case: NUT-002
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member saves a food with no name,
+    a missing macro or a negative value.'
+  expected: the response is 422 with the offending fields, no food is created and
+    the form shows the error.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-foods.test.tsx
+    name: a_food_without_its_required_macros_is_rejected
+- case: NUT-003
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member saves one food with 8
+    g of fiber per 100 g and another without fiber.'
+  expected: both are saved, the second has no fiber value and not zero, and a logged
+    entry carries fiber only when its food has it.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_foods
+    name: test_fiber_is_optional_on_a_food
+- case: NUT-004
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member searches for av.'
+  expected: only Avena is returned and an empty search lists all foods ordered by
+    name.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_foods
+    name: test_foods_are_searched_by_name_ignoring_letter_case
+- case: NUT-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: a member reads, edits or deletes
+    it.'
+  expected: each request answers 404 and the food is unchanged.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_foods
+    name: test_a_member_s_foods_are_private
+- case: NUT-006
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the meal labels.'
+  expected: Desayuno, Comida, Cena and Snacks are returned in that order.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_labels
+    name: test_four_meal_labels_exist_by_default
+- case: NUT-006
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member who never opened Nutrición,
+    the member reads the meal labels.
+  expected: Desayuno, Comida, Cena and Snacks are returned in that order.
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-007
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member adds another label.'
+  expected: the response is 422 max_labels and the labels are unchanged.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_labels
+    name: test_a_ninth_meal_label_is_rejected
+- case: NUT-008
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member renames Snacks to Merienda
+    and moves it before Cena.'
+  expected: the new name and order apply to every date and the existing entries appear
+    under Merienda.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_labels
+    name: test_labels_are_renamed_and_reordered_for_all_days
+- case: NUT-008
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with entries under Snacks, the
+    member renames Snacks to Merienda and moves it before Cena.
+  expected: the new name and order apply to every date and the existing entries appear
+    under Merienda.
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-009
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member removes each of them.'
+  expected: the label with entries answers 409 label_has_entries and stays, the empty
+    label answers 204 and the web explains the block.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_a_label_with_entries_cannot_be_removed
+- case: NUT-009
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member removes each of them.'
+  expected: the label with entries answers 409 label_has_entries and stays, the empty
+    label answers 204 and the web explains the block.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-labels.test.tsx
+    name: a_label_with_entries_cannot_be_removed
+- case: NUT-010
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the nutrition-api interaction.
+  expected: the response is 201 with 185 kcal and the macros computed in code, and
+    the web previews the same values before saving.
+  participants:
+  - fitos-backend
+  - fitos-web
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_a_logged_food_stores_values_computed_from_the_quantity
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-entries.test.tsx
+    name: a_logged_food_stores_values_computed_from_the_quantity
+  contract: nutrition-api
+- case: NUT-011
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member logs 2 servings.'
+  expected: the entry is computed from 60 g and a food without a serving size rejects
+    the unit serving with 422.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_a_serving_is_converted_with_the_food_s_serving_size
+- case: NUT-012
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member edits the kcal of Avena.'
+  expected: the existing entry keeps its logged values and the next entry uses the
+    new ones.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_entries_keep_the_snapshot_when_the_food_changes
+- case: NUT-013
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member deletes Avena.'
+  expected: the response is 204 and the entry keeps its name and values in the day.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_entries_survive_the_deletion_of_their_food
+- case: NUT-014
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member logs a quantity of zero,
+    an unknown unit or a meal label of another member.'
+  expected: the response is 422 or 404 and nothing is logged.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_an_entry_needs_a_valid_quantity_and_meal
+- case: NUT-015
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member logs an entry for 2 January
+    and another for 1 January.'
+  expected: 2 January is rejected with 422 future_date, 1 January is accepted because
+    it is today in the member's timezone, and the web shows a future day without add
+    actions.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_a_future_date_is_read_only
+- case: NUT-015
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, open a future date in the Día view.
+  expected: The day is marked as future and offers no add action.
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-016
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member changes the quantity
+    to 100 g and moves it to Cena.'
+  expected: the values are recomputed from the snapshot, not from the edited food,
+    and the entry appears under Cena.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_editing_an_entry_recalculates_from_its_snapshot
+- case: NUT-016
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given an entry of 50 g of Avena whose food
+    was edited afterwards, the member changes the quantity to 100 g and moves it to
+    Cena.
+  expected: the values are recomputed from the snapshot, not from the edited food,
+    and the entry appears under Cena.
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-017
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member deletes one and another
+    member requests the same entry.'
+  expected: the totals drop by its values, the owner gets 204 and the other member
+    gets 404.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_deleting_an_entry_updates_the_day
+- case: NUT-017
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a day with two entries, the member deletes
+    one and another member requests the same entry.
+  expected: the totals drop by its values, the owner gets 204 and the other member
+    gets 404.
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-018
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member saves 400 kcal, 20 g
+    protein, 40 g carbohydrates and 15 g fat without a label.'
+  expected: the entry is saved as a quick entry with no food, counts in the day and
+    shows the badge Entrada rápida.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_quick
+    name: test_a_quick_entry_is_saved_and_badged
+- case: NUT-018
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member saves 400 kcal, 20 g protein,
+    40 g carbohydrates and 15 g fat without a label.'
+  expected: the entry is saved as a quick entry with no food, counts in the day and
+    shows the badge Entrada rápida.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-entries.test.tsx
+    name: a_quick_entry_is_saved_and_badged
+- case: NUT-019
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member saves a quick entry with
+    zero kcal or a negative macro.'
+  expected: the response is 422 and nothing is logged.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_quick
+    name: test_a_quick_entry_needs_positive_kcal_and_non_negative_macros
+- case: NUT-020
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member saves 900 kcal with 10
+    g protein, 10 g carbohydrates and 5 g fat.'
+  expected: the entry is saved with a coherence warning when kcal differ more than
+    20 % from 4/4/9 and the web shows the warning.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_quick
+    name: test_an_incoherent_quick_entry_warns_but_saves
+- case: NUT-020
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a quick entry whose macros imply far
+    fewer kcal than typed, the member saves 900 kcal with 10 g protein, 10 g carbohydrates
+    and 5 g fat.
+  expected: the entry is saved with a coherence warning when kcal differ more than
+    20 % from 4/4/9 and the web shows the warning.
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-021
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the nutrition-api interaction.
+  expected: entries are grouped by meal in label order and the totals of kcal, protein,
+    carbohydrates and fat are the sums of their unrounded values.
+  participants:
+  - fitos-backend
+  - fitos-web
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_day
+    name: test_the_day_lists_entries_by_meal_with_computed_totals
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-day.test.tsx
+    name: the_day_lists_entries_by_meal_with_computed_totals
+  contract: nutrition-api
+- case: NUT-022
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the day.'
+  expected: the API sums unrounded values and the web shows kcal as a whole number
+    and macros with one decimal and a Spanish comma.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_day
+    name: test_display_rounding_is_applied_only_when_showing_values
+- case: NUT-022
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member reads the day.'
+  expected: the API sums unrounded values and the web shows kcal as a whole number
+    and macros with one decimal and a Spanish comma.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-day.test.tsx
+    name: display_rounding_is_applied_only_when_showing_values
+- case: NUT-023
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the day.'
+  expected: the fiber total is 5 g and flagged partial, a day with no fiber data has
+    no fiber total and never shows zero, and the web shows the partial mark.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_day
+    name: test_fiber_is_totaled_only_from_entries_that_have_it
+- case: NUT-023
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member reads the day.'
+  expected: the fiber total is 5 g and flagged partial, a day with no fiber data has
+    no fiber total and never shows zero, and the web shows the partial mark.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-day.test.tsx
+    name: fiber_is_totaled_only_from_entries_that_have_it
+- case: NUT-024
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member opens Día.'
+  expected: the totals are absent and not zero, the text Aún no hay comidas is shown
+    and Añadir alimento is the primary action.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_day
+    name: test_an_empty_day_shows_no_totals
+- case: NUT-024
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member opens Día.'
+  expected: the totals are absent and not zero, the text Aún no hay comidas is shown
+    and Añadir alimento is the primary action.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-day.test.tsx
+    name: an_empty_day_shows_no_totals
+- case: NUT-025
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member requests the day without
+    a date.'
+  expected: the day returned is 1 January.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_day
+    name: test_the_day_defaults_to_today_in_the_member_s_timezone
+- case: NUT-026
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member opens ?fecha=2026-12-01 and
+    reloads.'
+  expected: the day of 1 December is shown both times.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-day.test.tsx
+    name: the_selected_date_is_addressable_by_url
+- case: NUT-027
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the visitor calls any nutrition
+    route.'
+  expected: each answers 401.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_access
+    name: test_nutrition_requires_a_session
+- case: NUT-028
+  id: web-01
+  mode: manual
+  platform: Web
+  steps: In the available environment, as a signed-in member on a 1280 px screen,
+    open the app.
+  expected: The sidebar shows Hoy, Entreno, Progreso and Nutrición and Nutrición opens
+    Día.
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-028
+  id: web-02
+  mode: manual
+  platform: Web
+  steps: In the available environment, as a signed-in member on a 768 px screen, open
+    the app.
+  expected: The icon rail shows the four tabs and Nutrición opens Día.
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-028
+  id: web-03
+  mode: manual
+  platform: Web
+  steps: In the available environment, as a signed-in member on a 390 px screen, open
+    the app.
+  expected: The bottom bar shows the four tabs and Nutrición opens Día.
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-029
+  id: web-01
+  mode: manual
+  platform: Web
+  steps: Open docs/design/concepts/10a and review the concept for Día (date strip,
+    pinned summary, meals, empty and future states) at 390 and 1280 px in light and
+    dark.
+  expected: The Día concept meets the design gates and is listed in DESIGN.md generatedConcepts.
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-029
+  id: web-02
+  mode: manual
+  platform: Web
+  steps: Open docs/design/concepts/10a and review the concept for add food (search,
+    quantity sheet, manual food, quick entry) at 390 and 1280 px in light and dark.
+  expected: The add food concept meets the design gates and is listed in DESIGN.md
+    generatedConcepts.
+  participants:
+  - fitos-web
+  tests: []
+- case: SYS-005
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the suite runs repeatedly on Node 24.'
+  expected: the draft sheet focus test and the session logger retry test pass on every
+    run and a guard test fails when the Node major is below the required one.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/runtime.test.ts
+    name: the_web_suite_is_stable_on_the_required_node_version
+- case: SYS-005
+  id: web-manual
+  mode: manual
+  platform: Web
+  steps: On Node 24 or later, run the web suite five times in a row in the delivery
+    environment.
+  expected: All five runs pass, including tests/draft-start.test.tsx and tests/session-logger.test.tsx,
+    and none reports an EBADENGINE warning.
+  participants:
+  - fitos-web
+  tests: []
 contracts:
   auth-api:
     path: auth-api.md
@@ -1298,3 +1929,7 @@ contracts:
     path: progress-api.md
     revision: 9aa8f20988487be2db5f2702b59d811e334f527c
     sha256: 93e318f9795940f8f0db1ed671911c071034b6b7ba0745585c21df9ec2ca19d4
+  nutrition-api:
+    path: nutrition-api.md
+    revision: 414cfa5284dec565efcf33403298ac0bc919357d
+    sha256: 97abdc11379d3ecd16dd59efbecca709cd72bcf17e34b76bd440666737be11ff

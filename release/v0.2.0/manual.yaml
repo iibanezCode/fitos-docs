@@ -1,0 +1,122 @@
+manual:
+- point: ACC-001/web
+  signature: 326dacfe3208ebd5d34d28133e5eb6f5282b12dcfc35606098581af1f18a02f8
+  result: passed
+  actor: Igor Ibañez
+  id: 7dad0269f0ee4421
+  recorded: '2026-12-08T21:27:52.987672+00:00'
+- point: AUT-005/web
+  signature: 60a0a819e678cd8170a9a88f825181018d42b15d5808960fdffc47b341ef9e10
+  result: passed
+  actor: Igor Ibañez
+  id: 93def836ce354107
+  recorded: '2026-12-08T21:27:52.987699+00:00'
+- point: HIS-004/web
+  signature: fc90b8243cd4442be6219bc365dded02debe45acadc86a29da7817b32457c541
+  result: passed
+  actor: Igor Ibañez
+  id: a04552790d594ca9
+  recorded: '2026-12-08T21:27:52.987715+00:00'
+- point: NUT-006/web
+  signature: f728fe83750b654ab2515bd547c918beb9a4962ff44c9a9fdd3cb7b2c3613168
+  result: passed
+  actor: Igor Ibañez
+  id: 5107bdebd43145c3
+  recorded: '2026-12-08T21:27:52.987734+00:00'
+- point: NUT-008/web
+  signature: 9d8856369e021d4d1927941d92664731087605fb48231642569eda43ea7e7856
+  result: passed
+  actor: Igor Ibañez
+  id: 45fbb51de5b34616
+  recorded: '2026-12-08T21:27:52.987746+00:00'
+- point: NUT-015/web
+  signature: 44cf7ca418ca95a5d1979c969ea6e0402214ba79702bcee7f808f5c5bcb8a516
+  result: passed
+  actor: Igor Ibañez
+  id: d2ac7ffc517e4ec8
+  recorded: '2026-12-08T21:27:52.987759+00:00'
+- point: NUT-016/web
+  signature: 16ae1c8cf6831a08e1a04e1eb8bf5bd8262eb65deb0c69a1141954120b503da3
+  result: passed
+  actor: Igor Ibañez
+  id: d225a8d83d224347
+  recorded: '2026-12-08T21:27:52.987769+00:00'
+- point: NUT-017/web
+  signature: faddd4724bdf433460e1218901c83ea6be2183a7a8266e3cf9c24cad5eec8503
+  result: passed
+  actor: Igor Ibañez
+  id: 7b272bccc6be4fc9
+  recorded: '2026-12-08T21:27:52.987777+00:00'
+- point: NUT-020/web
+  signature: 038de91f2d46507731c842e5e778d23c9e7cd1790d97fcac34bc8582c5851ed5
+  result: passed
+  actor: Igor Ibañez
+  id: 2cc6cc044e034b44
+  recorded: '2026-12-08T21:27:52.987785+00:00'
+- point: NUT-028/web-01
+  signature: 1a35526e5f376b6ff9ee66af9c19c61a31b9275a73e6682a89e05d3904afd958
+  result: passed
+  actor: Igor Ibañez
+  id: 5cf4ef0a0d0b42ce
+  recorded: '2026-12-08T21:27:52.987795+00:00'
+- point: NUT-028/web-02
+  signature: 648883d4c3ca1168a9c739d9b76ce6beab787495b3a0fd935a4401b562511dec
+  result: passed
+  actor: Igor Ibañez
+  id: d94bcc91c57746af
+  recorded: '2026-12-08T21:27:52.987804+00:00'
+- point: NUT-028/web-03
+  signature: e452182cba17cb031fbf0ce12096b207f9a721c78bc426475aa35db2a6e1374f
+  result: passed
+  actor: Igor Ibañez
+  id: f8def0d0a9554cab
+  recorded: '2026-12-08T21:27:52.987812+00:00'
+- point: SES-004/web
+  signature: 73bf202eddb3e624bdc3a28254f111e2c2b456d7049c868265ea41b914f79b3b
+  result: passed
+  actor: Igor Ibañez
+  id: 51a6dbef6bad44b8
+  recorded: '2026-12-08T21:27:52.987823+00:00'
+- point: SYS-003/web-connected
+  signature: ec47b03acc6440ba0a0a3e6b3dbff08ea14aaa469a3153357c292aac22cb3c07
+  result: passed
+  actor: Igor Ibañez
+  id: 91d8453a32c04901
+  recorded: '2026-12-08T21:27:52.987833+00:00'
+- point: SYS-004/web-unavailable
+  signature: 46f107cd123c2a20f1c4184f0290fa7cd65de9182c2e648fe8eb864ede2f16ac
+  result: passed
+  actor: Igor Ibañez
+  id: 6c2a5ba9f75f4a41
+  recorded: '2026-12-08T21:27:52.987841+00:00'
+- point: SYS-005/web-manual
+  signature: 83e39017458b96cff2bea120946f49453e8ee8a7be4f0687a850c13bd8eb75fe
+  result: passed
+  actor: Igor Ibañez
+  id: ad556b3a9cb4410b
+  recorded: '2026-12-08T21:27:52.987847+00:00'
+- point: NUT-029/web-01
+  signature: f0a693ee60ee690cbec4ebee54a5cc85789106e5b9d117d1aa1c716270d1896f
+  result: failed
+  actor: Igor Ibañez
+  id: 61c6dea4fa1a4572
+  recorded: '2026-12-08T21:27:52.987857+00:00'
+- point: NUT-029/web-02
+  signature: b2b0056f1123c624f606b6ac14b3f7dd01ae40a2d44e174a6812dc5c45dcd129
+  result: failed
+  actor: Igor Ibañez
+  id: 930de8012c054c0b
+  recorded: '2026-12-08T21:27:52.987864+00:00'
+exceptions:
+- attempt: 61c6dea4fa1a4572
+  reason: Los conceptos 10a existen en fitos-web/docs/design/concepts/10a pero DESIGN.md
+    generatedConcepts aun no los registra (pendiente anotado en su manifest). Se acepta
+    el fallo y se corrige en una entrega posterior.
+  point: NUT-029/web-01
+  actor: Igor Ibañez
+- attempt: 930de8012c054c0b
+  reason: Los conceptos 10a existen en fitos-web/docs/design/concepts/10a pero DESIGN.md
+    generatedConcepts aun no los registra (pendiente anotado en su manifest). Se acepta
+    el fallo y se corrige en una entrega posterior.
+  point: NUT-029/web-02
+  actor: Igor Ibañez

@@ -1,8 +1,8 @@
 schema: 1
-baseline: &id001
+baseline: &id002
   fitos-infra: 3dbb839c6f49f494180b4a89823bf5502ce852ba
-  fitos-backend: 738b34cf2bfc4c67a9369b27e26fc3e8fc97b86b
-  fitos-web: 6bf52e6cae75b2f638b072a290d43d00ed8f07b7
+  fitos-backend: 360fc7c3f55cb876c4007138ce6de1350005ecff
+  fitos-web: b81422cc8cf52066ca90e3aec6f02a7044339cfe
 spec_modules:
   SYS:
     name: System availability
@@ -15,7 +15,10 @@ spec_modules:
   AUT:
     name: Identity and access
     state: closed
-    sources: *id001
+    sources: &id001
+      fitos-infra: 3dbb839c6f49f494180b4a89823bf5502ce852ba
+      fitos-backend: 738b34cf2bfc4c67a9369b27e26fc3e8fc97b86b
+      fitos-web: 6bf52e6cae75b2f638b072a290d43d00ed8f07b7
   ACC:
     name: Onboarding and settings
     state: closed
@@ -36,6 +39,10 @@ spec_modules:
     name: History and progress
     state: closed
     sources: *id001
+  NUT:
+    name: Nutrition
+    state: closed
+    sources: *id002
 entries:
 - id: fitos-infra:service backend @compose.yaml
   repo: fitos-infra
