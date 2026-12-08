@@ -8,28 +8,6 @@
 
 ## Blockers
 
-- HIS-004/web: pending
-- HIS-012/web: pending
-- NAV-001/web: pending
-- NAV-002/web: pending
-- NAV-003/web: pending
-- NAV-004/web: pending
-- NAV-006/web: pending
-- NAV-007/web: pending
-- NAV-008/web: pending
-- NAV-010/concept-01: pending
-- NAV-010/concept-02: pending
-- NAV-010/concept-03: pending
-- NAV-010/concept-04: pending
-- NAV-010/concept-05: pending
-- NAV-010/concept-06: pending
-- NAV-010/concept-07: pending
-- NAV-010/concept-08: pending
-- NAV-010/concept-09: pending
-- RTN-010/web: pending
-- SES-004/web: pending
-- SES-017/web: pending
-- SYS-004/web-unavailable: pending
 - fitos-web/default: unlinked failure tests/session-logger.test.tsx/loading empty error retry and failed autosave retain input with unload guard
 
 ## Attempts and exceptions
