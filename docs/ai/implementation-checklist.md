@@ -11,7 +11,8 @@ Status: planning aid. Use when the AI epic starts, not before.
    user-facing messages.
 4. Add a fake provider used by tests and local development without a key.
 5. Build the first real use case (grounded assistant or recipe extraction), not
-   both at once.
+   both at once. On the demo path the assistant comes first (decision D03 of
+   `12bc-ai-assistant-minimum`).
 6. Add routes with input validation, authorization, size limits, and safe errors.
 7. Add UI states: idle, loading, degraded, retry, and success.
 8. Add usage logging and cost estimates.
@@ -81,8 +82,15 @@ transport, services load authorized data, the provider runs one operation.
   Expired conversations are hard-deleted with their message content; only an expiry
   audit event remains. Export includes the conversation text and supervised action
   state, not provider or cost metadata.
-- The first use case is recipe extraction, because it has clear fixtures and review
-  states; the grounded assistant follows. Imports remain deterministic and are not an AI
-  use case.
-- Demo path (2026-12-08): the order is inverted. The assistant is built first (`12bc-ai-assistant-minimum`) and recipe extraction is skipped because it needs recipes and image operations.
+- The first use case in the original plan was recipe extraction, because it has clear
+  fixtures and review states; the grounded assistant followed. Imports remain
+  deterministic and are not an AI use case.
+- Demo path (2026-12-08, D03 of `12bc-ai-assistant-minimum`): the order is inverted and
+  supersedes the point above. The assistant is built first and recipe extraction (12a)
+  is skipped because it needs recipes (10b) and image operations; it stays for a later
+  propose.
+- Demo path (D02 of `12bc-ai-assistant-minimum`): propose 09 (plans and entitlements) is
+  not implemented, so the entitlement check required by the grounded assistant is
+  replaced by `FITOS_AI_ASSISTANT_ENABLED`. When 09 arrives, an addressing task replaces
+  the flag with the entitlement check.
 - Measure token and latency budgets before adding a second AI surface.

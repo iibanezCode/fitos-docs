@@ -6,9 +6,9 @@ Authenticated routes under `/api`. Every route answers `401` without a session a
 | --- | --- | --- | --- |
 | `GET /ai/status` | none | `200 {enabled, provider, configured}`; never the key | `401` |
 | `POST /ai/conversations` | none | `201 {id}` | `403` |
-| `GET /ai/conversations` | none | `200 [{id, last_message_at}]` newest first; runs the expiry sweep | `403` |
+| `GET /ai/conversations` | none | `200 [{id, title, last_message_at}]` newest first, where `title` is the first 60 characters of the first message, set by the server; conversations without messages are not listed; runs the expiry sweep | `403` |
 | `GET /ai/conversations/{id}` | none | `200 {id, messages: [message]}` in order | `404` |
-| `DELETE /ai/conversations/{id}` | none | `204`, deleting messages and pending proposals | `404` |
+| `DELETE /ai/conversations/{id}` | none | `204`, deleting its messages and all its actions in any status | `404` |
 | `POST /ai/conversations/{id}/messages` | `{text}` of 1 to 2000 characters after trimming | `200 {message}` or `200 {degraded: {code, message}}` where the user turn is not stored; `code` is one of `missing_api_key`, `quota_exhausted`, `invalid_api_key`, `provider_unavailable`, `invalid_configuration`, `provider_error`; `message` is a constant Spanish text | `404`, `409 turn_in_progress`, `422` |
 | `GET /ai/actions/{id}` | none | `200 {id, type, status, payload}` | `404` |
 | `POST /ai/actions/{id}/discard` | none | `204`, status `discarded`, nothing else written | `404`, `409 already_resolved` |
