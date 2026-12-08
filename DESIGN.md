@@ -31,6 +31,12 @@ designAssets:
     - docs/design/concepts/01 (propose 01: auth, Entreno home, session logger; mobile, accepted 2026-12-06)
     - docs/design/concepts/01/identidad-acceso.html (sign in, register and check email; 390 and 1280 px, light and dark; visual base accepted 2026-12-07)
     - docs/design/concepts/01/identidad-recuperacion.html (verification and password recovery; 390 and 1280 px, light and dark; visual base accepted 2026-12-07)
+    - fitos-web docs/design/concepts/01/concept-02.html (onboarding; 390 and 1280 px, light and dark; accepted as drawn 2026-12-07; T03 builds it outside the shell at /onboarding)
+    - fitos-web docs/design/concepts/01/concept-09.html (Ajustes menu; 390 and 1280 px, light and dark; accepted as drawn 2026-12-07; T03 lists only the sections it builds)
+    - docs/design/concepts/01/ajustes-perfil.html (Ajustes > Perfil with timezone-change warning; 390 and 1280 px, light and dark; accepted 2026-12-07)
+    - docs/design/concepts/01/ajustes-preferencias.html (Ajustes > Preferencias; 390 and 1280 px, light and dark; accepted 2026-12-07)
+    - docs/design/concepts/01/ajustes-seguridad.html (Ajustes > Seguridad y sesiones; 390 and 1280 px, light and dark; accepted 2026-12-07)
+    - docs/design/concepts/01/ajustes-datos.html (Ajustes > Datos y privacidad; 390 and 1280 px, light and dark; accepted 2026-12-07)
 colors:
   light:
     canvas: "#FAF6F0"

@@ -35,6 +35,21 @@ Canvas (private, owner access): https://claude.ai/artifact/WX3eYLajaaQ6LpHsz8WPH
 
 `identidad-recuperacion.html` is the accepted visual base for verification, forgot password and reset password at 390 and 1280 px in light and dark. Its review controls show initial, loading, error and saved states. It uses the semantic web token values. The concept shows no member shell: access remains outside the authenticated shell. Email confirmation is deliberately generic and the used/expired token state offers recovery. Product behavior and real email delivery remain subject to task and delivery verification.
 
+## Onboarding and Ajustes concepts
+
+`concept-02.html` (onboarding) and `concept-09.html` (Ajustes menu) live in `fitos-web` at `docs/design/concepts/01/`, at 390 and 1280 px, light and dark, with empty, loading, error and saved states. The product owner accepted both as drawn on 2026-12-07. Two differences with what T03/fitos-web builds are known and decided: onboarding is built outside the shell at `/onboarding` (the concept draws it inside), and the Ajustes menu lists only Perfil, Preferencias, Seguridad y sesiones and Datos y privacidad (the concept also draws Profesionales, Privacidad social, Auditoría and Plan, which belong to later proposes).
+
+## Ajustes subscreens
+
+Generated and accepted by the product owner on 2026-12-07 for T03/fitos-web. Each file is self-contained (inline tokens copied from `fitos-web` `app/design`), responsive at 390 and 1280 px, with light and dark themes, and has review controls for its states. They are listed in `DESIGN.md`.
+
+| File | Screen | States |
+| --- | --- | --- |
+| `ajustes-perfil.html` | Perfil: name, timezone, kg/lb, read-only language | empty, loading, error, saved, timezone-change warning |
+| `ajustes-preferencias.html` | Preferencias: light/dark theme, read-only Idioma row | empty, loading, error, saved |
+| `ajustes-seguridad.html` | Seguridad y sesiones: password change and open sessions | empty, loading, wrong password, request validation error, saved |
+| `ajustes-datos.html` | Datos y privacidad: entries marked as not yet available | list, loading, error (nothing is saved here, so there is no saved state) |
+
 ## Not covered yet
 
-Desktop (1280 px) and tablet (768 px) layouts for the other listed concepts, onboarding, Hoy, routine detail and editor, exercise picker, Sesiones and session detail, Progreso, Ajustes. Propose 01's plan stays open until these have concepts (see the design gates in [`docs/proposes.md`](../../../proposes.md)).
+Desktop (1280 px) and tablet (768 px) layouts for the other listed concepts, Hoy, routine detail and editor, exercise picker, Sesiones and session detail, Progreso. Propose 01's plan stays open until these have concepts (see the design gates in [`docs/proposes.md`](../../../proposes.md)).
