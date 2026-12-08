@@ -8,9 +8,6 @@
 
 ## Blockers
 
-- ACC-008/web: pending
-- ACC-009/web: pending
-- ACC-013/web: pending
 - HIS-004/web: pending
 - HIS-012/web: pending
 - NAV-001/web: pending

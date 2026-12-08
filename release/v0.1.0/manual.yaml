@@ -23,4 +23,22 @@ manual:
   actor: Igor Ibañez
   id: da843c0cc8e34a09
   recorded: '2026-12-08T16:17:41.755345+00:00'
+- point: ACC-008/web
+  signature: e6526ff614baec1f8274916bd178182fb3559c30c00a44ba774d989290884808
+  result: passed
+  actor: Igor Ibañez
+  id: 20050211c8f54982
+  recorded: '2026-12-08T16:19:59.130992+00:00'
+- point: ACC-009/web
+  signature: aaed445da9ed680faf8d30c0dfe33112aabe3c69aaa3aa59b01ec3eaeb77063e
+  result: passed
+  actor: Igor Ibañez
+  id: e275d869e9bc4a08
+  recorded: '2026-12-08T16:19:59.131051+00:00'
+- point: ACC-013/web
+  signature: cf4814479ed9bef3d58fdf53e475f951804acc6b26f903813444a02520c79876
+  result: passed
+  actor: Igor Ibañez
+  id: 8dbb2906211b4579
+  recorded: '2026-12-08T16:19:59.131072+00:00'
 exceptions: []
