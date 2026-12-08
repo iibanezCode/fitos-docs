@@ -294,6 +294,9 @@ tasks:
   - ACC-013
   - HIS-005
   - HIS-012
+  - NAV-007
+  - NAV-008
+  - NAV-009
   depends_on:
   - T08
   addresses:
@@ -1605,19 +1608,23 @@ decisions:
     and serves POST /sessions/draft/finish, so session finish is available end to
     end; no shared scope change is required.
   actor: Igor Ibañez
+- finding: fitos-web-T12-F034d15c9975b4c059041e4d35f87320d
+  decision: resolved
+  reason: T12/fitos-web omitted NAV-007, NAV-008 and NAV-009 from the cases of T08/fitos-web,
+    so the helper rejected T08 as an applicable dependency. This review sets the cases
+    of T12 to the union of the cases of T02, T03 and T08 of fitos-web.
+  actor: Igor Ibañez
 opened: '2026-12-07'
-previous: a4fdffebbfe66e3476eec417e2fabe6f489a0f26
+previous: c686541b45b1e75f207ae912ed9ece6c36fb43be
 review:
-  reason: Add T12/fitos-web to accredit the implemented identity, settings and weekly-progress
-    screens against the corrected producer test links in the shared contract points
-    (T02, T03 and T08 web changed their verification inputs); no behavior or scope
-    change
+  reason: 'Fix T12/fitos-web cases: include every case of T02, T03 and T08 of fitos-web
+    (NAV-007, NAV-008 and NAV-009 were missing); no behavior or scope change'
   actor: Igor Ibañez
   proposal_changed: true
   affected:
   - task: T12
     repo: fitos-web
-    reason: task added in review
+    reason: task definition changed
     source: derived
   decisions:
   - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
@@ -1630,7 +1637,9 @@ review:
     decision: resolved
   - finding: fitos-web-T05-Fed32dac134aa4e579071a0ffcfede5de
     decision: resolved
+  - finding: fitos-web-T12-F034d15c9975b4c059041e4d35f87320d
+    decision: resolved
 schema: 1
 state: frozen
-base: a4fdffebbfe66e3476eec417e2fabe6f489a0f26
+base: a449dfee151d21bc702b8b88f075fed009231b14
 approved_by: Igor Ibañez
