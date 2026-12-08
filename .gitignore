@@ -26,3 +26,4 @@ venv/
 # Editors and logs
 .idea/
 *.log
+!release/*/test-results/**/suite.log
