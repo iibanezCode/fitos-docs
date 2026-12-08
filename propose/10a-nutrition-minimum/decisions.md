@@ -9,7 +9,7 @@ The release v0.1.0 (propose 01) is delivered and on `develop`. The goal is a dem
 | D01 | Scope is 10a only: manual foods, meal labels (four by default, at most eight, a label with entries cannot be removed), day view with totals, quick entry. Out: recipes (10b), targets (10c), Open Food Facts (10d), barcodes (10e), copy previous day. | The assistant needs meal data, not the rest. |
 | D02 | Entries are snapshots; editing or deleting a food never rewrites history. Macros are computed in code. | `nutricion-tab.md` data rules. |
 | D03 | REF is `10a-nutrition-minimum`, keeping the numbering of `proposes.md`. | A new number would collide with 02 to 09. |
-| D04 | Nutrición is the fourth shell tab, so NAV-R01 and NAV-001 to NAV-003 are modified. | Decision D05 of propose 01 ("Nutrición joins with propose 10"). |
+| D04 | Nutrición is the fourth shell tab, covered by a new NUT case. NAV-R01 and NAV-001 to NAV-003 are not modified because the closed NAV module has no code evidence and the harness blocks changes to it; their text still says three tabs until a later cleanup. | Decision D05 of propose 01 ("Nutrición joins with propose 10"); product owner chose this on 2026-12-08. |
 | D05 | Fiber is in: optional per food and quick entry, totaled only from entries that have it and marked partial; no fiber total, never zero, when none has it. | Product owner's choice; "missing is never zero". |
 | D06 | Out of 10a: recent foods, duplicate warning, "Restablecer comidas". | Product owner's choice. |
 | D07 | Deleting a food with entries is allowed; the entries keep their snapshot. | Product owner's choice. |
