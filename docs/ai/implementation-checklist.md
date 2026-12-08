@@ -84,4 +84,5 @@ transport, services load authorized data, the provider runs one operation.
 - The first use case is recipe extraction, because it has clear fixtures and review
   states; the grounded assistant follows. Imports remain deterministic and are not an AI
   use case.
+- Demo path (2026-12-08): the order is inverted. The assistant is built first (`12bc-ai-assistant-minimum`) and recipe extraction is skipped because it needs recipes and image operations.
 - Measure token and latency budgets before adding a second AI surface.

@@ -23,15 +23,30 @@ Ordered list of proposes derived from the [proposal backlog](proposal-backlog.md
 | 06 | Edit completed sessions | `preliminary` | 01 | `none` | Correct a saved session and update derived metrics. |
 | 07 | Manual cardio | `preliminary` | 01 | `none` | Session type, duration, optional distance and heart rate, History, cardio metrics. |
 | 08 | Extended progress | `preliminary` | 01 (07 for cardio metrics) | `none` | Personal records, training streaks, body measurements. Split to define as specified. |
-| 09 | Seeded plans and entitlements | `preliminary` | 01 | `partial` | Demo plans and server-side access rules, before the first plan-gated feature. |
-| 10 | Nutrition tracking | `preliminary` | 01 | `none` | Manual foods, recipes, meals. Refine historical calculations; stage Open Food Facts and barcode scanning. |
+| 09 | Seeded plans and entitlements | `preliminary` | 01 | `partial` | Demo plans and server-side access rules, before the first plan-gated feature. Skipped on the demo path: an environment flag stands in (see Demo path). |
+| 10 | Nutrition tracking | `preliminary` | 01 | `none` | Manual foods, recipes, meals. Refine historical calculations; stage Open Food Facts and barcode scanning. 10a is drafted as `10a-nutrition-minimum`. |
 | 11 | Imports (Hevy) | `preliminary` | 01, 09 | `partial` | Preview, confirmation, provenance, revert. Resolve when monthly quota is consumed before drafting. |
-| 12 | Supervised AI | `preliminary` | 09, 10 | `partial` | Recipe extraction and contextual assistance with member review. Split to define as specified. |
+| 12 | Supervised AI | `preliminary` | 09, 10 | `partial` | Recipe extraction and contextual assistance with member review. Split to define as specified. 12b and 12c, reduced, are drafted as `12bc-ai-assistant-minimum`; 12a is skipped. |
 | 13 | Professional collaboration | `preliminary` | 01, 09 | `none` | Invitation, scoped access, revocation. Routine assignment and nutrition-target proposals as separate proposes. |
 | 14 | Comunidad | `preliminary` | 01 | `partial` | Opt-in visibility, blocking, reporting, portability before enabling public profiles. |
 | 15 | Portability | `preliminary` | grows with each domain | `partial` | Member data export and account deletion as supported data domains grow. |
 
 Dependencies are my reading of the backlog (for example, Imports needs entitlements for the monthly quota). Adjust them when drafting.
+
+## Demo path (decided 2026-12-08)
+
+Goal: reach a demonstrable chat and AI-assisted training and nutrition processes quickly. Propose 01 is delivered (release v0.1.0, on `develop`). Two proposes, each with its own deliver, replace the full order; proposes 02 to 09 and 11 to 15 are skipped on purpose and stay `preliminary`.
+
+| REF | Covers | Depends on | Notes |
+| --- | --- | --- | --- |
+| `10a-nutrition-minimum` | Stage 10a without copy previous day: manual foods, meal labels, day view, quick entry; Nutrición as the fourth tab. Also a first web task that fixes the two intermittent web tests and pins Node 24. | 01 delivered | Out: recipes (10b), targets (10c), Open Food Facts (10d), barcodes (10e). |
+| `12bc-ai-assistant-minimum` | 12b and 12c reduced: `ai` module, fake provider, read-only chat with date range and sources, two supervised actions (log meal, create routine), conversations kept 90 days. | 10a delivered | Frozen only after 10a is delivered. |
+
+Recorded deviations:
+
+- **09 is not implemented.** The 12 requirement to block free members is replaced by `FITOS_AI_ASSISTANT_ENABLED` (default `false`).
+- **AI order is inverted.** `docs/ai/implementation-checklist.md` puts recipe extraction first; here the assistant comes first and 12a is skipped because it needs recipes (10b) and image operations.
+- **Design gates are reduced.** Instead of one concept per screen, the demo path requires three concepts that reuse the shell patterns: Día, add food and chat with an action card. Other screens are drawn inside them.
 
 ## Design workstream (cross-cutting)
 

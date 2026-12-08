@@ -44,3 +44,7 @@ One `propose` and one `deliver` cover the full journey from creating an account 
 | Portability | `preliminary` | Member data export and account deletion as the supported data domains grow. |
 
 See the [MVP scope](mvp-scope.md) for each area's broader product scope.
+
+## Demo path (2026-12-08)
+
+To reach a demonstrable chat and AI-assisted processes soon, only two later proposals are drafted next, each with its own deliver: `10a-nutrition-minimum` (manual nutrition) and `12bc-ai-assistant-minimum` (read-only assistant with two supervised actions). Seeded plans and entitlements are skipped and replaced by the environment flag `FITOS_AI_ASSISTANT_ENABLED`; recipe extraction is skipped. The other rows above stay `preliminary`. See [proposes](proposes.md), "Demo path".

@@ -5,7 +5,7 @@ Status: reference pattern for the FitOS assistant and its supervised-proposal re
 The assistant answers questions using fresh, authorized data fetched on the
 server. It does not browse, does not call arbitrary tools, and does not invent
 records. It requires `member_pro` or an active coach benefit; the entitlement check runs
-before any provider call. This document adapts the grounded-chat pattern from
+before any provider call. On the demo path (`12bc-ai-assistant-minimum`) plans do not exist and the environment flag `FITOS_AI_ASSISTANT_ENABLED` replaces that check. This document adapts the grounded-chat pattern from
 `ai-expert-project` to FitOS data.
 
 ## Trust model
