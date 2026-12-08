@@ -8,12 +8,9 @@
 
 ## Blockers
 
-- ACC-001/web: pending
 - ACC-008/web: pending
 - ACC-009/web: pending
 - ACC-013/web: pending
-- AUT-003/web: pending
-- AUT-005/web: pending
 - HIS-004/web: pending
 - HIS-012/web: pending
 - NAV-001/web: pending
@@ -35,7 +32,6 @@
 - RTN-010/web: pending
 - SES-004/web: pending
 - SES-017/web: pending
-- SYS-003/web-connected: pending
 - SYS-004/web-unavailable: pending
 - fitos-web/default: unlinked failure tests/session-logger.test.tsx/loading empty error retry and failed autosave retain input with unload guard
 

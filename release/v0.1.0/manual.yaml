@@ -1,2 +1,26 @@
-manual: []
+manual:
+- point: AUT-003/web
+  signature: 3d3264048594b0bf719f6ca84ff3b6d4ac5248b0541c024767675f591a8a85a7
+  result: passed
+  actor: Igor Ibañez
+  id: 9ad4ccbf89c04213
+  recorded: '2026-12-08T16:17:41.755264+00:00'
+- point: AUT-005/web
+  signature: dca411d2310036612ff87b05c96de1cae032b2a88d26db71e270f2bcb9186172
+  result: passed
+  actor: Igor Ibañez
+  id: a8971666dfb847a8
+  recorded: '2026-12-08T16:17:41.755298+00:00'
+- point: ACC-001/web
+  signature: ebf744dc078edf7e406a9602a374fab3bb1c1f71566141ef41f12fdad18af909
+  result: passed
+  actor: Igor Ibañez
+  id: 34f719f04a934034
+  recorded: '2026-12-08T16:17:41.755319+00:00'
+- point: SYS-003/web-connected
+  signature: f39b845814f66d81806d0aa5405775b3d3733420fd69fa4a3569a5449d251967
+  result: passed
+  actor: Igor Ibañez
+  id: da843c0cc8e34a09
+  recorded: '2026-12-08T16:17:41.755345+00:00'
 exceptions: []
