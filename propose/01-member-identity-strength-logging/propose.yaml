@@ -308,8 +308,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_a_new_email_gets_the_check_your_email_response
+    classname: tests.test_auth_register
+    name: test_aut_001_new_email_gets_check_email_and_one_mail
   - repo: fitos-web
     suite: default
     classname: tests/aut.test.ts
@@ -327,8 +327,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_an_existing_email_gets_the_same_response
+    classname: tests.test_auth_register
+    name: test_aut_002_existing_email_gets_identical_response
 - case: AUT-003
   id: backend
   mode: automated
@@ -341,8 +341,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_a_short_password_is_rejected
+    classname: tests.test_auth_register
+    name: test_aut_003_short_password_is_rejected
 - case: AUT-003
   id: web
   mode: manual
@@ -365,8 +365,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_a_valid_link_verifies_the_account
+    classname: tests.test_auth_verify
+    name: test_aut_004_valid_link_verifies_the_account
 - case: AUT-005
   id: backend
   mode: automated
@@ -379,8 +379,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_an_expired_or_used_link_is_recoverable
+    classname: tests.test_auth_verify
+    name: test_aut_005_expired_or_used_link_is_410
 - case: AUT-005
   id: web
   mode: manual
@@ -403,8 +403,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_resending_is_limited_by_a_cooldown
+    classname: tests.test_auth_verify
+    name: test_aut_006_resend_is_limited_by_cooldown
 - case: AUT-007
   id: contract
   mode: automated
@@ -419,8 +419,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_a_verified_member_signs_in
+    classname: tests.test_auth_session
+    name: test_aut_007_verified_member_signs_in_with_httponly_samesite_lax_cookie
   - repo: fitos-web
     suite: default
     classname: tests/aut.test.ts
@@ -437,8 +437,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_wrong_credentials_give_a_generic_error
+    classname: tests.test_auth_session
+    name: test_aut_008_wrong_credentials_are_generic
 - case: AUT-009
   id: backend
   mode: automated
@@ -451,8 +451,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_an_unverified_account_cannot_sign_in
+    classname: tests.test_auth_session
+    name: test_aut_009_unverified_account_gets_403_and_no_session
 - case: AUT-010
   id: backend
   mode: automated
@@ -465,8 +465,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_the_sixth_attempt_in_a_minute_is_limited
+    classname: tests.test_auth_session
+    name: test_aut_010_sixth_attempt_in_a_minute_is_limited
 - case: AUT-011
   id: backend
   mode: automated
@@ -479,8 +479,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_signing_out_ends_the_session
+    classname: tests.test_auth_session
+    name: test_aut_011_sign_out_ends_the_session
 - case: AUT-012
   id: backend
   mode: automated
@@ -492,8 +492,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_an_authenticated_route_needs_a_session
+    classname: tests.test_auth_session
+    name: test_aut_012_authenticated_route_needs_a_session
 - case: AUT-013
   id: backend
   mode: automated
@@ -505,8 +505,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_forgot_password_answers_the_same_for_any_email
+    classname: tests.test_auth_reset
+    name: test_aut_013_forgot_password_answers_the_same
 - case: AUT-014
   id: backend
   mode: automated
@@ -519,8 +519,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_a_reset_sets_the_password_and_revokes_every_session
+    classname: tests.test_auth_reset
+    name: test_aut_014_reset_sets_password_and_revokes_every_session
 - case: AUT-015
   id: backend
   mode: automated
@@ -532,8 +532,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_aut
-    name: test_a_used_reset_link_is_rejected
+    classname: tests.test_auth_reset
+    name: test_aut_015_used_reset_link_is_rejected
 - case: ACC-001
   id: contract
   mode: automated
@@ -547,8 +547,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_acc
-    name: test_saving_the_display_name_completes_onboarding
+    classname: tests.test_acc_profile
+    name: test_acc_001_saving_the_display_name_completes_onboarding
   - repo: fitos-web
     suite: default
     classname: tests/acc.test.ts
@@ -573,8 +573,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_acc
-    name: test_a_blank_display_name_is_rejected
+    classname: tests.test_acc_profile
+    name: test_acc_002_blank_display_name_is_rejected
 - case: ACC-003
   id: web
   mode: automated
@@ -599,8 +599,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_acc
-    name: test_new_profiles_get_the_defaults
+    classname: tests.test_acc_profile
+    name: test_acc_004_new_profiles_get_defaults
 - case: ACC-005
   id: backend
   mode: automated
@@ -613,8 +613,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_acc
-    name: test_the_member_updates_the_profile
+    classname: tests.test_acc_profile
+    name: test_acc_005_member_updates_profile
 - case: ACC-006
   id: backend
   mode: automated
@@ -627,8 +627,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_acc
-    name: test_an_unknown_timezone_is_rejected
+    classname: tests.test_acc_profile
+    name: test_acc_006_unknown_timezone_is_rejected
 - case: ACC-007
   id: web
   mode: automated
@@ -664,8 +664,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_acc
-    name: test_the_theme_choice_is_kept
+    classname: tests.test_acc_profile
+    name: test_acc_009_theme_choice_is_kept
 - case: ACC-009
   id: web
   mode: manual
@@ -690,8 +690,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_acc
-    name: test_changing_the_password_revokes_the_other_sessions
+    classname: tests.test_acc_security
+    name: test_acc_010_password_change_keeps_current_session_and_revokes_others
   - repo: fitos-web
     suite: default
     classname: tests/acc.test.ts
@@ -708,8 +708,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_acc
-    name: test_a_wrong_current_password_is_refused
+    classname: tests.test_acc_security
+    name: test_acc_011_wrong_current_password_is_refused
 - case: ACC-012
   id: backend
   mode: automated
@@ -723,8 +723,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_acc
-    name: test_the_member_ends_another_session
+    classname: tests.test_acc_security
+    name: test_acc_012_member_ends_another_session
 - case: ACC-013
   id: web
   mode: manual
@@ -1310,8 +1310,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_his
-    name: test_the_weekly_figures_count_the_week_s_sessions
+    classname: tests.test_progress
+    name: test_the_week_counts_only_this_weeks_sessions
   - repo: fitos-web
     suite: default
     classname: tests/his.test.ts
@@ -1327,7 +1327,7 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_his
+    classname: tests.test_progress
     name: test_volume_sums_load_times_reps_of_completed_sets
 - case: HIS-007
   id: backend
@@ -1340,8 +1340,8 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_his
-    name: test_sunday_23_30_in_madrid_stays_in_that_week
+    classname: tests.test_progress
+    name: test_sunday_2330_in_madrid_stays_in_that_week
 - case: HIS-008
   id: backend
   mode: automated
@@ -1354,7 +1354,7 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_his
+    classname: tests.test_progress
     name: test_a_timezone_change_recalculates_the_week
 - case: HIS-009
   id: backend
@@ -1367,7 +1367,7 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_his
+    classname: tests.test_progress
     name: test_deleting_a_session_updates_both_weekly_figures
 - case: HIS-010
   id: backend
@@ -1380,7 +1380,7 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_his
+    classname: tests.test_progress
     name: test_an_empty_week_shows_zeros
 - case: HIS-011
   id: backend
@@ -1393,7 +1393,7 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_his
+    classname: tests.test_progress
     name: test_today_s_sessions_follow_the_local_day
 - case: HIS-012
   id: web
@@ -1531,13 +1531,78 @@ decisions:
     end; no shared scope change is required.
   actor: Igor Ibañez
 opened: '2026-12-07'
-previous: 4a420a5336b12c8a6b95f4c9fa8fe0f274dcb5dc
+previous: 5033f6daf760b6001f34c091848489488108a01e
 review:
-  reason: Keep earlier finding decisions and record T04/fitos-web and T05/fitos-web
-    decisions; no scope change
+  reason: Correct 31 provisional fitos-backend test links (classname and name) to
+    the JUnit identities reported by the v0.1.0 delivery attempt; no behavior or scope
+    change
   actor: Igor Ibañez
-  proposal_changed: false
-  affected: []
+  proposal_changed: true
+  affected:
+  - task: T02
+    repo: fitos-backend
+    reason: assigned verification changed
+    source: derived
+  - task: T02
+    repo: fitos-web
+    reason: assigned verification changed
+    source: derived
+  - task: T03
+    repo: fitos-backend
+    reason: assigned verification changed; depends on affected task T02
+    source: derived
+  - task: T03
+    repo: fitos-web
+    reason: assigned verification changed; depends on affected task T02
+    source: derived
+  - task: T04
+    repo: fitos-backend
+    reason: depends on affected task T03
+    source: derived
+  - task: T04
+    repo: fitos-web
+    reason: depends on affected task T03
+    source: derived
+  - task: T05
+    repo: fitos-backend
+    reason: depends on affected task T04
+    source: derived
+  - task: T05
+    repo: fitos-web
+    reason: depends on affected task T04
+    source: derived
+  - task: T06
+    repo: fitos-backend
+    reason: depends on affected task T05
+    source: derived
+  - task: T06
+    repo: fitos-web
+    reason: depends on affected task T05
+    source: derived
+  - task: T07
+    repo: fitos-backend
+    reason: depends on affected task T06
+    source: derived
+  - task: T07
+    repo: fitos-web
+    reason: depends on affected task T06
+    source: derived
+  - task: T08
+    repo: fitos-backend
+    reason: assigned verification changed; depends on affected task T07
+    source: derived
+  - task: T08
+    repo: fitos-web
+    reason: assigned verification changed; depends on affected task T07
+    source: derived
+  - task: T09
+    repo: fitos-backend
+    reason: assigned verification changed; depends on affected task T02
+    source: derived
+  - task: T10
+    repo: fitos-backend
+    reason: assigned verification changed; depends on affected task T08
+    source: derived
   decisions:
   - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
     decision: resolved
@@ -1551,5 +1616,5 @@ review:
     decision: resolved
 schema: 1
 state: frozen
-base: 4a420a5336b12c8a6b95f4c9fa8fe0f274dcb5dc
+base: d3bc4009e4a8b9688bfed056d14abbb3eba866bd
 approved_by: Igor Ibañez
