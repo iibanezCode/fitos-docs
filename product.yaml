@@ -19,10 +19,10 @@ repos:
   platform: Backend
   suites:
     default:
-      command: [python, -m, pytest, --junitxml=artifacts/backend-tests.xml]
+      command: [sh, -c, "python -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt && .venv/bin/python -m pytest --junitxml=artifacts/backend-tests.xml"]
       complete: [0, 1]
       junit: [artifacts/backend-tests.xml]
-      requires: [python]
+      requires: [sh, python]
       regression: true
 - name: fitos-web
   path: ../fitos-web
