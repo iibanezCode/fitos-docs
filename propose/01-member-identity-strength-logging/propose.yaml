@@ -229,6 +229,50 @@ tasks:
   - T08
   addresses:
   - T08
+- id: T11
+  repo: fitos-backend
+  title: Accredit identity, settings and weekly progress against the corrected test
+    links
+  cases:
+  - AUT-001
+  - AUT-002
+  - AUT-003
+  - AUT-004
+  - AUT-005
+  - AUT-006
+  - AUT-007
+  - AUT-008
+  - AUT-009
+  - AUT-010
+  - AUT-011
+  - AUT-012
+  - AUT-013
+  - AUT-014
+  - AUT-015
+  - ACC-001
+  - ACC-002
+  - ACC-004
+  - ACC-005
+  - ACC-006
+  - ACC-009
+  - ACC-010
+  - ACC-011
+  - ACC-012
+  - HIS-005
+  - HIS-006
+  - HIS-007
+  - HIS-008
+  - HIS-009
+  - HIS-010
+  - HIS-011
+  depends_on:
+  - T10
+  addresses:
+  - T02
+  - T03
+  - T08
+  - T09
+  - T10
 sprints:
 - id: S1
   tasks:
@@ -267,6 +311,8 @@ sprints:
   - task: T08
     repo: fitos-web
   - task: T10
+    repo: fitos-backend
+  - task: T11
     repo: fitos-backend
 contracts:
   auth-api:
@@ -1531,77 +1577,18 @@ decisions:
     end; no shared scope change is required.
   actor: Igor Ibañez
 opened: '2026-12-07'
-previous: 5033f6daf760b6001f34c091848489488108a01e
+previous: f0ef93bc774e1e60f453babc29383df1a4474a29
 review:
-  reason: Correct 31 provisional fitos-backend test links (classname and name) to
-    the JUnit identities reported by the v0.1.0 delivery attempt; no behavior or scope
+  reason: Add T11/fitos-backend to accredit the implemented identity, settings and
+    weekly-progress behavior against the corrected test links in the agreement (T02,
+    T03, T08, T09 and T10 changed their verification links); no behavior or scope
     change
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T02
+  - task: T11
     repo: fitos-backend
-    reason: assigned verification changed
-    source: derived
-  - task: T02
-    repo: fitos-web
-    reason: assigned verification changed
-    source: derived
-  - task: T03
-    repo: fitos-backend
-    reason: assigned verification changed; depends on affected task T02
-    source: derived
-  - task: T03
-    repo: fitos-web
-    reason: assigned verification changed; depends on affected task T02
-    source: derived
-  - task: T04
-    repo: fitos-backend
-    reason: depends on affected task T03
-    source: derived
-  - task: T04
-    repo: fitos-web
-    reason: depends on affected task T03
-    source: derived
-  - task: T05
-    repo: fitos-backend
-    reason: depends on affected task T04
-    source: derived
-  - task: T05
-    repo: fitos-web
-    reason: depends on affected task T04
-    source: derived
-  - task: T06
-    repo: fitos-backend
-    reason: depends on affected task T05
-    source: derived
-  - task: T06
-    repo: fitos-web
-    reason: depends on affected task T05
-    source: derived
-  - task: T07
-    repo: fitos-backend
-    reason: depends on affected task T06
-    source: derived
-  - task: T07
-    repo: fitos-web
-    reason: depends on affected task T06
-    source: derived
-  - task: T08
-    repo: fitos-backend
-    reason: assigned verification changed; depends on affected task T07
-    source: derived
-  - task: T08
-    repo: fitos-web
-    reason: assigned verification changed; depends on affected task T07
-    source: derived
-  - task: T09
-    repo: fitos-backend
-    reason: assigned verification changed; depends on affected task T02
-    source: derived
-  - task: T10
-    repo: fitos-backend
-    reason: assigned verification changed; depends on affected task T08
+    reason: task added in review
     source: derived
   decisions:
   - finding: fitos-web-T01-F652a448627354745875eb3c7a14ab618
@@ -1616,5 +1603,5 @@ review:
     decision: resolved
 schema: 1
 state: frozen
-base: d3bc4009e4a8b9688bfed056d14abbb3eba866bd
+base: f0ef93bc774e1e60f453babc29383df1a4474a29
 approved_by: Igor Ibañez
