@@ -173,4 +173,14 @@ manual:
   actor: Igor Ibañez
   id: 3e4265cd25eb4e6a
   recorded: '2026-12-08T16:31:01.687191+00:00'
-exceptions: []
+exceptions:
+- attempt: 1903316ac1b14c4d
+  reason: Intermittent failure on unchanged code. The test is not linked to any case
+    verification. It passed in the previous attempt of the same candidate, a different
+    fitos-web test also failed intermittently in another attempt, and the delivery
+    ran on Node 22 while the package requires Node 24 or later.
+  repo: fitos-web
+  suite: default
+  name: loading empty error retry and failed autosave retain input with unload guard
+  classname: tests/session-logger.test.tsx
+  actor: Igor Ibañez

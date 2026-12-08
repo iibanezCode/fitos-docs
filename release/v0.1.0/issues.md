@@ -8,13 +8,14 @@
 
 ## Blockers
 
-- fitos-web/default: unlinked failure tests/session-logger.test.tsx/loading empty error retry and failed autosave retain input with unload guard
+- Delivery closure requires explicit confirmation of the presented results
 
 ## Attempts and exceptions
 
 - fitos-backend/default: 3e027fd137cd4b08 (finished)
 - fitos-web/default: 1903316ac1b14c4d (finished)
 - fitos-web/default · tests/session-logger.test.tsx/loading empty error retry and failed autosave retain input with unload guard: failed (attempt 1903316ac1b14c4d)
+  accepted: Intermittent failure on unchanged code. The test is not linked to any case verification. It passed in the previous attempt of the same candidate, a different fitos-web test also failed intermittently in another attempt, and the delivery ran on Node 22 while the package requires Node 24 or later. · Igor Ibañez
 
 ## Attempt history
 
