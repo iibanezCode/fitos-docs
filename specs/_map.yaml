@@ -1,9 +1,8 @@
 schema: 1
-baseline:
-  fitos-docs: 7654ed43c9a963f33ead2d32e6f7033db0701649
-  fitos-backend: f425b728296e27f8baf7d0a9c950e086c64e7d69
-  fitos-web: c0b070b42e9b0ae4c655d569d8bf8529e38b5554
+baseline: &id001
   fitos-infra: 3dbb839c6f49f494180b4a89823bf5502ce852ba
+  fitos-backend: 738b34cf2bfc4c67a9369b27e26fc3e8fc97b86b
+  fitos-web: 6bf52e6cae75b2f638b072a290d43d00ed8f07b7
 spec_modules:
   SYS:
     name: System availability
@@ -13,6 +12,30 @@ spec_modules:
       fitos-infra: 3dbb839c6f49f494180b4a89823bf5502ce852ba
       fitos-backend: f425b728296e27f8baf7d0a9c950e086c64e7d69
       fitos-web: c0b070b42e9b0ae4c655d569d8bf8529e38b5554
+  AUT:
+    name: Identity and access
+    state: closed
+    sources: *id001
+  ACC:
+    name: Onboarding and settings
+    state: closed
+    sources: *id001
+  NAV:
+    name: Shell and Hoy
+    state: closed
+    sources: *id001
+  RTN:
+    name: Catalog and routines
+    state: closed
+    sources: *id001
+  SES:
+    name: Session logging
+    state: closed
+    sources: *id001
+  HIS:
+    name: History and progress
+    state: closed
+    sources: *id001
 entries:
 - id: fitos-infra:service backend @compose.yaml
   repo: fitos-infra
