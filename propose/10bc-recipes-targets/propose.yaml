@@ -294,8 +294,7 @@ points:
   mode: automated
   platform: Backend
   steps: 'Run the backend suite, which exercises: the member changes the kcal of Avena.'
-  expected: reading the recipe returns the new values, while the entries already logged
-    from it keep theirs
+  expected: reading the recipe returns the new values
   participants:
   - fitos-backend
   tests:
@@ -356,9 +355,9 @@ points:
   id: backend
   mode: automated
   platform: Backend
-  steps: 'Run the backend suite, which exercises: the member edits the recipe and
-    later deletes it.'
-  expected: the entry keeps its name, quantity and values both times
+  steps: 'Run the backend suite, which exercises: the member edits an ingredient food,
+    then edits the recipe and later deletes it.'
+  expected: the entry keeps its name, quantity and values after each change
   participants:
   - fitos-backend
   tests:
@@ -815,5 +814,32 @@ points:
 opened: '2026-12-09'
 schema: 1
 state: frozen
-base: f821e8ef1717592021ca89c9a71a31a1e27c3718
+base: f29fb064ad024e87199400a39e2f9de16ead5ac6
 approved_by: Igor Ibañez
+decisions:
+- finding: fitos-backend-T01-F76946f04b5514a8d952673b384ddc092
+  decision: resolved
+  reason: Igor decidió que T01 verifique solo el recálculo de REC-011; T02 verifica
+    en REC-014 que una entrada conserve su snapshot también al editar un alimento
+    ingrediente. Se mantienen los nombres JUnit de D15 y el contrato nutrition-api.
+  actor: Igor Ibañez
+review:
+  reason: 'Resolver hallazgo REC-011: T01 verifica recálculo y T02 verifica snapshots
+    tras editar alimentos, recetas o borrarlas; decisión de Igor'
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected:
+  - task: T01
+    repo: fitos-backend
+    reason: REC-011 y su punto backend se limitan al recálculo; requiere rehacer el
+      plan borrador.
+    source: declared
+  - task: T02
+    repo: fitos-backend
+    reason: REC-014 incorpora la comprobación del snapshot tras editar un alimento
+      y depende de T01.
+    source: declared
+  decisions:
+  - finding: fitos-backend-T01-F76946f04b5514a8d952673b384ddc092
+    decision: resolved
+previous: f29fb064ad024e87199400a39e2f9de16ead5ac6

@@ -107,7 +107,7 @@
 - **Type:** Success
 - **Given** the recipe Gachas with 80 g of Avena
 - **When** the member changes the kcal of Avena
-- **Then** reading the recipe returns the new values, while the entries already logged from it keep theirs
+- **Then** reading the recipe returns the new values
 - **Verification:** Backend: Automated
 
 
@@ -123,7 +123,7 @@
 
 ### REC-R03 · Logging a recipe
 - **Delta:** new
-- **Statement:** The member MUST be able to log a recipe into a meal of a date by servings, decimals allowed, as an entry whose values are the recipe's per-serving values at that moment times the servings, which later edits or deletion of the recipe MUST never rewrite.
+- **Statement:** The member MUST be able to log a recipe into a meal of a date by servings, decimals allowed, as an entry whose values are the recipe's per-serving values at that moment times the servings, which later edits or deletion of the recipe or edits to its ingredient foods MUST never rewrite.
 
 #### REC-013 · A recipe is logged by servings as a snapshot
 - **Delta:** new
@@ -140,8 +140,8 @@
 - **Type:** Success
 - **Priority:** High
 - **Given** an entry of 1 serving of Gachas
-- **When** the member edits the recipe and later deletes it
-- **Then** the entry keeps its name, quantity and values both times
+- **When** the member edits an ingredient food, then edits the recipe and later deletes it
+- **Then** the entry keeps its name, quantity and values after each change
 - **Verification:** Backend: Automated
 
 
