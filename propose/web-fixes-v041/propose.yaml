@@ -8,7 +8,7 @@ objective: Fix the three defects found while delivering v0.4.0 and reverify the 
 tasks:
 - id: T01
   repo: fitos-web
-  title: Verify the email link once
+  title: Keep email verification successful across a document reload
   cases:
   - AUT-004
   - AUT-005
@@ -44,10 +44,12 @@ points:
   id: web
   mode: manual
   platform: Web
-  steps: In the available environment, given an unverified account with a valid token,
-    the visitor opens the verification link in the browser.
-  expected: The page shows Correo confirmado, the network log has a single POST to
-    /api/auth/verify and the member can sign in.
+  steps: In the shared Compose environment, open a fresh valid verification link for
+    an unverified account in the browser. Observe navigation and network requests
+    through the final settled page, including any full document reload, then sign
+    in.
+  expected: The final page shows Correo confirmado, the network log has exactly one
+    POST to /api/auth/verify, and the member can sign in.
   participants:
   - fitos-web
 - case: AUT-005
@@ -135,5 +137,28 @@ points:
 opened: '2026-12-09'
 schema: 1
 state: frozen
-base: 50579ed1c800da1ac98aeabf16e0afefbf84329f
+base: c6b383a56a1f8efbf39b80df8a2e95db23090d4f
 approved_by: Igor Ibañez
+decisions:
+- finding: fitos-web-T01-F14cd62c228e14dceadced05d920590e7
+  decision: resolved
+  reason: Revise T01 to identify and correct the full document reload or its replay
+    of the original token URL. The observed GET, POST 200, second GET, POST 410 sequence
+    shows that an in-memory remount-only fix cannot satisfy AUT-004. Retain the remount
+    automated point and verify the full browser sequence at delivery.
+  actor: Igor Ibañez
+review:
+  reason: Resolve the full document reload finding in T01
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected:
+  - task: T01
+    repo: fitos-web
+    reason: The T01 scope and AUT-004 browser point now include the full document
+      reload and final settled page; its old plan and implementation request must
+      restart.
+    source: declared
+  decisions:
+  - finding: fitos-web-T01-F14cd62c228e14dceadced05d920590e7
+    decision: resolved
+previous: c6b383a56a1f8efbf39b80df8a2e95db23090d4f
