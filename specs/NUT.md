@@ -5,6 +5,7 @@
 
 ### NUT-R01 · Manual foods
 - **Statement:** The member MUST be able to create, edit, search and delete their own manual foods, defined per 100 g or 100 ml with kcal, protein, carbohydrates and fat required and optional fiber and serving size, and no member MUST reach another member's foods.
+- **Evidence** (internal): fitos-backend@66d19ed14335818b89e00d280496c16f68a99a49 app/nutrition/foods.py:80 · create_food
 
 
 
@@ -50,6 +51,7 @@
 
 ### NUT-R02 · Meal labels
 - **Statement:** Each member MUST have an ordered set of meal labels, four by default and at most eight, that can be renamed, reordered, added and removed for all days, and a label with entries MUST NOT be removable.
+- **Evidence** (internal): fitos-backend@66d19ed14335818b89e00d280496c16f68a99a49 app/nutrition/meals.py:48 · create_meal
 
 
 
@@ -86,6 +88,7 @@
 
 ### NUT-R03 · Entries are snapshots
 - **Statement:** Logging a food MUST store an entry with the food's name and values at that moment, computed in code from the quantity, so that editing or deleting the food never rewrites logged entries, and entries MUST NOT be created for future dates in the member's timezone.
+- **Evidence** (internal): fitos-backend@66d19ed14335818b89e00d280496c16f68a99a49 app/nutrition/entries.py:59 · create_entry
 
 
 
@@ -156,6 +159,7 @@
 
 ### NUT-R04 · Quick entry
 - **Statement:** The member MUST be able to log kcal and macros typed directly, always marked as a quick entry without a food, with optional fiber, kcal above zero and macros not negative, and an incoherent combination MUST warn without blocking.
+- **Evidence** (internal): fitos-backend@66d19ed14335818b89e00d280496c16f68a99a49 app/nutrition/entries.py:77 · create_quick
 
 
 
@@ -184,6 +188,7 @@
 
 ### NUT-R05 · Day view
 - **Statement:** Día MUST list the entries of the selected date grouped by meal label and show the day totals of kcal, protein, carbohydrates and fat computed in code from the entries, plus fiber only from entries that have it and marked partial, showing no totals instead of zeros on an empty day and rounding only for display.
+- **Evidence** (internal): fitos-backend@66d19ed14335818b89e00d280496c16f68a99a49 app/nutrition/day.py:20 · get_day
 
 
 
@@ -245,6 +250,7 @@
 
 ### NUT-R06 · Nutrición tab
 - **Statement:** The authenticated shell MUST show Nutrición as a fourth tab after Hoy, Entreno and Progreso in the sidebar, the icon rail and the bottom bar, opening Día.
+- **Evidence** (internal): fitos-web@98084e54d0924ddb6351e152d930c0d6ee92ff83 app/shell/destinations.ts:7 · destinations
 
 
 
@@ -257,6 +263,7 @@
 
 ### NUT-R07 · Design gates for nutrition
 - **Statement:** Each new nutrition screen MUST have an accepted concept at 390 and 1280 px in light and dark that reuses the shell patterns, shows empty, loading, error and saved states and records any deviation from DESIGN.md.
+- **Evidence** (internal): fitos-web@98084e54d0924ddb6351e152d930c0d6ee92ff83 docs/design/concepts/10a/manifest.json:1
 
 
 #### NUT-029 · Each new nutrition screen has an accepted concept
