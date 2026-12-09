@@ -5,6 +5,7 @@
 
 ### NAV-R01 · Authenticated shell
 - **Statement:** The shell MUST show a sidebar from 1024 px, an icon rail from 768 to 1023 px and a bottom bar below 768 px, with Hoy, Entreno and Progreso and Ajustes opened from the profile.
+- **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 app/shell/destinations.ts:3 · destinations
 
 
 
@@ -33,6 +34,7 @@
 
 ### NAV-R02 · Tab state
 - **Statement:** Each tab MUST keep its own stack and scroll, in-tab state MUST be addressable by URL, and the logger MUST hide the bottom bar while a draft is open.
+- **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 app/shell/tab-memory.ts:5 · remember
 
 
 
@@ -61,6 +63,7 @@
 
 ### NAV-R03 · Hoy
 - **Statement:** Hoy MUST show the header, the Entreno and Progreso tiles and today's timeline; the empty state with the shortcut Crear tu primera rutina MUST appear only while the member has no completed sessions.
+- **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 app/hoy/Hoy.tsx:17 · Hoy
 
 
 
@@ -89,6 +92,7 @@
 
 ### NAV-R04 · Design gates
 - **Statement:** Each new screen MUST have an accepted concept at 390 and 1280 px in light and dark, using semantic tokens, showing empty, loading, error and saved states, with Spanish copy at final length and any deviation from DESIGN.md recorded.
+- **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 docs/design/concepts/01/manifest.json:1
 
 
 #### NAV-010 · Every new screen has an accepted concept
