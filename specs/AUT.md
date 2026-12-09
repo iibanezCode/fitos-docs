@@ -5,6 +5,7 @@
 
 ### AUT-R01 · Register an account
 - **Statement:** Registration MUST answer identically for a new and an existing email, send a verification link only for a new account, and require a password of at least 12 characters with no composition rules.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/auth/registration.py:14 · register
 
 
 
@@ -35,6 +36,7 @@
 
 ### AUT-R02 · Verify the email
 - **Statement:** A verification token MUST be single-use, hashed at rest and short-lived, and an expired or used token MUST leave the visitor in a recoverable state.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/auth/registration.py:31 · verify
 
 
 
@@ -65,6 +67,7 @@
 
 ### AUT-R03 · Sign in
 - **Statement:** Sign in MUST create an HttpOnly, SameSite=Lax session cookie for a verified member, answer with generic errors, and limit attempts to 5 per minute per IP and email.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/auth/sessions.py:15 · login
 
 
 
@@ -104,6 +107,7 @@
 
 ### AUT-R04 · Sign out and require a session
 - **Statement:** Sign out MUST clear the cookie and end the session, and every authenticated route MUST answer 401 without a valid session.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/auth/sessions.py:29 · logout
 
 
 
@@ -124,6 +128,7 @@
 
 ### AUT-R05 · Reset the password
 - **Statement:** Forgot-password MUST answer identically for any email, reset tokens MUST be single-use, hashed at rest and short-lived, and a reset MUST revoke every session of the member.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/auth/password_reset.py:13 · forgot
 
 
 #### AUT-013 · Forgot password answers the same for any email
