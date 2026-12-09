@@ -1,8 +1,8 @@
 schema: 1
-baseline:
+baseline: &id002
   fitos-infra: 78b9fc21b1e66dfdef7214255a98fcc009d5e218
-  fitos-backend: 66d19ed14335818b89e00d280496c16f68a99a49
-  fitos-web: 98084e54d0924ddb6351e152d930c0d6ee92ff83
+  fitos-backend: 42ccc7c889feb60cb0bea369f731f02d8ba3489b
+  fitos-web: d173fe964e1310aec617f3e14b4882664a984786
 spec_modules:
   SYS:
     name: System availability
@@ -53,6 +53,14 @@ spec_modules:
       fitos-infra: 78b9fc21b1e66dfdef7214255a98fcc009d5e218
       fitos-backend: 66d19ed14335818b89e00d280496c16f68a99a49
       fitos-web: e9bf109e474889ec6a21e1a3275e04c85cdf6d99
+  REC:
+    name: Recipes
+    state: closed
+    sources: *id002
+  TGT:
+    name: Targets
+    state: closed
+    sources: *id002
 entries:
 - id: fitos-infra:service backend @compose.yaml
   repo: fitos-infra

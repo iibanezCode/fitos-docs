@@ -1,0 +1,103 @@
+manual:
+- point: SYS-003/web-connected
+  signature: 5eee999523396c8208f60ddf47f434172be447a7da2ec12dbee5a4c508b3b73a
+  result: passed
+  actor: Igor Ibañez
+  id: 8f7baa34ce5f40c0
+  recorded: '2026-12-09T20:48:10.756791+00:00'
+- point: ACC-001/web
+  signature: 377e403acf55274df7dde63a88b67c55a47cf271176d9e8ff8cec29471c6b64a
+  result: passed
+  actor: Igor Ibañez
+  id: e71e2c85ba5e4ea8
+  recorded: '2026-12-09T20:48:10.756830+00:00'
+- point: NUT-028/web-01
+  signature: 4bac48911104a1ebfa955d0b468b9c6b6286adae2e99d3b09e1aa1cff11305cd
+  result: passed
+  actor: Igor Ibañez
+  id: 4e9d4b862a864df0
+  recorded: '2026-12-09T20:48:10.756850+00:00'
+- point: NUT-028/web-02
+  signature: 8dde223150c40770658410faf09e0a0d627a6dda40da1b4ff3e98b6105c9fa6d
+  result: passed
+  actor: Igor Ibañez
+  id: 23748246d3ab4de1
+  recorded: '2026-12-09T20:48:10.756862+00:00'
+- point: NUT-028/web-03
+  signature: 086bd7e28b6be0c028e692591ead0cfea6a3820dfb60e5dcc896face7b164f7d
+  result: passed
+  actor: Igor Ibañez
+  id: c6f1ee65c0cf4bfb
+  recorded: '2026-12-09T20:48:10.756873+00:00'
+- point: NUT-015/web
+  signature: 5daaab9f87fe2b74666276e113fad9c08df692e123c9da6ffec104ba2fbaa829
+  result: passed
+  actor: Igor Ibañez
+  id: 55560d803ccf4042
+  recorded: '2026-12-09T20:48:10.756889+00:00'
+- point: NUT-016/web
+  signature: f5563905654d533ac529edd4d3504511139c03f72298e185a294478c8411ff97
+  result: passed
+  actor: Igor Ibañez
+  id: ae3cf6bb2c7042ee
+  recorded: '2026-12-09T20:48:10.756898+00:00'
+- point: NUT-017/web
+  signature: db8c12c09c7a3ac191f21eae95e872cbe547deacedbaba462dfa623dd6e9f400
+  result: passed
+  actor: Igor Ibañez
+  id: 167379527c104f86
+  recorded: '2026-12-09T20:48:10.756907+00:00'
+- point: NUT-020/web
+  signature: 69f467ec40283d1a32bc264f382e1a1d8365c4c4d6919e4909c4ea5a991a9f9f
+  result: passed
+  actor: Igor Ibañez
+  id: 894929524c1046bd
+  recorded: '2026-12-09T20:48:10.756918+00:00'
+- point: SES-004/web
+  signature: 06d46650c73529ac290bb6f80e07450d93ab75ef3140547b19d10d3c0ceebd81
+  result: passed
+  actor: Igor Ibañez
+  id: 3af2412c76d44d93
+  recorded: '2026-12-09T20:48:10.756927+00:00'
+- point: HIS-004/web
+  signature: d7ab294c37d18de7d7ad244e31960b4b06cf78dd2d9239b5c49ca1acb833652d
+  result: passed
+  actor: Igor Ibañez
+  id: 99c737cf4dbc46e3
+  recorded: '2026-12-09T20:48:10.756949+00:00'
+- point: REC-022/web
+  signature: ad592da734e1bf4f4bae0491d23024db492a41bd945dc4c6d434326479b5acf8
+  result: passed
+  actor: Igor Ibañez
+  id: 2e2c6edba58b4bae
+  recorded: '2026-12-09T20:52:51.928044+00:00'
+- point: TGT-019/web
+  signature: a26426977ae8f3c6035d1b4de99095c0476744c159c52b9147e640da8fb903f5
+  result: passed
+  actor: Igor Ibañez
+  id: 6b07eab3617e4877
+  recorded: '2026-12-09T20:52:51.928088+00:00'
+- point: AUT-005/web
+  signature: 863ee07fb6dff3b480147c4850d01ea4ebaf17f9f73d56ee4a1f9e4c19499f44
+  result: omitted
+  actor: Igor Ibañez
+  reason: Omitido por decisión del usuario; se repetirá en v0.4.1. Se observó que
+    el enlace de verificación válido muestra «Este enlace ya no sirve» por una doble
+    llamada a /api/auth/verify.
+  id: f7261525b5c74988
+  recorded: '2026-12-09T20:52:51.928125+00:00'
+- point: REC-021/web
+  signature: 9595e1cf5f9618c2c744c5bd73b85ce8c840234abbc3eec529d3d66dc278937a
+  result: omitted
+  actor: Igor Ibañez
+  reason: Omitido por decisión del usuario; se repetirá en v0.4.1.
+  id: dab3a11c9fb04d0b
+  recorded: '2026-12-09T20:52:51.928140+00:00'
+- point: TGT-018/web
+  signature: 84816039ae97eb657259e27dcfc7e61cf0bc5e838199f2f5ea6fce136631dcbd
+  result: omitted
+  actor: Igor Ibañez
+  reason: Omitido por decisión del usuario; se repetirá en v0.4.1.
+  id: f2eee7935bff4580
+  recorded: '2026-12-09T20:52:51.928150+00:00'
+exceptions: []
