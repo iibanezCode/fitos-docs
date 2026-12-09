@@ -1,10 +1,10 @@
 title: 'Web fixes from v0.4.0: color scheme and mobile summary'
-objective: Fix the color-scheme and mobile Día summary defects found while delivering
-  v0.4.0. The web follows the system color scheme instead of a fixed light class.
+objective: Fix the public color-scheme and mobile Día summary defects found while
+  delivering v0.4.0. Public pages follow the system scheme when no saved member theme
+  is active; a signed-in member keeps the chosen light or dark theme under ACC-R03.
   The Día summary collapses to one line below 768 px while meals scroll. Reverify
-  REC-021 and TGT-018 by hand. Email verification is assumed adequate for the pilot
-  based on a fresh valid link followed by a normal browser click; the duplicate request
-  seen through direct Orca goto is outside this proposal scope.
+  REC-021 and TGT-018 by hand. Email verification remains assumed adequate for the
+  pilot based on a normal valid-link click.
 tasks:
 - id: T01
   repo: fitos-web
@@ -15,7 +15,7 @@ tasks:
   state: cancelled
 - id: T02
   repo: fitos-web
-  title: Follow the system color scheme
+  title: Follow the system scheme without overriding a saved theme
   cases:
   - NAV-011
   - REC-021
@@ -31,9 +31,11 @@ points:
   id: web-automated
   mode: automated
   platform: Web
-  steps: 'Run the web suite, which exercises: the root layout and the color tokens.'
-  expected: the html element has no fixed light class and the dark tokens apply when
-    the system prefers dark.
+  steps: Run the web suite, checking that the root layout does not force light mode
+    and that the token CSS applies dark values under the system dark preference when
+    no explicit theme class is present.
+  expected: Public pages can use the system dark and light tokens while explicit member
+    light/dark classes remain supported.
   participants:
   - fitos-web
   tests:
@@ -45,10 +47,10 @@ points:
   id: web
   mode: manual
   platform: Web
-  steps: In the available environment, given a signed-in member, the member opens
-    the app with the system set to dark and then to light.
-  expected: The shell uses the dark tokens when the system prefers dark and the light
-    tokens when it prefers light.
+  steps: In the available environment without an active member theme, open public
+    pages such as Entrar and Registro with the system set to dark and then light.
+  expected: The public pages use dark tokens for system dark and light tokens for
+    system light; a saved member choice remains governed by ACC-R03.
   participants:
   - fitos-web
 - case: REC-021
@@ -74,7 +76,7 @@ points:
 opened: '2026-12-09'
 schema: 1
 state: frozen
-base: c9b9ba8f1f55a6a9e121616c8a36c7e14d0796ca
+base: 62217ba6d9d1758a87a4c4c0bc4b987a0d3d09db
 approved_by: Igor Ibañez
 decisions:
 - finding: fitos-web-T01-F14cd62c228e14dceadced05d920590e7
@@ -86,24 +88,37 @@ decisions:
   decision: resolved
   reason: Assume email verification is adequate for the pilot. On the untouched Compose
     build, a fresh valid link followed by a normal browser click made one verification
-    POST, ended on Correo confirmado, and the account could proceed to sign-in. Direct
-    Orca goto caused duplicate document loads even on password reset. Cancel T01 and
-    withdraw AUT-004/AUT-005 deltas and points from this proposal; revisit only with
-    a reproduced user-flow defect.
+    POST and ended on Correo confirmado. Direct Orca goto caused duplicate document
+    loads even on password reset. T01 is cancelled and AUT-004/AUT-005 deltas and
+    points were withdrawn; revisit only with a reproduced user-flow defect.
+  actor: Igor Ibañez
+- finding: fitos-web-T02-F4547b4517e5149fdb5edc267842bcee8
+  decision: resolved
+  reason: Igor chose to preserve the saved light/dark member choice for the pilot.
+    NAV-R05 and NAV-011 now apply the system scheme only when no saved member theme
+    is active; ACC-R03 and ACC-009 remain unchanged. T02 removes the fixed root light
+    class and verifies public pages; T03 remains dependent on T02.
   actor: Igor Ibañez
 review:
-  reason: Assume normal email verification for the pilot and withdraw T01
+  reason: Preserve saved member theme while public pages follow the system scheme
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T01
+  - task: T02
     repo: fitos-web
-    reason: T01 is cancelled; AUT-004/AUT-005 deltas and points are withdrawn after
-      a normal valid-link click passed on the untouched build.
+    reason: NAV-R05/NAV-011 and their web points now apply system color only without
+      an active saved theme; the T02 plan must use this scope.
+    source: declared
+  - task: T03
+    repo: fitos-web
+    reason: T03 depends on T02 and its light/dark review must distinguish the saved
+      member theme from public system behavior.
     source: declared
   decisions:
   - finding: fitos-web-T01-F14cd62c228e14dceadced05d920590e7
     decision: resolved
   - finding: fitos-web-T01-F6e45d18bc99948ad85f7c1b62406e3a4
     decision: resolved
-previous: c9b9ba8f1f55a6a9e121616c8a36c7e14d0796ca
+  - finding: fitos-web-T02-F4547b4517e5149fdb5edc267842bcee8
+    decision: resolved
+previous: 62217ba6d9d1758a87a4c4c0bc4b987a0d3d09db
