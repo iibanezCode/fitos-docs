@@ -5,6 +5,7 @@
 
 ### TGT-R01 · Daily target
 - **Statement:** The member MUST be able to set a manual daily target of kcal, protein, carbohydrates and fat with optional fiber, effective from today, with a warning that never blocks saving when kcal differ more than 20 % from 4 kcal per gram of protein and carbohydrates and 9 per gram of fat, and the app MUST never invent a target, and no member MUST reach another member's targets.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/nutrition/targets.py:53 · put_target
 
 
 
@@ -50,6 +51,7 @@
 
 ### TGT-R02 · Target history
 - **Statement:** A new target MUST take effect from today and end the previous one, a target set again on the same day MUST replace it, past days MUST keep the target they had, and the history MUST list the targets newest first.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/nutrition/targets.py:82 · list_targets
 
 
 
@@ -95,6 +97,7 @@
 
 ### TGT-R03 · Remaining in Día
 - **Statement:** Día MUST show consumed against the target of the day and the remaining for kcal and each macro, stating an exceeded target neutrally, and without a target MUST show the consumed values with a discreet Definir objetivo link.
+- **Evidence** (internal): fitos-web@d173fe964e1310aec617f3e14b4882664a984786 app/nutrition/DaySummary.tsx:11 · DaySummary
 
 
 
@@ -140,6 +143,7 @@
 
 ### TGT-R04 · Objetivo segment
 - **Statement:** Nutrición MUST show Día, Recetas and Objetivo as segments under the page title, and Objetivo MUST show the active target with its source and effective date, an editor and the history.
+- **Evidence** (internal): fitos-web@d173fe964e1310aec617f3e14b4882664a984786 app/nutrition/Objetivo.tsx:12 · Objetivo
 
 
 
@@ -169,6 +173,7 @@
 
 ### TGT-R05 · Design gate for targets
 - **Statement:** Objetivo and the Día summary with the target MUST have an accepted concept at 390 and 1280 px in light and dark that reuses the shell patterns, shows empty, loading, error and saved states, drafts Spanish copy at final length and records any deviation from DESIGN.md.
+- **Evidence** (internal): fitos-web@d173fe964e1310aec617f3e14b4882664a984786 docs/design/concepts/10bc/manifest.json:1
 
 
 #### TGT-019 · The target screens have an accepted concept

@@ -5,6 +5,7 @@
 
 ### REC-R01 · Recipes
 - **Statement:** The member MUST be able to create, read, edit, duplicate and delete their own recipes, each with a name unique among theirs, 1 to 100 servings (decimals allowed) and 1 to 30 ingredients taken from their own manual foods with a positive quantity in the food's basis unit or in servings, and no member MUST reach another member's recipes.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/nutrition/recipes.py:117 · create_recipe
 
 
 
@@ -74,6 +75,7 @@
 
 ### REC-R02 · Recipe values
 - **Statement:** Recipe values MUST be computed in code from the current foods of their ingredients and from unrounded values, with fiber only from the ingredients that have it and marked partial; editing a food MUST update the recipes that use it, and deleting a food used by a recipe MUST be rejected naming those recipes.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/nutrition/calc.py:71 · recipe_values
 
 
 
@@ -112,6 +114,7 @@
 
 ### REC-R03 · Logging a recipe
 - **Statement:** The member MUST be able to log a recipe into a meal of a date by servings, decimals allowed, as an entry whose values are the recipe's per-serving values at that moment times the servings, which later edits or deletion of the recipe or edits to its ingredient foods MUST never rewrite.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/nutrition/entries.py:88 · create_recipe_entry
 
 
 
@@ -150,6 +153,7 @@
 
 ### REC-R04 · Recetas segment
 - **Statement:** Nutrición MUST offer Recetas as a segment with the recipe list, detail and editor, each addressable by URL, an editor that previews the batch and per-serving values before saving, and a Registrar action that logs a recipe by servings into a meal.
+- **Evidence** (internal): fitos-web@d173fe964e1310aec617f3e14b4882664a984786 app/nutrition/RecipeList.tsx:11 · RecipeList
 
 
 
@@ -196,6 +200,7 @@
 
 ### REC-R05 · Design gate for recipes
 - **Statement:** Recetas and the recipe editor MUST have an accepted concept at 390 and 1280 px in light and dark that reuses the shell patterns, shows empty, loading, error and saved states, drafts Spanish copy at final length and records any deviation from DESIGN.md.
+- **Evidence** (internal): fitos-web@d173fe964e1310aec617f3e14b4882664a984786 docs/design/concepts/10bc/manifest.json:1
 
 
 #### REC-022 · The recipe screens have an accepted concept
