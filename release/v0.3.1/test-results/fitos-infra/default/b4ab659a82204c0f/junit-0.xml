@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="scripts.test_ai_env" tests="2" failures="0" errors="0"><testcase classname="scripts.test_ai_env" name="test_ai_settings_reach_only_the_backend" /><testcase classname="scripts.test_ai_env" name="test_env_example_documents_the_settings_without_secrets" /></testsuite>

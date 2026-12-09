@@ -1,8 +1,8 @@
 schema: 1
-baseline: &id002
+baseline:
   fitos-infra: 78b9fc21b1e66dfdef7214255a98fcc009d5e218
   fitos-backend: 66d19ed14335818b89e00d280496c16f68a99a49
-  fitos-web: e9bf109e474889ec6a21e1a3275e04c85cdf6d99
+  fitos-web: 98084e54d0924ddb6351e152d930c0d6ee92ff83
 spec_modules:
   SYS:
     name: System availability
@@ -49,7 +49,10 @@ spec_modules:
   AIA:
     name: AI assistant
     state: closed
-    sources: *id002
+    sources:
+      fitos-infra: 78b9fc21b1e66dfdef7214255a98fcc009d5e218
+      fitos-backend: 66d19ed14335818b89e00d280496c16f68a99a49
+      fitos-web: e9bf109e474889ec6a21e1a3275e04c85cdf6d99
 entries:
 - id: fitos-infra:service backend @compose.yaml
   repo: fitos-infra

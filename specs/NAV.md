@@ -4,32 +4,28 @@
 
 
 ### NAV-R01 · Authenticated shell
-- **Statement:** The shell MUST show a sidebar from 1024 px, an icon rail from 768 to 1023 px and a bottom bar below 768 px, with Hoy, Entreno and Progreso and Ajustes opened from the profile.
+- **Statement:** The shell MUST show a sidebar from 1024 px, an icon rail from 768 to 1023 px and a bottom bar below 768 px, with Hoy, Entreno, Progreso and Nutrición, the fourth tab defined in NUT-R06, and Ajustes opened from the profile.
 - **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 app/shell/destinations.ts:3 · destinations
-
-
 
 #### NAV-001 · Sidebar from 1024 px
 - **Type:** Success
 - **Given** a signed-in member on a 1280 px screen
 - **When** the member opens the app
-- **Then** the sidebar shows Hoy, Entreno and Progreso and the profile opens Ajustes
+- **Then** the sidebar shows Hoy, Entreno, Progreso and Nutrición and the profile opens Ajustes
 - **Verification:** Web: Manual
-
 
 #### NAV-002 · Icon rail from 768 to 1023 px
 - **Type:** Success
 - **Given** a signed-in member on a 768 px screen
 - **When** the member opens the app
-- **Then** an icon rail shows the three tabs
+- **Then** an icon rail shows the four tabs
 - **Verification:** Web: Manual
-
 
 #### NAV-003 · Bottom bar below 768 px
 - **Type:** Success
 - **Given** a signed-in member on a 390 px screen
 - **When** the member opens the app
-- **Then** a bottom bar shows the three tabs
+- **Then** a bottom bar shows the four tabs
 - **Verification:** Web: Manual
 
 ### NAV-R02 · Tab state
@@ -108,3 +104,4 @@
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.1.0 | v0.1.0 | Delivery | NAV-001, NAV-002, NAV-003, NAV-004, NAV-005, NAV-006, NAV-007, NAV-008, NAV-009, NAV-010, NAV-R01, NAV-R02, NAV-R03, NAV-R04 |
+| v0.3.1 | v0.3.1 | Delivery | NAV-001, NAV-002, NAV-003, NAV-R01 |

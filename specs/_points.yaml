@@ -492,36 +492,6 @@ points:
   participants:
   - fitos-web
   tests: []
-- case: NAV-001
-  id: web
-  mode: manual
-  platform: Web
-  steps: In the available environment, given a signed-in member on a 1280 px screen,
-    the member opens the app.
-  expected: The sidebar shows Hoy, Entreno and Progreso and the profile opens Ajustes.
-  participants:
-  - fitos-web
-  tests: []
-- case: NAV-002
-  id: web
-  mode: manual
-  platform: Web
-  steps: In the available environment, given a signed-in member on a 768 px screen,
-    the member opens the app.
-  expected: An icon rail shows the three tabs.
-  participants:
-  - fitos-web
-  tests: []
-- case: NAV-003
-  id: web
-  mode: manual
-  platform: Web
-  steps: In the available environment, given a signed-in member on a 390 px screen,
-    the member opens the app.
-  expected: A bottom bar shows the three tabs.
-  participants:
-  - fitos-web
-  tests: []
 - case: NAV-004
   id: web
   mode: manual
@@ -2621,6 +2591,37 @@ points:
     without secrets
   participants:
   - fitos-infra
+  tests: []
+- case: NAV-001
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a signed-in member on a 1280 px screen,
+    the member opens the app.
+  expected: The sidebar shows Hoy, Entreno, Progreso and Nutrición and the profile
+    opens Ajustes.
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-002
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a signed-in member on a 768 px screen,
+    the member opens the app.
+  expected: An icon rail shows the four tabs.
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-003
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a signed-in member on a 390 px screen,
+    the member opens the app.
+  expected: A bottom bar shows the four tabs.
+  participants:
+  - fitos-web
   tests: []
 contracts:
   auth-api:
