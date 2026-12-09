@@ -37,8 +37,9 @@ designAssets:
     - docs/design/concepts/01/ajustes-preferencias.html (Ajustes > Preferencias; 390 and 1280 px, light and dark; accepted 2026-12-07)
     - docs/design/concepts/01/ajustes-seguridad.html (Ajustes > Seguridad y sesiones; 390 and 1280 px, light and dark; accepted 2026-12-07)
     - docs/design/concepts/01/ajustes-datos.html (Ajustes > Datos y privacidad; 390 and 1280 px, light and dark; accepted 2026-12-07)
-    - fitos-web docs/design/concepts/10a/concept-01.html (propose 10a: Nutrición > Día with date strip, pinned summary, meals, empty and future states; 390 and 1280 px, light and dark)
-    - fitos-web docs/design/concepts/10a/concept-02.html (propose 10a: Añadir alimento with search, quantity sheet, manual food and quick entry; 390 and 1280 px, light and dark)
+    - fitos-web docs/design/concepts/10a/concept-01.html (propose 10a: Nutrición > Día with date strip, pinned summary, meals, empty and future states; 390 and 1280 px, light and dark; accepted 2026-12-09)
+    - fitos-web docs/design/concepts/10a/concept-02.html (propose 10a: Añadir alimento with search, quantity sheet, manual food and quick entry; 390 and 1280 px, light and dark; accepted 2026-12-09)
+    - fitos-web docs/design/concepts/12bc/concept-01.html (propose 12bc: Asistente chat with empty, loading, degraded, off and action card states, conversation list and delete confirmation; 390 and 1280 px, light and dark; accepted 2026-12-09)
 colors:
   light:
     canvas: "#FAF6F0"
