@@ -1,10 +1,10 @@
-title: 'Web fixes from v0.4.0: verification link, color scheme and mobile summary'
-objective: Fix the three defects found while delivering v0.4.0 and reverify the manual
-  points that v0.4.0 omitted. A valid email verification link must verify once and
-  show Correo confirmado instead of Este enlace ya no sirve. The web must follow the
-  system color scheme, because the fixed light class on html disables the dark tokens.
-  The Día summary must collapse to one line below 768 px while the meals scroll. AUT-005,
-  REC-021 and TGT-018 are verified by hand again.
+title: 'Web fixes from v0.4.0: color scheme and mobile summary'
+objective: Fix the color-scheme and mobile Día summary defects found while delivering
+  v0.4.0. The web follows the system color scheme instead of a fixed light class.
+  The Día summary collapses to one line below 768 px while meals scroll. Reverify
+  REC-021 and TGT-018 by hand. Email verification is assumed adequate for the pilot
+  based on a fresh valid link followed by a normal browser click; the duplicate request
+  seen through direct Orca goto is outside this proposal scope.
 tasks:
 - id: T01
   repo: fitos-web
@@ -12,6 +12,7 @@ tasks:
   cases:
   - AUT-004
   - AUT-005
+  state: cancelled
 - id: T02
   repo: fitos-web
   title: Follow the system color scheme
@@ -26,42 +27,6 @@ tasks:
   cases:
   - TGT-018
 points:
-- case: AUT-004
-  id: web-automated
-  mode: automated
-  platform: Web
-  steps: 'Run the web suite, which exercises: the visitor opens a valid verification
-    link and the page is remounted.'
-  expected: the page shows Correo confirmado and sends one verification request.
-  participants:
-  - fitos-web
-  tests:
-  - repo: fitos-web
-    suite: default
-    classname: tests/verify.test.tsx
-    name: a_valid_link_sends_one_verification_request_across_a_remount
-- case: AUT-004
-  id: web
-  mode: manual
-  platform: Web
-  steps: In the shared Compose environment, open a fresh valid verification link for
-    an unverified account in the browser. Observe navigation and network requests
-    through the final settled page, including any full document reload, then sign
-    in.
-  expected: The final page shows Correo confirmado, the network log has exactly one
-    POST to /api/auth/verify, and the member can sign in.
-  participants:
-  - fitos-web
-- case: AUT-005
-  id: web
-  mode: manual
-  platform: Web
-  steps: In the available environment, given a verification token that is expired
-    or already used, the visitor opens the link.
-  expected: The response is 410 token_expired_or_used and the web offers to resend
-    the link.
-  participants:
-  - fitos-web
 - case: NAV-011
   id: web-automated
   mode: automated
@@ -106,59 +71,39 @@ points:
     on mobile, and the editor and history follow the shell patterns
   participants:
   - fitos-web
-- case: AUT-004
-  id: backend
-  mode: automated
-  platform: Backend
-  steps: 'Run the backend suite, which exercises: the visitor opens the verification
-    link.'
-  expected: The response is 200 verified and the member can sign in.
-  participants:
-  - fitos-backend
-  tests:
-  - repo: fitos-backend
-    suite: default
-    classname: tests.test_auth_verify
-    name: test_aut_004_valid_link_verifies_the_account
-- case: AUT-005
-  id: backend
-  mode: automated
-  platform: Backend
-  steps: 'Run the backend suite, which exercises: the visitor opens the link.'
-  expected: The response is 410 token_expired_or_used and the web offers to resend
-    the link.
-  participants:
-  - fitos-backend
-  tests:
-  - repo: fitos-backend
-    suite: default
-    classname: tests.test_auth_verify
-    name: test_aut_005_expired_or_used_link_is_410
 opened: '2026-12-09'
 schema: 1
 state: frozen
-base: c6b383a56a1f8efbf39b80df8a2e95db23090d4f
+base: c9b9ba8f1f55a6a9e121616c8a36c7e14d0796ca
 approved_by: Igor Ibañez
 decisions:
 - finding: fitos-web-T01-F14cd62c228e14dceadced05d920590e7
   decision: resolved
-  reason: Revise T01 to identify and correct the full document reload or its replay
-    of the original token URL. The observed GET, POST 200, second GET, POST 410 sequence
-    shows that an in-memory remount-only fix cannot satisfy AUT-004. Retain the remount
-    automated point and verify the full browser sequence at delivery.
+  reason: Superseded by the later normal-click reproduction. The earlier direct Orca
+    goto sequence was not an observed product flow and does not justify a pilot fix.
+  actor: Igor Ibañez
+- finding: fitos-web-T01-F6e45d18bc99948ad85f7c1b62406e3a4
+  decision: resolved
+  reason: Assume email verification is adequate for the pilot. On the untouched Compose
+    build, a fresh valid link followed by a normal browser click made one verification
+    POST, ended on Correo confirmado, and the account could proceed to sign-in. Direct
+    Orca goto caused duplicate document loads even on password reset. Cancel T01 and
+    withdraw AUT-004/AUT-005 deltas and points from this proposal; revisit only with
+    a reproduced user-flow defect.
   actor: Igor Ibañez
 review:
-  reason: Resolve the full document reload finding in T01
+  reason: Assume normal email verification for the pilot and withdraw T01
   actor: Igor Ibañez
   proposal_changed: true
   affected:
   - task: T01
     repo: fitos-web
-    reason: The T01 scope and AUT-004 browser point now include the full document
-      reload and final settled page; its old plan and implementation request must
-      restart.
+    reason: T01 is cancelled; AUT-004/AUT-005 deltas and points are withdrawn after
+      a normal valid-link click passed on the untouched build.
     source: declared
   decisions:
   - finding: fitos-web-T01-F14cd62c228e14dceadced05d920590e7
     decision: resolved
-previous: c6b383a56a1f8efbf39b80df8a2e95db23090d4f
+  - finding: fitos-web-T01-F6e45d18bc99948ad85f7c1b62406e3a4
+    decision: resolved
+previous: c9b9ba8f1f55a6a9e121616c8a36c7e14d0796ca
