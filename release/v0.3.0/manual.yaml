@@ -1,0 +1,167 @@
+manual:
+- point: ACC-001/web
+  signature: 22f7869fd6f4a9b6c08fe9c577b450f28fe0f3226abb42900a4f679ee987586c
+  result: passed
+  actor: Igor Ibañez
+  id: c1f341938ccb48ad
+  recorded: '2026-12-09T16:15:33.463895+00:00'
+- point: AIA-040/web
+  signature: 2254816ad26fd5f47411cfec23a9db48f66e4cc88117b5cff8c9f65162de8aed
+  result: passed
+  actor: Igor Ibañez
+  id: 9ba5526442f5436a
+  recorded: '2026-12-09T16:15:33.463923+00:00'
+- point: AIA-041/infra
+  signature: 940e76573d62d0dc2ef0a1b8061912ce896394077c07e50a7fba38c494aab96d
+  result: passed
+  actor: Igor Ibañez
+  id: c39bec50d12c475d
+  recorded: '2026-12-09T16:15:33.463936+00:00'
+- point: AIA-042/backend
+  signature: 5f51fb933f783a74cd83e590f726a9b3203ed88dcddaea0cab96a4d3208894da
+  result: passed
+  actor: Igor Ibañez
+  id: 7af1fea277364423
+  recorded: '2026-12-09T16:15:33.463951+00:00'
+- point: AUT-005/web
+  signature: 673a9f52fe8f765ad2eb6650d3d23d72df6872e11042a7b95ed26c23623a251a
+  result: passed
+  actor: Igor Ibañez
+  id: 65236479c4224a27
+  recorded: '2026-12-09T16:15:33.463962+00:00'
+- point: HIS-004/web
+  signature: 25d74f99055c1ef029c44024f3ac4f9a2257dddc240db0fd2df8b96ed47c34ec
+  result: passed
+  actor: Igor Ibañez
+  id: 1b2aa03c1c1e48a6
+  recorded: '2026-12-09T16:15:33.463976+00:00'
+- point: NAV-001/web
+  signature: 9b686e8727061581cf3c521e4db8144e5ede2038190420bac6a105f5afadc082
+  result: failed
+  actor: Igor Ibañez
+  id: 931bcf46051e4000
+  recorded: '2026-12-09T16:15:33.463987+00:00'
+- point: NAV-002/web
+  signature: 868936c31fb031aeb943d40f910ce2c828cbe6095fda7b253bcd93d63e625101
+  result: failed
+  actor: Igor Ibañez
+  id: 21c1a10cf2724b4a
+  recorded: '2026-12-09T16:15:33.463997+00:00'
+- point: NAV-003/web
+  signature: 676dbf65175c57bec45efe1e3db7b4932f7911d087c2c6a446e318fc2f4b9ca3
+  result: failed
+  actor: Igor Ibañez
+  id: aea7642b6f424075
+  recorded: '2026-12-09T16:15:33.464004+00:00'
+- point: NAV-004/web
+  signature: 98a1f9ffbdc51c67a35bff24a5778a3501d290381d5ba6011b494587b23fa5a5
+  result: passed
+  actor: Igor Ibañez
+  id: 7707e357c8c44d3c
+  recorded: '2026-12-09T16:15:33.464011+00:00'
+- point: NAV-006/web
+  signature: 5221836cdc84fd3632f6c242253d4f2f47e28dd6389a1607f10bd868cf840407
+  result: passed
+  actor: Igor Ibañez
+  id: 52671f2e773f4852
+  recorded: '2026-12-09T16:15:33.464018+00:00'
+- point: NAV-010/concept-01
+  signature: 4a26ad1f3e478f46d6b17b61f483d9e936acd49bec900157f6402d2d1c158bd8
+  result: passed
+  actor: Igor Ibañez
+  id: 829646c030f54060
+  recorded: '2026-12-09T16:15:33.464030+00:00'
+- point: NAV-010/concept-02
+  signature: 48b5049afdca54419b3a4bc1a306682caf9d3c1f9f3ae54b479d10a0eaabb5c8
+  result: passed
+  actor: Igor Ibañez
+  id: 3a1d3b14913e4f2d
+  recorded: '2026-12-09T16:15:33.464037+00:00'
+- point: NAV-010/concept-03
+  signature: 8305ca421ae585e78a9460209c082fc047ea710e8e9c8ee5a3ef9a3ff2c2f6c6
+  result: passed
+  actor: Igor Ibañez
+  id: c55c9c58e4ea4224
+  recorded: '2026-12-09T16:15:33.464045+00:00'
+- point: NAV-010/concept-04
+  signature: 73212528d9fa64a763d835a108d4997a08df0cf469c4bc9b43e95adb3435896b
+  result: passed
+  actor: Igor Ibañez
+  id: 51185f084e064b78
+  recorded: '2026-12-09T16:15:33.464051+00:00'
+- point: NAV-010/concept-05
+  signature: 89bf032cc855a7e5b5e43eb7ddda4dd050d133c345d80e76f6ea8671faa02f9a
+  result: passed
+  actor: Igor Ibañez
+  id: af0461dec56a4625
+  recorded: '2026-12-09T16:15:33.464058+00:00'
+- point: NAV-010/concept-06
+  signature: f1eede8551a37e74e056a63fafb55ee4dbbba57c3d010ec41bcda4ce42b27a3a
+  result: passed
+  actor: Igor Ibañez
+  id: c17b3b10ab7f4b34
+  recorded: '2026-12-09T16:15:33.464084+00:00'
+- point: NAV-010/concept-07
+  signature: b8d5bfd7661dc2af5a9f396e6276ac54b56005549709e42feea833d5118257a4
+  result: passed
+  actor: Igor Ibañez
+  id: f12ca0f901be459d
+  recorded: '2026-12-09T16:15:33.464093+00:00'
+- point: NAV-010/concept-08
+  signature: 26e6681fab63d69d4f80d3fd49855d7affe51cec16c40cf62021d126c9b60228
+  result: passed
+  actor: Igor Ibañez
+  id: 6ee6a2ebb26f4a6e
+  recorded: '2026-12-09T16:15:33.464100+00:00'
+- point: NAV-010/concept-09
+  signature: 23e4109800faba207f35ddfafb0e7fd1702a56dae0f96bed1283cd18dfed768b
+  result: passed
+  actor: Igor Ibañez
+  id: f247e5928c3d4ebb
+  recorded: '2026-12-09T16:15:33.464106+00:00'
+- point: NUT-029/web-01
+  signature: 99b6fc65d476cd7a0192ff22b6dd9eb61c0dc940f679e503c36c4d54e5e14021
+  result: passed
+  actor: Igor Ibañez
+  id: 4237e342f8824330
+  recorded: '2026-12-09T16:15:33.464122+00:00'
+- point: NUT-029/web-02
+  signature: 76997019e679e524f548beae59db853afd8df1ae01c5222029d7afe75809cd94
+  result: passed
+  actor: Igor Ibañez
+  id: 9a624f5d318c4ecf
+  recorded: '2026-12-09T16:15:33.464130+00:00'
+- point: SES-004/web
+  signature: 42c2fc87bd9e5d57ca3989ec8d5311ce2e6f85e522aaff14647fbba87baa279d
+  result: passed
+  actor: Igor Ibañez
+  id: 7d032b10bfcb48c4
+  recorded: '2026-12-09T16:15:33.464141+00:00'
+- point: SYS-003/web-connected
+  signature: 28a57d0bc04dc13ded72f36e80fd72510ea27c74a92423b37018a476d6380fd7
+  result: passed
+  actor: Igor Ibañez
+  id: fe049fa7a51349f6
+  recorded: '2026-12-09T16:15:33.464164+00:00'
+exceptions:
+- attempt: 931bcf46051e4000
+  reason: 'Spec desactualizada tras 10a: el producto muestra cuatro destinos (Hoy,
+    Entreno, Progreso y Nutricion) y el caso dice tres. El comportamiento por breakpoint
+    (sidebar, rail y barra inferior) es correcto; se corrige el texto del spec en
+    una propose posterior.'
+  point: NAV-001/web
+  actor: Igor Ibañez
+- attempt: 21c1a10cf2724b4a
+  reason: 'Spec desactualizada tras 10a: el producto muestra cuatro destinos (Hoy,
+    Entreno, Progreso y Nutricion) y el caso dice tres. El comportamiento por breakpoint
+    (sidebar, rail y barra inferior) es correcto; se corrige el texto del spec en
+    una propose posterior.'
+  point: NAV-002/web
+  actor: Igor Ibañez
+- attempt: aea7642b6f424075
+  reason: 'Spec desactualizada tras 10a: el producto muestra cuatro destinos (Hoy,
+    Entreno, Progreso y Nutricion) y el caso dice tres. El comportamiento por breakpoint
+    (sidebar, rail y barra inferior) es correcto; se corrige el texto del spec en
+    una propose posterior.'
+  point: NAV-003/web
+  actor: Igor Ibañez
