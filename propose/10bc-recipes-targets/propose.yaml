@@ -1,0 +1,819 @@
+title: Nutrition recipes and daily targets
+objective: A member composes recipes from their own foods, logs them by servings,
+  sets a daily target and sees in Día what is consumed and what remains, so that nutrition
+  is useful end to end. The assistant and the professional proposals are out of scope.
+new_spec_modules:
+  REC: Recipes
+  TGT: Targets
+tasks:
+- id: T01
+  repo: fitos-backend
+  title: Recipes, ingredient rules and recipe values
+  cases:
+  - REC-001
+  - REC-002
+  - REC-003
+  - REC-004
+  - REC-005
+  - REC-006
+  - REC-008
+  - REC-009
+  - REC-010
+  - REC-011
+  - REC-012
+- id: T02
+  repo: fitos-backend
+  title: Logging a recipe
+  depends_on:
+  - T01
+  cases:
+  - REC-007
+  - REC-013
+  - REC-014
+  - REC-015
+  - REC-016
+- id: T03
+  repo: fitos-backend
+  title: Daily targets, history and the day remaining
+  cases:
+  - TGT-001
+  - TGT-002
+  - TGT-003
+  - TGT-004
+  - TGT-005
+  - TGT-006
+  - TGT-007
+  - TGT-008
+  - TGT-009
+  - TGT-010
+  - TGT-011
+  - TGT-012
+  - TGT-013
+  - TGT-015
+- id: T01
+  repo: fitos-web
+  title: Segments, Objetivo and the Día summary with the target
+  cases:
+  - TGT-001
+  - TGT-002
+  - TGT-003
+  - TGT-008
+  - TGT-011
+  - TGT-012
+  - TGT-013
+  - TGT-014
+  - TGT-016
+  - TGT-017
+  - TGT-018
+  - TGT-019
+- id: T02
+  repo: fitos-web
+  title: 'Recetas: list, detail, editor and register'
+  depends_on:
+  - T01
+  cases:
+  - REC-001
+  - REC-002
+  - REC-009
+  - REC-012
+  - REC-013
+  - REC-017
+  - REC-018
+  - REC-019
+  - REC-020
+  - REC-021
+  - REC-022
+sprints:
+- id: S1
+  tasks:
+  - task: T01
+    repo: fitos-backend
+  - task: T03
+    repo: fitos-backend
+  - task: T01
+    repo: fitos-web
+- id: S2
+  tasks:
+  - task: T02
+    repo: fitos-backend
+  - task: T02
+    repo: fitos-web
+contracts:
+  nutrition-api:
+    path: nutrition-api.md
+    revision: 337f60cb16b590fdd7a644cfbc320054ed57c01e
+    sha256: c7374adbd2535a92c4f352697fe9d5ca531cf21388d3f9a3c72cf295b8ce6fa2
+points:
+- case: REC-001
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the nutrition-api interaction.
+  expected: the response is 201 with the batch at 434 kcal, 20.6 g protein, 62.4 g
+    carbohydrates and 8.6 g fat and one serving at 217 kcal, 10.3 g protein, 31.2
+    g carbohydrates and 4.3 g fat
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: nutrition-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_recipes
+    name: test_a_recipe_is_created_from_the_member_s_foods
+  - repo: fitos-web
+    suite: default
+    classname: tests/rec-recipes.test.tsx
+    name: a_recipe_is_created_from_the_member_s_foods
+- case: REC-002
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member saves a recipe with no
+    name, a name already used ignoring case, 0 or 101 servings, no ingredients, 31
+    ingredients, a quantity of zero, ml for a food measured in g, servings for a food
+    without a serving size or the same food twice.'
+  expected: the response is 422 with the code and the offending fields, no recipe
+    is created and the form shows the error
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_recipes
+    name: test_an_invalid_recipe_is_rejected
+- case: REC-002
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member saves a recipe with no name,
+    a name already used ignoring case, 0 or 101 servings, no ingredients, 31 ingredients,
+    a quantity of zero, ml for a food measured in g, servings for a food without a
+    serving size or the same food twice.'
+  expected: the response is 422 with the code and the offending fields, no recipe
+    is created and the form shows the error
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rec-recipes.test.tsx
+    name: an_invalid_recipe_is_rejected
+- case: REC-003
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member saves a recipe with that
+    food.'
+  expected: the response is 404 and no recipe is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_recipes
+    name: test_a_recipe_cannot_use_another_member_s_food
+- case: REC-004
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the recipe list.'
+  expected: both are returned ordered by name with servings, ingredient count and
+    per-serving values
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_recipes
+    name: test_recipes_are_listed_by_name_with_their_per_serving_values
+- case: REC-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member changes it to 4 servings
+    and 100 g of Avena.'
+  expected: the response is 200 with the new ingredients and values and the name stays
+    valid for the same recipe
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_recipes
+    name: test_editing_a_recipe_recomputes_its_values
+- case: REC-006
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member duplicates it twice.'
+  expected: the copies are named Gachas (copia) and Gachas (copia 2) with the same
+    ingredients and servings
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_recipes
+    name: test_a_recipe_is_duplicated_with_a_copy_name
+- case: REC-007
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member deletes the recipe.'
+  expected: the response is 204 and the entry keeps its name and values
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_recipes
+    name: test_deleting_a_recipe_keeps_the_logged_entries
+- case: REC-008
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: a member reads, edits, duplicates
+    or deletes it, or a visitor without a session calls any recipe route.'
+  expected: the member's requests answer 404 and the visitor's answer 401, and the
+    recipe is unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_recipes
+    name: test_a_member_s_recipes_are_private
+- case: REC-009
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the recipe.'
+  expected: the API returns 123.3333 kcal per serving, 4.3333 g protein, 20 g carbohydrates
+    and 2.3333 g fat and the web shows 123 kcal and the macros with one decimal and
+    a Spanish comma
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_values
+    name: test_per_serving_values_divide_the_batch_from_unrounded_values
+- case: REC-009
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member reads the recipe.'
+  expected: the API returns 123.3333 kcal per serving, 4.3333 g protein, 20 g carbohydrates
+    and 2.3333 g fat and the web shows 123 kcal and the macros with one decimal and
+    a Spanish comma
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rec-recipes.test.tsx
+    name: per_serving_values_divide_the_batch_from_unrounded_values
+- case: REC-010
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the recipe, and
+    then another with no fiber at all.'
+  expected: the first has the fiber total flagged partial, the second has no fiber
+    and not zero
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_values
+    name: test_recipe_fiber_is_partial_when_an_ingredient_lacks_it
+- case: REC-011
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member changes the kcal of Avena.'
+  expected: reading the recipe returns the new values, while the entries already logged
+    from it keep theirs
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_values
+    name: test_editing_a_food_updates_the_recipes_that_use_it
+- case: REC-012
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member deletes Avena.'
+  expected: the response is 409 food_in_recipe listing Gachas and Tortitas, the food
+    is kept and the web names the recipes
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_values
+    name: test_a_food_used_by_a_recipe_cannot_be_deleted
+- case: REC-012
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member deletes Avena.'
+  expected: the response is 409 food_in_recipe listing Gachas and Tortitas, the food
+    is kept and the web names the recipes
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rec-recipes.test.tsx
+    name: a_food_used_by_a_recipe_cannot_be_deleted
+- case: REC-013
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the nutrition-api interaction.
+  expected: the response is 201 with an entry of 108.5 kcal, source manual, the recipe
+    reference and unit serving, and the day lists it under Desayuno with the recipe
+    name
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: nutrition-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_log
+    name: test_a_recipe_is_logged_by_servings_as_a_snapshot
+  - repo: fitos-web
+    suite: default
+    classname: tests/rec-recipes.test.tsx
+    name: a_recipe_is_logged_by_servings_as_a_snapshot
+- case: REC-014
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member edits the recipe and
+    later deletes it.'
+  expected: the entry keeps its name, quantity and values both times
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_log
+    name: test_recipe_entries_keep_the_snapshot_when_the_recipe_changes
+- case: REC-015
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member logs 0 or negative servings,
+    a date after today, or a recipe or label of another member.'
+  expected: the responses are 422 invalid_quantity, 422 future_date and 404 and no
+    entry is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_log
+    name: test_a_recipe_entry_needs_valid_servings_date_and_owners
+- case: REC-016
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member changes the quantity
+    to 2 servings and then edits the recipe.'
+  expected: the entry shows 434 kcal and the recipe edit does not change it
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rec_log
+    name: test_editing_a_recipe_entry_recomputes_from_its_snapshot
+- case: REC-017
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member opens Recetas.'
+  expected: the first sees name, servings and per-serving kcal for each recipe and
+    the second sees Aún no hay recetas with Crear receta as the primary action
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rec-recipes.test.tsx
+    name: recetas_lists_the_member_s_recipes_with_an_empty_state
+- case: REC-018
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member adds ingredients from their
+    foods with quantities and servings.'
+  expected: the batch and per-serving values update as they change, saving stays disabled
+    until the recipe is valid and a food without required macros cannot be added
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rec-recipes.test.tsx
+    name: the_editor_previews_the_recipe_before_saving
+- case: REC-019
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member taps Registrar, chooses 1.5
+    servings and Comida and confirms.'
+  expected: the sheet previews the values, the entry is created and appears in Día
+    under Comida
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rec-recipes.test.tsx
+    name: a_recipe_is_logged_from_its_detail
+- case: REC-020
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member opens /app/nutricion/recetas,
+    /app/nutricion/recetas/nueva, a recipe detail and its /editar and reloads each.'
+  expected: the same screen is shown every time
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rec-recipes.test.tsx
+    name: recipe_screens_are_addressable_by_url
+- case: REC-021
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with recipes, the member opens
+    Recetas, its detail and the editor at 1280, 768 and 390 px in light and dark.
+  expected: the layout follows the shell patterns, rows are stacked on mobile, the
+    editor uses its step flow and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: REC-022
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the Recetas list and the recipe editor
+    built by this propose, the concept is reviewed against the design gates.
+  expected: it meets the gates, reuses the shell patterns and is listed in DESIGN.md
+    generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: TGT-001
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the nutrition-api interaction.
+  expected: the response is 200 with the target effective from today in the member's
+    timezone and reading the target returns it
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: nutrition-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_target
+    name: test_a_target_is_set_from_today
+  - repo: fitos-web
+    suite: default
+    classname: tests/tgt-target.test.tsx
+    name: a_target_is_set_from_today
+- case: TGT-002
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member saves a target with zero
+    kcal or a negative macro.'
+  expected: the response is 422 with the offending fields, the target is unchanged
+    and the form shows the error
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_target
+    name: test_a_target_needs_positive_kcal_and_non_negative_macros
+- case: TGT-002
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member saves a target with zero
+    kcal or a negative macro.'
+  expected: the response is 422 with the offending fields, the target is unchanged
+    and the form shows the error
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/tgt-target.test.tsx
+    name: a_target_needs_positive_kcal_and_non_negative_macros
+- case: TGT-003
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member sets 2000 kcal with 100
+    g protein, 100 g carbohydrates and 20 g fat.'
+  expected: the target is saved with a coherence warning, the web shows the warning
+    and neither blocks nor corrects the values
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_target
+    name: test_an_incoherent_target_warns_but_saves
+- case: TGT-003
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member sets 2000 kcal with 100 g
+    protein, 100 g carbohydrates and 20 g fat.'
+  expected: the target is saved with a coherence warning, the web shows the warning
+    and neither blocks nor corrects the values
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/tgt-target.test.tsx
+    name: an_incoherent_target_warns_but_saves
+- case: TGT-004
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the target and
+    the day.'
+  expected: both return no target and no remaining, never zero values
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_target
+    name: test_a_member_without_a_target_has_none
+- case: TGT-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: each member reads the target and
+    the history, and the visitor calls any target route.'
+  expected: each member sees only their own and the visitor gets 401
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_target
+    name: test_targets_belong_to_their_member
+- case: TGT-006
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member sets another on 9 December.'
+  expected: the first ends on 8 December and the second is active from 9 December
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_history
+    name: test_a_new_target_ends_the_previous_one
+- case: TGT-007
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member sets another today.'
+  expected: only one target exists for today with the latest values
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_history
+    name: test_a_target_set_twice_on_the_same_day_is_replaced
+- case: TGT-008
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the nutrition-api interaction.
+  expected: the first shows 2400 and the second 2200, and a day before the first target
+    shows no target
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: nutrition-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_history
+    name: test_past_days_keep_the_target_they_had
+  - repo: fitos-web
+    suite: default
+    classname: tests/tgt-target.test.tsx
+    name: past_days_keep_the_target_they_had
+- case: TGT-009
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the history.'
+  expected: they are returned newest first with their effective dates and the active
+    one has no end
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_history
+    name: test_the_history_lists_targets_newest_first
+- case: TGT-010
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads a day after today.'
+  expected: the day is read-only and shows that target
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_history
+    name: test_a_future_day_shows_the_target_active_today
+- case: TGT-011
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the nutrition-api interaction.
+  expected: the remaining is 720 kcal and each macro is the target minus the consumed
+    value
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: nutrition-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_day
+    name: test_the_day_returns_the_remaining_against_its_target
+  - repo: fitos-web
+    suite: default
+    classname: tests/tgt-target.test.tsx
+    name: the_day_returns_the_remaining_against_its_target
+- case: TGT-012
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the day.'
+  expected: the API returns a remaining of minus 130 kcal and the web says 130 kcal
+    por encima with no error styling
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_day
+    name: test_an_exceeded_target_is_stated_neutrally
+- case: TGT-012
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member reads the day.'
+  expected: the API returns a remaining of minus 130 kcal and the web says 130 kcal
+    por encima with no error styling
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/tgt-target.test.tsx
+    name: an_exceeded_target_is_stated_neutrally
+- case: TGT-013
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the day.'
+  expected: the totals are absent, the remaining is the target and the web shows the
+    target without presenting zero consumption
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_day
+    name: test_an_empty_day_with_a_target_shows_the_full_target
+- case: TGT-013
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member reads the day.'
+  expected: the totals are absent, the remaining is the target and the web shows the
+    target without presenting zero consumption
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/tgt-target.test.tsx
+    name: an_empty_day_with_a_target_shows_the_full_target
+- case: TGT-014
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member opens Día.'
+  expected: the consumed values are shown and Definir objetivo appears as a discreet
+    link to Objetivo, with no invented target
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/tgt-target.test.tsx
+    name: without_a_target_d_a_shows_a_quiet_link
+- case: TGT-015
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads each day.'
+  expected: the remaining fiber is absent in both and present only when the target
+    and the totals have fiber
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_tgt_day
+    name: test_remaining_fiber_needs_both_the_target_and_the_data
+- case: TGT-016
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member switches between the segments.'
+  expected: the segments sit under the page title, the selected one follows the URL
+    and the date strip belongs only to Día
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/tgt-target.test.tsx
+    name: nutrici_n_shows_d_a_recetas_and_objetivo_as_segments
+- case: TGT-017
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the member opens Objetivo, edits the
+    target and saves.'
+  expected: the active target, its source and effective date and the history are shown
+    and the new target appears at the top of the history
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/tgt-target.test.tsx
+    name: objetivo_shows_the_active_target_and_its_history
+- case: TGT-018
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with a target and entries, the
+    member opens Día and Objetivo at 1280, 768 and 390 px in light and dark.
+  expected: the summary stays visible while the meals scroll, collapsing to one line
+    on mobile, and the editor and history follow the shell patterns
+  participants:
+  - fitos-web
+  tests: []
+- case: TGT-019
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the Objetivo segment and the Día summary
+    with remaining built by this propose, the concept is reviewed against the design
+    gates.
+  expected: it meets the gates, reuses the shell patterns and is listed in DESIGN.md
+    generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+opened: '2026-12-09'
+schema: 1
+state: frozen
+base: f821e8ef1717592021ca89c9a71a31a1e27c3718
+approved_by: Igor Ibañez
