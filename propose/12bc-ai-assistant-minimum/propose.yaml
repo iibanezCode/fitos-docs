@@ -827,5 +827,23 @@ points:
 opened: '2026-12-08'
 schema: 1
 state: frozen
-base: 19c3d8847268b7c7b061ee58b07c51a39e4775cf
+base: 070a05c874d835f440da453492c82667815644fc
 approved_by: Igor Ibañez
+decisions:
+- finding: fitos-web-T03-F0b8b487e4cfa431a81072b358ab471f7
+  decision: resolved
+  reason: No se reproduce en el stack integrado de v0.3.0. GET /api/ai/conversations
+    responde 200 y 201 y el flujo del asistente funciona con el proveedor real. El
+    404 original venia de un stack Compose aislado cuyo checkout hermano de backend
+    aun no tenia esa ruta.
+  actor: Igor Ibañez
+previous: b21f8547ddda1a79eed57ae6d39a950b765c1761
+review:
+  reason: 'Decide finding fitos-web-T03-F0b8b487: resolved, not reproduced in the
+    integrated stack; no scope or task change'
+  actor: Igor Ibañez
+  proposal_changed: false
+  affected: []
+  decisions:
+  - finding: fitos-web-T03-F0b8b487e4cfa431a81072b358ab471f7
+    decision: resolved
