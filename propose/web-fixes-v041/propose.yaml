@@ -1,0 +1,139 @@
+title: 'Web fixes from v0.4.0: verification link, color scheme and mobile summary'
+objective: Fix the three defects found while delivering v0.4.0 and reverify the manual
+  points that v0.4.0 omitted. A valid email verification link must verify once and
+  show Correo confirmado instead of Este enlace ya no sirve. The web must follow the
+  system color scheme, because the fixed light class on html disables the dark tokens.
+  The Día summary must collapse to one line below 768 px while the meals scroll. AUT-005,
+  REC-021 and TGT-018 are verified by hand again.
+tasks:
+- id: T01
+  repo: fitos-web
+  title: Verify the email link once
+  cases:
+  - AUT-004
+  - AUT-005
+- id: T02
+  repo: fitos-web
+  title: Follow the system color scheme
+  cases:
+  - NAV-011
+  - REC-021
+- id: T03
+  repo: fitos-web
+  title: One-line Día summary on mobile
+  depends_on:
+  - T02
+  cases:
+  - TGT-018
+points:
+- case: AUT-004
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the visitor opens a valid verification
+    link and the page is remounted.'
+  expected: the page shows Correo confirmado and sends one verification request.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/verify.test.tsx
+    name: a_valid_link_sends_one_verification_request_across_a_remount
+- case: AUT-004
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given an unverified account with a valid token,
+    the visitor opens the verification link in the browser.
+  expected: The page shows Correo confirmado, the network log has a single POST to
+    /api/auth/verify and the member can sign in.
+  participants:
+  - fitos-web
+- case: AUT-005
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a verification token that is expired
+    or already used, the visitor opens the link.
+  expected: The response is 410 token_expired_or_used and the web offers to resend
+    the link.
+  participants:
+  - fitos-web
+- case: NAV-011
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the root layout and the color tokens.'
+  expected: the html element has no fixed light class and the dark tokens apply when
+    the system prefers dark.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/design-gates.test.ts
+    name: the_color_scheme_follows_the_system_preference
+- case: NAV-011
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a signed-in member, the member opens
+    the app with the system set to dark and then to light.
+  expected: The shell uses the dark tokens when the system prefers dark and the light
+    tokens when it prefers light.
+  participants:
+  - fitos-web
+- case: REC-021
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with recipes, the member opens
+    Recetas, its detail and the editor at 1280, 768 and 390 px in light and dark.
+  expected: the layout follows the shell patterns, rows are stacked on mobile, the
+    editor uses its step flow and nothing is clipped
+  participants:
+  - fitos-web
+- case: TGT-018
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with a target and entries, the
+    member opens Día and Objetivo at 1280, 768 and 390 px in light and dark.
+  expected: the summary stays visible while the meals scroll, collapsing to one line
+    on mobile, and the editor and history follow the shell patterns
+  participants:
+  - fitos-web
+- case: AUT-004
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the visitor opens the verification
+    link.'
+  expected: The response is 200 verified and the member can sign in.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_auth_verify
+    name: test_aut_004_valid_link_verifies_the_account
+- case: AUT-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the visitor opens the link.'
+  expected: The response is 410 token_expired_or_used and the web offers to resend
+    the link.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_auth_verify
+    name: test_aut_005_expired_or_used_link_is_410
+opened: '2026-12-09'
+schema: 1
+state: frozen
+base: 50579ed1c800da1ac98aeabf16e0afefbf84329f
+approved_by: Igor Ibañez
