@@ -1,0 +1,47 @@
+title: 'NAV shell: four tabs'
+objective: Correct the NAV shell requirement and its three manual cases so they name
+  the four member tabs (Hoy, Entreno, Progreso and Nutrición) that the product has
+  shown since propose 10a and that NUT-R06 already requires, and reverify them by
+  hand. No behavior changes.
+tasks:
+- id: T01
+  repo: fitos-web
+  title: Reverify the shell tab cases against four tabs
+  cases:
+  - NAV-001
+  - NAV-002
+  - NAV-003
+points:
+- case: NAV-001
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a signed-in member on a 1280 px screen,
+    the member opens the app.
+  expected: The sidebar shows Hoy, Entreno, Progreso and Nutrición and the profile
+    opens Ajustes.
+  participants:
+  - fitos-web
+- case: NAV-002
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a signed-in member on a 768 px screen,
+    the member opens the app.
+  expected: An icon rail shows the four tabs.
+  participants:
+  - fitos-web
+- case: NAV-003
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a signed-in member on a 390 px screen,
+    the member opens the app.
+  expected: A bottom bar shows the four tabs.
+  participants:
+  - fitos-web
+opened: '2026-12-09'
+schema: 1
+state: frozen
+base: 732c1ce4055425777038ab935f6b57abcdda6cc8
+approved_by: Igor Ibañez
