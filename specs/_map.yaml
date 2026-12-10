@@ -1,8 +1,8 @@
 schema: 1
-baseline: &id002
+baseline:
   fitos-infra: 78b9fc21b1e66dfdef7214255a98fcc009d5e218
   fitos-backend: 42ccc7c889feb60cb0bea369f731f02d8ba3489b
-  fitos-web: d173fe964e1310aec617f3e14b4882664a984786
+  fitos-web: b18a195260c9040136619d1d21050c460e2a5c97
 spec_modules:
   SYS:
     name: System availability
@@ -56,7 +56,10 @@ spec_modules:
   REC:
     name: Recipes
     state: closed
-    sources: *id002
+    sources: &id002
+      fitos-infra: 78b9fc21b1e66dfdef7214255a98fcc009d5e218
+      fitos-backend: 42ccc7c889feb60cb0bea369f731f02d8ba3489b
+      fitos-web: d173fe964e1310aec617f3e14b4882664a984786
   TGT:
     name: Targets
     state: closed

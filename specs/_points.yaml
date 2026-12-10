@@ -2971,17 +2971,6 @@ points:
     suite: default
     classname: tests/rec-recipes.test.tsx
     name: recipe_screens_are_addressable_by_url
-- case: REC-021
-  id: web
-  mode: manual
-  platform: Web
-  steps: In the available environment, given a member with recipes, the member opens
-    Recetas, its detail and the editor at 1280, 768 and 390 px in light and dark.
-  expected: the layout follows the shell patterns, rows are stacked on mobile, the
-    editor uses its step flow and nothing is clipped
-  participants:
-  - fitos-web
-  tests: []
 - case: REC-022
   id: web
   mode: manual
@@ -3307,17 +3296,6 @@ points:
     suite: default
     classname: tests/tgt-target.test.tsx
     name: objetivo_shows_the_active_target_and_its_history
-- case: TGT-018
-  id: web
-  mode: manual
-  platform: Web
-  steps: In the available environment, given a member with a target and entries, the
-    member opens Día and Objetivo at 1280, 768 and 390 px in light and dark.
-  expected: the summary stays visible while the meals scroll, collapsing to one line
-    on mobile, and the editor and history follow the shell patterns
-  participants:
-  - fitos-web
-  tests: []
 - case: TGT-019
   id: web
   mode: manual
@@ -3327,6 +3305,55 @@ points:
     gates.
   expected: it meets the gates, reuses the shell patterns and is listed in DESIGN.md
     generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-011
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: Run the web suite, checking that the root layout does not force light mode
+    and that the token CSS applies dark values under the system dark preference when
+    no explicit theme class is present.
+  expected: Public pages can use the system dark and light tokens while explicit member
+    light/dark classes remain supported.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/design-gates.test.ts
+    name: the_color_scheme_follows_the_system_preference
+- case: NAV-011
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment without an active member theme, open public
+    pages such as Entrar and Registro with the system set to dark and then light.
+  expected: The public pages use dark tokens for system dark and light tokens for
+    system light; a saved member choice remains governed by ACC-R03.
+  participants:
+  - fitos-web
+  tests: []
+- case: REC-021
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with recipes, the member opens
+    Recetas, its detail and the editor at 1280, 768 and 390 px in light and dark.
+  expected: the layout follows the shell patterns, rows are stacked on mobile, the
+    editor uses its step flow and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: TGT-018
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with a target and entries, the
+    member opens Día and Objetivo at 1280, 768 and 390 px in light and dark.
+  expected: the summary stays visible while the meals scroll, collapsing to one line
+    on mobile, and the editor and history follow the shell patterns
   participants:
   - fitos-web
   tests: []

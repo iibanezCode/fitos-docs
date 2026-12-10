@@ -189,3 +189,4 @@
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.4.0 | v0.4.0 | Delivery | TGT-001, TGT-002, TGT-003, TGT-004, TGT-005, TGT-006, TGT-007, TGT-008, TGT-009, TGT-010, TGT-011, TGT-012, TGT-013, TGT-014, TGT-015, TGT-016, TGT-017, TGT-018, TGT-019, TGT-R01, TGT-R02, TGT-R03, TGT-R04, TGT-R05 |
+| v0.4.1 | v0.4.1 | Delivery | TGT-018 |

@@ -99,9 +99,22 @@
 - **Verification:** Web: Manual
 
 
+
+### NAV-R05 · Color scheme
+- **Statement:** When no saved member theme is active, the web MUST follow the system color scheme, using dark semantic tokens when the system prefers dark and light tokens otherwise. A signed-in member's saved light or dark choice takes precedence as specified by ACC-R03.
+
+
+#### NAV-011 · Public screens follow the system scheme
+- **Type:** Success
+- **Given** a visitor without an active saved member theme
+- **When** the visitor opens the public web with the system set to dark and then to light
+- **Then** the public screens use dark tokens when the system prefers dark and light tokens when it prefers light
+- **Verification:** Web: Automated · Web: Manual
+
 ## 11. History
 
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.1.0 | v0.1.0 | Delivery | NAV-001, NAV-002, NAV-003, NAV-004, NAV-005, NAV-006, NAV-007, NAV-008, NAV-009, NAV-010, NAV-R01, NAV-R02, NAV-R03, NAV-R04 |
 | v0.3.1 | v0.3.1 | Delivery | NAV-001, NAV-002, NAV-003, NAV-R01 |
+| v0.4.1 | v0.4.1 | Delivery | NAV-011, NAV-R05 |

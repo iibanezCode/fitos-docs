@@ -216,3 +216,4 @@
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.4.0 | v0.4.0 | Delivery | REC-001, REC-002, REC-003, REC-004, REC-005, REC-006, REC-007, REC-008, REC-009, REC-010, REC-011, REC-012, REC-013, REC-014, REC-015, REC-016, REC-017, REC-018, REC-019, REC-020, REC-021, REC-022, REC-R01, REC-R02, REC-R03, REC-R04, REC-R05 |
+| v0.4.1 | v0.4.1 | Delivery | REC-021 |
