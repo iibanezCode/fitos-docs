@@ -1,0 +1,110 @@
+{
+  "ACC-001/web": {
+    "result": "passed",
+    "evidence": "Orca browser: registro, correo verificado, onboarding con nombre; /app/hoy y GET /api/auth/me 200 onboarded=true"
+  },
+  "NAV-001/web": {
+    "result": "passed",
+    "evidence": "Orca 1280px: sidebar con cuatro tabs y enlace Perfil · Ajustes"
+  },
+  "NAV-002/web": {
+    "result": "passed",
+    "evidence": "Orca 768px: rail de iconos con cuatro tabs"
+  },
+  "NAV-003/web": {
+    "result": "passed",
+    "evidence": "Orca 390px: barra inferior con cuatro tabs"
+  },
+  "NAV-007/web": {
+    "result": "passed",
+    "evidence": "Cuenta sin sesiones: Hoy muestra Crear tu primera rutina"
+  },
+  "SYS-003/web-connected": {
+    "result": "passed",
+    "evidence": "Orca página /: API conectada con backend Compose saludable"
+  },
+  "AUT-005/web": {
+    "result": "passed",
+    "evidence": "Orca: enlace ya usado muestra Este enlace ya no sirve y Reenviar enlace; fetch desde navegador devolvió 410 token_expired_or_used; reenvío ofreció confirmación"
+  },
+  "ACC-009/web": {
+    "result": "passed",
+    "evidence": "Orca: Preferencias PUT /api/me/preferences 200, GET profile 200 theme=dark, clase dark aplicada y persistente tras recarga"
+  },
+  "NAV-004/web": {
+    "result": "failed",
+    "evidence": "Orca 390px: Nutrición detalle de receta scrollY=248 y Hoy scrollY=208; tras alternar, cada ruta conserva su URL pero ambas vuelven a scrollY=0"
+  },
+  "SES-004/web": {
+    "result": "passed",
+    "evidence": "Orca perfiles aislados A/B: el segundo perfil reanudó borrador con 50 kg, 8 repeticiones y versión 3, igual que A"
+  },
+  "NAV-006/web": {
+    "result": "passed",
+    "evidence": "Orca 390px: registrador sin barra inferior; detalle de sesión terminada con barra inferior de cuatro tabs"
+  },
+  "HIS-004/web": {
+    "result": "passed",
+    "evidence": "Orca: cancelar mantuvo sesión; confirmar hizo DELETE 204, historial vacío, Última vez 204 y Progreso pasó de 1 sesión/400 kg a 0/0 kg"
+  },
+  "NAV-008/web": {
+    "result": "passed",
+    "evidence": "Orca: sesión completada de prueba situada en ayer en DB local; Hoy mostró 1 sesión esta semana, 400 kg y «sin sesiones hoy», sin estado vacío"
+  },
+  "NAV-011/web": {
+    "result": "passed",
+    "evidence": "Orca perfil aislado sin tema: set media dark/light; Registro usó fondo rgb(31,35,42)/rgb(250,246,240), sin clase explícita; preferencia de miembro se validó en ACC-009"
+  },
+  "REC-021/web": {
+    "result": "passed",
+    "evidence": "Orca: Recetas lista, detalle y editor en 1280/768/390 y claro/oscuro; sin desbordamiento horizontal; editor de 3 pasos y contenido móvil apilado"
+  },
+  "REC-022/web": {
+    "result": "failed",
+    "evidence": "Los conceptos 10bc/concept-01 y concept-02 existen, pero ninguna ruta 10bc figura en DESIGN.md generatedConcepts; incumple la expectativa de catálogo"
+  },
+  "TGT-018/web": {
+    "result": "failed",
+    "evidence": "Orca: Día conserva resumen móvil durante scroll, pero Objetivo a 390 px presenta editor con controles nativos sin patrón de shell e historial con texto pegado («gDesde»); captura c2e97e63"
+  },
+  "TGT-019/web": {
+    "result": "failed",
+    "evidence": "El concepto de Día 10a está listado, pero el concepto de Objetivo 10bc/concept-02 no figura en DESIGN.md generatedConcepts"
+  },
+  "NAV-010/concept-01": {
+    "result": "passed",
+    "evidence": "Orca concepto 01: revisión visual 390/1280 px claro/oscuro, sin desbordamiento horizontal; estados Vacío/Carga/Error/Guardado y ruta cubierta por DESIGN.md generatedConcepts (docs/design/concepts/01)"
+  },
+  "NAV-010/concept-02": {
+    "result": "passed",
+    "evidence": "Orca concepto 02: revisión visual 390/1280 px claro/oscuro, sin desbordamiento horizontal; estados Vacío/Carga/Error/Guardado y ruta cubierta por DESIGN.md generatedConcepts (docs/design/concepts/01)"
+  },
+  "NAV-010/concept-03": {
+    "result": "passed",
+    "evidence": "Orca concepto 03: revisión visual 390/1280 px claro/oscuro, sin desbordamiento horizontal; estados Vacío/Carga/Error/Guardado y ruta cubierta por DESIGN.md generatedConcepts (docs/design/concepts/01)"
+  },
+  "NAV-010/concept-04": {
+    "result": "passed",
+    "evidence": "Orca concepto 04: revisión visual 390/1280 px claro/oscuro, sin desbordamiento horizontal; estados Vacío/Carga/Error/Guardado y ruta cubierta por DESIGN.md generatedConcepts (docs/design/concepts/01)"
+  },
+  "NAV-010/concept-05": {
+    "result": "passed",
+    "evidence": "Orca concepto 05: revisión visual 390/1280 px claro/oscuro, sin desbordamiento horizontal; estados Vacío/Carga/Error/Guardado y ruta cubierta por DESIGN.md generatedConcepts (docs/design/concepts/01)"
+  },
+  "NAV-010/concept-06": {
+    "result": "passed",
+    "evidence": "Orca concepto 06: revisión visual 390/1280 px claro/oscuro, sin desbordamiento horizontal; estados Vacío/Carga/Error/Guardado y ruta cubierta por DESIGN.md generatedConcepts (docs/design/concepts/01)"
+  },
+  "NAV-010/concept-07": {
+    "result": "passed",
+    "evidence": "Orca concepto 07: revisión visual 390/1280 px claro/oscuro, sin desbordamiento horizontal; estados Vacío/Carga/Error/Guardado y ruta cubierta por DESIGN.md generatedConcepts (docs/design/concepts/01)"
+  },
+  "NAV-010/concept-08": {
+    "result": "passed",
+    "evidence": "Orca concepto 08: revisión visual 390/1280 px claro/oscuro, sin desbordamiento horizontal; estados Vacío/Carga/Error/Guardado y ruta cubierta por DESIGN.md generatedConcepts (docs/design/concepts/01)"
+  },
+  "NAV-010/concept-09": {
+    "result": "passed",
+    "evidence": "Orca concepto 09: revisión visual 390/1280 px claro/oscuro, sin desbordamiento horizontal; estados Vacío/Carga/Error/Guardado y ruta cubierta por DESIGN.md generatedConcepts (docs/design/concepts/01)"
+  }
+}
