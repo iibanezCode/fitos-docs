@@ -1,0 +1,86 @@
+title: 'Web fixes from v0.7.0: Spanish number format and progression line'
+objective: Fix the defects found while delivering v0.7.0. Every weight and volume
+  the web shows uses the Spanish format, with a comma as the decimal separator and
+  a dot as thousands separator from five digits, from one shared formatter; the exercise
+  progression is drawn as a line through its points; and the 08ab concept manifest
+  records the acceptance the product owner gave on 2026-12-10. No backend or infra
+  change.
+tasks:
+- id: T01
+  repo: fitos-web
+  title: Shared Spanish number formatter, progression line and accepted concept manifest
+  cases:
+  - ACC-014
+  - ACC-015
+  - TRP-021
+  - NAV-017
+points:
+- case: ACC-014
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given weights of 83.8 kg and 80 kg, volumes
+    of 5837 kg, 16716 kg and 29961.3 kg, and the same figures for a member who shows
+    lb, when the shared formatter renders them.'
+  expected: in kg they read «83,8 kg», «80 kg», «5837 kg», «16.716 kg» and «29.961,3
+    kg», in lb they keep at most one decimal with a comma, and none contains a decimal
+    point
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/acc.test.ts
+    name: weights_and_volumes_use_the_decimal_comma
+- case: ACC-015
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with sessions, records, an exercise
+    progression and a weekly volume whose figures have decimals or five digits, the
+    member opens Entreno, Progreso with the Entreno segment, a session detail, the
+    history and Hoy.
+  expected: the records, the chart summaries and axes, the tables, the week summary,
+    the session detail, the history and the Hoy tiles show weights and volumes with
+    the decimal comma and, from five digits, the dot as thousands separator, and none
+    shows a decimal point
+  participants:
+  - fitos-web
+  tests: []
+- case: TRP-021
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with sessions of an exercise
+    on three different dates, and another with a single session, when each opens the
+    progression of that exercise.'
+  expected: the first sees a line through the three points in date order together
+    with the points, and the second sees the explanation instead of a chart
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/trp.test.tsx
+    name: the_progression_is_drawn_as_a_line
+- case: NAV-017
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the manifest of the concepts of propose
+    08ab, which the product owner accepted on 2026-12-10, when the design gates test
+    reads it.'
+  expected: each concept records its acceptance by the product owner on that date
+    and none says that its acceptance is pending
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/design-gates.test.ts
+    name: the_accepted_concepts_are_recorded_as_accepted
+opened: '2026-12-11'
+schema: 1
+state: frozen
+base: db6a4ee0d6753ae76a973447bea16a494bf58db8
+approved_by: Igor Ibañez
