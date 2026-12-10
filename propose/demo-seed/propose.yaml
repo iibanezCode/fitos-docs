@@ -1,0 +1,168 @@
+title: Demo data seed
+objective: A developer or presenter can load a believable demo member into a running
+  stack with one command, sign in with documented credentials and see routines, twelve
+  weeks of sessions, progress and nutrition. The seed is guarded by an explicit environment
+  variable, is safe to repeat and can reset only the demo data. No schema change and
+  no AI conversations.
+new_spec_modules:
+  DEM: Demo data
+tasks:
+- id: T01
+  repo: fitos-backend
+  title: Guarded seed command, demo member, reset and idempotence
+  cases:
+  - DEM-001
+  - DEM-002
+  - DEM-003
+  - DEM-007
+  - DEM-008
+- id: T02
+  repo: fitos-backend
+  title: Routines, twelve weeks of sessions and nutrition data
+  depends_on:
+  - T01
+  cases:
+  - DEM-004
+  - DEM-005
+  - DEM-006
+  - DEM-007
+  - DEM-008
+- id: T01
+  repo: fitos-infra
+  title: Seed script and README
+  cases:
+  - DEM-009
+points:
+- case: DEM-001
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which runs the seed with the variable unset and with
+    other values.
+  expected: It exits nonzero naming the variable and no rows are created, changed
+    or deleted.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_the_seed_refuses_to_run_unless_allowed
+- case: DEM-002
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which runs the seed with the variable true on an empty
+    database.
+  expected: It exits zero and the demo member exists.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_the_seed_runs_when_explicitly_allowed
+- case: DEM-003
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which signs in with the documented credentials after
+    seeding.
+  expected: Sign-in succeeds, the member is onboarded with a display name and the
+    password is stored hashed.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_the_demo_member_can_sign_in
+- case: DEM-004
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which lists active and archived routines after seeding.
+  expected: Three active and one archived routine with at least four ordered exercises
+    each, in Spanish.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_the_demo_member_has_routines_in_every_state
+- case: DEM-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which reads history and progress after seeding on
+    a known day.
+  expected: 36 finished sessions over 12 weeks, none in the future, with progressing
+    weights, identical on a repeat.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_the_demo_member_has_twelve_weeks_of_finished_sessions
+- case: DEM-006
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which reads foods, recipes, target and 28 day summaries
+    after seeding.
+  expected: At least ten foods and two recipes, one target in effect, 28 days with
+    entries in at least three meals and values from the application calculation.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_the_demo_member_has_a_target_foods_recipes_and_logged_days
+- case: DEM-007
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which seeds twice on the same day.
+  expected: Exit zero and the same row counts and member id.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_running_the_seed_twice_changes_nothing
+- case: DEM-008
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which seeds with --reset next to an ordinary member.
+  expected: The demo member is recreated and the ordinary member, their data and the
+    catalog are unchanged.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_reset_removes_only_the_demo_data
+- case: DEM-009
+  id: infra
+  mode: manual
+  platform: Infra
+  steps: In the available environment, with the stack running, the person runs the
+    seed script, signs in on the web with the documented credentials and opens Hoy,
+    Entreno, Progreso and Nutrición.
+  expected: The script succeeds without the permission variable in the stack environment
+    and the four tabs show routines, history, progress and nutrition data for the
+    demo member.
+  participants:
+  - fitos-infra
+  tests: []
+opened: '2026-12-10'
+schema: 1
+state: frozen
+base: 4a9a9d8f2a67514df8f341191fb8ea2e944f7855
+approved_by: Igor Ibañez
