@@ -1,0 +1,217 @@
+title: 'Routine lifecycle: duplicate, archive, restore and delete'
+objective: A member can duplicate, archive, restore and delete their routines. An
+  archived routine stays readable but cannot be edited or started and is listed in
+  its own view; deleting is definitive for the member. Finished sessions, their routine
+  name and a draft already started from the routine are never removed. The routine
+  detail offers the actions and a link at the end of Rutinas opens the archived view.
+tasks:
+- id: T01
+  repo: fitos-backend
+  title: 'Routine lifecycle: model, migration, API and contract'
+  cases:
+  - RTN-008
+  - RTN-011
+  - RTN-012
+  - RTN-013
+  - RTN-014
+  - RTN-015
+  - RTN-016
+- id: T01
+  repo: fitos-web
+  title: Lifecycle actions in the routine detail and the archived view
+  cases:
+  - RTN-010
+  - RTN-011
+  - RTN-013
+  - RTN-014
+  - RTN-017
+  - RTN-018
+  - RTN-019
+contracts:
+  routines-api:
+    path: routines-api.md
+    revision: 9835081ab548561fa87078dcec6f3a7a4dd115ea
+    sha256: a85c1340d6694a7626ae08b19b527c3d950cd5f3534b6f3c33e8f0bbcaddc973
+  session-api:
+    path: session-api.md
+    revision: 9835081ab548561fa87078dcec6f3a7a4dd115ea
+    sha256: 2d395362478965cacdd460994574f1def121b78cafb93834e49b3b0bee93cbde
+points:
+- case: RTN-008
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which lists routines with active and archived ones.
+  expected: Only the active routines are returned, the most recently performed first,
+    then the rest by name.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn
+    name: test_routines_are_ordered_by_last_performed_then_name
+- case: RTN-010
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with an active and an archived
+    routine, the member opens each detail and looks for actions.
+  expected: The active one offers Editar, Empezar, Duplicar, Archivar and Eliminar
+    with no overflow menu on the cards; the archived one offers Restaurar, Duplicar
+    and Eliminar.
+  participants:
+  - fitos-web
+  tests: []
+- case: RTN-011
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the routines-api interaction.
+  expected: The response is 201 with a new active routine named after the original
+    plus « (copia)» with the same notes and ordered exercises, and editing the copy
+    leaves the original unchanged.
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: routines-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn_lifecycle
+    name: test_duplicating_copies_the_routine
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn-lifecycle.test.tsx
+    name: duplicating_calls_the_api_and_opens_the_copy
+- case: RTN-012
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which archives and restores a routine.
+  expected: After archiving it is only in the archived list and repeating the archive
+    answers 200; after restoring it is listed again with its last performed date.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn_lifecycle
+    name: test_archiving_hides_a_routine_and_restoring_brings_it_back
+- case: RTN-013
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the routines-api interaction.
+  expected: Editing and starting answer 409 routine_archived with nothing changed
+    and no draft created; reading answers 200 flagged archived.
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: routines-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn_lifecycle
+    name: test_an_archived_routine_is_read_only
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn-lifecycle.test.tsx
+    name: an_archived_routine_error_is_shown_without_changes
+- case: RTN-014
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the routines-api interaction.
+  expected: The response is 204, the routine answers 404 everywhere and is in no list,
+    and History and Progress keep the finished sessions with their routine name.
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: routines-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn_lifecycle
+    name: test_deleting_a_routine_keeps_the_finished_sessions
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn-lifecycle.test.tsx
+    name: deleting_calls_the_api_and_returns_to_the_list
+- case: RTN-015
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which archives or deletes a routine with a draft and
+    finishes it.
+  expected: The draft stays readable and savable and finishing it creates the session
+    with its routine name.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn_lifecycle
+    name: test_a_draft_outlives_its_routine
+- case: RTN-016
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which duplicates, archives, restores and deletes another
+    member's routine.
+  expected: Every response is 404 and the routine is unchanged.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn_lifecycle
+    name: test_another_member_s_routine_cannot_be_changed
+- case: RTN-017
+  id: web
+  mode: automated
+  platform: Web
+  steps: Run the web suite, which opens the detail of an active and of an archived
+    routine and uses the actions.
+  expected: The detail offers the actions of the state, archiving needs no confirmation
+    and deleting asks for confirmation saying past sessions are kept before calling
+    the API.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn-lifecycle.test.tsx
+    name: the_detail_offers_the_actions_of_the_routine_state
+- case: RTN-018
+  id: web
+  mode: automated
+  platform: Web
+  steps: Run the web suite, which opens Rutinas, follows Rutinas archivadas and restores
+    a routine.
+  expected: The list shows only active routines with the link at its end, the link
+    opens a view with only the archived ones, and a restored routine leaves that view.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn-lifecycle.test.tsx
+    name: archived_routines_have_their_own_view
+- case: RTN-019
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with active and archived routines,
+    the member opens the list, a detail, the delete confirmation and the archived
+    view at 1280, 768 and 390 px in light and dark.
+  expected: The layout follows the shell patterns, the actions are reachable on mobile
+    and nothing is clipped.
+  participants:
+  - fitos-web
+  tests: []
+opened: '2026-12-10'
+schema: 1
+state: frozen
+base: 9835081ab548561fa87078dcec6f3a7a4dd115ea
+approved_by: Igor Ibañez
