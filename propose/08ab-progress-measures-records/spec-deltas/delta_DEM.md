@@ -12,7 +12,7 @@
 - **Type:** Success
 - **Given** a seeded database on a known day
 - **When** the demo member reads their history and progress
-- **Then** each of the 12 complete Monday-to-Sunday weeks before the current week holds exactly 3 finished sessions, 36 in all, the current week holds only sessions dated before that day, none is dated in the future, the weights for the main lift of each routine are higher in the last complete week than in the first, and the same seed on the same day produces the same sessions
+- **Then** each of the 12 complete Monday-to-Sunday weeks before the current week holds exactly 3 finished sessions, on its Monday, Wednesday and Friday, 36 in all, the current week holds the sessions of those weekdays that fall before that day and none dated that day or later, the weights for the main lift of each routine are higher in the last complete week than in the first, and the same seed on the same day produces the same sessions
 - **Verification:** Backend: Automated
 
 #### DEM-010 · The demo member has measurements and a streak

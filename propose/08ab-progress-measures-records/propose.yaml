@@ -97,6 +97,16 @@ tasks:
   - NAV-014
   - NAV-015
   - NAV-016
+- id: T05
+  repo: fitos-backend
+  title: Seed sessions on Monday, Wednesday and Friday and in the current week
+  depends_on:
+  - T04
+  addresses:
+  - T04
+  cases:
+  - DEM-005
+  - DEM-010
 sprints:
 - id: 08a-body-measurements
   tasks:
@@ -111,6 +121,8 @@ sprints:
   - task: T03
     repo: fitos-backend
   - task: T04
+    repo: fitos-backend
+  - task: T05
     repo: fitos-backend
   - task: T02
     repo: fitos-web
@@ -622,10 +634,11 @@ points:
   steps: 'Run the backend suite, which covers: given a seeded database on a known
     day, when the demo member reads their history and progress.'
   expected: each of the 12 complete Monday-to-Sunday weeks before the current week
-    holds exactly 3 finished sessions, 36 in all, the current week holds only sessions
-    dated before that day, none is dated in the future, the weights for the main lift
-    of each routine are higher in the last complete week than in the first, and the
-    same seed on the same day produces the same sessions
+    holds exactly 3 finished sessions, on its Monday, Wednesday and Friday, 36 in
+    all, the current week holds the sessions of those weekdays that fall before that
+    day and none dated that day or later, the weights for the main lift of each routine
+    are higher in the last complete week than in the first, and the same seed on the
+    same day produces the same sessions
   participants:
   - fitos-backend
   tests:
@@ -891,8 +904,23 @@ points:
     suite: default
     classname: tests/nav.test.ts
     name: hoy_without_measurements_says_so
+review:
+  reason: Add T05 backend addressing T04 so the demo seed fills the current week
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected:
+  - task: T04
+    repo: fitos-backend
+    reason: DEM-005 changed; T04 is implemented and stays as it is, T05 adapts it
+    source: declared
+  - task: T05
+    repo: fitos-backend
+    reason: task added in review
+    source: declared
+  decisions: []
 opened: '2026-12-10'
+previous: 9b7af3b10b436e46e187ac6b3f0e28d705520457
 schema: 1
 state: frozen
-base: 22c1c869ad34b1a03207687d644e0f46dadcfe02
+base: 072451d140b7937895f9386ccb16b447abe6e87f
 approved_by: Igor Ibañez
