@@ -73,11 +73,6 @@ points:
     on mobile, and the editor and history follow the shell patterns
   participants:
   - fitos-web
-opened: '2026-12-09'
-schema: 1
-state: frozen
-base: 62217ba6d9d1758a87a4c4c0bc4b987a0d3d09db
-approved_by: Igor Ibañez
 decisions:
 - finding: fitos-web-T01-F14cd62c228e14dceadced05d920590e7
   decision: resolved
@@ -99,21 +94,23 @@ decisions:
     is active; ACC-R03 and ACC-009 remain unchanged. T02 removes the fixed root light
     class and verifies public pages; T03 remains dependent on T02.
   actor: Igor Ibañez
-review:
-  reason: Preserve saved member theme while public pages follow the system scheme
+- finding: fitos-web-T02-Fa166f2439f1d437da0104647fd198639
+  decision: resolved
+  reason: Local plan correction only. The existing tests/profile-provider.test.tsx
+    assert the old forced light class after clear and unmount. Under the approved
+    scope (no active saved profile means neither explicit light nor dark class, so
+    the system scheme applies; a signed-in saved member choice prevails) those two
+    assertions are updated to expect neither class. No case, point, task, contract
+    or delta changes; T02 is replanned with that test file added to its paths.
   actor: Igor Ibañez
-  proposal_changed: true
-  affected:
-  - task: T02
-    repo: fitos-web
-    reason: NAV-R05/NAV-011 and their web points now apply system color only without
-      an active saved theme; the T02 plan must use this scope.
-    source: declared
-  - task: T03
-    repo: fitos-web
-    reason: T03 depends on T02 and its light/dark review must distinguish the saved
-      member theme from public system behavior.
-    source: declared
+opened: '2026-12-09'
+previous: 971166d2b6bad2cac3f1fa489063d965d2c55f66
+review:
+  reason: Resolve local plan finding on obsolete profile-provider test expectations;
+    no scope change
+  actor: Igor Ibañez
+  proposal_changed: false
+  affected: []
   decisions:
   - finding: fitos-web-T01-F14cd62c228e14dceadced05d920590e7
     decision: resolved
@@ -121,4 +118,9 @@ review:
     decision: resolved
   - finding: fitos-web-T02-F4547b4517e5149fdb5edc267842bcee8
     decision: resolved
-previous: 62217ba6d9d1758a87a4c4c0bc4b987a0d3d09db
+  - finding: fitos-web-T02-Fa166f2439f1d437da0104647fd198639
+    decision: resolved
+schema: 1
+state: frozen
+base: 971166d2b6bad2cac3f1fa489063d965d2c55f66
+approved_by: Igor Ibañez
