@@ -16,8 +16,29 @@ tasks:
   title: Style the Objetivo editor and history like the shell
   cases:
   - TGT-018
+- id: T03
+  repo: fitos-web
+  title: Keep the pending tab scroll across the session-guard remount
+  addresses:
+  - T01
+  cases:
+  - NAV-004
 opened: '2026-12-10'
+previous: 8647935698e94e538c763f36acf4612fa36b9e88
+review:
+  reason: 'T01 does not fix NAV-004 in the real browser: SessionGuard re-checks the
+    session on every route change and unmounts the Shell, so the hook-local pending
+    offset is lost before the target route renders. Add addressing task T03 that keeps
+    the pending offset outside the component; T01 stays unchanged.'
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected:
+  - task: T03
+    repo: fitos-web
+    reason: task added in review
+    source: derived
+  decisions: []
 schema: 1
 state: frozen
-base: b753cc4073bb23aa8cbaaa14037e3dafb3ff6a3f
+base: 8647935698e94e538c763f36acf4612fa36b9e88
 approved_by: Igor Ibañez
