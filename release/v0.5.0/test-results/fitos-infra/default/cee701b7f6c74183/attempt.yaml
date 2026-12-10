@@ -1,0 +1,42 @@
+id: cee701b7f6c74183
+started: '2026-12-10T19:22:05.818568+00:00'
+state: finished
+complete: true
+artifact_dir: attempts/2b3754e6bcd8dd6a0e10e261-v0.5.0/af4b4e0123f8d0b77362ac1fcc23317d5efa6862ac9cb6467281e5c37cc132fe/cee701b7f6c74183
+inputs:
+  definition:
+    repo: fitos-infra
+    name: default
+    command:
+    - sh
+    - scripts/test-ai-env.sh
+    complete:
+    - 0
+    - 1
+    junit:
+    - artifacts/infra-tests.xml
+    requires:
+    - sh
+    - docker
+    - python3
+    resources: []
+    environment: []
+    regression: true
+  candidates:
+    fitos-infra: 78b9fc21b1e66dfdef7214255a98fcc009d5e218
+  contracts: {}
+  environment: {}
+reports:
+  junit-0.xml: da12162e1c1ed220b09dd6991d0e1969c4bf78664faafcfa1b4672e96447f0d5
+tests:
+- classname: scripts.test_ai_env
+  name: test_ai_settings_reach_only_the_backend
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_settings_without_secrets
+  status: passed
+specs_sha: e3043a4e47c89e8e24239bf2e9b94101317f740a
+exit_code: 0
+duplicate_tests: []
+log: 3df9384c6fb4923601e612dcd8c0521ed9a7ae89c50e47fbfe2612386010f53c
+finished: '2026-12-10T19:22:06.197402+00:00'

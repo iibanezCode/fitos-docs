@@ -1,0 +1,84 @@
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /Users/igoribanez/.local/state/dsdd/worktrees/checkout-7fze5ln8/tree/.venv/bin/python3.12 -m pip install --upgrade pip
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/igoribanez/.local/state/dsdd/worktrees/checkout-7fze5ln8/tree
+plugins: anyio-4.16.0
+collected 305 items
+
+tests/test_acc_profile.py .............                                  [  4%]
+tests/test_acc_security.py ............                                  [  8%]
+tests/test_ai_actions.py ...........                                     [ 11%]
+tests/test_ai_chat.py .............                                      [ 16%]
+tests/test_ai_config.py ..                                               [ 16%]
+tests/test_ai_conversations.py .....                                     [ 18%]
+tests/test_ai_degradation.py ...                                         [ 19%]
+tests/test_ai_expiry.py .....                                            [ 20%]
+tests/test_ai_openapi.py ....                                            [ 22%]
+tests/test_ai_provider.py ....                                           [ 23%]
+tests/test_ai_read_tools.py .....                                        [ 25%]
+tests/test_ai_status.py ...                                              [ 26%]
+tests/test_auth_contract.py ..........                                   [ 29%]
+tests/test_auth_openapi.py .                                             [ 29%]
+tests/test_auth_register.py .....                                        [ 31%]
+tests/test_auth_reset.py ........                                        [ 34%]
+tests/test_auth_session.py .........                                     [ 37%]
+tests/test_auth_verify.py .....                                          [ 38%]
+tests/test_health.py ..                                                  [ 39%]
+tests/test_his.py ..........                                             [ 42%]
+tests/test_his_openapi.py .                                              [ 42%]
+tests/test_mailer.py .                                                   [ 43%]
+tests/test_migrations.py ......................                          [ 50%]
+tests/test_nut_access.py ...                                             [ 51%]
+tests/test_nut_day.py ........                                           [ 54%]
+tests/test_nut_entries.py ..............                                 [ 58%]
+tests/test_nut_foods.py .........                                        [ 61%]
+tests/test_nut_labels.py .......                                         [ 63%]
+tests/test_nut_openapi.py .....                                          [ 65%]
+tests/test_nut_quick.py ....                                             [ 66%]
+tests/test_profile_openapi.py .                                          [ 67%]
+tests/test_progress.py ..........                                        [ 70%]
+tests/test_progress_contract.py ...                                      [ 71%]
+tests/test_progress_openapi.py .                                         [ 71%]
+tests/test_rec_log.py ....                                               [ 73%]
+tests/test_rec_recipes.py ........                                       [ 75%]
+tests/test_rec_values.py ....                                            [ 77%]
+tests/test_rtn.py .............                                          [ 81%]
+tests/test_rtn_lifecycle.py ......                                       [ 83%]
+tests/test_rtn_openapi.py .                                              [ 83%]
+tests/test_security.py ....                                              [ 84%]
+tests/test_ses.py ..............................                         [ 94%]
+tests/test_ses_openapi.py ..                                             [ 95%]
+tests/test_tgt_day.py ....                                               [ 96%]
+tests/test_tgt_history.py .....                                          [ 98%]
+tests/test_tgt_target.py .....                                           [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /Users/igoribanez/.local/state/dsdd/worktrees/checkout-7fze5ln8/tree/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/igoribanez/.local/state/dsdd/worktrees/checkout-7fze5ln8/tree/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_migrations.py: 75 warnings
+  /Users/igoribanez/.local/state/dsdd/worktrees/checkout-7fze5ln8/tree/.venv/lib/python3.12/site-packages/alembic/config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+tests/test_migrations.py::test_upgrade_downgrade_upgrade
+tests/test_migrations.py::test_profile_migration_downgrade_and_upgrade
+tests/test_migrations.py::test_catalog_migration_downgrade_and_upgrade
+tests/test_migrations.py::test_draft_migration_downgrade_and_upgrade
+tests/test_migrations.py::test_nutrition_migration_downgrade_and_upgrade
+tests/test_migrations.py::test_entries_migration_downgrade_and_upgrade
+tests/test_migrations.py::test_recipe_entry_migration_preserves_existing_entries
+tests/test_migrations.py::test_ai_member_delete_cascades_conversations_without_audit_fk
+tests/test_migrations.py::test_ai_migration_downgrade_and_upgrade
+  /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:144: SAWarning: Skipped unsupported reflection of expression-based index uq_nutrition_recipes_member_name_ci
+    next(self.gen)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/igoribanez/.local/state/dsdd/worktrees/checkout-7fze5ln8/tree/artifacts/backend-tests.xml -
+====================== 305 passed, 86 warnings in 25.99s =======================
