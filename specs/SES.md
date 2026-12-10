@@ -94,19 +94,16 @@
 - **Verification:** Web: Automated
 
 ### SES-R03 · Finish a session
-- **Statement:** Finishing MUST require at least one completed set, each completed set MUST have reps above zero and a load of zero or more, a zero-load set MUST add zero volume, pending sets MUST be dropped and the summary MUST show duration, sets and volume.
+- **Statement:** Finishing MUST require at least one completed set, each completed set MUST have reps above zero and a load of zero or more, a zero-load set MUST add zero volume, pending sets MUST be dropped and the summary MUST show duration, sets and volume and the records the session beats as defined by TRP.
 - **Evidence** (internal): fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/workouts/service.py:125 · finish
-
-
 
 #### SES-010 · Finishing returns the summary
 - **Type:** Success
 - **Priority:** High
 - **Given** a draft with completed sets
 - **When** the member finishes it
-- **Then** the response is 201 with duration, sets and volume, and the draft is deleted
+- **Then** the response is 201 with duration, sets, volume and the list of beaten records, empty when none, and the draft is deleted
 - **Verification:** Backend: Automated
-
 
 #### SES-011 · A session without completed sets is blocked
 - **Type:** Failure
@@ -186,3 +183,4 @@
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.1.0 | v0.1.0 | Delivery | SES-001, SES-002, SES-003, SES-004, SES-005, SES-006, SES-007, SES-008, SES-009, SES-010, SES-011, SES-012, SES-013, SES-014, SES-015, SES-016, SES-017, SES-018, SES-R01, SES-R02, SES-R03, SES-R04 |
+| v0.7.0 | v0.7.0 | Delivery | SES-010, SES-R03 |

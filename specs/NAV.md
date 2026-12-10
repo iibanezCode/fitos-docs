@@ -58,10 +58,8 @@
 - **Verification:** Web: Manual
 
 ### NAV-R03 · Hoy
-- **Statement:** Hoy MUST show the header, the Entreno and Progreso tiles and today's timeline; the empty state with the shortcut Crear tu primera rutina MUST appear only while the member has no completed sessions.
+- **Statement:** Hoy MUST show the header, the Entreno and Progreso tiles and today's timeline; the Entreno tile MUST carry the training streak as a badge of completed weeks that opens its detail with the current streak, the best streak, this week's progress against the target and the rule in plain language; the Progreso tile MUST show the latest weight with its 14-day change, or «Sin tendencia todavía» with fewer than three measurements in those days, and «Sin mediciones» without any measurement; the empty state with the shortcut Crear tu primera rutina MUST appear only while the member has no completed sessions.
 - **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 app/hoy/Hoy.tsx:17 · Hoy
-
-
 
 #### NAV-007 · Hoy shows the empty state before any session
 - **Type:** Success
@@ -86,6 +84,39 @@
 - **Then** the timeline lists that session and the tiles show the weekly figures
 - **Verification:** Web: Automated
 
+
+#### NAV-012 · Hoy shows the streak badge and its detail
+- **Type:** Success
+- **Priority:** High
+- **Given** a member with a streak of 4 weeks, a target of 3 and 2 sessions this week
+- **When** the member opens Hoy and taps the badge
+- **Then** the Entreno tile shows «4 semanas» without flame or countdown, and the detail shows the current streak, the best streak, «2 de 3» for this week and the rule
+- **Verification:** Web: Automated
+
+
+#### NAV-013 · Hoy shows no badge without a streak
+- **Type:** Success
+- **Given** a member whose current streak is 0
+- **When** the member opens Hoy
+- **Then** the Entreno tile shows no streak badge and the weekly figures stay
+- **Verification:** Web: Automated
+
+
+#### NAV-014 · Hoy shows the latest weight and its change
+- **Type:** Success
+- **Given** a member with measurements today and in the last 14 days, and a member with one measurement
+- **When** each opens Hoy
+- **Then** the first sees the latest weight, the 14-day change and the waist only if recorded, and the second sees the latest weight with «Sin tendencia todavía»
+- **Verification:** Web: Automated
+
+
+#### NAV-015 · Hoy without measurements says so
+- **Type:** Success
+- **Given** a member with no measurements
+- **When** the member opens Hoy
+- **Then** the Progreso tile shows «Sin mediciones»
+- **Verification:** Web: Automated
+
 ### NAV-R04 · Design gates
 - **Statement:** Each new screen MUST have an accepted concept at 390 and 1280 px in light and dark, using semantic tokens, showing empty, loading, error and saved states, with Spanish copy at final length and any deviation from DESIGN.md recorded.
 - **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 docs/design/concepts/01/manifest.json:1
@@ -99,6 +130,14 @@
 - **Verification:** Web: Manual
 
 
+
+
+#### NAV-016 · The new Progreso screens have accepted concepts
+- **Type:** Success
+- **Given** the screens built by this propose
+- **When** the concepts of Cuerpo and of the Entreno segment of Progreso are reviewed against the design gates
+- **Then** each meets the gates, the week summary, the target sheet and the Hoy changes are drawn inside them and both are listed in DESIGN.md generatedConcepts
+- **Verification:** Web: Manual
 
 ### NAV-R05 · Color scheme
 - **Statement:** When no saved member theme is active, the web MUST follow the system color scheme, using dark semantic tokens when the system prefers dark and light tokens otherwise. A signed-in member's saved light or dark choice takes precedence as specified by ACC-R03.
@@ -121,3 +160,4 @@
 | v0.1.0 | v0.1.0 | Delivery | NAV-001, NAV-002, NAV-003, NAV-004, NAV-005, NAV-006, NAV-007, NAV-008, NAV-009, NAV-010, NAV-R01, NAV-R02, NAV-R03, NAV-R04 |
 | v0.3.1 | v0.3.1 | Delivery | NAV-001, NAV-002, NAV-003, NAV-R01 |
 | v0.4.1 | v0.4.1 | Delivery | NAV-011, NAV-R05 |
+| v0.7.0 | v0.7.0 | Delivery | NAV-012, NAV-013, NAV-014, NAV-015, NAV-016, NAV-R03 |

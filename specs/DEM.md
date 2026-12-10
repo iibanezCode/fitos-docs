@@ -42,13 +42,11 @@
 - **Verification:** Backend: Automated
 
 ### DEM-R03 · Believable demo data
-- **Statement:** The demo member MUST have, in Spanish, active and archived routines built from the reviewed exercise catalog, about twelve weeks of finished sessions at three per week whose dates are relative to the day the seed runs and whose weights progress, their own foods and recipes, a daily target and nutrition entries for the recent weeks computed with the same rules as the application. The seed MUST NOT create AI conversations.
+- **Statement:** The demo member MUST have, in Spanish, active and archived routines built from the reviewed exercise catalog, about twelve weeks of finished sessions at three per week whose dates are relative to the day the seed runs and whose weights progress, about twelve weeks of weight and waist measurements and a weekly session target that give a visible trend and training streak, their own foods and recipes, a daily target and nutrition entries for the recent weeks computed with the same rules as the application. The seed MUST NOT create AI conversations.
 - **Evidence** (internal):
   - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:93 · seed_routines
   - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:111 · seed_history
   - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:176 · seed_nutrition
-
-
 
 #### DEM-004 · The demo member has routines in every state
 - **Type:** Success
@@ -62,15 +60,22 @@
 - **Type:** Success
 - **Given** a seeded database on a known day
 - **When** the demo member reads their history and progress
-- **Then** there are 36 finished sessions spread three per week over the 12 weeks before that day, none dated in the future, each with completed sets whose weights for the main lift of each routine are higher in the last week than in the first, and the same seed on the same day produces the same sessions
+- **Then** each of the 12 complete Monday-to-Sunday weeks before the current week holds exactly 3 finished sessions, on its Monday, Wednesday and Friday, 36 in all, the current week holds the sessions of those weekdays that fall before that day and none dated that day or later, the weights for the main lift of each routine are higher in the last complete week than in the first, and the same seed on the same day produces the same sessions
 - **Verification:** Backend: Automated
-
 
 #### DEM-006 · The demo member has a target, foods, recipes and logged days
 - **Type:** Success
 - **Given** a seeded database on a known day
 - **When** the demo member reads their foods, recipes, target and the day summaries of the last 28 days
 - **Then** there are at least ten foods and two recipes whose ingredients are the member's own foods, one target with its macros in effect for the whole period, every one of the 28 days has entries in at least three meals and includes a recipe on some days, and each entry carries the values the application's own calculation gives
+- **Verification:** Backend: Automated
+
+
+#### DEM-010 · The demo member has measurements and a streak
+- **Type:** Success
+- **Given** a seeded database on a known day
+- **When** the demo member reads the body summary and the training progress
+- **Then** there are at least 30 measurements in the last 90 days with a waist on at least 10 of them, the trend exists and the waist chart is available, the target is 3 and the current streak is at least 4 weeks
 - **Verification:** Backend: Automated
 
 ### DEM-R04 · Safe to repeat and to reset
@@ -117,3 +122,4 @@
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.6.0 | v0.6.0 | Delivery | DEM-001, DEM-002, DEM-003, DEM-004, DEM-005, DEM-006, DEM-007, DEM-008, DEM-009, DEM-R01, DEM-R02, DEM-R03, DEM-R04, DEM-R05 |
+| v0.7.0 | v0.7.0 | Delivery | DEM-005, DEM-010, DEM-R03 |

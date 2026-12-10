@@ -114,13 +114,13 @@
 #### HIS-012 · Progreso shows the weekly segment
 - **Type:** Success
 - **Given** a member with sessions this week
-- **When** the member opens Progreso
-- **Then** the Entreno segment shows sessions and volume for the week with no target
+- **When** the member opens Progreso and selects Entreno
+- **Then** the segment shows the sessions and the volume of the week, with the target as read-only context
 - **Verification:** Web: Manual
-
 
 ## 11. History
 
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.1.0 | v0.1.0 | Delivery | HIS-001, HIS-002, HIS-003, HIS-004, HIS-005, HIS-006, HIS-007, HIS-008, HIS-009, HIS-010, HIS-011, HIS-012, HIS-R01, HIS-R02 |
+| v0.7.0 | v0.7.0 | Delivery | HIS-012 |
