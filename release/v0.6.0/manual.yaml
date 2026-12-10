@@ -1,0 +1,38 @@
+manual:
+- point: ACC-001/web
+  signature: 42d871d427a6d9703556861613a276064a6ac3297d52f712ba94df34b123c304
+  result: passed
+  actor: Igor Ibañez
+  id: 04f899f201c84ced
+  recorded: '2026-12-10T21:16:31.471534+00:00'
+- point: AUT-005/web
+  signature: 63fa2e253ffe75b9f36ee47be7fccd1a2e4634af7e547a1195c4f39c6a95c0d6
+  result: passed
+  actor: Igor Ibañez
+  id: 7a07860b18ac4e52
+  recorded: '2026-12-10T21:16:31.471565+00:00'
+- point: DEM-009/infra
+  signature: ddd0c650d7bf538184d71af09c344929736f49c6f74a46ee5f58fe47751aa059
+  result: passed
+  actor: Igor Ibañez
+  id: 2f33e2553f344086
+  recorded: '2026-12-10T21:16:31.471589+00:00'
+- point: HIS-004/web
+  signature: 9f86a77b18675740f2f845dced80fa0e1fd17769e5429a692b078141c929ce37
+  result: passed
+  actor: Igor Ibañez
+  id: 81962d73f07d42de
+  recorded: '2026-12-10T21:16:31.471602+00:00'
+- point: SES-004/web
+  signature: 9e44568fdee6eb2b9c0e9e762c64ad9376de5b40296e560a79e109fb75384701
+  result: passed
+  actor: Igor Ibañez
+  id: e5accd3278d14c8d
+  recorded: '2026-12-10T21:16:31.471613+00:00'
+- point: SYS-003/web-connected
+  signature: 509549847edea3fda49003a625ab75bbe43638d8860c4bde0d64e45af0ebd6fc
+  result: passed
+  actor: Igor Ibañez
+  id: 13980a96103b4a62
+  recorded: '2026-12-10T21:16:31.471641+00:00'
+exceptions: []

@@ -1,0 +1,105 @@
+# DEM — Demo data
+
+## 4. Functional requirements
+
+
+### DEM-R01 · The demo seed is explicitly allowed
+- **Statement:** The demo seed MUST refuse to run, change nothing and exit with a nonzero status unless the environment variable FITOS_ALLOW_DEMO_SEED is true, so that it never runs by accident outside development and demonstrations.
+
+
+
+#### DEM-001 · The seed refuses to run unless allowed
+- **Type:** Failure
+- **Priority:** High
+- **Given** a database with one ordinary member and FITOS_ALLOW_DEMO_SEED unset, empty or any value other than true
+- **When** the seed is run, with and without --reset
+- **Then** it exits with a nonzero status and a message naming the variable, and no member, routine, session or nutrition row is created, changed or deleted
+- **Verification:** Backend: Automated
+
+
+#### DEM-002 · The seed runs when explicitly allowed
+- **Type:** Success
+- **Given** an empty database migrated to head and FITOS_ALLOW_DEMO_SEED set to true
+- **When** the seed is run
+- **Then** it exits with status zero and the demo member exists
+- **Verification:** Backend: Automated
+
+### DEM-R02 · The demo member
+- **Statement:** The demo seed MUST create one member with the email demo@demo.fitos.local, a verified email, a display name and a fixed password of at least 12 characters documented in the infra README, hashed like any other password, so that signing in lands on Hoy without onboarding. Every demo member MUST use the domain demo.fitos.local.
+
+
+
+#### DEM-003 · The demo member can sign in
+- **Type:** Success
+- **Priority:** High
+- **Given** a seeded database
+- **When** a client signs in with demo@demo.fitos.local and the documented password and asks who it is
+- **Then** the sign-in succeeds, the member is reported as onboarded with a display name, and the stored password is a hash, not the password
+- **Verification:** Backend: Automated
+
+### DEM-R03 · Believable demo data
+- **Statement:** The demo member MUST have, in Spanish, active and archived routines built from the reviewed exercise catalog, about twelve weeks of finished sessions at three per week whose dates are relative to the day the seed runs and whose weights progress, their own foods and recipes, a daily target and nutrition entries for the recent weeks computed with the same rules as the application. The seed MUST NOT create AI conversations.
+
+
+
+#### DEM-004 · The demo member has routines in every state
+- **Type:** Success
+- **Given** a seeded database
+- **When** the demo member lists their routines and asks for the archived ones
+- **Then** there are three active routines and one archived routine, each with at least four ordered exercises from the catalog with target sets and reps, and every name and note is in Spanish
+- **Verification:** Backend: Automated
+
+
+#### DEM-005 · The demo member has twelve weeks of finished sessions
+- **Type:** Success
+- **Given** a seeded database on a known day
+- **When** the demo member reads their history and progress
+- **Then** there are 36 finished sessions spread three per week over the 12 weeks before that day, none dated in the future, each with completed sets whose weights for the main lift of each routine are higher in the last week than in the first, and the same seed on the same day produces the same sessions
+- **Verification:** Backend: Automated
+
+
+#### DEM-006 · The demo member has a target, foods, recipes and logged days
+- **Type:** Success
+- **Given** a seeded database on a known day
+- **When** the demo member reads their foods, recipes, target and the day summaries of the last 28 days
+- **Then** there are at least ten foods and two recipes whose ingredients are the member's own foods, one target with its macros in effect for the whole period, every one of the 28 days has entries in at least three meals and includes a recipe on some days, and each entry carries the values the application's own calculation gives
+- **Verification:** Backend: Automated
+
+### DEM-R04 · Safe to repeat and to reset
+- **Statement:** Running the seed again on the same day MUST NOT duplicate data or fail. Running it with --reset MUST remove only the members with the domain demo.fitos.local and everything they own before seeding again, and MUST leave every other member and the exercise catalog untouched.
+
+
+
+#### DEM-007 · Running the seed twice changes nothing
+- **Type:** Success
+- **Given** a seeded database
+- **When** the seed is run again on the same day without --reset
+- **Then** it exits with status zero and the number of rows of every demo table, and the demo member's id, are the same as after the first run
+- **Verification:** Backend: Automated
+
+
+#### DEM-008 · Reset removes only the demo data
+- **Type:** Success
+- **Priority:** High
+- **Given** a seeded database that also has an ordinary member with routines, sessions and nutrition data
+- **When** the seed is run with --reset
+- **Then** the demo member is recreated with its full data and the ordinary member, their data and the exercise catalog have exactly the same rows as before
+- **Verification:** Backend: Automated
+
+### DEM-R05 · Seeding the running stack
+- **Statement:** The infra repository MUST provide a script that seeds the running stack through the backend container with the permission variable set for that run only, and its README MUST document the script, the reset option and the demo credentials.
+
+
+#### DEM-009 · The script seeds the running stack
+- **Type:** Success
+- **Given** the stack is running from the infra repository and the README documents the script
+- **When** the person runs the script, then signs in on the web with the documented credentials and opens Hoy, Entreno, Progreso and Nutrición
+- **Then** the script succeeds without the permission variable being set in the stack's environment, and the four tabs show routines, history, progress and nutrition data for the demo member
+- **Verification:** Infra: Manual
+
+
+## 11. History
+
+| Date | Source | Change | IDs |
+| --- | --- | --- | --- |
+| v0.6.0 | v0.6.0 | Delivery | DEM-001, DEM-002, DEM-003, DEM-004, DEM-005, DEM-006, DEM-007, DEM-008, DEM-009, DEM-R01, DEM-R02, DEM-R03, DEM-R04, DEM-R05 |

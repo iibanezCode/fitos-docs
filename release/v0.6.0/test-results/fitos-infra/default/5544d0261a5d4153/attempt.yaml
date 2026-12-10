@@ -1,0 +1,51 @@
+id: 5544d0261a5d4153
+started: '2026-12-10T21:09:11.196797+00:00'
+state: finished
+complete: true
+artifact_dir: attempts/2b3754e6bcd8dd6a0e10e261-v0.6.0/0764b99b188a1db4e868d45cc51502c9b8f557bf8652646eccdb998503d2f591/5544d0261a5d4153
+inputs:
+  definition:
+    repo: fitos-infra
+    name: default
+    command:
+    - sh
+    - scripts/test-ai-env.sh
+    complete:
+    - 0
+    - 1
+    junit:
+    - artifacts/infra-tests.xml
+    requires:
+    - sh
+    - docker
+    - python3
+    resources: []
+    environment: []
+    regression: true
+  candidates:
+    fitos-infra: c2e837e642d18ec599cade71e1bc844695bf4080
+  contracts: {}
+  environment: {}
+reports:
+  junit-0.xml: b4b7ed30452bcf0a74d43cdb4023ea72567e72fae2fe15b91c6a50c3b320f6c0
+tests:
+- classname: scripts.test_ai_env
+  name: test_ai_settings_reach_only_the_backend
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_settings_without_secrets
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_seed_script_and_credentials
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_seed_demo_script_is_a_posix_sh_executable
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_seed_demo_script_sets_the_permission_only_for_its_run
+  status: passed
+specs_sha: a6deab18749cb14656469c855bc543bfcd086965
+exit_code: 0
+duplicate_tests: []
+log: 5af95d3c4ffeb0bb30b26d5eaea65859e0638869403010c80a93481a50bca86d
+finished: '2026-12-10T21:09:12.002267+00:00'

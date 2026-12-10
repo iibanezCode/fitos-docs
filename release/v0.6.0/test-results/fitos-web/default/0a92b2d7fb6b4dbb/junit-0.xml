@@ -1,0 +1,657 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="271" failures="0" errors="0" time="16.667568874">
+    <testsuite name="tests/acc.test.ts" timestamp="2026-12-10T21:09:59.220Z" hostname="Igor-MBP-M3.local" tests="4" failures="0" errors="0" skipped="0" time="0.243478834">
+        <testcase classname="tests/acc.test.ts" name="saving_the_display_name_completes_onboarding" time="0.075029208">
+        </testcase>
+        <testcase classname="tests/acc.test.ts" name="a_missing_or_invalid_browser_zone_falls_back_to_madrid" time="0.130904375">
+        </testcase>
+        <testcase classname="tests/acc.test.ts" name="pounds_are_shown_and_kilograms_stored" time="0.004924541">
+        </testcase>
+        <testcase classname="tests/acc.test.ts" name="changing_the_password_revokes_the_other_sessions" time="0.031776667">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/account-api.test.ts" timestamp="2026-12-10T21:09:59.223Z" hostname="Igor-MBP-M3.local" tests="9" failures="0" errors="0" skipped="0" time="0.018408708">
+        <testcase classname="tests/account-api.test.ts" name="profile_calls_use_same_origin_me_routes" time="0.01054025">
+        </testcase>
+        <testcase classname="tests/account-api.test.ts" name="profile_accepts_flat_and_wrapped_put_responses" time="0.000534916">
+        </testcase>
+        <testcase classname="tests/account-api.test.ts" name="preserves_error_401_unauthenticated" time="0.001366125">
+        </testcase>
+        <testcase classname="tests/account-api.test.ts" name="preserves_error_403_csrf_failed" time="0.000452625">
+        </testcase>
+        <testcase classname="tests/account-api.test.ts" name="preserves_error_403_wrong_current_password" time="0.001626292">
+        </testcase>
+        <testcase classname="tests/account-api.test.ts" name="preserves_error_404_not_found" time="0.000893542">
+        </testcase>
+        <testcase classname="tests/account-api.test.ts" name="preserves_error_422_invalid_request" time="0.000685458">
+        </testcase>
+        <testcase classname="tests/account-api.test.ts" name="network_and_non_json_errors_are_mapped" time="0.000519042">
+        </testcase>
+        <testcase classname="tests/account-api.test.ts" name="preferences_accepts_empty_success_body_then_reloads_profile" time="0.000334417">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/ai-actions.test.tsx" timestamp="2026-12-10T21:09:59.224Z" hostname="Igor-MBP-M3.local" tests="7" failures="0" errors="0" skipped="0" time="0.178961666">
+        <testcase classname="tests/ai-actions.test.tsx" name="revisar_opens_the_owning_screen_prefilled" time="0.10439475">
+        </testcase>
+        <testcase classname="tests/ai-actions.test.tsx" name="saving_accepts_and_discarding_writes_nothing" time="0.018483375">
+        </testcase>
+        <testcase classname="tests/ai-actions.test.tsx" name="a_resolved_action_is_not_resolved_again" time="0.005717542">
+        </testcase>
+        <testcase classname="tests/ai-actions.test.tsx" name="missing_food_stays_out_of_the_review_queue" time="0.008466959">
+        </testcase>
+        <testcase classname="tests/ai-actions.test.tsx" name="reload_requires_reconciliation_and_does_not_duplicate_a_saved_entry" time="0.017757792">
+        </testcase>
+        <testcase classname="tests/ai-actions.test.tsx" name="action_client_validates_payloads_errors_and_mutation_bodies" time="0.011046709">
+        </testcase>
+        <testcase classname="tests/ai-actions.test.tsx" name="routine_response_without_id_keeps_the_duplicate_warning_and_does_not_accept" time="0.011668291">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/ai-api.test.ts" timestamp="2026-12-10T21:09:59.224Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="0.012365583">
+        <testcase classname="tests/ai-api.test.ts" name="the_vendored_contract_matches_its_lock_entry" time="0.002732208">
+        </testcase>
+        <testcase classname="tests/ai-api.test.ts" name="the_assistant_client_sends_csrf_and_maps_the_contract_failures" time="0.007820459">
+        </testcase>
+        <testcase classname="tests/ai-api.test.ts" name="every_route_except_status_maps_403_assistant_disabled" time="0.000595041">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/ai-assistant.test.tsx" timestamp="2026-12-10T21:09:59.225Z" hostname="Igor-MBP-M3.local" tests="10" failures="0" errors="0" skipped="0" time="0.318251375">
+        <testcase classname="tests/ai-assistant.test.tsx" name="with_the_flag_off_every_assistant_route_is_refused" time="0.072028334">
+        </testcase>
+        <testcase classname="tests/ai-assistant.test.tsx" name="a_403_assistant_disabled_answer_switches_to_the_off_state" time="0.055334417">
+        </testcase>
+        <testcase classname="tests/ai-assistant.test.tsx" name="the_degraded_state_is_announced_and_the_draft_kept" time="0.047241917">
+        </testcase>
+        <testcase classname="tests/ai-assistant.test.tsx" name="conversations_are_listed_newest_first_with_a_title" time="0.021674208">
+        </testcase>
+        <testcase classname="tests/ai-assistant.test.tsx" name="deleting_a_conversation_asks_for_confirmation" time="0.068671875">
+        </testcase>
+        <testcase classname="tests/ai-assistant.test.tsx" name="a_medical_question_gets_the_constant_refusal" time="0.018005459">
+        </testcase>
+        <testcase classname="tests/ai-assistant.test.tsx" name="only_one_turn_runs_per_conversation" time="0.023480042">
+        </testcase>
+        <testcase classname="tests/ai-assistant.test.tsx" name="the_top_bar_button_opens_asistente" time="0.004526709">
+        </testcase>
+        <testcase classname="tests/ai-assistant.test.tsx" name="the_top_bar_stays_visible_from_390_to_1280_px" time="0.000393375">
+        </testcase>
+        <testcase classname="tests/ai-assistant.test.tsx" name="the_top_bar_button_stays_visible_when_the_assistant_is_off" time="0.00600775">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/ai-chat.test.tsx" timestamp="2026-12-10T21:09:59.226Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="0.087096833">
+        <testcase classname="tests/ai-chat.test.tsx" name="a_workout_question_is_answered_with_figures_and_range" time="0.078610208">
+        </testcase>
+        <testcase classname="tests/ai-chat.test.tsx" name="figures_and_sources_are_rebuilt_on_the_server" time="0.003168792">
+        </testcase>
+        <testcase classname="tests/ai-chat.test.tsx" name="figures_follow_the_es_es_rules" time="0.001750666">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/ai-format.test.ts" timestamp="2026-12-10T21:09:59.226Z" hostname="Igor-MBP-M3.local" tests="1" failures="0" errors="0" skipped="0" time="0.014008583">
+        <testcase classname="tests/ai-format.test.ts" name="the_format_helpers_use_es_es_rules" time="0.013375416">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/aut.test.ts" timestamp="2026-12-10T21:09:59.226Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="0.127837791">
+        <testcase classname="tests/aut.test.ts" name="a_new_email_gets_the_check_your_email_response" time="0.080022208">
+        </testcase>
+        <testcase classname="tests/aut.test.ts" name="a_verified_member_signs_in" time="0.039375916">
+        </testcase>
+        <testcase classname="tests/aut.test.ts" name="unsafe_return_path_is_rejected" time="0.007548625">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/auth-api.test.ts" timestamp="2026-12-10T21:09:59.226Z" hostname="Igor-MBP-M3.local" tests="2" failures="0" errors="0" skipped="0" time="0.014002875">
+        <testcase classname="tests/auth-api.test.ts" name="logout_sends_csrf_header" time="0.010802958">
+        </testcase>
+        <testcase classname="tests/auth-api.test.ts" name="errors_include_server_cooldown" time="0.001891792">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/auth-design.test.tsx" timestamp="2026-12-10T21:09:59.227Z" hostname="Igor-MBP-M3.local" tests="1" failures="0" errors="0" skipped="0" time="0.033849833">
+        <testcase classname="tests/auth-design.test.tsx" name="auth_forms_have_accessible_feedback" time="0.033284709">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/design-gates.test.ts" timestamp="2026-12-10T21:09:59.227Z" hostname="Igor-MBP-M3.local" tests="7" failures="0" errors="0" skipped="0" time="0.293084083">
+        <testcase classname="tests/design-gates.test.ts" name="every_concept_meets_the_design_gates" time="0.151097416">
+        </testcase>
+        <testcase classname="tests/design-gates.test.ts" name="the_nutrition_concepts_meet_the_design_gates" time="0.022786125">
+        </testcase>
+        <testcase classname="tests/design-gates.test.ts" name="the_target_screens_have_an_accepted_concept" time="0.031069833">
+        </testcase>
+        <testcase classname="tests/design-gates.test.ts" name="the_routine_lifecycle_screens_have_an_accepted_concept" time="0.018150042">
+        </testcase>
+        <testcase classname="tests/design-gates.test.ts" name="the_recipe_screens_have_an_accepted_concept" time="0.0182">
+        </testcase>
+        <testcase classname="tests/design-gates.test.ts" name="the_assistant_concept_meets_the_design_gates" time="0.050408208">
+        </testcase>
+        <testcase classname="tests/design-gates.test.ts" name="the_color_scheme_follows_the_system_preference" time="0.00058">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/draft-start.test.tsx" timestamp="2026-12-10T21:09:59.228Z" hostname="Igor-MBP-M3.local" tests="4" failures="0" errors="0" skipped="0" time="0.200485167">
+        <testcase classname="tests/draft-start.test.tsx" name="empezar_starts_a_draft_or_asks_and_the_entry_continues_it" time="0.127672291">
+        </testcase>
+        <testcase classname="tests/draft-start.test.tsx" name="racing starts failed delete failed post and double clicks keep the sheet safe" time="0.046017834">
+        </testcase>
+        <testcase classname="tests/draft-start.test.tsx" name="the_sheet_traps_focus_and_cancels_without_mutating_the_draft" time="0.017963625">
+        </testcase>
+        <testcase classname="tests/draft-start.test.tsx" name="the_sheet_returns_focus_to_the_trigger_that_was_disabled_while_starting" time="0.007281958">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/focused-flow.test.tsx" timestamp="2026-12-10T21:09:59.228Z" hostname="Igor-MBP-M3.local" tests="1" failures="0" errors="0" skipped="0" time="0.064924917">
+        <testcase classname="tests/focused-flow.test.tsx" name="the_logger_hides_the_bottom_bar_and_the_detail_keeps_it" time="0.064280542">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/his.test.ts" timestamp="2026-12-10T21:09:59.228Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="0.163824625">
+        <testcase classname="tests/his.test.ts" name="finished_sessions_are_listed_newest_first" time="0.116692875">
+        </testcase>
+        <testcase classname="tests/his.test.ts" name="deleting_a_session_needs_confirmation" time="0.04082575">
+        </testcase>
+        <testcase classname="tests/his.test.ts" name="the_weekly_figures_count_the_week_s_sessions" time="0.005041041">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/history-api.test.ts" timestamp="2026-12-10T21:09:59.228Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="0.022817334">
+        <testcase classname="tests/history-api.test.ts" name="the_client_calls_the_history_routes" time="0.0089145">
+        </testcase>
+        <testcase classname="tests/history-api.test.ts" name="history_errors_cover_auth_missing_network_and_malformed_bodies" time="0.001939625">
+        </testcase>
+        <testcase classname="tests/history-api.test.ts" name="week_grouping_uses_member_timezone_and_keeps_server_order" time="0.0106935">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/hoy.test.tsx" timestamp="2026-12-10T21:09:59.229Z" hostname="Igor-MBP-M3.local" tests="5" failures="0" errors="0" skipped="0" time="0.1887025">
+        <testcase classname="tests/hoy.test.tsx" name="hoy_shows_the_empty_state_before_any_session" time="0.075468167">
+        </testcase>
+        <testcase classname="tests/hoy.test.tsx" name="hoy_says_there_are_no_sessions_today" time="0.024550166">
+        </testcase>
+        <testcase classname="tests/hoy.test.tsx" name="hoy_handles_loading_error_and_retry" time="0.05687875">
+        </testcase>
+        <testcase classname="tests/hoy.test.tsx" name="hoy_greeting_uses_the_profile_time_zone" time="0.008365584">
+        </testcase>
+        <testcase classname="tests/hoy.test.tsx" name="hoy_recovers_history_when_week_or_today_fails" time="0.022486791">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/nav.test.ts" timestamp="2026-12-10T21:09:59.229Z" hostname="Igor-MBP-M3.local" tests="2" failures="0" errors="0" skipped="0" time="0.098475875">
+        <testcase classname="tests/nav.test.ts" name="the_segment_is_addressable_by_url" time="0.018306583">
+        </testcase>
+        <testcase classname="tests/nav.test.ts" name="hoy_lists_today_s_completed_sessions" time="0.078537167">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/nut-day.test.tsx" timestamp="2026-12-10T21:09:59.230Z" hostname="Igor-MBP-M3.local" tests="8" failures="0" errors="0" skipped="0" time="0.28349525">
+        <testcase classname="tests/nut-day.test.tsx" name="the_day_lists_entries_by_meal_with_computed_totals" time="0.095747709">
+        </testcase>
+        <testcase classname="tests/nut-day.test.tsx" name="display_rounding_is_applied_only_when_showing_values" time="0.035611625">
+        </testcase>
+        <testcase classname="tests/nut-day.test.tsx" name="fiber_is_totaled_only_from_entries_that_have_it" time="0.025245416">
+        </testcase>
+        <testcase classname="tests/nut-day.test.tsx" name="a_quick_entry_shows_its_badge_without_a_quantity" time="0.015300708">
+        </testcase>
+        <testcase classname="tests/nut-day.test.tsx" name="an_empty_day_shows_no_totals" time="0.0135905">
+        </testcase>
+        <testcase classname="tests/nut-day.test.tsx" name="the_selected_date_is_addressable_by_url" time="0.04339625">
+        </testcase>
+        <testcase classname="tests/nut-day.test.tsx" name="a_future_day_is_marked_and_offers_no_add_action" time="0.0322755">
+        </testcase>
+        <testcase classname="tests/nut-day.test.tsx" name="a_recipe_entry_is_shown_with_its_servings_and_badge" time="0.021526875">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/nut-entries.test.tsx" timestamp="2026-12-10T21:09:59.230Z" hostname="Igor-MBP-M3.local" tests="7" failures="0" errors="0" skipped="0" time="0.759493166">
+        <testcase classname="tests/nut-entries.test.tsx" name="a_logged_food_stores_values_computed_from_the_quantity" time="0.331226208">
+        </testcase>
+        <testcase classname="tests/nut-entries.test.tsx" name="a_quick_entry_is_saved_and_badged" time="0.031837042">
+        </testcase>
+        <testcase classname="tests/nut-entries.test.tsx" name="an_incoherent_quick_entry_shows_the_warning_after_saving" time="0.038301875">
+        </testcase>
+        <testcase classname="tests/nut-entries.test.tsx" name="a_future_date_offers_no_save_and_a_future_date_error_is_explained" time="0.267466167">
+        </testcase>
+        <testcase classname="tests/nut-entries.test.tsx" name="editing_an_entry_recalculates_from_its_snapshot" time="0.025931875">
+        </testcase>
+        <testcase classname="tests/nut-entries.test.tsx" name="deleting_an_entry_updates_the_day" time="0.052069875">
+        </testcase>
+        <testcase classname="tests/nut-entries.test.tsx" name="a_quick_entry_can_only_change_its_meal" time="0.011906417">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/nut-foods.test.tsx" timestamp="2026-12-10T21:09:59.231Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="1.210782875">
+        <testcase classname="tests/nut-foods.test.tsx" name="a_manual_food_is_created_with_its_macros" time="0.112509833">
+        </testcase>
+        <testcase classname="tests/nut-foods.test.tsx" name="a_food_without_its_required_macros_is_rejected" time="0.051201459">
+        </testcase>
+        <testcase classname="tests/nut-foods.test.tsx" name="food_search_lists_results_and_shows_the_empty_and_error_states" time="1.045128333">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/nut-labels.test.tsx" timestamp="2026-12-10T21:09:59.231Z" hostname="Igor-MBP-M3.local" tests="4" failures="0" errors="0" skipped="0" time="0.18866425">
+        <testcase classname="tests/nut-labels.test.tsx" name="four_meal_labels_are_listed_in_order" time="0.082614792">
+        </testcase>
+        <testcase classname="tests/nut-labels.test.tsx" name="labels_are_renamed_and_reordered" time="0.040536209">
+        </testcase>
+        <testcase classname="tests/nut-labels.test.tsx" name="a_label_with_entries_cannot_be_removed" time="0.026182417">
+        </testcase>
+        <testcase classname="tests/nut-labels.test.tsx" name="a_ninth_label_is_explained_and_nothing_changes" time="0.038510875">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/nut-preview.test.ts" timestamp="2026-12-10T21:09:59.232Z" hostname="Igor-MBP-M3.local" tests="1" failures="0" errors="0" skipped="0" time="0.004343959">
+        <testcase classname="tests/nut-preview.test.ts" name="the_preview_matches_the_contract_arithmetic" time="0.002893583">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/nutrition-api.test.ts" timestamp="2026-12-10T21:09:59.232Z" hostname="Igor-MBP-M3.local" tests="6" failures="0" errors="0" skipped="0" time="0.021059083">
+        <testcase classname="tests/nutrition-api.test.ts" name="nutrition_day_calls_the_contract_and_accepts_quick_entries" time="0.004497">
+        </testcase>
+        <testcase classname="tests/nutrition-api.test.ts" name="nutrition_day_rejects_failures_and_bad_shapes" time="0.001136667">
+        </testcase>
+        <testcase classname="tests/nutrition-api.test.ts" name="nutrition_values_round_only_for_display_and_dates_are_real" time="0.010721792">
+        </testcase>
+        <testcase classname="tests/nutrition-api.test.ts" name="mutations_send_the_csrf_token_and_map_error_codes_and_fields" time="0.001332375">
+        </testcase>
+        <testcase classname="tests/nutrition-api.test.ts" name="the_target_routes_and_the_day_target_follow_the_contract" time="0.000908292">
+        </testcase>
+        <testcase classname="tests/nutrition-api.test.ts" name="the_recipe_routes_and_food_deletion_follow_the_contract" time="0.001697666">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/onboarding.test.tsx" timestamp="2026-12-10T21:09:59.233Z" hostname="Igor-MBP-M3.local" tests="8" failures="0" errors="0" skipped="0" time="0.308091">
+        <testcase classname="tests/onboarding.test.tsx" name="non_onboarded_member_is_sent_to_onboarding" time="0.071865875">
+        </testcase>
+        <testcase classname="tests/onboarding.test.tsx" name="missing_onboarded_field_does_not_redirect" time="0.007219542">
+        </testcase>
+        <testcase classname="tests/onboarding.test.tsx" name="stale_non_onboarded_check_cannot_redirect_new_route" time="0.007375625">
+        </testcase>
+        <testcase classname="tests/onboarding.test.tsx" name="onboarding_redirects_completed_member_and_unauthenticated_member" time="0.116907458">
+        </testcase>
+        <testcase classname="tests/onboarding.test.tsx" name="failed_session_check_offers_retry" time="0.015321417">
+        </testcase>
+        <testcase classname="tests/onboarding.test.tsx" name="blank_name_and_server_errors_keep_the_name" time="0.057630375">
+        </testcase>
+        <testcase classname="tests/onboarding.test.tsx" name="save_cannot_be_submitted_twice_and_failed_reread_stays_saved" time="0.016164333">
+        </testcase>
+        <testcase classname="tests/onboarding.test.tsx" name="long_name_422_retries_madrid_only_once_and_preserves_input" time="0.013918791">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/preferences.test.tsx" timestamp="2026-12-10T21:09:59.233Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="0.1171945">
+        <testcase classname="tests/preferences.test.tsx" name="dark_theme_choice_is_saved_and_applied" time="0.063235959">
+        </testcase>
+        <testcase classname="tests/preferences.test.tsx" name="failed_save_keeps_previous_theme" time="0.051224416">
+        </testcase>
+        <testcase classname="tests/preferences.test.tsx" name="clearing_profile_restores_system_scheme" time="0.001380167">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/privacy.test.tsx" timestamp="2026-12-10T21:09:59.234Z" hostname="Igor-MBP-M3.local" tests="1" failures="0" errors="0" skipped="0" time="0.037885208">
+        <testcase classname="tests/privacy.test.tsx" name="unavailable_entries_say_so" time="0.037207834">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/profile-provider.test.tsx" timestamp="2026-12-10T21:09:59.234Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="0.069676167">
+        <testcase classname="tests/profile-provider.test.tsx" name="profile_survives_route_changes_and_theme_resets_on_unmount" time="0.056623375">
+        </testcase>
+        <testcase classname="tests/profile-provider.test.tsx" name="clear_invalidates_pending_load_and_deduplicates_calls" time="0.004897583">
+        </testcase>
+        <testcase classname="tests/profile-provider.test.tsx" name="bare_profile_context_is_inert" time="0.006658208">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/profile.test.tsx" timestamp="2026-12-10T21:09:59.234Z" hostname="Igor-MBP-M3.local" tests="4" failures="0" errors="0" skipped="0" time="0.370861875">
+        <testcase classname="tests/profile.test.tsx" name="timezone_change_asks_confirmation_before_saving" time="0.196352959">
+        </testcase>
+        <testcase classname="tests/profile.test.tsx" name="profile_prefills_fields_and_units_propagate_without_dialog" time="0.039453833">
+        </testcase>
+        <testcase classname="tests/profile.test.tsx" name="name_only_save_and_errors_keep_values" time="0.097202666">
+        </testcase>
+        <testcase classname="tests/profile.test.tsx" name="escape_cancels_and_restores_focus_and_loading_is_visible" time="0.036528792">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/progress-api.test.ts" timestamp="2026-12-10T21:09:59.235Z" hostname="Igor-MBP-M3.local" tests="4" failures="0" errors="0" skipped="0" time="0.020020541">
+        <testcase classname="tests/progress-api.test.ts" name="the_client_calls_the_progress_routes" time="0.004289292">
+        </testcase>
+        <testcase classname="tests/progress-api.test.ts" name="progress_rejects_failed_and_malformed_responses" time="0.001125542">
+        </testcase>
+        <testcase classname="tests/progress-api.test.ts" name="progress_formats_local_dates_without_browser_shift" time="0.012563667">
+        </testcase>
+        <testcase classname="tests/progress-api.test.ts" name="history_presence_uses_the_first_page_and_propagates_failure" time="0.000831125">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/progress-view.test.tsx" timestamp="2026-12-10T21:09:59.235Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="0.207301">
+        <testcase classname="tests/progress-view.test.tsx" name="progreso_shows_the_weekly_entreno_segment" time="0.124977584">
+        </testcase>
+        <testcase classname="tests/progress-view.test.tsx" name="progreso_handles_empty_loading_error_and_units" time="0.05487775">
+        </testcase>
+        <testcase classname="tests/progress-view.test.tsx" name="progreso_retries_failed_history_and_handles_its_401" time="0.026170041">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/rec-recipes.test.tsx" timestamp="2026-12-10T21:09:59.235Z" hostname="Igor-MBP-M3.local" tests="11" failures="0" errors="0" skipped="0" time="0.7444165">
+        <testcase classname="tests/rec-recipes.test.tsx" name="recetas_lists_the_member_s_recipes_with_an_empty_state" time="0.094615834">
+        </testcase>
+        <testcase classname="tests/rec-recipes.test.tsx" name="per_serving_values_divide_the_batch_from_unrounded_values" time="0.021084584">
+        </testcase>
+        <testcase classname="tests/rec-recipes.test.tsx" name="a_recipe_is_created_from_the_member_s_foods" time="0.043665">
+        </testcase>
+        <testcase classname="tests/rec-recipes.test.tsx" name="an_invalid_recipe_is_rejected" time="0.046947167">
+        </testcase>
+        <testcase classname="tests/rec-recipes.test.tsx" name="the_editor_previews_the_recipe_before_saving" time="0.03876225">
+        </testcase>
+        <testcase classname="tests/rec-recipes.test.tsx" name="recipe_screens_are_addressable_by_url" time="0.04314225">
+        </testcase>
+        <testcase classname="tests/rec-recipes.test.tsx" name="recipe_lifecycle_actions_edit_duplicate_and_delete" time="0.082374292">
+        </testcase>
+        <testcase classname="tests/rec-recipes.test.tsx" name="a_recipe_is_logged_by_servings_as_a_snapshot" time="0.037160375">
+        </testcase>
+        <testcase classname="tests/rec-recipes.test.tsx" name="a_recipe_is_logged_from_its_detail" time="0.039805459">
+        </testcase>
+        <testcase classname="tests/rec-recipes.test.tsx" name="a_food_used_by_a_recipe_cannot_be_deleted" time="0.2719115">
+        </testcase>
+        <testcase classname="tests/rec-recipes.test.tsx" name="recetas_and_its_editor_work_at_three_widths" time="0.02348525">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/recovery.test.tsx" timestamp="2026-12-10T21:09:59.236Z" hostname="Igor-MBP-M3.local" tests="6" failures="0" errors="0" skipped="0" time="0.115739459">
+        <testcase classname="tests/recovery.test.tsx" name="forgot_password_shows_generic_confirmation" time="0.064633708">
+        </testcase>
+        <testcase classname="tests/recovery.test.tsx" name="reset_password_accepts_valid_token" time="0.014093333">
+        </testcase>
+        <testcase classname="tests/recovery.test.tsx" name="used_reset_link_offers_recovery" time="0.010141625">
+        </testcase>
+        <testcase classname="tests/recovery.test.tsx" name="reset_shows_password_error_and_keeps_form" time="0.009756">
+        </testcase>
+        <testcase classname="tests/recovery.test.tsx" name="forgot_reports_network_failure_without_confirmation" time="0.012910625">
+        </testcase>
+        <testcase classname="tests/recovery.test.tsx" name="missing_reset_token_offers_new_link" time="0.003494959">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/register.test.tsx" timestamp="2026-12-10T21:09:59.237Z" hostname="Igor-MBP-M3.local" tests="5" failures="0" errors="0" skipped="0" time="1.185218167">
+        <testcase classname="tests/register.test.tsx" name="short_password_shows_server_error" time="0.07778375">
+        </testcase>
+        <testcase classname="tests/register.test.tsx" name="unverified_and_rate_limited_login_errors_are_clear" time="0.060910625">
+        </testcase>
+        <testcase classname="tests/register.test.tsx" name="login_wrong_credentials_are_generic" time="0.007588167">
+        </testcase>
+        <testcase classname="tests/register.test.tsx" name="register_cannot_submit_twice_while_pending" time="0.012967834">
+        </testcase>
+        <testcase classname="tests/register.test.tsx" name="check_email_offers_resend_with_cooldown" time="1.02506875">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/routine-a11y.test.tsx" timestamp="2026-12-10T21:09:59.237Z" hostname="Igor-MBP-M3.local" tests="1" failures="0" errors="0" skipped="0" time="0.495815042">
+        <testcase classname="tests/routine-a11y.test.tsx" name="routine_controls_have_names_and_focus_returns_after_the_picker" time="0.494106875">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/routine-editor.test.tsx" timestamp="2026-12-10T21:09:59.237Z" hostname="Igor-MBP-M3.local" tests="7" failures="0" errors="0" skipped="0" time="1.506326041">
+        <testcase classname="tests/routine-editor.test.tsx" name="picker_searches_the_catalog_and_flags_duplicates" time="0.715900125">
+        </testcase>
+        <testcase classname="tests/routine-editor.test.tsx" name="leaving_with_unsaved_changes_asks_before_discarding" time="0.040549084">
+        </testcase>
+        <testcase classname="tests/routine-editor.test.tsx" name="validation preserves edits and target state across steps" time="0.032729042">
+        </testcase>
+        <testcase classname="tests/routine-editor.test.tsx" name="failed save keeps form, retries, becomes clean and later updates the created id" time="0.253063833">
+        </testcase>
+        <testcase classname="tests/routine-editor.test.tsx" name="two synchronous save submissions send only one request" time="0.220635875">
+        </testcase>
+        <testcase classname="tests/routine-editor.test.tsx" name="success without an id offers only a route back to the list" time="0.228384584">
+        </testcase>
+        <testcase classname="tests/routine-editor.test.tsx" name="edit loading missing and retry states" time="0.014095958">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/routine-list.test.tsx" timestamp="2026-12-10T21:09:59.238Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="0.189684709">
+        <testcase classname="tests/routine-list.test.tsx" name="list_shows_routines_in_server_order_with_empty_and_error_states" time="0.146999917">
+        </testcase>
+        <testcase classname="tests/routine-list.test.tsx" name="expired session and missing routine have recovery links" time="0.01748525">
+        </testcase>
+        <testcase classname="tests/routine-list.test.tsx" name="detail keeps exercise order targets and notes and can retry" time="0.019187916">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/routines-api.test.ts" timestamp="2026-12-10T21:09:59.238Z" hostname="Igor-MBP-M3.local" tests="9" failures="0" errors="0" skipped="0" time="0.023315042">
+        <testcase classname="tests/routines-api.test.ts" name="routine_calls_use_same_origin_api_routes_with_csrf_on_mutations" time="0.01347975">
+        </testcase>
+        <testcase classname="tests/routines-api.test.ts" name="preserves 401 and its error code" time="0.001949209">
+        </testcase>
+        <testcase classname="tests/routines-api.test.ts" name="preserves 403 and its error code" time="0.001443709">
+        </testcase>
+        <testcase classname="tests/routines-api.test.ts" name="preserves 404 and its error code" time="0.000466209">
+        </testcase>
+        <testcase classname="tests/routines-api.test.ts" name="preserves 422 and its error code" time="0.000266291">
+        </testcase>
+        <testcase classname="tests/routines-api.test.ts" name="handles network failures and empty successful bodies" time="0.000557084">
+        </testcase>
+        <testcase classname="tests/routines-api.test.ts" name="resolves absent exercise names and preserves unknown exercises" time="0.000245416">
+        </testcase>
+        <testcase classname="tests/routines-api.test.ts" name="routine_lifecycle_calls_use_the_contract_routes_with_csrf" time="0.003504042">
+        </testcase>
+        <testcase classname="tests/routines-api.test.ts" name="the_routines_contract_is_vendored_at_the_proposal_revision" time="0.0005775">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/rtn-lifecycle.test.tsx" timestamp="2026-12-10T21:09:59.239Z" hostname="Igor-MBP-M3.local" tests="9" failures="0" errors="0" skipped="0" time="0.54490275">
+        <testcase classname="tests/rtn-lifecycle.test.tsx" name="the_detail_offers_the_actions_of_the_routine_state" time="0.156442708">
+        </testcase>
+        <testcase classname="tests/rtn-lifecycle.test.tsx" name="archiving_and_restoring_switch_the_detail_state" time="0.034433083">
+        </testcase>
+        <testcase classname="tests/rtn-lifecycle.test.tsx" name="duplicating_calls_the_api_and_opens_the_copy" time="0.044931125">
+        </testcase>
+        <testcase classname="tests/rtn-lifecycle.test.tsx" name="deleting_calls_the_api_and_returns_to_the_list" time="0.043202167">
+        </testcase>
+        <testcase classname="tests/rtn-lifecycle.test.tsx" name="the_detail_page_reads_the_duplicated_notice_from_the_url" time="0.007002667">
+        </testcase>
+        <testcase classname="tests/rtn-lifecycle.test.tsx" name="an_archived_routine_error_is_shown_without_changes" time="0.168943167">
+        </testcase>
+        <testcase classname="tests/rtn-lifecycle.test.tsx" name="archived_routines_have_their_own_view" time="0.044432209">
+        </testcase>
+        <testcase classname="tests/rtn-lifecycle.test.tsx" name="the_archived_view_handles_empty_loading_error_and_expired_states" time="0.019467625">
+        </testcase>
+        <testcase classname="tests/rtn-lifecycle.test.tsx" name="the_delete_confirm_button_text_is_legible_in_both_themes" time="0.025213166">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/rtn.test.ts" timestamp="2026-12-10T21:09:59.239Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="0.750579291">
+        <testcase classname="tests/rtn.test.ts" name="a_member_creates_a_routine" time="0.01124625">
+        </testcase>
+        <testcase classname="tests/rtn.test.ts" name="the_editor_saves_the_exercises_in_order" time="0.726695417">
+        </testcase>
+        <testcase classname="tests/rtn.test.ts" name="the_detail_offers_editar_empezar_and_the_lifecycle_actions" time="0.010981417">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/runtime.test.ts" timestamp="2026-12-10T21:09:59.239Z" hostname="Igor-MBP-M3.local" tests="2" failures="0" errors="0" skipped="0" time="0.001878166">
+        <testcase classname="tests/runtime.test.ts" name="the_web_suite_is_stable_on_the_required_node_version" time="0.001044458">
+        </testcase>
+        <testcase classname="tests/runtime.test.ts" name="the_guard_rejects_a_node_major_below_the_required_one" time="0.000166625">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/security.test.tsx" timestamp="2026-12-10T21:09:59.240Z" hostname="Igor-MBP-M3.local" tests="7" failures="0" errors="0" skipped="0" time="0.224774375">
+        <testcase classname="tests/security.test.tsx" name="wrong_current_password_keeps_the_form" time="0.109008459">
+        </testcase>
+        <testcase classname="tests/security.test.tsx" name="password_error_403_csrf_failed" time="0.0249865">
+        </testcase>
+        <testcase classname="tests/security.test.tsx" name="password_error_422_password_too_short" time="0.014698416">
+        </testcase>
+        <testcase classname="tests/security.test.tsx" name="password_error_401_unauthenticated" time="0.030618959">
+        </testcase>
+        <testcase classname="tests/security.test.tsx" name="ending_another_session_reloads_list_204" time="0.022225625">
+        </testcase>
+        <testcase classname="tests/security.test.tsx" name="ending_another_session_reloads_list_404" time="0.008673375">
+        </testcase>
+        <testcase classname="tests/security.test.tsx" name="pending_password_prevents_double_submit" time="0.013204875">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/ses.test.ts" timestamp="2026-12-10T21:09:59.240Z" hostname="Igor-MBP-M3.local" tests="10" failures="0" errors="0" skipped="0" time="0.750137458">
+        <testcase classname="tests/ses.test.ts" name="starting_a_routine_creates_the_draft" time="0.0104905">
+        </testcase>
+        <testcase classname="tests/ses.test.ts" name="a_stale_save_keeps_the_saved_version" time="0.000687834">
+        </testcase>
+        <testcase classname="tests/ses.test.ts" name="the_member_chooses_what_to_do_with_the_draft" time="0.085501333">
+        </testcase>
+        <testcase classname="tests/ses.test.ts" name="a_draft_saved_on_one_device_resumes_on_another" time="0.0317675">
+        </testcase>
+        <testcase classname="tests/ses.test.ts" name="the_web_keeps_the_input_and_offers_the_latest" time="0.055510666">
+        </testcase>
+        <testcase classname="tests/ses.test.ts" name="terminar_waits_for_the_latest_version" time="0.032909875">
+        </testcase>
+        <testcase classname="tests/ses.test.ts" name="add_set_copies_the_previous_set" time="0.024006709">
+        </testcase>
+        <testcase classname="tests/ses.test.ts" name="exercises_change_during_the_session" time="0.252075541">
+        </testcase>
+        <testcase classname="tests/ses.test.ts" name="finishing_returns_the_summary" time="0.01421425">
+        </testcase>
+        <testcase classname="tests/ses.test.ts" name="structural_edits_queue_behind_an_in_flight_save" time="0.242104834">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/session-api.test.ts" timestamp="2026-12-10T21:09:59.241Z" hostname="Igor-MBP-M3.local" tests="5" failures="0" errors="0" skipped="0" time="0.029517542">
+        <testcase classname="tests/session-api.test.ts" name="session_calls_use_same_origin_api_routes_with_csrf_on_mutations" time="0.015244209">
+        </testcase>
+        <testcase classname="tests/session-api.test.ts" name="flat envelopes empty responses and all error shapes remain safe" time="0.008954958">
+        </testcase>
+        <testcase classname="tests/session-api.test.ts" name="missing names resolve once and catalog failures keep the draft usable" time="0.001980291">
+        </testcase>
+        <testcase classname="tests/session-api.test.ts" name="last_time_uses_the_encoded_same_origin_route_and_handles_empty_and_failure" time="0.00165775">
+        </testcase>
+        <testcase classname="tests/session-api.test.ts" name="a_routine_archived_conflict_is_not_a_draft_conflict_message" time="0.0003495">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/session-conflict.test.tsx" timestamp="2026-12-10T21:09:59.241Z" hostname="Igor-MBP-M3.local" tests="4" failures="0" errors="0" skipped="0" time="0.272603084">
+        <testcase classname="tests/session-conflict.test.tsx" name="a_refused_save_stops_autosave_and_loading_the_latest_clears_the_gate" time="0.15473975">
+        </testcase>
+        <testcase classname="tests/session-conflict.test.tsx" name="conflict without a draft can retry latest or recognize a removed draft" time="0.034956208">
+        </testcase>
+        <testcase classname="tests/session-conflict.test.tsx" name="finish waits for queued and failed saves and uses the drained version" time="0.048490792">
+        </testcase>
+        <testcase classname="tests/session-conflict.test.tsx" name="finish_validation_details_keep_the_draft_editable" time="0.033681292">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/session-detail.test.tsx" timestamp="2026-12-10T21:09:59.242Z" hostname="Igor-MBP-M3.local" tests="7" failures="0" errors="0" skipped="0" time="0.27282125">
+        <testcase classname="tests/session-detail.test.tsx" name="detail_shows_sets_notes_and_not_available_state" time="0.116557709">
+        </testcase>
+        <testcase classname="tests/session-detail.test.tsx" name="detail_can_retry_failure" time="0.034001458">
+        </testcase>
+        <testcase classname="tests/session-detail.test.tsx" name="delete_keeps_dialog_after_failure_and_handles_missing" time="0.04029375">
+        </testcase>
+        <testcase classname="tests/session-detail.test.tsx" name="detail_keeps_the_bottom_navigation_visible" time="0.034036958">
+        </testcase>
+        <testcase classname="tests/session-detail.test.tsx" name="delete_auth_failure_requires_sign_in_without_assuming_deletion" time="0.022586541">
+        </testcase>
+        <testcase classname="tests/session-detail.test.tsx" name="delete_csrf_failure_asks_for_reload_without_assuming_deletion" time="0.015403833">
+        </testcase>
+        <testcase classname="tests/session-detail.test.tsx" name="detail_401_has_login_link_without_retry" time="0.008552375">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/session-history.test.tsx" timestamp="2026-12-10T21:09:59.242Z" hostname="Igor-MBP-M3.local" tests="6" failures="0" errors="0" skipped="0" time="0.311844125">
+        <testcase classname="tests/session-history.test.tsx" name="history_shows_empty_error_and_retries" time="0.222889542">
+        </testcase>
+        <testcase classname="tests/session-history.test.tsx" name="history_keeps_rows_after_next_page_failure" time="0.056968125">
+        </testcase>
+        <testcase classname="tests/session-history.test.tsx" name="history_waits_for_profile_before_grouping" time="0.010483958">
+        </testcase>
+        <testcase classname="tests/session-history.test.tsx" name="history_falls_back_to_madrid_and_kg_after_profile_error" time="0.005157041">
+        </testcase>
+        <testcase classname="tests/session-history.test.tsx" name="history_formats_volume_in_profile_units" time="0.006504667">
+        </testcase>
+        <testcase classname="tests/session-history.test.tsx" name="history_401_has_login_link_without_retry" time="0.007167583">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/session-logger.test.tsx" timestamp="2026-12-10T21:09:59.243Z" hostname="Igor-MBP-M3.local" tests="6" failures="0" errors="0" skipped="0" time="0.73541975">
+        <testcase classname="tests/session-logger.test.tsx" name="the_logger_resumes_the_saved_draft_and_autosaves_in_order" time="0.08639">
+        </testcase>
+        <testcase classname="tests/session-logger.test.tsx" name="loading_empty_error_retry_and_failed_autosave_retain_input_with_unload_guard" time="0.080187">
+        </testcase>
+        <testcase classname="tests/session-logger.test.tsx" name="the_real_logger_route_hides_bottom_navigation_inside_the_shell" time="0.026201">
+        </testcase>
+        <testcase classname="tests/session-logger.test.tsx" name="last_time_shows_latest_finished_sets_or_an_empty_state" time="0.077277542">
+        </testcase>
+        <testcase classname="tests/session-logger.test.tsx" name="last_time_failure_can_retry_and_stale_removed_results_are_ignored" time="0.025719458">
+        </testcase>
+        <testcase classname="tests/session-logger.test.tsx" name="exercise_picker_failure_can_retry_without_changing_the_draft" time="0.4388625">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/session.test.tsx" timestamp="2026-12-10T21:09:59.243Z" hostname="Igor-MBP-M3.local" tests="5" failures="0" errors="0" skipped="0" time="0.348822792">
+        <testcase classname="tests/session.test.tsx" name="guard_hides_shell_until_session_confirmed" time="0.019821291">
+        </testcase>
+        <testcase classname="tests/session.test.tsx" name="guard_redirects_401_without_exposing_children" time="0.055159875">
+        </testcase>
+        <testcase classname="tests/session.test.tsx" name="guard_retries_after_network_failure" time="0.04355975">
+        </testcase>
+        <testcase classname="tests/session.test.tsx" name="logout_ends_session_and_navigates_to_login" time="0.225669">
+        </testcase>
+        <testcase classname="tests/session.test.tsx" name="stale_session_check_cannot_expose_next_route" time="0.003847958">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/settings-a11y.test.tsx" timestamp="2026-12-10T21:09:59.243Z" hostname="Igor-MBP-M3.local" tests="1" failures="0" errors="0" skipped="0" time="0.203717125">
+        <testcase classname="tests/settings-a11y.test.tsx" name="settings_forms_have_accessible_feedback" time="0.202175958">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/settings.test.tsx" timestamp="2026-12-10T21:09:59.244Z" hostname="Igor-MBP-M3.local" tests="2" failures="0" errors="0" skipped="0" time="0.074825708">
+        <testcase classname="tests/settings.test.tsx" name="ajustes_menu_lists_only_built_sections" time="0.051671666">
+        </testcase>
+        <testcase classname="tests/settings.test.tsx" name="profile_error_keeps_navigation_and_retry" time="0.022023792">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/shell.test.tsx" timestamp="2026-12-10T21:09:59.244Z" hostname="Igor-MBP-M3.local" tests="7" failures="0" errors="0" skipped="0" time="0.164729208">
+        <testcase classname="tests/shell.test.tsx" name="the_sidebar_lists_the_three_tabs_and_the_profile_opens_ajustes" time="0.08639375">
+        </testcase>
+        <testcase classname="tests/shell.test.tsx" name="an_icon_rail_shows_the_three_tabs_from_768_to_1023" time="0.02202375">
+        </testcase>
+        <testcase classname="tests/shell.test.tsx" name="a_bottom_bar_shows_the_three_tabs_below_768" time="0.011088583">
+        </testcase>
+        <testcase classname="tests/shell.test.tsx" name="nutricion_is_the_fourth_tab_in_the_sidebar_rail_and_bottom_bar" time="0.006176792">
+        </testcase>
+        <testcase classname="tests/shell.test.tsx" name="the_sidebar_lists_the_four_tabs_and_the_profile_opens_ajustes" time="0.029275209">
+        </testcase>
+        <testcase classname="tests/shell.test.tsx" name="an_icon_rail_shows_the_four_tabs_from_768_to_1023" time="0.004302709">
+        </testcase>
+        <testcase classname="tests/shell.test.tsx" name="a_bottom_bar_shows_the_four_tabs_below_768" time="0.004578833">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/suite.test.ts" timestamp="2026-12-10T21:09:59.244Z" hostname="Igor-MBP-M3.local" tests="1" failures="0" errors="0" skipped="0" time="0.009776167">
+        <testcase classname="tests/suite.test.ts" name="the_suite_runs_in_a_dom_environment" time="0.009099708">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/tab-memory.test.ts" timestamp="2026-12-10T21:09:59.245Z" hostname="Igor-MBP-M3.local" tests="12" failures="0" errors="0" skipped="0" time="0.417858167">
+        <testcase classname="tests/tab-memory.test.ts" name="each_tab_returns_to_its_own_stack_and_scroll" time="0.12401">
+        </testcase>
+        <testcase classname="tests/tab-memory.test.ts" name="nutrition_tab_remembers_its_selected_date" time="0.009489375">
+        </testcase>
+        <testcase classname="tests/tab-memory.test.ts" name="a_tab_restores_its_scroll_once_its_content_is_tall_enough" time="0.029069541">
+        </testcase>
+        <testcase classname="tests/tab-memory.test.ts" name="the_scroll_restore_gives_up_after_two_seconds" time="0.0287175">
+        </testcase>
+        <testcase classname="tests/tab-memory.test.ts" name="the_scroll_restore_stops_on_wheel_touch_keydown_unmount_and_a_newer_navigation" time="0.129509916">
+        </testcase>
+        <testcase classname="tests/tab-memory.test.ts" name="the_scroll_restore_survives_a_rerender_with_the_same_href" time="0.028650833">
+        </testcase>
+        <testcase classname="tests/tab-memory.test.ts" name="the_tab_scroll_is_restored_after_the_shell_remounts" time="0.01120725">
+        </testcase>
+        <testcase classname="tests/tab-memory.test.ts" name="the_remounted_shell_restores_under_strict_mode" time="0.014535667">
+        </testcase>
+        <testcase classname="tests/tab-memory.test.ts" name="an_old_shell_cleanup_cannot_cancel_the_new_restore" time="0.009505">
+        </testcase>
+        <testcase classname="tests/tab-memory.test.ts" name="a_mount_at_another_href_discards_the_pending_scroll" time="0.01334625">
+        </testcase>
+        <testcase classname="tests/tab-memory.test.ts" name="navigate_clears_a_stale_pending_scroll" time="0.01222825">
+        </testcase>
+        <testcase classname="tests/tab-memory.test.ts" name="an_expired_pending_scroll_is_ignored" time="0.006092916">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/tgt-target.test.tsx" timestamp="2026-12-10T21:09:59.245Z" hostname="Igor-MBP-M3.local" tests="14" failures="0" errors="0" skipped="0" time="0.427575709">
+        <testcase classname="tests/tgt-target.test.tsx" name="nutrici_n_shows_d_a_recetas_and_objetivo_as_segments" time="0.139433708">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="a_target_is_set_from_today" time="0.029904042">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="a_target_needs_positive_kcal_and_non_negative_macros" time="0.044497416">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="an_incoherent_target_warns_but_saves" time="0.040980208">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="objetivo_shows_the_active_target_and_its_history" time="0.016849917">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="the_day_returns_the_remaining_against_its_target" time="0.020845958">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="an_exceeded_target_is_stated_neutrally" time="0.025674042">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="an_empty_day_with_a_target_shows_the_full_target" time="0.010529792">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="without_a_target_d_a_shows_a_quiet_link" time="0.011604333">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="past_days_keep_the_target_they_had" time="0.028991083">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="objetivo_and_the_d_a_summary_work_at_three_widths" time="0.036597708">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="the_day_summary_is_one_line_on_mobile" time="0.017441958">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="the_objetivo_route_loads_the_nutrition_styles" time="0.000308125">
+        </testcase>
+        <testcase classname="tests/tgt-target.test.tsx" name="the_target_history_separates_values_and_dates" time="0.002331875">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/tokens.test.ts" timestamp="2026-12-10T21:09:59.247Z" hostname="Igor-MBP-M3.local" tests="2" failures="0" errors="0" skipped="0" time="0.002729041">
+        <testcase classname="tests/tokens.test.ts" name="light_and_dark_define_the_same_semantic_roles" time="0.001413">
+        </testcase>
+        <testcase classname="tests/tokens.test.ts" name="documented_text_pairs_meet_wcag_aa" time="0.000629166">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/verify.test.tsx" timestamp="2026-12-10T21:09:59.247Z" hostname="Igor-MBP-M3.local" tests="3" failures="0" errors="0" skipped="0" time="1.18309675">
+        <testcase classname="tests/verify.test.tsx" name="expired_verification_offers_resend" time="0.119841083">
+        </testcase>
+        <testcase classname="tests/verify.test.tsx" name="strict_mode_submits_a_verification_token_once" time="0.01408025">
+        </testcase>
+        <testcase classname="tests/verify.test.tsx" name="resend_cooldown_expires_and_allows_retry" time="1.046842333">
+        </testcase>
+    </testsuite>
+</testsuites>
