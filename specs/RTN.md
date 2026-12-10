@@ -5,6 +5,7 @@
 
 ### RTN-R01 · Exercise catalog
 - **Statement:** The catalog MUST offer about 60 strength exercises with Spanish names and stable English slugs, keep muscle group and equipment without exposing them, and match searches ignoring letter case but not accents.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/catalog/router.py:14 · exercises
 
 
 
@@ -33,6 +34,7 @@
 
 ### RTN-R02 · Create and edit routines
 - **Statement:** A routine MUST have a name and at least one ordered exercise with target sets and reps; edits MUST affect only sessions started afterwards; there MUST be no delete, archive or duplicate.
+- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/routines/service.py:28 · save
 
 
 #### RTN-004 · A member creates a routine
