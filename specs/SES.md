@@ -5,6 +5,9 @@
 
 ### SES-R01 · Session draft
 - **Statement:** A member MUST have at most one draft with an integer version; starting a routine MUST create one pending set per target set with the target reps and an empty load; a draft MUST be resumable on another device.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/workouts/service.py:42 · start
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/workouts/service.py:13 · current_draft
 
 
 
@@ -59,6 +62,9 @@
 
 ### SES-R02 · Version conflict
 - **Statement:** A save of an outdated version MUST keep the saved draft and answer 409 version_conflict with it; the web MUST keep the unsaved input, disable Terminar until the latest version is loaded and then show the unsaved input as a read-only list.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/workouts/service.py:76 · save
+  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/sessions/UnsavedChanges.tsx:2 · UnsavedChanges
 
 
 
@@ -89,6 +95,7 @@
 
 ### SES-R03 · Finish a session
 - **Statement:** Finishing MUST require at least one completed set, each completed set MUST have reps above zero and a load of zero or more, a zero-load set MUST add zero volume, pending sets MUST be dropped and the summary MUST show duration, sets and volume.
+- **Evidence** (internal): fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/workouts/service.py:125 · finish
 
 
 
@@ -145,6 +152,9 @@
 
 ### SES-R04 · Logging aids
 - **Statement:** The logger MUST show the latest finished set values for each exercise, copy the previous set when adding one, use a numeric keypad with no steppers, and allow reordering, removing and adding an exercise during the session.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/workouts/service.py:184 · last_time
+  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/sessions/SessionLogger.tsx:10 · SessionLogger
 
 
 #### SES-016 · Última vez uses the latest finished session

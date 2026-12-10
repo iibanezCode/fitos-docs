@@ -5,6 +5,9 @@
 
 ### ACC-R01 · Onboarding
 - **Statement:** Onboarding MUST ask only for the display name and finish when it is first saved, take the timezone from the browser with Europe/Madrid as fallback, and default to kg, es-ES and the light theme.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/auth/deps.py:39 · onboarded
+  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/account/Onboarding.tsx:9 · Onboarding
 
 
 
@@ -42,6 +45,9 @@
 
 ### ACC-R02 · Profile and units
 - **Statement:** Perfil MUST let the member change display name, timezone and units; weights MUST be stored in kg and shown in the chosen unit; the web MUST warn before saving a timezone change.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/me/profile.py:22 · update_profile
+  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/account/ProfileForm.tsx:22 · ProfileForm
 
 
 
@@ -78,6 +84,9 @@
 
 ### ACC-R03 · Theme
 - **Statement:** Preferencias MUST let the member choose the light or dark theme and keep it across sessions.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/me/profile.py:36 · update_preferences
+  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/account/Preferences.tsx:9 · Preferences
 
 
 
@@ -90,6 +99,9 @@
 
 ### ACC-R04 · Security
 - **Statement:** Seguridad MUST let the member change the password keeping the current session and revoking the others, and list and end sessions.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/me/security.py:25 · change_password
+  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/account/Security.tsx:5 · Security
 
 
 #### ACC-010 · Changing the password revokes the other sessions

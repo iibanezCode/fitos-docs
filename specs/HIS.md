@@ -5,6 +5,10 @@
 
 ### HIS-R01 · Session history
 - **Statement:** History MUST list finished sessions newest first, show the detail of the member's own sessions, and delete a session after confirmation so that it no longer counts.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/history/router.py:14 · sessions
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/history/router.py:27 · remove
+  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/history/ConfirmDelete.tsx:5 · ConfirmDelete
 
 
 
@@ -43,6 +47,9 @@
 
 ### HIS-R02 · Weekly progress
 - **Statement:** Progreso MUST show the completed sessions and the volume of the current Monday-to-Sunday week in the member's timezone, where volume is the sum of load times reps of completed sets and a session belongs to the week of its started_at.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/progress/service.py:27 · week_progress
+  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/progress/WeekProgress.tsx:14 · WeekProgress
 
 
 #### HIS-005 · The weekly figures count the week's sessions

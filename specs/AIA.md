@@ -5,6 +5,9 @@
 
 ### AIA-R01 · Flag and status
 - **Statement:** The assistant MUST be off unless `FITOS_AI_ASSISTANT_ENABLED` is `true`, `GET /ai/status` MUST report the state without ever exposing the key, and the app MUST start and work without any AI variable.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/config.py:53 · load_config
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/router.py:33 · status
 
 
 
@@ -43,6 +46,9 @@
 
 ### AIA-R02 · Safe degradation
 - **Statement:** Every provider failure MUST end in a constant, machine-readable degradation, a failed turn MUST NOT be stored or reused as context, and no response or log MUST carry a key, prompt, raw provider body or stack trace.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/degradation.py:19 · Degraded
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/service.py:35 · run_turn
 
 
 
@@ -81,6 +87,9 @@
 
 ### AIA-R03 · Private conversations
 - **Statement:** A member MUST be able to create, list, read and delete their own conversations, titled from the first message, and no member MUST reach another member's conversations.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/conversations.py:21 · owned
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/router.py:38 · create
 
 
 
@@ -118,6 +127,9 @@
 
 ### AIA-R04 · Read-only chat turn
 - **Statement:** A chat turn MUST plan with the model, run only allowlisted read tools over the signed-in member's data for a range of at most 90 days ending no later than today in the profile timezone, and answer from those results.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/service.py:35 · run_turn
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/read_tools.py:41 · resolve_range
 
 
 
@@ -173,6 +185,9 @@
 
 ### AIA-R05 · Figures and sources from the server
 - **Statement:** Every number in a reply MUST come from the figures of the turn or its range, figures and sources MUST be rebuilt from server data, and the model MUST receive only the data needed to answer.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/turn.py:118 · allowed_numbers
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/turn.py:150 · filter_sources
 
 
 
@@ -211,6 +226,10 @@
 
 ### AIA-R06 · Medical refusal and input limits
 - **Statement:** The assistant MUST refuse medical interpretation with a constant text and no tools, figures or action, and MUST enforce the input limits before calling the provider.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/router.py:59 · send
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/turn.py:9 · MEDICAL_REFUSAL
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/service.py:35 · run_turn
 
 
 
@@ -248,6 +267,9 @@
 
 ### AIA-R07 · Supervised actions
 - **Statement:** The assistant MUST only propose log_meal and create_routine rebuilt on the server from existing foods and catalog exercises, MUST write nothing itself, and a proposal MUST end as accepted or discarded exactly once.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/action_proposals.py:12 · build
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/actions.py:22 · resolve_action
 
 
 
@@ -320,6 +342,7 @@
 
 ### AIA-R08 · Expiry after 90 days
 - **Statement:** A conversation MUST be hard deleted with its actions 90 days after its last message, by a lazy sweep and by a command, leaving only an audit event with no content.
+- **Evidence** (internal): fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/ai/expiry.py:14 · sweep
 
 
 
@@ -357,6 +380,9 @@
 
 ### AIA-R09 · Entry point, design and environment
 - **Statement:** Asistente MUST be reachable from the top bar button at every size, its chat screen MUST have an accepted concept, and the AI settings MUST reach the backend only and be documented.
+- **Evidence** (internal):
+  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/shell/TopBar.tsx:6 · TopBar
+  - fitos-infra@c2e837e642d18ec599cade71e1bc844695bf4080 compose.yaml:10 · FITOS_AI_ASSISTANT_ENABLED
 
 
 #### AIA-039 · The top bar button opens Asistente
