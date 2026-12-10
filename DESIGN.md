@@ -40,6 +40,8 @@ designAssets:
     - fitos-web docs/design/concepts/10a/concept-01.html (propose 10a: Nutrición > Día with date strip, pinned summary, meals, empty and future states; 390 and 1280 px, light and dark; accepted 2026-12-09)
     - fitos-web docs/design/concepts/10a/concept-02.html (propose 10a: Añadir alimento with search, quantity sheet, manual food and quick entry; 390 and 1280 px, light and dark; accepted 2026-12-09)
     - fitos-web docs/design/concepts/12bc/concept-01.html (propose 12bc: Asistente chat with empty, loading, degraded, off and action card states, conversation list and delete confirmation; 390 and 1280 px, light and dark; accepted 2026-12-09)
+    - fitos-web docs/design/concepts/10bc/concept-01.html (propose 10bc: Nutrición > Objetivo with active target, editor, history and Día summary with remaining, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; passes the design gates, reviewed 2026-12-10 for v0.4.1)
+    - fitos-web docs/design/concepts/10bc/concept-02.html (propose 10bc: Nutrición > Recetas with list, detail, log sheet and step editor, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; passes the design gates, reviewed 2026-12-10 for v0.4.1)
 colors:
   light:
     canvas: "#FAF6F0"
