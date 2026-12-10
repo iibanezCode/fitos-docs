@@ -1,0 +1,23 @@
+title: 'Web fixes from v0.4.1 manual delivery: tab scroll and Objetivo styling'
+objective: Fix the web defects found by the manual v0.4.1 delivery. Each tab restores
+  its own scroll once its content has loaded (NAV-004), and the Objetivo editor and
+  history load the nutrition styles so they follow the shell patterns at 390 px (TGT-018).
+  The 10bc Recetas and Objetivo concepts are reviewed against the design gates and
+  registered in DESIGN.md generatedConcepts (REC-022, TGT-019) by docs commits. All
+  four failed manual points are rerun on the new candidate.
+tasks:
+- id: T01
+  repo: fitos-web
+  title: Restore each tab's scroll after its content loads
+  cases:
+  - NAV-004
+- id: T02
+  repo: fitos-web
+  title: Style the Objetivo editor and history like the shell
+  cases:
+  - TGT-018
+opened: '2026-12-10'
+schema: 1
+state: frozen
+base: b753cc4073bb23aa8cbaaa14037e3dafb3ff6a3f
+approved_by: Igor Ibañez
