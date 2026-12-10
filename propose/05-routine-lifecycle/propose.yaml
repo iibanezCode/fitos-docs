@@ -42,6 +42,21 @@ tasks:
   - RTN-014
   - RTN-015
   - RTN-016
+- id: T02
+  repo: fitos-web
+  title: Fix the unreadable delete-confirm button of the routine lifecycle
+  depends_on:
+  - T01
+  addresses:
+  - T01
+  cases:
+  - RTN-010
+  - RTN-011
+  - RTN-013
+  - RTN-014
+  - RTN-017
+  - RTN-018
+  - RTN-019
 contracts:
   routines-api:
     path: routines-api.md
@@ -247,17 +262,26 @@ decisions:
     with contract session-api, and T02 addresses T01 to synchronize the contract.
   actor: Igor Ibañez
 opened: '2026-12-10'
-previous: ba5e15fc1231428b75c6f6004aa8c69a34381db4
+previous: e3043a4e47c89e8e24239bf2e9b94101317f740a
 review:
-  reason: T02 addresses T01 must cover every T01 case so T01 stays an applicable dependency
-    after RTN-013 gained the session point
+  reason: 'Delivery v0.5.0 manual test of RTN-019 failed: in the delete dialog the
+    Eliminar rutina button has text colour equal to its background in light (#BA1A1A)
+    and dark (#FFB4AB) at 1280, 768 and 390 px; routines.css:23 (.routines .routine-actions
+    > button.routine-danger, specificity 0,3,1) overrides routines.css:24 (0,3,0).
+    No automated test covers it. Add T02 fitos-web addressing T01 to fix the CSS and
+    add a regression test; it covers every T01 web case so T01 stays an applicable
+    dependency.'
   actor: Igor Ibañez
-  proposal_changed: false
-  affected: []
+  proposal_changed: true
+  affected:
+  - task: T02
+    repo: fitos-web
+    reason: task added in review
+    source: derived
   decisions:
   - finding: fitos-backend-T01-F2ff3e2409e2242b7adf84f56fd717d20
     decision: adapt
 schema: 1
 state: frozen
-base: ba5e15fc1231428b75c6f6004aa8c69a34381db4
+base: e3043a4e47c89e8e24239bf2e9b94101317f740a
 approved_by: Igor Ibañez
