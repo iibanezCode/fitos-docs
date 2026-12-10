@@ -102,6 +102,9 @@
 
 ### NAV-R05 · Color scheme
 - **Statement:** When no saved member theme is active, the web MUST follow the system color scheme, using dark semantic tokens when the system prefers dark and light tokens otherwise. A signed-in member's saved light or dark choice takes precedence as specified by ACC-R03.
+- **Evidence** (internal):
+  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/design/tokens.css:29 · prefers-color-scheme
+  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/account/ProfileProvider.tsx:8 · theme
 
 
 #### NAV-011 · Public screens follow the system scheme
