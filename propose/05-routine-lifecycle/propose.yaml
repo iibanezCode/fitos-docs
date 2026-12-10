@@ -118,6 +118,20 @@ points:
     suite: default
     classname: tests/rtn-lifecycle.test.tsx
     name: an_archived_routine_error_is_shown_without_changes
+- case: RTN-013
+  id: session
+  mode: automated
+  platform: Backend
+  steps: Run the backend suite, which starts a draft from an archived routine.
+  expected: Starting a draft answers 409 routine_archived and no draft is created.
+  participants:
+  - fitos-backend
+  contract: session-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn_lifecycle
+    name: test_an_archived_routine_is_read_only
 - case: RTN-014
   id: contract
   mode: automated
@@ -213,5 +227,21 @@ points:
 opened: '2026-12-10'
 schema: 1
 state: frozen
-base: 9835081ab548561fa87078dcec6f3a7a4dd115ea
+base: 46621ede1cfbbac4c0d3668916a3e662a2a10513
 approved_by: Igor Ibañez
+previous: 58d57a5fdea20feeed01cc1b65e01b4d7a5cb3b2
+review:
+  reason: 'Finding fitos-backend-T01-F2ff3e2409e2242b7adf84f56fd717d20: session-api
+    must be a pinned contract for the draft 409 routine_archived'
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected:
+  - task: T01
+    repo: fitos-backend
+    reason: assigned verification changed
+    source: derived
+  - task: T01
+    repo: fitos-web
+    reason: assigned verification changed
+    source: derived
+  decisions: []
