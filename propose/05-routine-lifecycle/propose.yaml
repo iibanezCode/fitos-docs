@@ -35,7 +35,13 @@ tasks:
   addresses:
   - T01
   cases:
+  - RTN-008
+  - RTN-011
+  - RTN-012
   - RTN-013
+  - RTN-014
+  - RTN-015
+  - RTN-016
 contracts:
   routines-api:
     path: routines-api.md
@@ -233,11 +239,6 @@ points:
   participants:
   - fitos-web
   tests: []
-opened: '2026-12-10'
-schema: 1
-state: frozen
-base: 915bcc92b89c20e0112281279aeb4594a8e34233
-approved_by: Igor Ibañez
 decisions:
 - finding: fitos-backend-T01-F2ff3e2409e2242b7adf84f56fd717d20
   decision: adapt
@@ -245,17 +246,22 @@ decisions:
     /sessions/draft was not pinned or synchronized. RTN-013 gets a second point (session)
     with contract session-api, and T02 addresses T01 to synchronize the contract.
   actor: Igor Ibañez
-previous: 915bcc92b89c20e0112281279aeb4594a8e34233
+opened: '2026-12-10'
+previous: 20ed22ce732b631b8dd390d7a70c027f315257d9
 review:
-  reason: 'Finding F2ff3e24: pin session-api for the draft 409 routine_archived via
-    RTN-013 point session and addressing task T02'
+  reason: T02 addresses T01 must cover every T01 case so T01 stays an applicable dependency
+    after RTN-013 gained the session point
   actor: Igor Ibañez
   proposal_changed: true
   affected:
   - task: T02
     repo: fitos-backend
-    reason: task added in review
+    reason: task definition changed
     source: derived
   decisions:
   - finding: fitos-backend-T01-F2ff3e2409e2242b7adf84f56fd717d20
     decision: adapt
+schema: 1
+state: frozen
+base: 20ed22ce732b631b8dd390d7a70c027f315257d9
+approved_by: Igor Ibañez
