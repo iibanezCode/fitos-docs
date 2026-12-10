@@ -42,6 +42,7 @@ designAssets:
     - fitos-web docs/design/concepts/12bc/concept-01.html (propose 12bc: Asistente chat with empty, loading, degraded, off and action card states, conversation list and delete confirmation; 390 and 1280 px, light and dark; accepted 2026-12-09)
     - fitos-web docs/design/concepts/10bc/concept-01.html (propose 10bc: Nutrición > Objetivo with active target, editor, history and Día summary with remaining, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; passes the design gates, reviewed 2026-12-10 for v0.4.1)
     - fitos-web docs/design/concepts/10bc/concept-02.html (propose 10bc: Nutrición > Recetas with list, detail, log sheet and step editor, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; passes the design gates, reviewed 2026-12-10 for v0.4.1)
+    - fitos-web docs/design/concepts/05/concept-01.html (propose 05: Entreno > detalle de rutina con Editar, Empezar, Duplicar, Archivar y Eliminar, vista Rutinas archivadas en solo lectura y diálogo de confirmación de Eliminar, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; accepted 2026-12-10; passes the design gates)
 colors:
   light:
     canvas: "#FAF6F0"
