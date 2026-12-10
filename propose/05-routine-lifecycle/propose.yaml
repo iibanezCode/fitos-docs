@@ -27,6 +27,15 @@ tasks:
   - RTN-017
   - RTN-018
   - RTN-019
+- id: T02
+  repo: fitos-backend
+  title: Pin session-api for the archived-routine draft rejection
+  depends_on:
+  - T01
+  addresses:
+  - T01
+  cases:
+  - RTN-013
 contracts:
   routines-api:
     path: routines-api.md
@@ -227,21 +236,26 @@ points:
 opened: '2026-12-10'
 schema: 1
 state: frozen
-base: 46621ede1cfbbac4c0d3668916a3e662a2a10513
+base: 915bcc92b89c20e0112281279aeb4594a8e34233
 approved_by: Igor Ibañez
-previous: 58d57a5fdea20feeed01cc1b65e01b4d7a5cb3b2
+decisions:
+- finding: fitos-backend-T01-F2ff3e2409e2242b7adf84f56fd717d20
+  decision: adapt
+  reason: session-api was not a contract of T01, so its 409 routine_archived on POST
+    /sessions/draft was not pinned or synchronized. RTN-013 gets a second point (session)
+    with contract session-api, and T02 addresses T01 to synchronize the contract.
+  actor: Igor Ibañez
+previous: 915bcc92b89c20e0112281279aeb4594a8e34233
 review:
-  reason: 'Finding fitos-backend-T01-F2ff3e2409e2242b7adf84f56fd717d20: session-api
-    must be a pinned contract for the draft 409 routine_archived'
+  reason: 'Finding F2ff3e24: pin session-api for the draft 409 routine_archived via
+    RTN-013 point session and addressing task T02'
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T01
+  - task: T02
     repo: fitos-backend
-    reason: assigned verification changed
+    reason: task added in review
     source: derived
-  - task: T01
-    repo: fitos-web
-    reason: assigned verification changed
-    source: derived
-  decisions: []
+  decisions:
+  - finding: fitos-backend-T01-F2ff3e2409e2242b7adf84f56fd717d20
+    decision: adapt
