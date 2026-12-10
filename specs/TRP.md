@@ -5,6 +5,9 @@
 
 ### TRP-R01 · Weekly session target
 - **Statement:** The member MUST have a weekly session target that is an integer from 1 to 14, 3 by default and never inferred from a routine; a change MUST apply from the next Monday in the member's timezone, the current week MUST keep the target it started with and past weeks MUST never be re-evaluated; the member MUST edit it from the week summary in Entreno, which MUST say when the change applies, and Progreso and Hoy MUST show it read-only.
+- **Evidence** (internal):
+  - fitos-backend@dab6fc2be91f7a705df45c50c917e527cf5f8c76 app/progress/target.py:52 · change
+  - fitos-web@d00b033da6b4304e3e4d8f769782ffd172f9a334 app/progress/TargetSheet.tsx:5 · TargetSheet
 
 
 
@@ -42,6 +45,9 @@
 
 ### TRP-R02 · Weekly training streak
 - **Statement:** The training streak MUST be the number of consecutive complete Monday-to-Sunday weeks, in the member's timezone, whose sessions reached that week's target, with no grace week; the current week MUST NOT count and its progress MUST show separately; deleting a session, changing the timezone or changing the target MUST recompute it at the next read; the streak MUST be shown as a metric with its rule, not as a reward, with no flame or countdown.
+- **Evidence** (internal):
+  - fitos-backend@dab6fc2be91f7a705df45c50c917e527cf5f8c76 app/progress/streak.py:24 · streak
+  - fitos-web@d00b033da6b4304e3e4d8f769782ffd172f9a334 app/hoy/StreakSheet.tsx:6 · StreakSheet
 
 
 
@@ -87,6 +93,10 @@
 
 ### TRP-R03 · Records
 - **Statement:** Records MUST be computed when read from completed sets of load above zero in non-deleted finished sessions: the heaviest set per exercise with ties going to more reps and then to the earlier date, the finished session with the highest volume and the longest streak, with no estimated one-rep max and no badges; finishing a session MUST report the exercises whose record it beats against earlier sessions only, and never the first time an exercise is done.
+- **Evidence** (internal):
+  - fitos-backend@dab6fc2be91f7a705df45c50c917e527cf5f8c76 app/progress/records.py:65 · records
+  - fitos-backend@dab6fc2be91f7a705df45c50c917e527cf5f8c76 app/progress/records.py:145 · new_records
+  - fitos-web@d00b033da6b4304e3e4d8f769782ffd172f9a334 app/progress/Records.tsx:10 · Records
 
 
 
@@ -134,6 +144,11 @@
 
 ### TRP-R04 · Exercise progression and weekly volume
 - **Statement:** The backend MUST provide, for the last 12 weeks, the top set and the volume per session of a chosen exercise and the sessions and volume of each week; the web MUST draw them with a text summary and a table alternative, and MUST hide a chart with fewer than two points behind an explanatory empty state.
+- **Evidence** (internal):
+  - fitos-backend@dab6fc2be91f7a705df45c50c917e527cf5f8c76 app/progress/records.py:105 · exercise_progression
+  - fitos-backend@dab6fc2be91f7a705df45c50c917e527cf5f8c76 app/progress/records.py:127 · weekly_volume
+  - fitos-web@d00b033da6b4304e3e4d8f769782ffd172f9a334 app/progress/ExerciseProgression.tsx:18 · ExerciseProgression
+  - fitos-web@d00b033da6b4304e3e4d8f769782ffd172f9a334 app/progress/WeeklyVolume.tsx:13 · WeeklyVolume
 
 
 
@@ -162,6 +177,9 @@
 
 ### TRP-R05 · Entreno in Progreso and the week summary
 - **Statement:** The Entreno week summary MUST show the sessions, the volume, the active days and the target of the current week with the action Editar objetivo, once the member has a session; the Entreno segment of Progreso MUST show the same figures with the target as read-only context, the records, the exercise progression with an exercise selector and the weekly volume bars.
+- **Evidence** (internal):
+  - fitos-web@d00b033da6b4304e3e4d8f769782ffd172f9a334 app/progress/WeekSummary.tsx:15 · WeekSummary
+  - fitos-web@d00b033da6b4304e3e4d8f769782ffd172f9a334 app/progress/WeekProgress.tsx:15 · WeekProgress
 
 
 #### TRP-017 · The week summary lets the member edit the target
