@@ -5,6 +5,9 @@
 
 ### DEM-R01 · The demo seed is explicitly allowed
 - **Statement:** The demo seed MUST refuse to run, change nothing and exit with a nonzero status unless the environment variable FITOS_ALLOW_DEMO_SEED is true, so that it never runs by accident outside development and demonstrations.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:40 · allowed
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:278 · main
 
 
 
@@ -26,6 +29,7 @@
 
 ### DEM-R02 · The demo member
 - **Statement:** The demo seed MUST create one member with the email demo@demo.fitos.local, a verified email, a display name and a fixed password of at least 12 characters documented in the infra README, hashed like any other password, so that signing in lands on Hoy without onboarding. Every demo member MUST use the domain demo.fitos.local.
+- **Evidence** (internal): fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:44 · seed_member
 
 
 
@@ -39,6 +43,10 @@
 
 ### DEM-R03 · Believable demo data
 - **Statement:** The demo member MUST have, in Spanish, active and archived routines built from the reviewed exercise catalog, about twelve weeks of finished sessions at three per week whose dates are relative to the day the seed runs and whose weights progress, their own foods and recipes, a daily target and nutrition entries for the recent weeks computed with the same rules as the application. The seed MUST NOT create AI conversations.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:93 · seed_routines
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:111 · seed_history
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:176 · seed_nutrition
 
 
 
@@ -67,6 +75,9 @@
 
 ### DEM-R04 · Safe to repeat and to reset
 - **Statement:** Running the seed again on the same day MUST NOT duplicate data or fail. Running it with --reset MUST remove only the members with the domain demo.fitos.local and everything they own before seeding again, and MUST leave every other member and the exercise catalog untouched.
+- **Evidence** (internal):
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:228 · seed
+  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:241 · reset
 
 
 
@@ -88,6 +99,9 @@
 
 ### DEM-R05 · Seeding the running stack
 - **Statement:** The infra repository MUST provide a script that seeds the running stack through the backend container with the permission variable set for that run only, and its README MUST document the script, the reset option and the demo credentials.
+- **Evidence** (internal):
+  - fitos-infra@c2e837e642d18ec599cade71e1bc844695bf4080 scripts/seed-demo.sh:22 · seed-demo.sh
+  - fitos-infra@c2e837e642d18ec599cade71e1bc844695bf4080 README.md:40 · Demo
 
 
 #### DEM-009 · The script seeds the running stack
