@@ -55,6 +55,8 @@ designAssets:
     - fitos-web docs/design/concepts/04-03/concept-04.html (propose 04-03: Entreno hero with Entreno libre and the Continuar sesión draft state, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; accepted 2026-12-11; passes the design gates)
     - fitos-web docs/design/concepts/04-03/concept-05.html (propose 04-03: Entreno libre logger empty state with Añadir tu primer ejercicio, the editable name and the discard confirmation, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; accepted 2026-12-11; passes the design gates)
     - fitos-web docs/design/concepts/04-03/concept-06.html (propose 04-03: Entreno libre finish summary with Guardar como rutina, Ver rutina and Reintentar, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; accepted 2026-12-11; passes the design gates)
+    - fitos-web docs/design/concepts/10de/concept-01.html (propose 10de: Nutrición > Añadir alimento > Open Food Facts search with code typed, product detail, copy form and the Ajustes attribution, plus empty, loading, error, unavailable and saved states; 390 and 1280 px, light and dark; accepted 2026-12-11; passes the design gates)
+    - fitos-web docs/design/concepts/10de/concept-02.html (propose 10de: Nutrición > Añadir alimento > Escanear código with the permission notice, scanning, unreadable, unsupported and denied states and the typed code field, plus loading, error, unavailable and saved states; 390 and 1280 px, light and dark; accepted 2026-12-11; passes the design gates)
 colors:
   light:
     canvas: "#FAF6F0"
