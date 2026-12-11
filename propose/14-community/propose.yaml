@@ -186,6 +186,13 @@ tasks:
   - COM-009
   - COM-010
   - COM-011
+- id: T08
+  repo: fitos-backend
+  title: Per-IP limit on handle changes and friend requests
+  depends_on:
+  - T02
+  cases:
+  - COM-078
 sprints:
 - id: 14a-profile-and-friends
   tasks:
@@ -216,6 +223,8 @@ sprints:
   - task: T04
     repo: fitos-web
   - task: T07
+    repo: fitos-backend
+  - task: T08
     repo: fitos-backend
 contracts:
   community-api:
@@ -1539,57 +1548,39 @@ points:
   participants:
   - fitos-web
   tests: []
+- case: COM-078
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member and one client
+    IP that already made 60 calls in the current minute across PUT /community/handle
+    with the handle the member already has and POST /community/friend-requests to
+    an unknown handle, when the same IP makes a 61st call to either route, and then
+    another call after the minute has passed.'
+  expected: the 61st answers 429 rate_limited with retry_after_s above 0 and changes
+    nothing, the calls before it answered normally, and the call after the minute
+    answers normally
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_com
+    name: test_handle_changes_and_friend_requests_are_rate_limited_per_ip
 review:
-  reason: Correct the invalid_handle contract text and reassign COM-029, COM-033,
-    COM-034 and COM-035 verification to later tasks
+  reason: Add a case and task T08 for the per-IP limit on handle changes and friend
+    requests
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T01
-    repo: fitos-backend
-    reason: community-api corrected; T01 is implemented and stays, T07 adapts it
-    source: declared
-  - task: T02
-    repo: fitos-backend
-    reason: community-api revision changed and COM-029, COM-033, COM-034, COM-035
-      verification split with later tasks
-    source: declared
-  - task: T03
-    repo: fitos-backend
-    reason: community-api revision changed and COM-033 added
-    source: declared
-  - task: T04
-    repo: fitos-backend
-    reason: community-api revision changed and COM-029 and COM-034 added
-    source: declared
-  - task: T05
-    repo: fitos-backend
-    reason: community-api revision changed
-    source: declared
-  - task: T06
-    repo: fitos-backend
-    reason: community-api revision changed and COM-035 added
-    source: declared
-  - task: T02
-    repo: fitos-web
-    reason: community-api revision changed
-    source: declared
-  - task: T03
-    repo: fitos-web
-    reason: community-api revision changed and invalid_handle read from error.reason
-    source: declared
-  - task: T04
-    repo: fitos-web
-    reason: community-api revision changed
-    source: declared
-  - task: T07
+  - task: T08
     repo: fitos-backend
     reason: task added in review
     source: declared
   decisions: []
 opened: '2026-12-11'
-previous: 39f99acd66da0c690c1a9c511103d0258babec98
+previous: 8cf0cf8f9b01d0888757b58e3ca47df7ba4fabed
 schema: 1
 state: frozen
-base: b7232ea4ce8cbaa01fe524c0de6c1bfadca58f94
+base: 113209d27fd7ad1a80012f8921f41b15235461f2
 approved_by: Igor Ibañez

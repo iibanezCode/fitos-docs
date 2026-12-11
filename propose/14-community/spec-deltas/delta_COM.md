@@ -774,3 +774,12 @@
 - **When** the stack starts with and without the variables
 - **Then** the backend receives FITOS_OPERATOR_EMAIL, defaulting to operator@fitos.local, and FITOS_PUBLIC_PROFILE_ENABLED, defaulting to false, the web receives neither, and `.env.example` documents both
 - **Verification:** Infra: Manual
+
+#### COM-078 · Handle changes and friend requests are rate-limited per IP
+- **Delta:** new
+- **Requirement:** COM-R03
+- **Type:** Failure
+- **Given** a signed-in member and one client IP that already made 60 calls in the current minute across PUT /community/handle with the handle the member already has and POST /community/friend-requests to an unknown handle
+- **When** the same IP makes a 61st call to either route, and then another call after the minute has passed
+- **Then** the 61st answers 429 rate_limited with retry_after_s above 0 and changes nothing, the calls before it answered normally, and the call after the minute answers normally
+- **Verification:** Backend: Automated
