@@ -1,8 +1,8 @@
 schema: 1
-baseline:
-  fitos-infra: c2e837e642d18ec599cade71e1bc844695bf4080
-  fitos-backend: dab6fc2be91f7a705df45c50c917e527cf5f8c76
-  fitos-web: 8b391f4e9aa417fa33fe8cbb60b54c6846293bbe
+baseline: &id004
+  fitos-infra: ed7fae69ccdc82339ab4e8811824ea13705fa720
+  fitos-backend: 267422d92348a25f5a0d72b0138e604320a50f1b
+  fitos-web: a0facb831d0d79e49f5c59a6f78fec6413ee4ede
 spec_modules:
   SYS:
     name: System availability
@@ -82,6 +82,18 @@ spec_modules:
     name: Training progress
     state: closed
     sources: *id003
+  COM:
+    name: Comunidad
+    state: closed
+    sources: *id004
+  EXC:
+    name: Exercise library
+    state: closed
+    sources: *id004
+  'OFF':
+    name: Open Food Facts
+    state: closed
+    sources: *id004
 entries:
 - id: fitos-infra:service backend @compose.yaml
   repo: fitos-infra

@@ -4,7 +4,7 @@
 
 
 ### NAV-R01 · Authenticated shell
-- **Statement:** The shell MUST show a sidebar from 1024 px, an icon rail from 768 to 1023 px and a bottom bar below 768 px, with Hoy, Entreno, Progreso and Nutrición, the fourth tab defined in NUT-R06, and Ajustes opened from the profile.
+- **Statement:** The shell MUST show a sidebar from 1024 px, an icon rail from 768 to 1023 px and a bottom bar below 768 px, with Hoy, Entreno, Progreso and Nutrición, the fourth tab defined in NUT-R06, and Ajustes opened from the profile. The top bar MUST show, at every size, one Comunidad button beside the Asistente button that opens /app/comunidad and the notifications bell with a single unread count that opens /app/notificaciones; Comunidad MUST NOT be a tab and MUST NOT appear a second time in the sidebar, the icon rail, the bottom bar or Hoy.
 - **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 app/shell/destinations.ts:3 · destinations
 
 #### NAV-001 · Sidebar from 1024 px
@@ -26,6 +26,32 @@
 - **Given** a signed-in member on a 390 px screen
 - **When** the member opens the app
 - **Then** a bottom bar shows the four tabs
+- **Verification:** Web: Manual
+
+
+#### NAV-018 · The top bar opens Comunidad and the bell
+- **Type:** Success
+- **Priority:** High
+- **Given** a signed-in member at 390, 768 and 1280 px
+- **When** the member opens the app and presses Comunidad and then the bell
+- **Then** the top bar shows one Comunidad link to /app/comunidad beside Asistente and one bell to /app/notificaciones with its count, the title is «Comunidad», there is no second Comunidad entry in the sidebar, rail, bottom bar or Hoy, and the four tabs are unchanged
+- **Verification:** Web: Automated
+
+
+#### NAV-019 · Hoy carries no social card
+- **Type:** Success
+- **Given** a member with friends and a pending request
+- **When** the member opens Hoy
+- **Then** Hoy shows no friend, request or profile card and no link to /app/comunidad, and its tiles are unchanged
+- **Verification:** Web: Automated
+
+
+#### NAV-020 · The top bar fits at every width
+- **Type:** Success
+- **Priority:** High
+- **Given** a member at 390, 768 and 1280 px in light and dark
+- **When** the member sees the top bar with Asistente, Comunidad, the bell and the profile
+- **Then** every control is visible, at least 44 px to touch, legible and not overlapping, with no horizontal scroll, and where labels do not fit the icon keeps an accessible name
 - **Verification:** Web: Manual
 
 ### NAV-R02 · Tab state
@@ -161,6 +187,53 @@
 - **Then** the public screens use dark tokens when the system prefers dark and light tokens when it prefers light
 - **Verification:** Web: Automated · Web: Manual
 
+
+### NAV-R06 · Entreno entry points
+- **Statement:** Entreno MUST offer Entreno libre as a secondary action of the hero when there is no draft and in the empty state next to Crear rutina, MUST show only Continuar sesión in the hero while a draft exists, and MUST link the exercise library from Rutinas; the library MUST NOT be a segment, a bottom-bar destination or a top-bar item.
+
+
+#### NAV-021 · The hero starts a free session
+- **Type:** Success
+- **Priority:** High
+- **Given** a member with routines and no draft
+- **When** the member opens Entreno and taps Entreno libre
+- **Then** the hero shows Empezar for the most recent routine as the primary action and Entreno libre as the secondary one, the tap starts a draft without a routine and opens the logger
+- **Verification:** Web: Automated
+
+
+#### NAV-022 · With a draft the hero offers only to continue
+- **Type:** Success
+- **Given** a member with a draft, free or from a routine
+- **When** the member opens Entreno
+- **Then** the hero shows Sesión en curso with Continuar sesión and no Entreno libre
+- **Verification:** Web: Automated
+
+
+#### NAV-023 · The empty state offers a free session
+- **Type:** Success
+- **Priority:** High
+- **Given** a member without routines and without a draft
+- **When** the member opens Entreno
+- **Then** the empty state offers Crear rutina and Entreno libre and the second starts a free session
+- **Verification:** Web: Automated
+
+
+#### NAV-024 · Rutinas links to the library and it is not a destination
+- **Type:** Success
+- **Given** a member in Entreno on a 390 px screen
+- **When** the member opens Rutinas and follows Biblioteca de ejercicios
+- **Then** the library opens at its own route inside Entreno, Rutinas and Sesiones stay the only segments and the bottom bar keeps its four tabs
+- **Verification:** Web: Automated
+
+
+#### NAV-025 · The exercise and free session screens have accepted concepts
+- **Type:** Success
+- **Priority:** High
+- **Given** the screens built by this propose
+- **When** the concepts of the creation sheet in the picker, the library and the detail, and of the Entreno libre hero, the empty logger and the finish summary with Guardar como rutina are reviewed against the design gates
+- **Then** each meets the gates at 390 and 1280 px in light and dark with empty, loading, error and saved states and Spanish copy at final length, and all are listed in DESIGN.md generatedConcepts
+- **Verification:** Web: Manual
+
 ## 11. History
 
 | Date | Source | Change | IDs |
@@ -170,3 +243,4 @@
 | v0.4.1 | v0.4.1 | Delivery | NAV-011, NAV-R05 |
 | v0.7.0 | v0.7.0 | Delivery | NAV-012, NAV-013, NAV-014, NAV-015, NAV-016, NAV-R03 |
 | v0.7.1 | v0.7.1 | Delivery | NAV-017 |
+| v0.8.0 | v0.8.0 | Delivery | NAV-018, NAV-019, NAV-020, NAV-021, NAV-022, NAV-023, NAV-024, NAV-025, NAV-R01, NAV-R06 |
