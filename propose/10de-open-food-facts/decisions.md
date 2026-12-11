@@ -41,5 +41,13 @@ Release v0.7.0 is delivered. This propose covers stages 10d (Open Food Facts sea
 
 - R01 (finding fitos-backend-T04-Fea1737765ee0460ba2bf9f8a03d5d850, `adapt`): the copies of `nutrition-api` (backend and web) and their lock entries stayed on 10bc (337f60c) because no point referenced `nutrition-api`. OFF-031 is now a contract point of `nutrition-api` with its existing backend and web tests (no new behavior), and the tasks T10 (fitos-backend, addresses T04; fitos-web, addresses T07) vendor `nutrition-api` and `food-search-api` at the revisions of this agreement and update the tests that pin them (`tests/test_nut_openapi.py::test_the_lock_pins_the_nutrition_contract`, `tests/nutrition-api.test.ts`, `tests/off.test.tsx`).
 - R02: `food-search-api` (99667fe) now states that the 503 body is `{"error": {"code": "off_unavailable", "reason", "retry_after_s"}}`, as the backend already answers (`app/errors.py`) and as `app/nutrition/off.ts` already reads. Text clarification only; no behavior change.
-- Open note N01 (product decision, not decided): the `basis` rule of D08 is literal, a `quantity` text that ends in ml, cl or l gives `ml`, so a free text ending in «l» also gives `ml`. Decide whether a digit must precede the unit.
-- Open note N02 (product decision, not decided): a product with no `product_name` looked up by barcode is returned with `name: ""`. Decide whether it is offered, named by its brand or code, or treated as not found.
+- N01 (closed by R03): the `basis` rule of D08 was literal; it is now decided in R03.
+- N02 (closed by R03): a product with no `product_name` looked up by barcode was returned with `name: ""`; it is now decided in R03.
+
+## Review 2026-12-11 (product owner decisions after T01 to T10 were integrated)
+
+- R03 (decided by the product owner, Igor Ibañez, 2026-12-11; closes N01 and N02; changes product behavior):
+  1. `basis` is `ml` only when the `quantity` text ends in a number followed by `ml`, `cl` or `l` (such as «330 ml», «1 l», «33 cl» or «1,5L»; with or without a space, comma or point as decimal separator); any other text uses the weight default `g`. This replaces the literal rule of D08. Case OFF-011 is rewritten.
+  2. A product with no `product_name` (absent or blank) is not found: lookup by barcode and saving by code answer `404 product_not_found`, like an unknown code, it is not cached, offered or saved, and the web offers Crear alimento manual as for any not found code. Search already left out products with no name (D06, contract and `app/off/search.py`), so it does not change. New case OFF-053; requirement OFF-R03 is updated.
+  - Contract `food-search-api` is at revision 8700a03 (basis rule, never-empty `name`, products without a name).
+  - Adaptation tasks (T01 to T10 stay implemented): T11 fitos-backend (addresses T01, T02, T04, T10; covers all their cases plus OFF-053; implements both rules and syncs the contract through the point of OFF-010) and T11 fitos-web (addresses T03, T05, T07, T10; vendors the new contract revision and updates the tests that pin it; no UI change because the backend never sends an empty name and the web does not decide the basis).
