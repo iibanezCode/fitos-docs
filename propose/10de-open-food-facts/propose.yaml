@@ -145,15 +145,7 @@ tasks:
   addresses:
   - T04
   cases:
-  - OFF-024
-  - OFF-025
-  - OFF-026
-  - OFF-027
-  - OFF-028
-  - OFF-029
-  - OFF-030
   - OFF-031
-  - OFF-014
 - id: T10
   repo: fitos-web
   title: Pin nutrition-api and food-search-api after the review
@@ -163,9 +155,7 @@ tasks:
   addresses:
   - T07
   cases:
-  - OFF-039
   - OFF-031
-  - OFF-037
 contracts:
   food-search-api:
     path: food-search-api.md
@@ -1153,30 +1143,6 @@ points:
     suite: default
     classname: tests/off.test.tsx
     name: ajustes_shows_the_attribution
-- case: OFF-039
-  id: contract
-  mode: automated
-  platform: Web
-  steps: 'Run the backend and web suite, which covers: given the service has Avena
-    integral, brand Marca Ejemplo, quantity «500 g», 372 kcal, 13.5 g protein, 58.7
-    g carbohydrates, 7 g fat, 10 g fiber and a serving of 40 g per 100 g, when the
-    member looks up 8410000001013; it pins the food-search-api revision of this agreement.'
-  expected: the response is 200 with basis g, those values, serving_size 40, complete
-    true, missing empty, coherence_warning false, the source link, the attribution,
-    saved_food_id null and cached false
-  participants:
-  - fitos-backend
-  - fitos-web
-  contract: food-search-api
-  tests:
-  - repo: fitos-backend
-    suite: default
-    classname: tests.test_off
-    name: test_a_product_is_found_by_its_barcode
-  - repo: fitos-web
-    suite: default
-    classname: tests/off.test.tsx
-    name: a_product_is_found_by_its_barcode
 - case: OFF-037
   id: web
   mode: manual
@@ -1228,49 +1194,40 @@ points:
 decisions:
 - finding: fitos-backend-T04-Fea1737765ee0460ba2bf9f8a03d5d850
   decision: adapt
-  reason: 'The copies of nutrition-api and food-search-api stayed on old revisions
+  reason: The copies of nutrition-api and food-search-api stayed on old revisions
     because no point referenced nutrition-api. OFF-031 is now verified as a nutrition-api
     contract point with the same tests, and the new tasks T10 vendor both contracts
     at the revisions of this agreement and update the tests that pin them; T04 and
-    T07 stay implemented. Review 2: each T10 task now covers every case of the task
-    it addresses (T04 and T07), so the implemented T04 and T07 stay usable as dependencies;
-    no behavior or test changes.'
-  actor: Igor Ibañez
-- finding: fitos-web-T10-F79b63127d4c24f2693af6846960424fe
-  decision: adapt
-  reason: No point of the T10 web cases referenced food-search-api, so the helper
-    could not sync its copy to 99667fe. OFF-039 now has a food-search-api contract
-    point linked to the existing tests that pin the contract revision (backend and
-    web a_product_is_found_by_its_barcode); no new tests and no behavior change.
+    T07 stay implemented.
   actor: Igor Ibañez
 opened: '2026-12-11'
-schema: 1
-previous: 5c9448ef1ac1112973f432f90698364bee534dcd
-state: frozen
-base: 5c9448ef1ac1112973f432f90698364bee534dcd
-approved_by: Igor Ibañez
+previous: 902891491b479b4d0a7dc6834da6e1edde802d2a
 review:
-  reason: Add a food-search-api contract point to OFF-039 so the T10 web task syncs
-    the contract
+  reason: Pin nutrition-api and food-search-api copies in T10 tasks and state the
+    503 body inside the error envelope
   actor: Igor Ibañez
-  proposal_changed: false
+  proposal_changed: true
   affected:
   - task: T07
     repo: fitos-web
-    reason: OFF-039 gains a food-search-api contract point; the implemented task stays
-      as it is
-    source: declared
+    reason: assigned verification changed
+    source: derived
   - task: T09
     repo: fitos-web
-    reason: depends on T07, whose case verification changes
-    source: declared
+    reason: depends on affected task T07
+    source: derived
+  - task: T10
+    repo: fitos-backend
+    reason: task definition changed
+    source: derived
   - task: T10
     repo: fitos-web
-    reason: its case OFF-039 gains the food-search-api contract point that lets it
-      sync the contract
-    source: declared
+    reason: depends on affected task T09; task definition changed
+    source: derived
   decisions:
   - finding: fitos-backend-T04-Fea1737765ee0460ba2bf9f8a03d5d850
     decision: adapt
-  - finding: fitos-web-T10-F79b63127d4c24f2693af6846960424fe
-    decision: adapt
+schema: 1
+state: frozen
+base: 902891491b479b4d0a7dc6834da6e1edde802d2a
+approved_by: Igor Ibañez
