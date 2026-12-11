@@ -136,11 +136,31 @@ tasks:
   cases:
   - OFF-051
   - OFF-052
+- id: T10
+  repo: fitos-backend
+  title: Pin nutrition-api and food-search-api after the review
+  priority: 0
+  depends_on:
+  - T04
+  addresses:
+  - T04
+  cases:
+  - OFF-031
+- id: T10
+  repo: fitos-web
+  title: Pin nutrition-api and food-search-api after the review
+  priority: 0
+  depends_on:
+  - T09
+  addresses:
+  - T07
+  cases:
+  - OFF-031
 contracts:
   food-search-api:
     path: food-search-api.md
-    revision: 4fa861d6146c2bf0a74ab11de914810007ccd8c4
-    sha256: e5b8257455788b3704e618acc75d0df34b5b41e0da615e5a2dc59e03cfae7e20
+    revision: 99667fe7d3fbfd96edda34ead32a620b61773b9a
+    sha256: 7125d79eab36711c4f55e0dac325090b5c6ac8939ffe2f5cf70bf9023a68ed5b
   nutrition-api:
     path: nutrition-api.md
     revision: 4fa861d6146c2bf0a74ab11de914810007ccd8c4
@@ -861,22 +881,28 @@ points:
     classname: tests.test_off
     name: test_a_copy_belongs_to_its_member
 - case: OFF-031
-  id: backend
+  id: contract
   mode: automated
   platform: Backend
-  steps: 'Run the backend suite, which covers: given a copy with source off and a
-    manual food, when the member saves a recipe with the copy and then with the manual
-    food.'
+  steps: 'Run the backend and web suite, which covers: given a copy with source off
+    and a manual food, when the member saves a recipe with the copy and then with
+    the manual food.'
   expected: the first answers 422 invalid_ingredients, the second is created, and
     the recipe editor lists only manual foods with «Los alimentos de Open Food Facts
     no se pueden usar en recetas; crea un alimento manual con sus valores»
   participants:
   - fitos-backend
+  - fitos-web
   tests:
   - repo: fitos-backend
     suite: default
     classname: tests.test_off
     name: test_a_copy_cannot_be_a_recipe_ingredient
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_copy_cannot_be_a_recipe_ingredient
+  contract: nutrition-api
 - case: OFF-031
   id: web
   mode: automated
@@ -1165,8 +1191,70 @@ points:
   participants:
   - fitos-web
   tests: []
+decisions:
+- finding: fitos-backend-T04-Fea1737765ee0460ba2bf9f8a03d5d850
+  decision: adapt
+  reason: The copies of nutrition-api and food-search-api stayed on old revisions
+    because no point referenced nutrition-api. OFF-031 is now verified as a nutrition-api
+    contract point with the same tests, and the new tasks T10 vendor both contracts
+    at the revisions of this agreement and update the tests that pin them; T04 and
+    T07 stay implemented.
+  actor: Igor Ibañez
 opened: '2026-12-11'
+previous: 5701ae96337c6111fb7ff60770868fd07790a5bd
+review:
+  reason: Pin nutrition-api and food-search-api copies in T10 tasks and state the
+    503 body inside the error envelope
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected:
+  - task: T01
+    repo: fitos-backend
+    reason: shared contract changed
+    source: derived
+  - task: T02
+    repo: fitos-backend
+    reason: depends on affected task T01; shared contract changed
+    source: derived
+  - task: T03
+    repo: fitos-web
+    reason: shared contract changed
+    source: derived
+  - task: T04
+    repo: fitos-backend
+    reason: assigned verification changed; depends on affected task T02; shared contract
+      changed
+    source: derived
+  - task: T05
+    repo: fitos-web
+    reason: depends on affected task T03; shared contract changed
+    source: derived
+  - task: T06
+    repo: fitos-web
+    reason: depends on affected task T05
+    source: derived
+  - task: T07
+    repo: fitos-web
+    reason: assigned verification changed; depends on affected task T06
+    source: derived
+  - task: T09
+    repo: fitos-web
+    reason: depends on affected task T07
+    source: derived
+  - task: T10
+    repo: fitos-backend
+    reason: assigned verification changed; depends on affected task T04; task added
+      in review
+    source: derived
+  - task: T10
+    repo: fitos-web
+    reason: assigned verification changed; depends on affected task T09; task added
+      in review
+    source: derived
+  decisions:
+  - finding: fitos-backend-T04-Fea1737765ee0460ba2bf9f8a03d5d850
+    decision: adapt
 schema: 1
 state: frozen
-base: 39f99acd66da0c690c1a9c511103d0258babec98
+base: 99667fe7d3fbfd96edda34ead32a620b61773b9a
 approved_by: Igor Ibañez
