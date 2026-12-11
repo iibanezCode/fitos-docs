@@ -1245,9 +1245,9 @@ decisions:
   actor: Igor Ibañez
 opened: '2026-12-11'
 schema: 1
-previous: 493ef75c8e82fabc9241eebe2c25ae995ef6e685
+previous: 5c9448ef1ac1112973f432f90698364bee534dcd
 state: frozen
-base: 493ef75c8e82fabc9241eebe2c25ae995ef6e685
+base: 5c9448ef1ac1112973f432f90698364bee534dcd
 approved_by: Igor Ibañez
 review:
   reason: Add a food-search-api contract point to OFF-039 so the T10 web task syncs
