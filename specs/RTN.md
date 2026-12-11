@@ -95,6 +95,10 @@
 
 ### RTN-R03 · Routine lifecycle
 - **Statement:** The member MUST be able to duplicate, archive, restore and delete their own routines. A duplicate MUST be a new active routine named after the original with « (copia)» appended, with the same notes and ordered exercises. An archived routine MUST stay readable but MUST NOT be edited or started, and only active routines MUST be listed by default and offered to start. Deletion MUST be definitive for the member, MUST NOT be offered again, and neither archiving nor deleting MUST remove finished sessions, their routine name or a draft already started from the routine. No member MUST reach another member's routines.
+- **Evidence** (internal):
+  - fitos-backend@dab6fc2be91f7a705df45c50c917e527cf5f8c76 app/routines/service.py:58 · duplicate
+  - fitos-backend@dab6fc2be91f7a705df45c50c917e527cf5f8c76 app/routines/service.py:69 · archive
+  - fitos-web@8b391f4e9aa417fa33fe8cbb60b54c6846293bbe app/routines/RoutineDetail.tsx:15 · RoutineDetail
 
 
 #### RTN-011 · Duplicating copies the routine
