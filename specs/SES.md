@@ -333,7 +333,7 @@
 - **Statement:** A finished free session MUST be a normal finished session: listed in History with its name, counted in the weekly figures and today's sessions, in the weekly volume and the training streak, considered by records, new-record detection, progression and Última vez, and removed from all of them when deleted.
 - **Evidence** (internal):
   - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/workouts/service.py:167 · finish
-  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/history/service.py:1 · history
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/history/service.py:58 · list_sessions
 
 
 #### SES-029 · Free sessions count in the week and the volume
