@@ -1912,7 +1912,45 @@ points:
   - fitos-web
   tests: []
 opened: '2026-12-11'
+review:
+  reason: Record the dispositions of the four open nonblocking findings; no scope
+    or task change
+  actor: Igor Ibañez
+  proposal_changed: false
+  affected: []
+  decisions:
+  - finding: fitos-backend-T03-Ff6ab4ee4cbfd46e9b80261901786c6b1
+    decision: accept
+  - finding: fitos-backend-T03-F91a1cef1b4694ffc9faf5ffb567daec6
+    decision: accept
+  - finding: fitos-backend-T03-Fd604b79f2700493f90b6536c6ae9a586
+    decision: accept
+  - finding: fitos-backend-T04-F9a80454b12ad4769ba6fd16b335e506d
+    decision: accept
+decisions:
+- finding: fitos-backend-T03-Ff6ab4ee4cbfd46e9b80261901786c6b1
+  decision: accept
+  reason: D11 deja el asistente fuera de alcance; una propuesta aplicada con POST
+    /routines la rechaza wrong_kind. Se aborda en la propose de IA (filtrar kind=strength
+    o soportar cardio).
+  actor: Igor Ibañez
+- finding: fitos-backend-T03-F91a1cef1b4694ffc9faf5ffb567daec6
+  decision: accept
+  reason: Cerrado por T05 (integrada) - POST /sessions/draft con una rutina de cardio
+    crea el borrador de cardio con una entrada por ítem (caso CAR-015).
+  actor: Igor Ibañez
+- finding: fitos-backend-T03-Fd604b79f2700493f90b6536c6ae9a586
+  decision: accept
+  reason: Cerrado por T05 (integrada) - el guardado de borradores de fuerza responde
+    wrong_kind con exercise_archived por delante (SES-043).
+  actor: Igor Ibañez
+- finding: fitos-backend-T04-F9a80454b12ad4769ba6fd16b335e506d
+  decision: accept
+  reason: D11 deja el asistente fuera de alcance; no da error, solo muestra 0 en lugar
+    de “sin registro”. Se aborda en la propose de IA.
+  actor: Igor Ibañez
+previous: 3a3402c5fa7651fd828ba70b405a61a0ba70cd61
 schema: 1
 state: frozen
-base: 7cf3e4a27faa95d79f4b87e437992451f387e22d
+base: 87b9a06063caf59841b7bfd63f33712449dc5fc1
 approved_by: Igor Ibañez
