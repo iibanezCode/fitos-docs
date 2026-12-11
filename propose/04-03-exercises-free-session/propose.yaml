@@ -153,6 +153,52 @@ tasks:
   - SES-041
   - RTN-020
   - RTN-025
+- id: T12
+  repo: fitos-backend
+  title: Pin history-api after the review
+  depends_on:
+  - T06
+  addresses:
+  - T05
+  cases:
+  - SES-019
+  - SES-020
+  - SES-021
+  - SES-022
+  - SES-023
+  - SES-024
+  - SES-025
+  - SES-026
+  - SES-027
+  - SES-028
+  - SES-029
+  - SES-030
+  - SES-031
+  - SES-032
+  - SES-033
+  - SES-034
+- id: T12
+  repo: fitos-web
+  title: Pin history-api after the review
+  depends_on:
+  - T11
+  addresses:
+  - T11
+  cases:
+  - NAV-021
+  - NAV-022
+  - NAV-023
+  - SES-019
+  - SES-035
+  - SES-036
+  - SES-037
+  - SES-038
+  - SES-039
+  - SES-040
+  - SES-041
+  - RTN-020
+  - RTN-025
+  - SES-032
 contracts:
   exercises-api:
     path: exercises-api.md
@@ -827,6 +873,28 @@ points:
     suite: default
     classname: tests.test_ses
     name: test_history_lists_a_free_session_with_its_name
+- case: SES-032
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given a free session named
+    Pecho y espalda and a session from the routine Torso A, when the member lists
+    History and opens the free session; it pins the history-api revision of this agreement.'
+  expected: both are listed newest first with their names and free true for the first
+    only, and the detail has routine_id null, the name and its exercises
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: history-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_history_lists_a_free_session_with_its_name
+  - repo: fitos-web
+    suite: default
+    classname: tests/routines-api.test.ts
+    name: the_routines_contract_is_vendored_at_the_proposal_revision
 - case: SES-033
   id: backend
   mode: automated
@@ -1308,29 +1376,29 @@ points:
     classname: tests/rtn.test.tsx
     name: the_finish_summary_offers_guardar_como_rutina
 review:
-  reason: Link the decision adapt to the blocking finding of EXC-008
+  reason: 'Pin history-api: add T12 adaptation tasks for T05 and T11'
   actor: Igor Ibañez
-  proposal_changed: false
+  proposal_changed: true
   affected:
-  - task: T02
-    repo: fitos-backend
-    reason: EXC-008 example data corrected
-    source: declared
-  - task: T03
-    repo: fitos-backend
-    reason: depends on T02, whose case EXC-008 example data was corrected
-    source: declared
-  - task: T04
-    repo: fitos-backend
-    reason: depends on T02, whose case EXC-008 example data was corrected
-    source: declared
   - task: T05
     repo: fitos-backend
-    reason: depends on T02, whose case EXC-008 example data was corrected
+    reason: its case SES-032 gains a history-api contract point; the implemented task
+      stays as it is
     source: declared
   - task: T06
     repo: fitos-backend
-    reason: depends on T02, whose case EXC-008 example data was corrected
+    reason: depends on T05, whose case verification changes
+    source: declared
+  - task: T12
+    repo: fitos-backend
+    reason: 'new addressing task: covers every case of T05 and its SES-032 history-api
+      contract point lets it sync the contract; no behavior change'
+    source: declared
+  - task: T12
+    repo: fitos-web
+    reason: 'new addressing task: covers every case of T11 plus SES-032, which carries
+      the history-api contract point; repins the vendoring test to include history-api;
+      no behavior change'
     source: declared
   decisions:
   - finding: fitos-backend-T02-Ff3668f933f6e402ba2c4f9046f1f7390
@@ -1343,8 +1411,8 @@ decisions:
     do not change.
   actor: Igor Ibañez
 opened: '2026-12-11'
-previous: 773241b4e8ed4a27085e5b0f56293860b07f3dd1
+previous: 6ef03ce3d832fb5ec54d3f40488e6dde7c06b018
 schema: 1
 state: frozen
-base: 184e81af1507372edc1224d6ccb691174c5813ee
+base: 8134da48d4f491a2df97a4fe9fde6a05a758cac0
 approved_by: Igor Ibañez
