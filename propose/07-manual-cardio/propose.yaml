@@ -1,0 +1,1918 @@
+title: Manual cardio
+objective: 'A member records cardio sessions in FitOS: from Entreno they tap Registrar
+  cardio and either run a stopwatch with start, pause and resume on a draft that is
+  autosaved and survives closing the tab or changing device, or fill a manual form;
+  a cardio session holds one or more ordered entries of a cardio exercise with a duration
+  and an optional distance in kilometers, average heart rate and notes, and its average
+  pace is calculated and not stored. The catalog gains six cardio exercises and members
+  can create their own; routines are of one kind, and a cardio routine has duration
+  or distance targets per item and opens the cardio logger. Cardio appears in History,
+  Hoy, the weekly count, the active days, the target and the streak, and in its own
+  Cardio block of Progreso with sessions, duration and distance per week; it adds
+  no volume, records or progression and never switches the strength figures. The demo
+  seed gains cardio sessions. Editing finished sessions, import from Hevy, calories,
+  GPS and maps, laps, heart rate zones, wearables, the assistant, data export and
+  the professional view are out of scope.'
+new_spec_modules:
+  CAR: Cardio
+tasks:
+- id: T01
+  repo: fitos-backend
+  title: 'Migration 0021: cardio kind, cardio entries, routine targets and the six
+    catalog cardio exercises'
+  cases:
+  - CAR-001
+  - CAR-002
+- id: T02
+  repo: fitos-backend
+  title: 'Cardio exercises: custom kind, picker, library, detail and archive rules'
+  depends_on:
+  - T01
+  cases:
+  - EXC-005
+  - EXC-037
+  - EXC-038
+  - EXC-039
+  - EXC-040
+  - EXC-041
+  - EXC-042
+- id: T03
+  repo: fitos-backend
+  title: 'Cardio routines: kind, duration and distance targets and the kind rules'
+  depends_on:
+  - T02
+  cases:
+  - RTN-026
+  - RTN-027
+  - RTN-028
+  - RTN-029
+  - RTN-030
+- id: T04
+  repo: fitos-backend
+  title: Cardio session logged by hand, derived figures, History and the weekly figures
+  depends_on:
+  - T03
+  cases:
+  - CAR-003
+  - CAR-004
+  - CAR-005
+  - CAR-006
+  - CAR-007
+  - CAR-008
+  - CAR-009
+  - CAR-010
+  - CAR-011
+  - CAR-012
+  - CAR-013
+  - CAR-029
+  - CAR-030
+  - CAR-031
+  - HIS-013
+  - HIS-014
+  - HIS-015
+  - HIS-016
+  - HIS-017
+- id: T05
+  repo: fitos-backend
+  title: Cardio draft, stopwatch actions and finishing a cardio session
+  depends_on:
+  - T04
+  cases:
+  - CAR-014
+  - CAR-015
+  - CAR-016
+  - CAR-017
+  - CAR-018
+  - CAR-019
+  - CAR-020
+  - CAR-021
+  - CAR-022
+  - CAR-023
+  - CAR-024
+  - CAR-025
+  - CAR-026
+  - CAR-027
+  - CAR-028
+  - SES-042
+  - SES-043
+  - SES-044
+  - SES-045
+- id: T06
+  repo: fitos-backend
+  title: Cardio in the target, active days and streak, records untouched and the cardio
+    progress route
+  depends_on:
+  - T05
+  cases:
+  - TRP-022
+  - TRP-023
+  - TRP-024
+  - TRP-025
+  - TRP-026
+  - TRP-027
+  - TRP-030
+  - TRP-031
+- id: T07
+  repo: fitos-backend
+  title: Demo seed with cardio sessions and the reset of every member table
+  depends_on:
+  - T06
+  cases:
+  - DEM-005
+  - DEM-011
+  - DEM-012
+- id: T08
+  repo: fitos-web
+  title: 'Design concepts: cardio logger and manual form, History and Progreso cardio,
+    routine editor and Registrar cardio entry'
+  cases:
+  - NAV-030
+- id: T09
+  repo: fitos-web
+  title: 'Cardio exercises and cardio routines: creation sheet kind, pickers, library,
+    routine editor and list'
+  depends_on:
+  - T08
+  cases:
+  - EXC-038
+  - EXC-043
+  - EXC-044
+  - EXC-045
+  - RTN-026
+  - RTN-031
+  - RTN-032
+  - RTN-034
+- id: T10
+  repo: fitos-web
+  title: Registrar cardio in Entreno and the manual cardio form
+  depends_on:
+  - T09
+  cases:
+  - NAV-021
+  - NAV-023
+  - NAV-026
+  - NAV-028
+  - CAR-003
+  - CAR-044
+  - CAR-045
+- id: T11
+  repo: fitos-web
+  title: Cardio stopwatch logger with autosave, conflict, next entry, finish and the
+    cardio routine start
+  depends_on:
+  - T10
+  cases:
+  - CAR-014
+  - CAR-032
+  - CAR-033
+  - CAR-034
+  - CAR-035
+  - CAR-036
+  - CAR-037
+  - CAR-038
+  - CAR-039
+  - CAR-040
+  - CAR-041
+  - CAR-042
+  - CAR-043
+  - NAV-027
+  - RTN-033
+- id: T12
+  repo: fitos-web
+  title: Cardio in History, Hoy and the Cardio block of Progreso
+  depends_on:
+  - T11
+  cases:
+  - HIS-013
+  - HIS-018
+  - HIS-019
+  - HIS-020
+  - HIS-021
+  - HIS-022
+  - NAV-029
+  - TRP-030
+  - TRP-032
+  - TRP-033
+  - TRP-028
+  - TRP-029
+  - TRP-034
+contracts:
+  exercises-api:
+    path: exercises-api.md
+    revision: 6b570b4fc92d8661498dd4d2b141208f7a9c8a89
+    sha256: 2547b761a42e195484bd60ed315853c114c6539cd4c30935145fe46d54c491c5
+  routines-api:
+    path: routines-api.md
+    revision: 9363ee2301ab1efa220ed3f993ae0f1c0f5cd658
+    sha256: 50ef150ed7836e7364461d3a3565183a0723dab0b6c2e3d02291d3e31bd59765
+  session-api:
+    path: session-api.md
+    revision: dcfffa07b3365754cdd1ec7ed395f97c7be007fc
+    sha256: 5a2c0b23e8212a4979a9e586e217a45e6d922ca18439c34efc7e23b287ac5955
+  history-api:
+    path: history-api.md
+    revision: 2a1b0928c45809de9ffe3207060304ffecc4f0b5
+    sha256: bbb72c675b598753e9e7b79068345378d3a710e6008041964755a87295c2667b
+  progress-api:
+    path: progress-api.md
+    revision: 3d1b7c30353b9948412d4f70759cd91ebdf96f38
+    sha256: 98fc09ea473fe1b69f3900dba37ebead0e797faeafca77a6335dd07214da7b48
+points:
+- case: CAR-001
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a database at revision 0020 with
+    a member, the seeded catalog, a strength routine, a finished strength session,
+    a strength draft and a custom strength exercise, when the migration to revision
+    0021 runs.'
+  expected: every existing row is unchanged and reads as strength, the six cardio
+    exercises exist with the kind cardio and their stable slugs, a cardio routine
+    with duration and distance targets, a cardio session with two entries and a cardio
+    draft with a running entry can then be stored, and the migration leaves a single
+    Alembic head
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_the_migration_keeps_existing_data_and_prepares_cardio
+- case: CAR-002
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a database upgraded to revision
+    0021 with no cardio data, and another with a cardio exercise of a member, a cardio
+    routine and a cardio session, when the first is downgraded and upgraded again
+    and the second is downgraded.'
+  expected: the first keeps all its rows through both steps, and the second refuses
+    the downgrade with a message that names the cardio exercises, routines and sessions
+    and keeps every row
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_the_migration_can_be_downgraded_and_upgraded_again
+- case: EXC-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member, when the
+    member saves an empty name, a name of 81 characters, the muscle group wings, the
+    equipment rope or the kind yoga.'
+  expected: each response is 422 invalid_exercise naming the field and its code required,
+    too_long or invalid_value, and nothing is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_an_invalid_custom_exercise_is_rejected
+- case: EXC-037
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the seeded catalog, when a member
+    lists the library with the kind cardio.'
+  expected: the items are Correr (running), Caminar (walking), Bicicleta (cycling),
+    Remo (rowing), Elíptica (elliptical) and Natación (swimming) ordered by name,
+    each with kind cardio, custom false, muscle group null and equipment null, the
+    strength exercises keep their slugs and the slugs are unique
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_the_catalog_has_six_cardio_exercises
+- case: EXC-038
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given a signed-in member, when
+    the member saves the name Remo en el río with the kind cardio.'
+  expected: the response is 201 with a custom exercise with slug null, kind cardio,
+    archived false, muscle group null and equipment null, it appears in the cardio
+    picker and in the library and not in the strength picker
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: exercises-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_member_creates_a_custom_cardio_exercise
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: a_member_creates_a_custom_cardio_exercise
+- case: EXC-039
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member with the custom
+    cardio exercise Remo en el río, when the member creates a cardio exercise with
+    the muscle group back, and edits Remo en el río with the kind strength.'
+  expected: both answer 422 invalid_exercise, the first with the field muscle_group
+    and the code not_applicable and the second with the field kind and the code invalid_value,
+    and nothing changes
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_cardio_exercise_takes_no_muscle_group_and_keeps_its_kind
+- case: EXC-040
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with the custom cardio
+    exercise Remo en el río and the custom strength exercise Remo Pendlay, when the
+    member searches remo with no kind, with the kind cardio and with the kind run,
+    and lists the library with the kind strength.'
+  expected: the first lists the strength exercises including Remo Pendlay and none
+    of cardio, the second lists Remo and Remo en el río, the third answers 422 invalid_request
+    and the library lists no cardio exercise
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_the_picker_offers_one_kind_at_a_time
+- case: EXC-041
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the custom cardio exercises Remo
+    en el río used by a finished cardio session, Pista de atletismo used only by a
+    cardio routine and Senderismo used by nothing, when the member deletes each.'
+  expected: the first two answer outcome archived and stay in their session and routine,
+    the third answers outcome deleted and its name is free, and the archived ones
+    cannot be added to a routine or a draft and can be restored
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_used_cardio_exercise_is_archived_and_an_unused_one_deleted
+- case: EXC-042
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with Correr in two cardio
+    sessions of 1800 s with 5 km and 2400 s with no distance, and Natación never done,
+    when the member reads the detail of each.'
+  expected: Correr has 2 sessions, duration 4200 s, distance 5.00 km and the last
+    entry, Natación has 0 sessions and null duration, distance and last, and neither
+    has a best set
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_the_detail_of_a_cardio_exercise_summarizes_its_sessions
+- case: RTN-026
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given a signed-in member with
+    the exercises Correr and Caminar, when the member saves the cardio routine Rodaje
+    suave with Correr targeting 1800 s and 5 km and Caminar targeting 600 s.'
+  expected: the response is 201 with kind cardio, two items in order with their targets,
+    sets and reps null and the exercise names, and it is listed with kind cardio
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: routines-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn
+    name: test_a_member_creates_a_cardio_routine
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn.test.tsx
+    name: a_member_creates_a_cardio_routine
+- case: RTN-027
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member, when the
+    member saves a cardio routine with an item with no target, with 59 s, with 0 km
+    and with 5.123 km.'
+  expected: each answer is 422 invalid_target naming the item, the field and the code
+    required, range, range and decimals, and nothing is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn
+    name: test_a_cardio_item_needs_a_valid_target
+- case: RTN-028
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with a strength routine
+    and a cardio routine, when the member creates or saves a cardio routine with Press
+    banca and a strength routine with Correr, and creates a routine without a kind.'
+  expected: the first two answer 422 wrong_kind with the exercise and the routine
+    without a kind is created as strength
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn
+    name: test_a_routine_accepts_only_exercises_of_its_kind
+- case: RTN-029
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio routine Rodaje suave,
+    when the member saves it with the kind strength and then duplicates it.'
+  expected: the save answers 422 kind_not_editable and the duplicate is a new active
+    cardio routine named Rodaje suave (copia) with the same items and targets
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn
+    name: test_the_kind_of_a_routine_cannot_change_and_a_duplicate_keeps_it
+- case: RTN-030
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a finished cardio session, when
+    the member saves it as a routine.'
+  expected: the response is 422 unsupported_kind and no routine is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn
+    name: test_a_cardio_session_is_not_saved_as_a_routine
+- case: CAR-003
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given a signed-in member on
+    Friday 11 December 2026 at 10:30 in Europe/Madrid and the catalog exercise Correr,
+    when the member saves one entry with Correr, 1800 seconds, 5 km and an average
+    heart rate of 150, with no name and no start.'
+  expected: the response is 201 with a session of kind cardio named «Cardio 11 dic»
+    that started at 10:00, a summary with duration 1800 s, distance 5.00 km, 1 entry
+    and a pace of 360 s/km, and the session is the newest in History
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: session-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_member_logs_a_5_km_run_by_hand
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: a_member_logs_a_5_km_run_by_hand
+- case: CAR-004
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member and the catalog
+    exercise Elíptica, when the member saves one entry of 2700 seconds with no distance
+    and no heart rate.'
+  expected: the response is 201 with distance null, pace null and average heart rate
+    null in the summary and the detail, and not zero
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_cardio_entry_can_omit_the_distance
+- case: CAR-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member with the exercises
+    Correr and Caminar, when the member saves the entries Correr 1200 s with 3.5 km
+    and Caminar 600 s with no distance.'
+  expected: the response is 201 with the entries in that order, a duration of 1800
+    s, a distance of 3.50 km and a pace of 343 s/km, because only the entry with distance
+    is used for the pace
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_session_holds_several_ordered_entries
+- case: CAR-006
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member, when the
+    member saves an entry with the average heart rate 29, 251, 120.5 and then the
+    text alta, and then with 30 and with 250.'
+  expected: the first four answer 422 invalid_entry for entry 0 with the field avg_hr
+    and the code range, range, not_integer and not_integer, nothing is created, and
+    the last two are accepted
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_heart_rate_out_of_range_is_rejected
+- case: CAR-007
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member, when the
+    member saves an entry with the duration 59 s, 86401 s, 0 s and no duration, and
+    then with 60 s and with 86400 s.'
+  expected: the first four answer 422 invalid_entry with the field duration_s and
+    the code range, range, range and required, nothing is created, and the last two
+    are accepted
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_duration_out_of_range_is_rejected
+- case: CAR-008
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member, when the
+    member saves an entry with the distance 0, 5.123 and 1000.01, and then with 0.01
+    and with 1000.'
+  expected: the first three answer 422 invalid_entry with the field distance_km and
+    the code range, decimals and range, nothing is created, and the last two are accepted
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_distance_out_of_range_or_with_too_many_decimals_is_rejected
+- case: CAR-009
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member, when the
+    member saves an entry with notes of 501 characters, then of 500 characters and
+    then blank.'
+  expected: the first answers 422 invalid_entry with the field notes and the code
+    too_long, the second is accepted and the third is accepted with notes null
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_notes_are_limited_to_500_characters
+- case: CAR-010
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member on Friday
+    11 December 2026 at 10:30 in Europe/Madrid, when the member saves a 30 minute
+    session that starts at 10:15, one that started 31 days ago, and one that started
+    on Wednesday 9 December at 18:00.'
+  expected: the first, which would end in the future, and the second answer 422 invalid_started_at
+    and the third is accepted with its start on 9 December, so History places it on
+    that day
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_the_start_of_a_session_logged_by_hand_is_limited
+- case: CAR-011
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member on Friday
+    11 December 2026, when the member saves sessions with no name, with the name «
+    Rodaje de domingo » and with a name of 81 characters.'
+  expected: the first is named «Cardio 11 dic», the second «Rodaje de domingo» and
+    the third answers 422 invalid_name
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_the_name_defaults_to_cardio_and_a_given_name_is_limited
+- case: CAR-012
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with the strength exercise
+    Press banca, the archived custom cardio exercise Remo en el río, a custom cardio
+    exercise of another member and the catalog exercise Correr, when the member saves
+    an entry with each of them, and a session with no entry.'
+  expected: the answers are 422 wrong_kind for Press banca, 422 exercise_archived
+    for the archived one, 422 unknown_exercise for the other member's exercise and
+    422 no_entries for no entry, and nothing is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_cardio_session_accepts_only_cardio_exercises
+- case: CAR-013
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with a strength draft
+    at version 3, when the member logs a cardio session by hand.'
+  expected: the response is 201 and the strength draft is unchanged at version 3
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_logging_by_hand_does_not_touch_the_draft
+- case: CAR-029
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio session with the entries
+    Correr 1500 s with 5 km, Caminar 1000 s with 3 km and Elíptica 600 s with no distance,
+    when the member reads it in History and its detail.'
+  expected: the pace is 300 s/km for the first entry, 333 s/km for the second and
+    null for the third, the session pace is 313 s/km (2500 s over 8 km), the distance
+    is 8.00 km, the duration 3100 s, and no stored column holds a pace
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_the_average_pace_is_calculated_and_not_stored
+- case: CAR-030
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member whose weight unit is
+    pounds with a cardio session of 5 km, when the member reads the session and the
+    cardio figures.'
+  expected: the distance is 5.00 in kilometers in every response and no figure is
+    converted to miles
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_the_distance_is_in_kilometers_whatever_the_weight_unit
+- case: CAR-031
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio session and a cardio
+    draft of one member, when another member reads, deletes or finishes them and lists
+    History.'
+  expected: the session routes answer 404, the member has no draft to finish, and
+    the session is in no list of the other member
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_another_member_cannot_reach_a_cardio_session_or_draft
+- case: HIS-013
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given a strength session Torso
+    A with 12 sets and 3600 kg and a cardio session Cardio 11 dic of 1800 s with 5
+    km, the cardio one newer, when the member lists History.'
+  expected: both are listed newest first, the cardio item has kind cardio, duration
+    1800, sets null, volume null, distance 5.00 and pace 360, and the strength item
+    has kind strength, distance null and pace null
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: history-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_his
+    name: test_history_lists_cardio_and_strength_sessions_together
+  - repo: fitos-web
+    suite: default
+    classname: tests/his.test.tsx
+    name: history_lists_cardio_and_strength_sessions_together
+- case: HIS-014
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio session with Correr
+    1500 s and 5 km at 150 ppm and Caminar 600 s with no distance and a note, when
+    the member opens its detail.'
+  expected: the detail has kind cardio, no exercises, two entries in order with their
+    durations, distances, heart rate, notes and paces, and sets and volume null
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_his
+    name: test_the_detail_of_a_cardio_session_lists_its_entries
+- case: HIS-015
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given this week two strength sessions
+    with volumes of 1000 kg and 800 kg and one cardio session of 30 minutes, when
+    the member reads the weekly progress.'
+  expected: the week has 3 sessions and a volume of 1800 kg, and the cardio session
+    adds nothing to the volume
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_his
+    name: test_a_mixed_week_counts_both_kinds_of_session
+- case: HIS-016
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a strength session at 08:00 and
+    a cardio session of 1800 s with 5 km at 18:00 today, and one cardio session yesterday,
+    when the member reads today''s sessions.'
+  expected: the list holds the two sessions of today ordered by start with kind, duration
+    and distance, null distance for the strength one, and not the one of yesterday
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_his
+    name: test_today_lists_a_cardio_session_like_any_other
+- case: HIS-017
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio session finished today
+    of 1800 s and 5 km and a strength session today, when the member deletes the cardio
+    session.'
+  expected: the response is 204, the session is not found any more and the week and
+    today's sessions count only the strength session
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_his
+    name: test_deleting_a_cardio_session_removes_its_figures
+- case: CAR-014
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given a member without a draft
+    who starts on Friday 11 December 2026 at 10:00 in Europe/Madrid, when the member
+    starts a draft with the kind cardio and no routine.'
+  expected: the response is 201 with a draft of kind cardio, routine_id null, free
+    true, the name «Cardio 11 dic», no entry and no exercise, version 1 and the server
+    time in server_now
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: session-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_member_starts_a_free_cardio_draft
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: a_member_starts_a_free_cardio_draft
+- case: CAR-015
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio routine named Rodaje
+    suave with Correr targeting 1800 s and 5 km and Caminar targeting 600 s and no
+    distance, when the member starts a session from it.'
+  expected: the draft has the kind cardio, the name Rodaje suave and two idle entries
+    in that order, the first with the targets 1800 s and 5.00 km and the second with
+    600 s and no distance target, every duration null and no entry running
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_cardio_routine_starts_a_draft_with_its_targets
+- case: CAR-016
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free cardio draft at version
+    1 and a draft started from a cardio routine, when the member saves the free draft
+    with a Correr entry with 5 km, a heart rate of 150 and notes, with the name Rodaje
+    de tarde, and saves the routine draft with a name.'
+  expected: the first answers 200 with version 2, the entry and the new name and a
+    duration still null, and the second answers 422 name_not_editable
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_cardio_draft_saves_its_entries_and_name
+- case: CAR-017
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free cardio draft, when the
+    member saves it with a blank name and with a name of 81 characters.'
+  expected: both answer 422 invalid_name and the draft keeps its name and version
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_the_name_of_a_free_cardio_draft_follows_the_name_rules
+- case: CAR-018
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio draft saved from device
+    B as version 3 while device A holds version 2, when device A saves with base_version
+    2 and then starts the timer with base_version 2.'
+  expected: both answer 409 version_conflict with version 3 and the draft is unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_stale_save_or_timer_action_of_a_cardio_draft_conflicts
+- case: CAR-019
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio draft with one Correr
+    entry and a clock that shows 10:00:00, 10:12:30, 10:20:00 and 10:30:00, when the
+    member starts the timer at 10:00:00, pauses it at 10:12:30, resumes it at 10:20:00
+    and pauses it at 10:30:00.'
+  expected: after each action the draft has version 2, 3, 4 and 5, the entry is running
+    with running_since 10:00:00, then paused with duration 750 s, then running with
+    running_since 10:20:00, then paused with duration 1350 s and running_since null
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_the_stopwatch_starts_pauses_and_resumes_with_the_server_clock
+- case: CAR-020
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio draft whose entry started
+    running at 10:00:00 on one device, when the member reads the draft from another
+    device at 10:05:00 and finishes it at 10:20:00.'
+  expected: the read has running_since 10:00:00, server_now 10:05:00 and duration
+    null, so the time shown is 5 minutes whatever the clock of the client, and the
+    finished session holds an entry of 1200 s
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_the_time_of_a_running_entry_comes_from_the_server_marks
+- case: CAR-021
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio draft with two entries,
+    the first running since 10:00:00, when the member starts the second entry at 10:10:00.'
+  expected: the first entry is paused with 600 s, the second runs since 10:10:00 and
+    only one entry is running
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_starting_another_entry_pauses_the_running_one
+- case: CAR-022
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio draft with a never started
+    entry and a running entry, and a strength draft of another member, when the member
+    pauses the never started entry, starts the running entry, resumes the never started
+    entry, acts on entry 5, and the other member starts the timer of the strength
+    draft.'
+  expected: the first three answer 409 invalid_timer_action with the draft unchanged,
+    the fourth answers 422 invalid_entry_index, the last answers 422 draft_kind_mismatch
+    and no version changes
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_timer_action_that_does_not_apply_is_rejected
+- case: CAR-023
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio draft with a running
+    entry and 600 s accumulated, when the member saves the draft with that entry at
+    5 s and a new distance, then saves it without the entry or with another exercise
+    in it.'
+  expected: the first save is accepted with the new distance, the duration 600 s and
+    the same running_since, and the others answer 422 timer_running
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_running_entry_keeps_its_timer_when_the_draft_is_saved
+- case: CAR-024
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio draft whose only entry
+    was paused with 1350 s, when the member saves the entry with 1500 s and finishes
+    the draft.'
+  expected: the saved draft shows 1500 s and the finished session has a duration of
+    1500 s
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_the_duration_can_be_adjusted_by_hand_after_stopping
+- case: CAR-025
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free cardio draft started at
+    10:00 with a paused Correr entry of 1800 s and 5 km and a Caminar entry running
+    since 10:30:00, when the member finishes it at 10:40:00.'
+  expected: the response is 201 with a session of kind cardio, the Caminar entry stopped
+    at 600 s, a summary with duration 2400 s, distance 5.00 km, 2 entries and pace
+    360 s/km, no new_records, no running_since stored and the draft deleted
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_finishing_a_cardio_draft_returns_the_summary
+- case: CAR-026
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio draft with no entry,
+    one with an entry of 45 s and one with an entry that has no duration, when the
+    member finishes each.'
+  expected: the first answers 422 no_entries, the second 422 invalid_entry for entry
+    0 with the field duration_s and the code range and the third the same with the
+    code required, and the drafts are kept
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_cardio_draft_without_a_valid_entry_cannot_finish
+- case: CAR-027
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio draft saved as version
+    3 while a device holds version 2, when that device finishes with base_version
+    2.'
+  expected: the response is 409 version_conflict with version 3, no session is created
+    and the draft is unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_finishing_a_stale_cardio_draft_conflicts
+- case: CAR-028
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a cardio draft with entries and
+    a running timer, when the member discards it.'
+  expected: the response is 204 and no draft remains
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_car
+    name: test_a_cardio_draft_can_be_discarded
+- case: SES-042
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with a strength draft
+    and another member with a cardio draft, when the first starts a cardio draft and
+    the second starts a strength session from a routine.'
+  expected: each answer is 409 draft_exists with the existing draft of the other kind
+    and no second draft is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_one_draft_per_member_whatever_its_kind
+- case: SES-043
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free strength draft, when the
+    member reads it, saves it with the cardio exercise Correr, saves it with entries
+    and finishes it with a completed set.'
+  expected: the draft has kind strength and entries [], the first save answers 422
+    wrong_kind, the second 422 draft_kind_mismatch and the finish summary has kind
+    strength with its sets, volume and new_records
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_a_strength_draft_stays_strength
+- case: SES-044
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with a cardio routine
+    and no draft, when the member starts with the routine and the kind cardio, and
+    with the kind yoga.'
+  expected: both answer 422 invalid_start and no draft is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_an_invalid_start_is_rejected
+- case: SES-045
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with a finished cardio
+    session with Correr, when the member asks for the last time of Correr.'
+  expected: the response is 404
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_there_is_no_last_time_for_a_cardio_exercise
+- case: TRP-022
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a complete week with the default
+    target of 3 holding one strength session and two cardio sessions, when the member
+    reads the training progress.'
+  expected: the week is met and the streak is 1 current and 1 best week
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_trp
+    name: test_cardio_sessions_reach_the_weekly_target
+- case: TRP-023
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the complete week above with
+    a streak of 1, when the member deletes one cardio session and reads the training
+    progress again.'
+  expected: the week is not met and both streak numbers are 0
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_trp
+    name: test_deleting_a_cardio_session_recomputes_the_streak
+- case: TRP-024
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given this week a strength session
+    and a cardio session on Monday and a cardio session on Wednesday, when the member
+    reads the training progress on Friday.'
+  expected: the sessions are 3, the active days are 2 and the volume comes only from
+    the strength session
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_trp
+    name: test_cardio_days_are_active_days
+- case: TRP-025
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a strength session with Press
+    banca 80 kg for 5 and a finished cardio session with Correr, when the member reads
+    the records and the progression and finishes another cardio session.'
+  expected: the records hold only Press banca, the best session is the strength one,
+    the finish summary of the cardio session has no new_records and Correr has no
+    record or point
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_trp
+    name: test_cardio_makes_no_records_and_no_progression
+- case: TRP-026
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with completed sets
+    of Press banca and cardio entries of Correr in the last 12 weeks, when the member
+    lists the exercises with progress and asks for the progression of Correr.'
+  expected: the list holds Press banca and not Correr, and the progression of Correr
+    answers 404
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_trp
+    name: test_the_exercise_selector_lists_only_strength_exercises
+- case: TRP-027
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the last 12 weeks where eight
+    weeks have only cardio sessions and four have strength sessions with volume, when
+    the member reads the weekly volume.'
+  expected: the twelve weeks are as before cardio existed, the cardio-only weeks have
+    0 sessions and 0 kg, the strength weeks keep their figures and no field changes
+    to duration or distance
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_trp
+    name: test_the_weekly_volume_does_not_switch_for_a_cardio_week
+- case: TRP-030
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given in one week two cardio
+    sessions of 1800 s with 5 km and 1800 s with 3 km, in another week one of 2700
+    s with no distance, and no cardio in the other weeks, when the member reads the
+    cardio progress.'
+  expected: the response has twelve weeks ascending, the first week has 2 sessions,
+    3600 s and 8.00 km, the second has 1 session, 2700 s and distance null, the other
+    weeks have 0 sessions and null duration and distance, and the totals are 3 sessions,
+    6300 s and 8.00 km
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: progress-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_trp
+    name: test_the_cardio_figures_cover_twelve_weeks
+  - repo: fitos-web
+    suite: default
+    classname: tests/trp.test.tsx
+    name: the_cardio_figures_cover_twelve_weeks
+- case: TRP-031
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with strength sessions
+    and no cardio session, when the member reads the cardio progress.'
+  expected: the twelve weeks have 0 sessions and null duration and distance, and the
+    totals are 0 sessions with null duration and distance
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_trp
+    name: test_without_cardio_the_figures_are_missing_and_not_zero
+- case: DEM-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a seeded database on a known
+    day, when the demo member reads their history and progress.'
+  expected: each of the 12 complete Monday-to-Sunday weeks before the current week
+    holds exactly 3 finished strength sessions, on its Monday, Wednesday and Friday,
+    36 in all, the current week holds the strength sessions of those weekdays that
+    fall before that day and none dated that day or later, the weights for the main
+    lift of each routine are higher in the last complete week than in the first, and
+    the same seed on the same day produces the same sessions
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_the_demo_member_has_twelve_weeks_of_finished_sessions
+- case: DEM-011
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a seeded database on Friday 11
+    December 2026 at 12:00 in Europe/Madrid, when the demo member reads their history,
+    today''s sessions and the cardio progress.'
+  expected: there are cardio sessions on the Tuesday of each of the last six complete
+    weeks, on the Saturday of each of the last three, on Tuesday 8 December and today
+    at 07:00, 11 in all, with Correr, Caminar and Bicicleta with distance, an Elíptica
+    session with no distance and a session with two entries, every value inside the
+    limits, the current week shows a cardio session in the cardio progress and in
+    today's sessions, and the strength sessions and the streak of DEM-005 and DEM-010
+    are unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_the_demo_member_has_cardio_sessions_in_the_recent_weeks
+- case: DEM-012
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a seeded database where an ordinary
+    member also has a cardio session and a cardio routine, when the seed is run with
+    --reset and the tables with a member are checked.'
+  expected: the demo cardio sessions, entries and routines are recreated with no leftovers
+    of the old ones, no table that holds data of the demo member keeps rows of the
+    old demo member, and the ordinary member's cardio session and routine are unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_reset_removes_the_cardio_data_of_the_demo_member_only
+- case: NAV-030
+  id: concept-logger
+  mode: manual
+  platform: Web
+  steps: In the available environment, the person reviews the concepts of the cardio
+    logger with its stopwatch states and of the manual form against the design gates.
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    running, paused, saved, error and conflict states where they apply and Spanish
+    copy at final length, and the manifest of docs/design/concepts/07 records the
+    acceptance of the product owner
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-030
+  id: concept-history-progress
+  mode: manual
+  platform: Web
+  steps: In the available environment, the person reviews the concepts of the History
+    row, the cardio detail and the Progreso Cardio block against the design gates.
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    running, paused, saved, error and conflict states where they apply and Spanish
+    copy at final length, and the manifest of docs/design/concepts/07 records the
+    acceptance of the product owner
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-030
+  id: concept-routines-entry
+  mode: manual
+  platform: Web
+  steps: In the available environment, the person reviews the concepts of the cardio
+    routine editor, the cardio picker and the Registrar cardio entry in Entreno against
+    the design gates.
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    running, paused, saved, error and conflict states where they apply and Spanish
+    copy at final length, and the manifest of docs/design/concepts/07 records the
+    acceptance of the product owner
+  participants:
+  - fitos-web
+  tests: []
+- case: EXC-043
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the creation sheet opened from the
+    strength picker and from the cardio picker, when the member opens each and chooses
+    Cardio in the first.'
+  expected: the first offers Fuerza and Cardio and Cardio hides muscle group and equipment,
+    the second opens with Cardio fixed, and saving adds the new exercise to the routine
+    or session being edited
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: the_creation_sheet_offers_the_kind
+- case: EXC-044
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the routine editor and the logger
+    of strength and of cardio, when the member opens the picker in each and searches
+    remo.'
+  expected: the strength contexts list strength exercises only and the cardio contexts
+    list cardio exercises only, with the own exercises marked as propios
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: each_picker_keeps_to_the_kind_of_its_context
+- case: EXC-045
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the exercise library with catalog
+    and own exercises of both kinds, when the member filters by Cardio and opens Correr.'
+  expected: the list shows only cardio exercises with their kind, the detail shows
+    the sessions, the duration and the distance and «Sin registro» when there is none,
+    and no best set
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: the_library_filters_by_kind_and_shows_the_cardio_detail
+- case: RTN-031
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member opening Crear rutina, when
+    the member chooses Cardio, adds Correr, enters 30 minutes and 5,00 km, adds Caminar
+    with 10 minutes and saves.'
+  expected: the kind is asked first with Fuerza and Cardio, the cardio editor shows
+    Duración objetivo (min) and Distancia objetivo (km) per item and the cardio picker,
+    an item with no target shows its message, and the saved routine opens in Rutinas
+    with kind Cardio
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn.test.tsx
+    name: the_editor_asks_for_the_kind_and_the_targets
+- case: RTN-032
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with a strength routine
+    and a cardio routine, when the member opens Rutinas and the detail of the cardio
+    routine.'
+  expected: each row shows its kind, the detail shows the targets «30 min · 5,00 km»
+    and «10 min» and offers the same actions as any routine
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn.test.tsx
+    name: rutinas_shows_the_kind_of_each_routine
+- case: RTN-034
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member editing a cardio routine, the
+    member opens the editor, the cardio picker and the detail at 1280, 768 and 390
+    px in light and dark and at 200% zoom.
+  expected: the layout follows the shell patterns and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-021
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with routines and no draft,
+    when the member opens Entreno and taps Entreno libre.'
+  expected: the hero shows Empezar for the most recent routine as the primary action
+    and Entreno libre and Registrar cardio as the secondary ones, the tap on Entreno
+    libre starts a draft without a routine and opens the logger
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_hero_starts_a_free_session
+- case: NAV-023
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member without routines and without
+    a draft, when the member opens Entreno.'
+  expected: the empty state offers Crear rutina, Entreno libre and Registrar cardio
+    and the second starts a free session
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_empty_state_offers_a_free_session
+- case: NAV-026
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with routines and no draft,
+    when the member opens Entreno and taps Registrar cardio.'
+  expected: the cardio logger opens at its own route inside Entreno with the bottom
+    bar hidden only once a draft exists, and no draft is created by the tap
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_hero_opens_the_cardio_logger
+- case: NAV-028
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member without routines and without
+    a draft, when the member opens Entreno and taps Registrar cardio.'
+  expected: the cardio logger opens and the empty state keeps Crear rutina and Entreno
+    libre
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_empty_state_offers_cardio
+- case: CAR-044
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the manual cardio form, when the
+    member chooses Correr, enters 0 hours and 30 minutes, 5,2 km, 150 and a note,
+    and saves.'
+  expected: the fields Duración (horas y minutos), Distancia (km), Pulsaciones medias
+    (ppm), Notas and Fecha y hora use numeric keypads with no steppers, one request
+    sends 1800 s, 5.20 km and 150, and the summary shows «Cardio guardado» with the
+    duration, the distance and the pace «5:46 min/km»
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: the_manual_form_saves_a_session
+- case: CAR-045
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the manual cardio form, when the
+    member enters 0 minutes, 1000,5 km, 5,123 km, 251 pulsaciones, a note of 501 characters,
+    a start in the future and a name of 81 characters.'
+  expected: the messages are «La duración debe ser de entre 1 minuto y 24 horas.»,
+    «La distancia debe estar entre 0,01 y 1000 km, con dos decimales como máximo.»
+    for both distances, «Las pulsaciones medias deben ser un número entero entre 30
+    y 250.», «Las notas admiten hasta 500 caracteres.», «La sesión no puede terminar
+    en el futuro ni haber empezado hace más de 30 días.» and «El nombre debe tener
+    entre 1 y 80 caracteres.», each beside its field, and nothing is sent
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: the_manual_form_shows_exact_messages_in_spanish
+- case: CAR-032
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member without a draft in Entreno,
+    when the member taps Registrar cardio, sees the logger and chooses Correr in stopwatch
+    mode.'
+  expected: the logger first offers Cronómetro and Manual and the cardio picker, no
+    draft exists until Correr is chosen, then one request starts a free cardio draft
+    with that entry and the logger shows the name «Cardio 11 dic», the time 00:00:00,
+    Iniciar, the fields Distancia, Pulsaciones medias and Notas, and Terminar disabled
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: registrar_cardio_opens_the_logger_without_creating_a_draft
+- case: CAR-033
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a cardio logger with an entry of
+    Correr, when the member taps Iniciar, waits, taps Pausar and then Reanudar.'
+  expected: each tap sends one timer action with the saved version, the time counts
+    from the server marks while running, the paused state shows «En pausa» and the
+    saved duration, and Reanudar runs it again
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: the_stopwatch_starts_pauses_and_resumes
+- case: CAR-034
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a cardio draft with an entry running
+    since 10:00:00 and a server that answers 10:05:00, when the member reloads the
+    page or opens Entreno on another device and continues the session.'
+  expected: the hero shows Continuar sesión and the logger shows the entry running
+    with 05:00 and counting, computed from the server marks and not from the time
+    of the first tab
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: a_running_stopwatch_survives_closing_the_tab
+- case: CAR-035
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a cardio logger with an entry, when
+    the member types a distance of 5,2 km, a heart rate of 150 and a note.'
+  expected: the draft is saved after the input settles with the indicator «Guardado»
+    and a reload shows the same values
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: the_cardio_draft_is_saved_as_the_member_types
+- case: CAR-036
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a cardio logger whose save fails,
+    when the member types a distance.'
+  expected: the typed values stay, the logger says «No se ha podido guardar» and offers
+    Reintentar, and the retry saves them
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: a_failed_save_keeps_the_values_and_offers_a_retry
+- case: CAR-037
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a cardio logger whose save answers
+    409 version_conflict with a newer draft, when the member keeps typing.'
+  expected: the unsaved input stays visible as a read-only list, Terminar is disabled
+    until the latest version is loaded and the member can load it
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: a_version_conflict_keeps_the_input_and_offers_the_latest
+- case: CAR-038
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a cardio logger with a running Correr
+    entry, when the member taps Siguiente entrada and chooses Caminar.'
+  expected: the first entry is paused with its time, a second entry for Caminar runs
+    and the picker offered only cardio exercises
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: siguiente_entrada_adds_an_entry
+- case: CAR-039
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a cardio logger with a paused Correr
+    entry of 30 min and a distance of 5 km, when the member taps Terminar, changes
+    the duration to 29 minutes and confirms.'
+  expected: the review step shows the duration in hours and minutes, the distance
+    and the heart rate, saving sends the adjusted duration and the summary shows «Cardio
+    guardado» with 29 min, 5,00 km and the pace «5:48 min/km»
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: terminar_lets_the_member_adjust_the_duration_and_shows_the_summary
+- case: CAR-040
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a cardio draft from the routine Rodaje
+    suave with the targets 30 min and 5 km and 10 min, when the member opens the logger.'
+  expected: 'each entry shows its target as «Objetivo: 30 min · 5,00 km» and «Objetivo:
+    10 min» and none is required to finish'
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: a_cardio_routine_shows_its_targets_in_the_logger
+- case: CAR-041
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a cardio logger with a running entry,
+    when the member chooses to discard it.'
+  expected: a confirmation says that the draft and its time will be lost and only
+    after confirming is the draft discarded and the member returned to Entreno
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: discarding_a_cardio_session_asks_for_confirmation
+- case: CAR-042
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a draft of either kind created on
+    another device, when the member taps Registrar cardio and chooses the stopwatch.'
+  expected: the sheet offers Continuar, Descartar y empezar and Cancelar, Descartar
+    y empezar asks for confirmation and then starts the cardio draft, and the manual
+    form stays available without touching the draft
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: the_web_asks_what_to_do_with_an_existing_draft
+- case: CAR-043
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member logging cardio, the member opens
+    the logger in each state, the manual form and the finish summary at 1280, 768
+    and 390 px in light and dark and at 200% zoom.
+  expected: the layout follows the shell patterns, the logger hides the bottom bar,
+    the time and the primary action stay reachable and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-027
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with a cardio draft, when
+    the member opens Entreno.'
+  expected: the hero shows Sesión de cardio en curso with Continuar sesión, which
+    opens the cardio logger, and neither Entreno libre nor Registrar cardio
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: with_a_cardio_draft_the_hero_offers_only_to_continue
+- case: RTN-033
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with the cardio routine
+    Rodaje suave and no draft, when the member taps Empezar in Rutinas.'
+  expected: one request starts a cardio draft from the routine and the cardio logger
+    opens with its entries and targets
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn.test.tsx
+    name: starting_a_cardio_routine_opens_the_cardio_logger
+- case: HIS-018
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given History with a strength session and
+    the cardio session Cardio 11 dic of 32 minutes with 5,00 km, when the member opens
+    History on 390 and 1280 px.'
+  expected: the cardio row shows the name, the type «Cardio», «32 min», «5,00 km»
+    and «6:24 min/km» and no sets or volume, the strength row is unchanged and both
+    are grouped by week
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/his.test.tsx
+    name: the_cardio_row_shows_duration_distance_and_pace
+- case: HIS-019
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given History with a cardio session of
+    45 minutes on the elliptical with no distance, when the member opens History.'
+  expected: the row shows the type and «45 min» and no distance, no pace and no zero,
+    and the detail says «Sin distancia»
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/his.test.tsx
+    name: a_cardio_row_without_distance_shows_only_the_duration
+- case: HIS-020
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a cardio session with two entries,
+    when the member opens its detail.'
+  expected: the detail shows the name, the date, the total duration, distance and
+    pace and each entry with its activity, duration, distance, pace, heart rate and
+    notes, with «Sin registro» for what is missing
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/his.test.tsx
+    name: the_detail_of_a_cardio_session_shows_its_entries
+- case: HIS-021
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the detail of a cardio session, when
+    the member chooses Eliminar.'
+  expected: a confirmation states that the session will disappear from History and
+    from the weekly figures as for any session and only after confirming is it deleted
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/his.test.tsx
+    name: deleting_a_cardio_session_asks_for_confirmation
+- case: HIS-022
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with cardio sessions, the member
+    opens History and a cardio detail at 1280, 768 and 390 px in light and dark and
+    at 200% zoom.
+  expected: the rows and the detail follow the shell patterns and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-029
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with a strength session
+    and the cardio session Cardio 11 dic of 32 minutes and 5,00 km today, when the
+    member opens Hoy.'
+  expected: the timeline lists both as sessions of the day, the cardio one with its
+    name, «Cardio», «32 min» and «5,00 km», and the empty-state shortcut is not shown
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: hoy_lists_a_cardio_session
+- case: TRP-032
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given Progreso Entreno with cardio sessions
+    in three of the last 12 weeks, one without distance, when the member opens the
+    segment.'
+  expected: 'the Cardio block shows bars of the duration per week, a text summary
+    such as «Últimas 12 semanas: 3 sesiones, 1 h 45 min y 8,00 km» and a table with
+    Semana, Sesiones, Duración and Distancia where the missing distance reads «Sin
+    registro»'
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/trp.test.tsx
+    name: the_cardio_block_draws_bars_with_a_summary_and_a_table
+- case: TRP-033
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given Progreso Entreno for a member with
+    no cardio session, when the member opens the segment.'
+  expected: the Cardio block says «Aún no has registrado cardio», offers Registrar
+    cardio, draws no chart and shows no zero
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/trp.test.tsx
+    name: the_cardio_block_explains_itself_without_cardio
+- case: TRP-028
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given Progreso Entreno where most sessions
+    of the last 12 weeks are cardio, when the member reads the weekly volume chart,
+    its summary and the exercise selector.'
+  expected: the volume bars and their text summary describe strength only and say
+    nothing about a switch, the selector lists strength exercises only and the cardio
+    sits only in the Cardio block
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/trp.test.tsx
+    name: progreso_does_not_switch_the_volume_for_a_mostly_cardio_range
+- case: TRP-029
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a week with a strength session of
+    1000 kg and a cardio session, when the member opens the Entreno week summary and
+    Progreso.'
+  expected: the sessions show 2 against the target, the active days count both, the
+    volume shows 1000 kg and the cardio adds nothing to it
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/trp.test.tsx
+    name: the_week_summary_counts_cardio_sessions
+- case: TRP-034
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with cardio sessions, the member
+    opens Progreso Entreno at 1280, 768 and 390 px in light and dark and at 200% zoom.
+  expected: the bars, the summary and the table follow the shell patterns and nothing
+    is clipped
+  participants:
+  - fitos-web
+  tests: []
+opened: '2026-12-11'
+schema: 1
+state: frozen
+base: 7cf3e4a27faa95d79f4b87e437992451f387e22d
+approved_by: Igor Ibañez
