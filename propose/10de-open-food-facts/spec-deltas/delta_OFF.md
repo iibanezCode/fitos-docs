@@ -97,7 +97,7 @@
 
 ### OFF-R03 · Product by barcode
 - **Delta:** new
-- **Statement:** The member MUST be able to look up a product by a barcode of 8, 12, 13 or 14 digits and receive its name, brand, basis, values per 100 g or 100 ml, optional fiber and serving size, whether it is complete, its source link and attribution, and the id of the member's own copy when there is one; a code that is not found MUST answer 404 and the web MUST then offer to create a manual food; a malformed code MUST be rejected without calling the service.
+- **Statement:** The member MUST be able to look up a product by a barcode of 8, 12, 13 or 14 digits and receive its name, brand, basis, values per 100 g or 100 ml, optional fiber and serving size, whether it is complete, its source link and attribution, and the id of the member's own copy when there is one; a code that is not found, or whose product has no name, MUST answer 404 and the web MUST then offer to create a manual food; the basis MUST be ml only when the quantity text ends in a number followed by ml, cl or l; a malformed code MUST be rejected without calling the service.
 
 #### OFF-010 · A product is found by its barcode
 - **Delta:** new
@@ -109,13 +109,13 @@
 - **Then** the response is 200 with basis g, those values, serving_size 40, complete true, missing empty, coherence_warning false, the source link, the attribution, saved_food_id null and cached false
 - **Verification:** Backend: Automated
 
-#### OFF-011 · A liquid product is per 100 ml
+#### OFF-011 · Only a number followed by ml, cl or l makes a product per 100 ml
 - **Delta:** new
 - **Requirement:** OFF-R03
 - **Type:** Success
-- **Given** a product with quantity «1 l» and 46 kcal, another with quantity «500 g», another with no quantity and a serving_quantity of 0
+- **Given** products with quantity «1 l», «330 ml», «33 cl» and «1,5L» and 46 kcal each, others with quantity «500 g», «Pack de papel», «l» and no quantity, and one with a serving_quantity of 0
 - **When** the member looks up each
-- **Then** the first has basis ml, the other two have basis g and the last has serving_size null
+- **Then** the first four have basis ml, the others have basis g and the one with a serving_quantity of 0 has serving_size null
 - **Verification:** Backend: Automated
 
 #### OFF-012 · An unknown code is not found and not cached
@@ -127,6 +127,16 @@
 - **When** the member looks up that code twice
 - **Then** the response is 404 product_not_found both times with two requests to the service, and the web offers Crear alimento manual
 - **Verification:** Backend: Automated · Web: Automated
+
+#### OFF-053 · A product with no name is not found
+- **Delta:** new
+- **Requirement:** OFF-R03
+- **Type:** Failure
+- **Priority:** High
+- **Given** the service has a product for 8410000001099 with nutrients and no product_name, and another whose product_name is blank spaces
+- **When** the member looks up each code twice and then saves the first one with a name in the overrides
+- **Then** the lookup answers 404 product_not_found each time with two requests to the service and nothing cached, the save answers 404 product_not_found and creates no food, and the search leaves both out
+- **Verification:** Backend: Automated
 
 #### OFF-013 · A malformed barcode is rejected without calling the service
 - **Delta:** new

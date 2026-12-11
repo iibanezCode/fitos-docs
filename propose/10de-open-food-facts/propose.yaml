@@ -166,11 +166,91 @@ tasks:
   - OFF-039
   - OFF-031
   - OFF-037
+- id: T11
+  repo: fitos-backend
+  title: Liquid basis only after a number and a product with no name is not found
+  priority: 0
+  depends_on:
+  - T10
+  addresses:
+  - T01
+  - T02
+  - T04
+  - T10
+  cases:
+  - OFF-001
+  - OFF-002
+  - OFF-003
+  - OFF-004
+  - OFF-005
+  - OFF-009
+  - OFF-010
+  - OFF-011
+  - OFF-012
+  - OFF-013
+  - OFF-022
+  - OFF-023
+  - OFF-006
+  - OFF-007
+  - OFF-008
+  - OFF-015
+  - OFF-016
+  - OFF-017
+  - OFF-018
+  - OFF-019
+  - OFF-020
+  - OFF-021
+  - OFF-024
+  - OFF-025
+  - OFF-026
+  - OFF-027
+  - OFF-028
+  - OFF-029
+  - OFF-030
+  - OFF-031
+  - OFF-014
+  - OFF-053
+- id: T11
+  repo: fitos-web
+  title: Pin food-search-api after the basis and nameless product rules
+  priority: 0
+  depends_on:
+  - T10
+  addresses:
+  - T03
+  - T05
+  - T07
+  - T10
+  cases:
+  - OFF-032
+  - OFF-033
+  - OFF-015
+  - OFF-019
+  - OFF-021
+  - OFF-018
+  - OFF-010
+  - OFF-013
+  - OFF-012
+  - OFF-036
+  - OFF-045
+  - OFF-035
+  - OFF-034
+  - OFF-022
+  - OFF-023
+  - OFF-024
+  - OFF-025
+  - OFF-026
+  - OFF-029
+  - OFF-014
+  - OFF-038
+  - OFF-039
+  - OFF-031
+  - OFF-037
 contracts:
   food-search-api:
     path: food-search-api.md
-    revision: 99667fe7d3fbfd96edda34ead32a620b61773b9a
-    sha256: 7125d79eab36711c4f55e0dac325090b5c6ac8939ffe2f5cf70bf9023a68ed5b
+    revision: 8700a035e728798d45ed4ab4748b0bfc76e6d2e4
+    sha256: 201ebf8554a816d9bd5c91e8baa511595e8f6bad6f71fdf0ab05614e1ec4beec
   nutrition-api:
     path: nutrition-api.md
     revision: 4fa861d6146c2bf0a74ab11de914810007ccd8c4
@@ -297,11 +377,12 @@ points:
   id: backend
   mode: automated
   platform: Backend
-  steps: 'Run the backend suite, which covers: given a product with quantity «1 l»
-    and 46 kcal, another with quantity «500 g», another with no quantity and a serving_quantity
-    of 0, when the member looks up each.'
-  expected: the first has basis ml, the other two have basis g and the last has serving_size
-    null
+  steps: 'Run the backend suite, which covers: given products with quantity «1 l»,
+    «330 ml», «33 cl» and «1,5L» and 46 kcal each, others with quantity «500 g», «Pack
+    de papel», «l» and no quantity, and one with a serving_quantity of 0, when the
+    member looks up each.'
+  expected: the first four have basis ml, the others have basis g and the one with
+    a serving_quantity of 0 has serving_size null
   participants:
   - fitos-backend
   tests:
@@ -309,6 +390,10 @@ points:
     suite: default
     classname: tests.test_off
     name: test_a_liquid_product_is_per_100_ml
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_only_a_number_followed_by_ml_cl_or_l_is_a_liquid
 - case: OFF-012
   id: backend
   mode: automated
@@ -339,6 +424,24 @@ points:
     suite: default
     classname: tests/off.test.tsx
     name: an_unknown_code_is_not_found_and_not_cached
+- case: OFF-053
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the service has a product for
+    8410000001099 with nutrients and no product_name, and another whose product_name
+    is blank spaces, when the member looks up each code twice and then saves the first
+    one with a name in the overrides.'
+  expected: the lookup answers 404 product_not_found each time with two requests to
+    the service and nothing cached, the save answers 404 product_not_found and creates
+    no food, and the search leaves both out
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_product_with_no_name_is_not_found_and_cannot_be_saved
 - case: OFF-013
   id: backend
   mode: automated
@@ -1245,37 +1348,70 @@ decisions:
   actor: Igor Ibañez
 opened: '2026-12-11'
 review:
-  reason: Restore the OFF-039 food-search-api contract point, the T10 case lists and
-    the adapt decision lost in a stale resume
+  reason: 'Product owner decision R03 (2026-12-11): liquid basis needs a number before
+    ml, cl or l and a product with no name is not found'
   actor: Igor Ibañez
   proposal_changed: true
   affected:
+  - task: T01
+    repo: fitos-backend
+    reason: OFF-011 changes and the new case of the nameless product belongs to it;
+      the implemented task stays as it is
+    source: declared
+  - task: T02
+    repo: fitos-backend
+    reason: its contract point OFF-015 pins the food-search-api revision, which changes
+    source: declared
+  - task: T04
+    repo: fitos-backend
+    reason: its contract point OFF-024 pins the food-search-api revision, which changes,
+      and saving by code answers 404 for a product with no name
+    source: declared
+  - task: T10
+    repo: fitos-backend
+    reason: covers the cases of T04 whose food-search-api revision changes
+    source: declared
+  - task: T03
+    repo: fitos-web
+    reason: its contract points OFF-010 and OFF-015 pin the food-search-api revision,
+      which changes
+    source: declared
+  - task: T05
+    repo: fitos-web
+    reason: its contract point OFF-024 pins the food-search-api revision, which changes
+    source: declared
+  - task: T06
+    repo: fitos-web
+    reason: depends on T05, whose case verification changes
+    source: declared
   - task: T07
     repo: fitos-web
-    reason: OFF-039 gains a food-search-api contract point; the implemented task stays
-      as it is
+    reason: its contract point OFF-039 pins the food-search-api revision, which changes
     source: declared
   - task: T09
     repo: fitos-web
     reason: depends on T07, whose case verification changes
     source: declared
   - task: T10
-    repo: fitos-backend
-    reason: its task case list covers every case of the task it addresses; no behavior
-      or test change
-    source: declared
-  - task: T10
     repo: fitos-web
-    reason: its case OFF-039 gains the food-search-api contract point that lets it
-      sync the contract
+    reason: covers the cases of T07 whose food-search-api revision changes
+    source: declared
+  - task: T11
+    repo: fitos-backend
+    reason: new task adapting T01, T02, T04 and T10 to the changed OFF-011, the new
+      nameless case and the new food-search-api revision
+    source: declared
+  - task: T11
+    repo: fitos-web
+    reason: new task adapting T03, T05, T07 and T10 to the new food-search-api revision
     source: declared
   decisions:
   - finding: fitos-backend-T04-Fea1737765ee0460ba2bf9f8a03d5d850
     decision: adapt
   - finding: fitos-web-T10-F79b63127d4c24f2693af6846960424fe
     decision: adapt
-previous: be509e54fdb7f255c4e5e18013d7a93f67a1f8d2
+previous: 8134da48d4f491a2df97a4fe9fde6a05a758cac0
 schema: 1
 state: frozen
-base: be509e54fdb7f255c4e5e18013d7a93f67a1f8d2
+base: 8700a035e728798d45ed4ab4748b0bfc76e6d2e4
 approved_by: Igor Ibañez
