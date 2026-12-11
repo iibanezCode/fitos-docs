@@ -246,6 +246,37 @@ tasks:
   - OFF-039
   - OFF-031
   - OFF-037
+- id: T12
+  repo: fitos-infra
+  title: Attest the HTTPS and service URL setup after the agreement change
+  priority: 0
+  depends_on:
+  - T08
+  addresses:
+  - T08
+  cases:
+  - OFF-050
+- id: T12
+  repo: fitos-web
+  title: Attest the scan and design concepts after the agreement change
+  priority: 0
+  depends_on:
+  - T11
+  addresses:
+  - T06
+  - T09
+  cases:
+  - OFF-040
+  - OFF-041
+  - OFF-042
+  - OFF-043
+  - OFF-046
+  - OFF-047
+  - OFF-048
+  - OFF-049
+  - OFF-044
+  - OFF-051
+  - OFF-052
 contracts:
   food-search-api:
     path: food-search-api.md
@@ -1348,70 +1379,27 @@ decisions:
   actor: Igor Ibañez
 opened: '2026-12-11'
 review:
-  reason: 'Product owner decision R03 (2026-12-11): liquid basis needs a number before
-    ml, cl or l and a product with no name is not found'
+  reason: Adapt T06 and T09 web and T08 infra for delivery; no behavior change
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T01
-    repo: fitos-backend
-    reason: OFF-011 changes and the new case of the nameless product belongs to it;
-      the implemented task stays as it is
+  - task: T12
+    repo: fitos-infra
+    reason: new task adapting T08 to the changed agreement, re-attesting OFF-050 with
+      no behavior change
     source: declared
-  - task: T02
-    repo: fitos-backend
-    reason: its contract point OFF-015 pins the food-search-api revision, which changes
-    source: declared
-  - task: T04
-    repo: fitos-backend
-    reason: its contract point OFF-024 pins the food-search-api revision, which changes,
-      and saving by code answers 404 for a product with no name
-    source: declared
-  - task: T10
-    repo: fitos-backend
-    reason: covers the cases of T04 whose food-search-api revision changes
-    source: declared
-  - task: T03
+  - task: T12
     repo: fitos-web
-    reason: its contract points OFF-010 and OFF-015 pin the food-search-api revision,
-      which changes
-    source: declared
-  - task: T05
-    repo: fitos-web
-    reason: its contract point OFF-024 pins the food-search-api revision, which changes
-    source: declared
-  - task: T06
-    repo: fitos-web
-    reason: depends on T05, whose case verification changes
-    source: declared
-  - task: T07
-    repo: fitos-web
-    reason: its contract point OFF-039 pins the food-search-api revision, which changes
-    source: declared
-  - task: T09
-    repo: fitos-web
-    reason: depends on T07, whose case verification changes
-    source: declared
-  - task: T10
-    repo: fitos-web
-    reason: covers the cases of T07 whose food-search-api revision changes
-    source: declared
-  - task: T11
-    repo: fitos-backend
-    reason: new task adapting T01, T02, T04 and T10 to the changed OFF-011, the new
-      nameless case and the new food-search-api revision
-    source: declared
-  - task: T11
-    repo: fitos-web
-    reason: new task adapting T03, T05, T07 and T10 to the new food-search-api revision
+    reason: new task adapting T06 and T09 to the changed agreement, re-attesting their
+      cases with the linked tests and the manual concept reviews, no behavior change
     source: declared
   decisions:
   - finding: fitos-backend-T04-Fea1737765ee0460ba2bf9f8a03d5d850
     decision: adapt
   - finding: fitos-web-T10-F79b63127d4c24f2693af6846960424fe
     decision: adapt
-previous: 8134da48d4f491a2df97a4fe9fde6a05a758cac0
+previous: 0bfb246f163c9000c01917e70ffe571d8528eae1
 schema: 1
 state: frozen
-base: 8700a035e728798d45ed4ab4748b0bfc76e6d2e4
+base: f5fe6ff1a0b2a5b7f4d4dd002f5918adde619095
 approved_by: Igor Ibañez
