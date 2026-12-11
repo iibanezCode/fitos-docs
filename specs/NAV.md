@@ -190,6 +190,9 @@
 
 ### NAV-R06 · Entreno entry points
 - **Statement:** Entreno MUST offer Entreno libre as a secondary action of the hero when there is no draft and in the empty state next to Crear rutina, MUST show only Continuar sesión in the hero while a draft exists, and MUST link the exercise library from Rutinas; the library MUST NOT be a segment, a bottom-bar destination or a top-bar item.
+- **Evidence** (internal):
+  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/sessions/EntrenoHero.tsx:12 · EntrenoHero
+  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/sessions/StartFree.tsx:9 · StartFree
 
 
 #### NAV-021 · The hero starts a free session

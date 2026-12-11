@@ -181,6 +181,10 @@
 
 ### SES-R05 · Free session
 - **Statement:** A member MUST be able to start a strength draft without a routine, which MUST start empty with a default name «Entreno <d> <mon>» from the start date in the member's timezone, or a name given at start, of 1 to 80 characters and editable while the draft lasts; it MUST follow the draft rules of a routine draft (one draft per member, version conflicts, discard, resume on another device); it MUST accept exercises from the same picker as the routine editor, the same exercise more than once (flagged as in the editor) and archived exercises already held but not new ones; and it MUST finish under the finish rules.
+- **Evidence** (internal):
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/workouts/service.py:59 · start
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/workouts/service.py:53 · default_name
+  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/sessions/StartFree.tsx:9 · StartFree
 
 
 
@@ -327,6 +331,9 @@
 
 ### SES-R06 · Free sessions count like any session
 - **Statement:** A finished free session MUST be a normal finished session: listed in History with its name, counted in the weekly figures and today's sessions, in the weekly volume and the training streak, considered by records, new-record detection, progression and Última vez, and removed from all of them when deleted.
+- **Evidence** (internal):
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/workouts/service.py:167 · finish
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/history/service.py:1 · history
 
 
 #### SES-029 · Free sessions count in the week and the volume

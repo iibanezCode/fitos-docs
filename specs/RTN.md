@@ -178,6 +178,9 @@
 
 ### RTN-R04 · Routine from a session
 - **Statement:** The member MUST be able to create a routine from one of their finished sessions: an active routine with the session exercises in order, one item per session exercise, target sets equal to its completed sets and target reps equal to the reps of its first set, named by the member or after the session, leaving the session unchanged and unlinked; the finish summary of a free session MUST offer Guardar como rutina with the name prefilled.
+- **Evidence** (internal):
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/routines/service.py:115 · from_session
+  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/sessions/FinishSummary.tsx:17 · FinishSummary
 
 
 #### RTN-020 · A free session is saved as a routine

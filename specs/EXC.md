@@ -5,6 +5,10 @@
 
 ### EXC-R01 · Custom exercises
 - **Statement:** A member MUST be able to create a custom exercise with a name, the type strength (the only type in this propose and not changeable), an optional muscle group and an optional equipment from the allowed lists; a custom exercise MUST be saved as the member's own, MUST appear in their picker, library and routines and sessions, MUST be visible only to its owner and MUST never be offered to or editable by another member.
+- **Evidence** (internal):
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:177 · create
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:140 · validate
+  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/routines/ExerciseSheet.tsx:1 · ExerciseSheet
 
 
 
@@ -43,6 +47,9 @@
 
 ### EXC-R02 · Exercise names
 - **Statement:** A custom exercise name MUST be stored trimmed with whitespace runs collapsed and have 1 to 80 characters, and MUST be unique in the member's own exercises, archived ones included, and against the catalog, comparing names ignoring letter case, accents and extra whitespace; a duplicate MUST be rejected with the existing exercise identified, only equal names MUST count as duplicates (no fuzzy matching), and two members MAY own the same name.
+- **Evidence** (internal):
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:164 · find_duplicate
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/name_key.py:1 · name_key
 
 
 
@@ -89,6 +96,9 @@
 
 ### EXC-R03 · Edit and rename
 - **Statement:** The owner MUST be able to edit the name, muscle group and equipment of an active custom exercise; the exercise MUST keep its identity so that routines, drafts, finished sessions, History, records and progression show the new name consistently and keep their sets and figures; the type MUST NOT change, a catalog exercise MUST NOT be edited, deleted or restored, and an archived exercise MUST be restored before it is edited.
+- **Evidence** (internal):
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:207 · update
+  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/exercises/ExerciseDetail.tsx:13 · ExerciseDetail
 
 
 
@@ -135,6 +145,10 @@
 
 ### EXC-R04 · Delete or archive
 - **Statement:** Deleting a custom exercise that no stored routine item or session exercise references MUST delete it for good and free its name; deleting one that is referenced, including by a deleted routine, a deleted session or the draft, MUST archive it instead; an archived exercise MUST NOT be offered in the picker or the default library, MUST NOT be added to a routine or a draft, MUST stay in the routines, drafts and sessions that hold it with its name and MUST be restorable; deleting a routine MUST NOT delete or archive its exercises.
+- **Evidence** (internal):
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:244 · delete
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:259 · restore
+  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/exercises/ExerciseDeleteDialog.tsx:1 · ExerciseDeleteDialog
 
 
 
@@ -207,6 +221,10 @@
 
 ### EXC-R05 · Library and detail
 - **Statement:** The library MUST list the catalog and the member's own exercises ordered by name with search, a Mis ejercicios filter and an Archivados view, and the detail of an exercise MUST show its name, its muscle group and equipment when known, the routines that use it, the number of finished sessions and completed sets, the last performance and the best set of the member's finished sessions, with the figures missing shown as «Sin registro» and never as zero; the library MUST be reachable from a link in Rutinas and the detail from the library, and catalog exercises expose no muscle group or equipment.
+- **Evidence** (internal):
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:72 · library
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:98 · history_summary
+  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/exercises/ExerciseLibrary.tsx:13 · ExerciseLibrary
 
 
 
@@ -279,6 +297,9 @@
 
 ### EXC-R06 · Picker and creation sheet
 - **Statement:** The exercise picker of the routine editor and of the session logger MUST include the member's own active exercises, marked as propios, and MUST let the member create one from a sheet opened over the picker, without leaving the flow or losing unsaved input; a duplicate name MUST offer the existing exercise, a failed save MUST keep the typed values and offer a retry, and the created exercise MUST be added to the routine or session being edited.
+- **Evidence** (internal):
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:65 · picker
+  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/routines/ExercisePicker.tsx:7 · ExercisePicker
 
 
 
@@ -318,6 +339,9 @@
 
 ### EXC-R07 · Exercise data model and migration
 - **Statement:** The migration MUST keep every existing exercise, routine, session and draft unchanged and MUST make the exercise model able to hold custom exercises, archived ones and a comparison key of the name apart from the name, without alias storage; the downgrade MUST be refused without changing data while a custom exercise or a free session exists.
+- **Evidence** (internal):
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/models.py:47 · Exercise
+  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b alembic/versions/0015_custom_exercises.py:19 · upgrade
 
 
 #### EXC-001 · The migration keeps existing data and prepares custom exercises
