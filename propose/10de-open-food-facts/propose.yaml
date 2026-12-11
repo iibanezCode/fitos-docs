@@ -1,0 +1,1172 @@
+title: Open Food Facts search and barcode scanning
+objective: A member searches Open Food Facts by name or brand or looks a product up
+  by its barcode, sees its values with the attribution Datos de Open Food Facts (ODbL)
+  and with incomplete data labeled, saves it as a local copy they can correct and
+  logs it in Día. On a phone whose browser offers BarcodeDetector the member scans
+  the code with the camera, decoded on the device with only the digits sent, and typing
+  the code is always available. The service is unavailable or rate limited is stated
+  clearly and never shown as an empty result. Using these foods as recipe ingredients,
+  search-as-you-type, favourites, recent foods, webcam scanning on desktop, scanning
+  from photos and HTTPS in the Compose stack are out of scope.
+new_spec_modules:
+  'OFF': Open Food Facts
+tasks:
+- id: T01
+  repo: fitos-backend
+  title: Open Food Facts client with backoff and the product lookup by barcode
+  priority: 9
+  cases:
+  - OFF-001
+  - OFF-002
+  - OFF-003
+  - OFF-004
+  - OFF-005
+  - OFF-009
+  - OFF-010
+  - OFF-011
+  - OFF-012
+  - OFF-013
+  - OFF-022
+  - OFF-023
+- id: T02
+  repo: fitos-backend
+  title: Product cache and search by name or brand
+  priority: 8
+  depends_on:
+  - T01
+  cases:
+  - OFF-006
+  - OFF-007
+  - OFF-008
+  - OFF-015
+  - OFF-016
+  - OFF-017
+  - OFF-018
+  - OFF-019
+  - OFF-020
+  - OFF-021
+- id: T03
+  repo: fitos-web
+  title: 'Open Food Facts tab: search, typed code and the unavailable and not found
+    states'
+  priority: 7
+  cases:
+  - OFF-032
+  - OFF-033
+  - OFF-015
+  - OFF-019
+  - OFF-021
+  - OFF-018
+  - OFF-010
+  - OFF-013
+  - OFF-012
+  - OFF-036
+  - OFF-045
+  - OFF-035
+- id: T04
+  repo: fitos-backend
+  title: Save a product as a local corrected copy and keep it out of recipes
+  priority: 6
+  depends_on:
+  - T02
+  cases:
+  - OFF-024
+  - OFF-025
+  - OFF-026
+  - OFF-027
+  - OFF-028
+  - OFF-029
+  - OFF-030
+  - OFF-031
+  - OFF-014
+- id: T05
+  repo: fitos-web
+  title: Product detail, attribution and saving the copy
+  priority: 5
+  depends_on:
+  - T03
+  cases:
+  - OFF-034
+  - OFF-022
+  - OFF-023
+  - OFF-024
+  - OFF-025
+  - OFF-026
+  - OFF-029
+  - OFF-014
+  - OFF-038
+- id: T06
+  repo: fitos-web
+  title: Barcode scanning with BarcodeDetector and its fallbacks
+  priority: 4
+  depends_on:
+  - T05
+  cases:
+  - OFF-040
+  - OFF-041
+  - OFF-042
+  - OFF-043
+  - OFF-046
+  - OFF-047
+  - OFF-048
+  - OFF-049
+  - OFF-044
+- id: T07
+  repo: fitos-web
+  title: Attribution in Ajustes, recipe editor rule and the responsive review
+  priority: 3
+  depends_on:
+  - T06
+  cases:
+  - OFF-039
+  - OFF-031
+  - OFF-037
+- id: T08
+  repo: fitos-infra
+  title: HTTPS for the camera and the service URL in compose and the README
+  priority: 2
+  cases:
+  - OFF-050
+- id: T09
+  repo: fitos-web
+  title: Design concepts for the search and the scan
+  priority: 1
+  depends_on:
+  - T07
+  cases:
+  - OFF-051
+  - OFF-052
+contracts:
+  food-search-api:
+    path: food-search-api.md
+    revision: 4fa861d6146c2bf0a74ab11de914810007ccd8c4
+    sha256: e5b8257455788b3704e618acc75d0df34b5b41e0da615e5a2dc59e03cfae7e20
+  nutrition-api:
+    path: nutrition-api.md
+    revision: 4fa861d6146c2bf0a74ab11de914810007ccd8c4
+    sha256: f2e5b4549a894d75efa1b778f80af089ad7c5677570d54ec2e62283a637b468c
+points:
+- case: OFF-001
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given OFF is simulated and the user
+    agent is «FitOS/0.1 (test)», when a signed-in member looks up the code 8410000001013.'
+  expected: the simulated service receives one GET to /api/v2/product/8410000001013.json
+    with that User-Agent and no cookie, authorization or member identifier
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_every_request_to_the_service_carries_the_explicit_user_agent
+- case: OFF-002
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given FITOS_OFF_BASE_URL set to http://off.test
+    and then not set, when the settings are read twice.'
+  expected: the base URL is http://off.test the first time and https://world.openfoodfacts.org
+    the second, and every test request goes to a simulated transport
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_the_service_url_comes_from_fitos_off_base_url
+- case: OFF-003
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a simulated service that does
+    not answer within 5 seconds, when the member looks up 8410000001013.'
+  expected: two attempts are made 1 second apart, the response is 503 off_unavailable
+    with reason timeout and retry_after_s 5 and it is never a 200 with an empty result
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_timeout_is_retried_once_and_then_reported_as_unavailable
+- case: OFF-004
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a simulated service that answers
+    429 with Retry-After 20, when the member looks up a code, again 10 seconds later
+    and again 21 seconds later.'
+  expected: the first answer is 503 rate_limited with retry_after_s 20 after one request,
+    the second is 503 with retry_after_s 10 and sends no request, and the third calls
+    the service
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_429_is_honored_for_its_retry_after_seconds
+- case: OFF-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a simulated service that answers
+    500, when the member looks up a code, waits 5 seconds and looks up again, waits
+    10 seconds and looks up again, and then the service recovers and one lookup succeeds.'
+  expected: each call makes two attempts and answers 503 error with retry_after_s
+    5, 10 and 20, no request leaves during a wait, and after the success the next
+    failure waits 5 seconds again
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_repeated_failures_back_off_at_5_10_and_20_seconds
+- case: OFF-009
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a visitor without a session,
+    when the visitor calls the product, search and save routes.'
+  expected: each answers 401
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_the_open_food_facts_routes_require_a_session
+- case: OFF-010
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given the service has Avena
+    integral, brand Marca Ejemplo, quantity «500 g», 372 kcal, 13.5 g protein, 58.7
+    g carbohydrates, 7 g fat, 10 g fiber and a serving of 40 g per 100 g, when the
+    member looks up 8410000001013.'
+  expected: the response is 200 with basis g, those values, serving_size 40, complete
+    true, missing empty, coherence_warning false, the source link, the attribution,
+    saved_food_id null and cached false
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: food-search-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_product_is_found_by_its_barcode
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_product_is_found_by_its_barcode
+- case: OFF-011
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a product with quantity «1 l»
+    and 46 kcal, another with quantity «500 g», another with no quantity and a serving_quantity
+    of 0, when the member looks up each.'
+  expected: the first has basis ml, the other two have basis g and the last has serving_size
+    null
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_liquid_product_is_per_100_ml
+- case: OFF-012
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the service answers status 0
+    for 8412345678905, when the member looks up that code twice.'
+  expected: the response is 404 product_not_found both times with two requests to
+    the service, and the web offers Crear alimento manual
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_an_unknown_code_is_not_found_and_not_cached
+- case: OFF-012
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the service answers status 0 for
+    8412345678905, when the member looks up that code twice.'
+  expected: the response is 404 product_not_found both times with two requests to
+    the service, and the web offers Crear alimento manual
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: an_unknown_code_is_not_found_and_not_cached
+- case: OFF-013
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member, when the
+    member looks up 12345, 84100000010a, a code of 15 digits and a blank code, and
+    then 84100009, 841000000108, 8410000001013 and 84100000010107.'
+  expected: the first four answer 422 invalid_barcode and call nothing, the next four
+    are accepted as valid lengths, and the web shows «Escribe 8, 12, 13 o 14 dígitos»
+    without calling
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_malformed_barcode_is_rejected_without_calling_the_service
+- case: OFF-013
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a signed-in member, when the member
+    looks up 12345, 84100000010a, a code of 15 digits and a blank code, and then 84100009,
+    841000000108, 8410000001013 and 84100000010107.'
+  expected: the first four answer 422 invalid_barcode and call nothing, the next four
+    are accepted as valid lengths, and the web shows «Escribe 8, 12, 13 o 14 dígitos»
+    without calling
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_malformed_barcode_is_rejected_without_calling_the_service
+- case: OFF-022
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given Galletas de avena with 480 kcal,
+    6 g protein and no carbohydrates or fat, when the member looks up it.'
+  expected: the response has complete false, missing carbs and fat and no invented
+    values, and the web labels it «Datos incompletos» and offers only Completar y
+    guardar
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_an_incomplete_product_is_labeled_and_keeps_its_gaps
+- case: OFF-022
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given Galletas de avena with 480 kcal,
+    6 g protein and no carbohydrates or fat, when the member looks up it.'
+  expected: the response has complete false, missing carbs and fat and no invented
+    values, and the web labels it «Datos incompletos» and offers only Completar y
+    guardar
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: an_incomplete_product_is_labeled_and_keeps_its_gaps
+- case: OFF-023
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a product with 900 kcal, 10 g
+    protein, 10 g carbohydrates and 5 g fat and the Avena integral with 372 kcal,
+    when the member looks up both.'
+  expected: the first has coherence_warning true because 900 differs from 125 by more
+    than 20 %, the second false because 372 differs from 351.8 by 5.4 %, and the web
+    warns «Los datos no cuadran» only on the first
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_values_that_do_not_add_up_are_flagged
+- case: OFF-023
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a product with 900 kcal, 10 g protein,
+    10 g carbohydrates and 5 g fat and the Avena integral with 372 kcal, when the
+    member looks up both.'
+  expected: the first has coherence_warning true because 900 differs from 125 by more
+    than 20 %, the second false because 372 differs from 351.8 by 5.4 %, and the web
+    warns «Los datos no cuadran» only on the first
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: values_that_do_not_add_up_are_flagged
+- case: OFF-006
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a product fetched at 10:00, when
+    the member looks up it again 23 hours and 59 minutes later and once more 24 hours
+    and 1 minute after the fetch.'
+  expected: the first answer has cached true with no new request and the second calls
+    the service again and refreshes the cache
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_found_product_is_cached_for_24_hours
+- case: OFF-007
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a product cached 25 hours ago
+    and a service that is down, when the member looks up it.'
+  expected: the response is 503 off_unavailable and the old product is not returned
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_an_old_cached_product_is_not_served_when_the_service_fails
+- case: OFF-008
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a search for «avena» answered
+    by the simulated service, when the member repeats the same search twice and then
+    looks up one of the codes found.'
+  expected: each search sends its own request, and the lookup calls the service because
+    searches never fill the product cache
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_searches_are_never_cached
+- case: OFF-015
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given the service has 3 products
+    for «avena»: Avena integral, Bebida de avena and Galletas de avena which lacks
+    carbohydrates and fat, when the member searches avena.'
+  expected: the response is 200 with query avena, page 1, page_size 20, total 3, has_more
+    false and the three products in the service's order, the last with complete false
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: food-search-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_search_returns_products_in_the_service_order
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_search_returns_products_in_the_service_order
+- case: OFF-016
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given products of the brand Marca Ejemplo,
+    when the member searches «Marca Ejemplo».'
+  expected: the service receives search_terms «Marca Ejemplo» with page_size 20 and
+    each item shows that brand
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_search_matches_the_brand
+- case: OFF-017
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a service that reports 45 products
+    for a query, when the member asks page 1, page 3 and then page 0 and page x.'
+  expected: page 1 has 20 items and has_more true, page 3 has 5 items and has_more
+    false, and the last two answer 422 invalid_page with no request
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_search_is_paged_by_20
+- case: OFF-018
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member, when the
+    member searches a blank text, «a» and a text of 101 characters.'
+  expected: each answers 422 invalid_query with no request to the service, and the
+    web does not submit them
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_query_shorter_than_2_or_longer_than_100_characters_is_rejected
+- case: OFF-018
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a signed-in member, when the member
+    searches a blank text, «a» and a text of 101 characters.'
+  expected: each answers 422 invalid_query with no request to the service, and the
+    web does not submit them
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_query_shorter_than_2_or_longer_than_100_characters_is_rejected
+- case: OFF-019
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a service that finds nothing
+    for «zzzxq», when the member searches it.'
+  expected: the response is 200 with items empty and total 0 and the web shows «Sin
+    resultados» with a hint about spelling, the barcode and creating a manual food
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_search_with_no_products_is_empty_and_not_unavailable
+- case: OFF-019
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a service that finds nothing for
+    «zzzxq», when the member searches it.'
+  expected: the response is 200 with items empty and total 0 and the web shows «Sin
+    resultados» with a hint about spelling, the barcode and creating a manual food
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_search_with_no_products_is_empty_and_not_unavailable
+- case: OFF-020
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a service answer with four products,
+    one with no name and one with no code, and a count of 4, when the member searches.'
+  expected: two items are returned and total stays 4
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_products_with_no_name_or_code_are_left_out
+- case: OFF-021
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a service that times out, when
+    the member searches avena.'
+  expected: the response is 503 off_unavailable and not an empty 200, and the web
+    says «Open Food Facts no está disponible ahora. Tus alimentos siguen funcionando.»,
+    disables Reintentar for the seconds to wait and keeps Mis alimentos usable
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_an_unavailable_service_is_never_an_empty_search
+- case: OFF-021
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a service that times out, when the
+    member searches avena.'
+  expected: the response is 503 off_unavailable and not an empty 200, and the web
+    says «Open Food Facts no está disponible ahora. Tus alimentos siguen funcionando.»,
+    disables Reintentar for the seconds to wait and keeps Mis alimentos usable
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: an_unavailable_service_is_never_an_empty_search
+- case: OFF-032
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the member opens Añadir alimento,
+    when the member selects each tab.'
+  expected: Mis alimentos is selected by default, Open Food Facts offers the search
+    field, a Buscar button and the code field, and Crear alimento manual is visible
+    in both
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: the_add_food_screen_offers_mis_alimentos_and_open_food_facts
+- case: OFF-033
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the Open Food Facts tab, when the
+    member submits «avena» and the answer arrives with 3 products.'
+  expected: Buscando en Open Food Facts… shows while waiting and then each row shows
+    the name, the brand, the kcal per 100 g or ml, the serving when present and the
+    source Open Food Facts, with incomplete products labeled
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: the_search_shows_loading_and_then_its_results
+- case: OFF-036
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the member typed 8412345678905 and
+    the service does not have it, when the lookup answers not found.'
+  expected: the web says «No hemos encontrado ese código» and offers Crear alimento
+    manual with the barcode noted, and creating it opens the manual form
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_code_that_is_not_found_offers_a_manual_food
+- case: OFF-045
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the Open Food Facts tab with the
+    code field, when the member types « 841-000 0001013 » and presses Enter.'
+  expected: the web removes spaces and hyphens, looks up 8410000001013 and opens its
+    detail
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_typed_code_is_cleaned_of_spaces_and_hyphens
+- case: OFF-035
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a search with 45 products, when the
+    member scrolls to the end of the 20 first and chooses Ver más.'
+  expected: the next 20 are appended without losing the first ones and the button
+    disappears when has_more is false
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: more_results_are_appended
+- case: OFF-024
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given Avena integral looked
+    up and no copy yet, when the member saves it.'
+  expected: the response is 201 with name Avena integral, brand Marca Ejemplo, barcode
+    8410000001013, basis g, 372 kcal, 13.5 g protein, 58.7 g carbohydrates, 7 g fat,
+    10 g fiber, serving 40 and source off, it is listed in the member's foods and
+    the cached product is unchanged
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: food-search-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_product_is_saved_as_a_local_copy
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_product_is_saved_as_a_local_copy
+- case: OFF-025
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given Avena integral looked up, when
+    the member saves it with kcal 380 and serving_size 50 and later edits the copy
+    to 385 kcal.'
+  expected: the copy has 380 kcal and serving 50 with the other values from the product,
+    the edit answers 200 keeping source off and the barcode, and the service is not
+    called again
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_copy_is_saved_with_corrected_values_and_stays_editable
+- case: OFF-025
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given Avena integral looked up, when the
+    member saves it with kcal 380 and serving_size 50 and later edits the copy to
+    385 kcal.'
+  expected: the copy has 380 kcal and serving 50 with the other values from the product,
+    the edit answers 200 keeping source off and the barcode, and the service is not
+    called again
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_copy_is_saved_with_corrected_values_and_stays_editable
+- case: OFF-026
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given Galletas de avena without carbohydrates
+    and fat, when the member saves it with no corrections and then with carbs 70 and
+    fat 20.'
+  expected: the first answers 422 invalid_food with fields carbs and fat and creates
+    nothing, the second answers 201, and the web form opens with the known values
+    filled and the missing fields marked
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_product_with_missing_macros_is_saved_only_with_corrections
+- case: OFF-026
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given Galletas de avena without carbohydrates
+    and fat, when the member saves it with no corrections and then with carbs 70 and
+    fat 20.'
+  expected: the first answers 422 invalid_food with fields carbs and fat and creates
+    nothing, the second answers 201, and the web form opens with the known values
+    filled and the missing fields marked
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_product_with_missing_macros_is_saved_only_with_corrections
+- case: OFF-027
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with a copy of 8410000001013,
+    when the member saves the same code again and another member saves it.'
+  expected: the first answers 409 food_exists with the id of the copy and the second
+    gets their own copy
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_product_is_saved_once_per_member
+- case: OFF-028
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a code not in the cache and a
+    service that is down, and another code cached 2 hours ago, when the member saves
+    each.'
+  expected: the first answers 503 off_unavailable and creates nothing, and the second
+    is saved from the cache
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_saving_needs_the_product_from_the_cache_or_the_service
+- case: OFF-029
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the copy of Avena integral, when
+    the member saves it with Guardar y añadir al día and logs 50 g in Desayuno for
+    today.'
+  expected: the entry is 186 kcal, 6.75 g protein, 29.35 g carbohydrates, 3.5 g fat
+    and 5 g fiber with source manual, and editing the copy to 400 kcal afterwards
+    leaves the entry unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_saved_product_is_logged_with_a_computed_snapshot
+- case: OFF-029
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the copy of Avena integral, when
+    the member saves it with Guardar y añadir al día and logs 50 g in Desayuno for
+    today.'
+  expected: the entry is 186 kcal, 6.75 g protein, 29.35 g carbohydrates, 3.5 g fat
+    and 5 g fiber with source manual, and editing the copy to 400 kcal afterwards
+    leaves the entry unchanged
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_saved_product_is_logged_with_a_computed_snapshot
+- case: OFF-030
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a copy of one member, when another
+    member reads, edits or deletes it by id.'
+  expected: each answers 404 and it is absent from their food list
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_copy_belongs_to_its_member
+- case: OFF-031
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a copy with source off and a
+    manual food, when the member saves a recipe with the copy and then with the manual
+    food.'
+  expected: the first answers 422 invalid_ingredients, the second is created, and
+    the recipe editor lists only manual foods with «Los alimentos de Open Food Facts
+    no se pueden usar en recetas; crea un alimento manual con sus valores»
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_copy_cannot_be_a_recipe_ingredient
+- case: OFF-031
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a copy with source off and a manual
+    food, when the member saves a recipe with the copy and then with the manual food.'
+  expected: the first answers 422 invalid_ingredients, the second is created, and
+    the recipe editor lists only manual foods with «Los alimentos de Open Food Facts
+    no se pueden usar en recetas; crea un alimento manual con sus valores»
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_copy_cannot_be_a_recipe_ingredient
+- case: OFF-014
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member who saved 8410000001013,
+    when the member looks up it again.'
+  expected: saved_food_id is the id of the copy and the detail offers Ver mi copia
+    instead of saving again
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_looked_up_product_shows_the_member_s_copy
+- case: OFF-014
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member who saved 8410000001013,
+    when the member looks up it again.'
+  expected: saved_food_id is the id of the copy and the detail offers Ver mi copia
+    instead of saving again
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_looked_up_product_shows_the_member_s_copy
+- case: OFF-034
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the result Avena integral and the
+    incomplete Galletas de avena, when the member opens each detail.'
+  expected: the first shows name, brand, basis, kcal, protein, carbohydrates, fat,
+    fiber, serving, the source link and the attribution and offers Guardar y añadir
+    al día and Corregir y guardar, and the second shows what is missing and offers
+    only Completar y guardar
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: the_product_detail_shows_its_values_and_actions
+- case: OFF-038
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given an Open Food Facts product and a
+    copy with source off and a manual food, when the member opens the product detail,
+    the quantity step of each food and the food detail.'
+  expected: the product and the copy show «Datos de Open Food Facts (ODbL)» with the
+    link and the manual food shows none
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: the_attribution_shows_on_open_food_facts_foods_only
+- case: OFF-040
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a touch device in a secure context
+    whose browser offers BarcodeDetector with ean_13, ean_8 and upc_a, when the member
+    taps Escanear código and the camera sees 8410000001013.'
+  expected: the camera is requested only after the tap, the preview and a hint show,
+    the lookup runs for the digits 8410000001013, the detail opens and every camera
+    track is stopped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: the_camera_reads_a_code_after_an_explicit_tap
+- case: OFF-040
+  id: web-manual
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a touch device in a secure context whose
+    browser offers BarcodeDetector with ean_13, ean_8 and upc_a, the member taps Escanear
+    código and the camera sees 8410000001013.
+  expected: the camera is requested only after the tap, the preview and a hint show,
+    the lookup runs for the digits 8410000001013, the detail opens and every camera
+    track is stopped
+  participants:
+  - fitos-web
+  tests: []
+- case: OFF-041
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a scan that reads 8410000001013,
+    when the lookup runs.'
+  expected: the only request is the lookup of the digits, no frame, blob or canvas
+    data is sent or written to storage, and no third-party scanning script is loaded
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: only_the_digits_of_the_code_are_sent
+- case: OFF-042
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a scan that first reads 8410000001014
+    and then 8410000001013, when the detector reports both.'
+  expected: the first is ignored and scanning continues, the second is accepted
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_read_with_a_wrong_check_digit_is_ignored
+- case: OFF-043
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given an open scan sheet, when the member
+    closes it, then opens it and leaves the screen, then opens it and a code is read.'
+  expected: in each case every camera track is stopped and nothing keeps running
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: the_camera_always_stops
+- case: OFF-046
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a device where the member denies
+    the camera permission, when the member taps Escanear código.'
+  expected: the web says «No tenemos permiso para usar la cámara. Escribe el código.»,
+    focuses the code field and the add flow keeps working
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_denied_camera_falls_back_to_typing
+- case: OFF-047
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a browser without BarcodeDetector,
+    a page that is not a secure context and a device without a camera, when the member
+    opens the Open Food Facts tab on each.'
+  expected: no scan button is offered, the page says why in one line and the typed
+    field works
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: an_unsupported_browser_or_page_falls_back_to_typing
+- case: OFF-048
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a desktop browser with a mouse pointer
+    that offers BarcodeDetector, when the member opens the Open Food Facts tab.'
+  expected: only the typed code field is offered and no camera is requested
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: desktop_offers_only_the_typed_code
+- case: OFF-049
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given an open scan that reads nothing for
+    20 seconds, when the time passes.'
+  expected: the sheet says «No se puede leer el código. Prueba con más luz o escríbelo.»,
+    keeps the typed field and can be closed
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: an_unreadable_code_is_explained_without_blocking
+- case: OFF-044
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a phone with Chrome on Android served
+    over HTTPS with a trusted certificate and a packaged product, the person taps
+    Escanear código and points at the barcode.
+  expected: the code is read within a few seconds and the detail of the product opens,
+    and over plain HTTP the page explains that the camera is not available and typing
+    works
+  participants:
+  - fitos-web
+  tests: []
+- case: OFF-039
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a signed-in member, when the member
+    opens Ajustes > Datos y privacidad.'
+  expected: the text «Datos de Open Food Facts (ODbL)» and its link to the source
+    and the licence are shown
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: ajustes_shows_the_attribution
+- case: OFF-037
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the Open Food Facts search, the detail
+    and the copy form, the person opens them at 390, 768 and 1280 px in light and
+    dark and at 200 % zoom.
+  expected: nothing overflows, every action is at least 44 px, the states are legible
+    and the focus order follows the screen
+  participants:
+  - fitos-web
+  tests: []
+- case: OFF-050
+  id: infra
+  mode: manual
+  platform: Infra
+  steps: In the available environment, given the fitos-infra README and compose file,
+    the person follows the HTTPS steps with mkcert on a phone and runs docker compose
+    config.
+  expected: the page loads over HTTPS with a trusted certificate, the README states
+    that typed codes work without it, documents FITOS_OFF_BASE_URL with its default
+    https://world.openfoodfacts.org and the compose output passes it to the backend
+  participants:
+  - fitos-infra
+  tests: []
+- case: OFF-051
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the screens built by this propose, the
+    person reviews the search, detail, copy form and Ajustes attribution concept against
+    the design gates.
+  expected: it meets the gates, reuses the shell patterns, shows empty, loading, error,
+    unavailable and saved states and is listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: OFF-052
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the screens built by this propose, the
+    person reviews the barcode scan concept against the design gates.
+  expected: it shows the permission, scanning, unreadable, unsupported and denied
+    states with the typed field, meets the gates and is listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+opened: '2026-12-11'
+schema: 1
+state: frozen
+base: 39f99acd66da0c690c1a9c511103d0258babec98
+approved_by: Igor Ibañez
