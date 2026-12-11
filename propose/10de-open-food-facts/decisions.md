@@ -36,3 +36,10 @@ Release v0.7.0 is delivered. This propose covers stages 10d (Open Food Facts sea
 - NUT and REC are closed modules and were not modified, so no code evidence work was needed: every requirement of NUT (R01 to R07) and REC (R01 to R05) already carries an `Evidence` line.
 - Other proposes in parallel touch RTN, SES and NAV; this propose touches none of them and none of TRP, BDY, ACC or AIA. The files that may overlap in `fitos-web` are `app/nutrition/AddFood.tsx` and `app/account/DataPrivacy.tsx`; `tests/privacy.test.tsx` may assert the current rows of Datos y privacidad.
 - Camera scanning is verified on a real phone only by the manual point of OFF-NEW-scan-real-device.
+
+## Review 2026-12-11 (after T01 to T09 were integrated)
+
+- R01 (finding fitos-backend-T04-Fea1737765ee0460ba2bf9f8a03d5d850, `adapt`): the copies of `nutrition-api` (backend and web) and their lock entries stayed on 10bc (337f60c) because no point referenced `nutrition-api`. OFF-031 is now a contract point of `nutrition-api` with its existing backend and web tests (no new behavior), and the tasks T10 (fitos-backend, addresses T04; fitos-web, addresses T07) vendor `nutrition-api` and `food-search-api` at the revisions of this agreement and update the tests that pin them (`tests/test_nut_openapi.py::test_the_lock_pins_the_nutrition_contract`, `tests/nutrition-api.test.ts`, `tests/off.test.tsx`).
+- R02: `food-search-api` (99667fe) now states that the 503 body is `{"error": {"code": "off_unavailable", "reason", "retry_after_s"}}`, as the backend already answers (`app/errors.py`) and as `app/nutrition/off.ts` already reads. Text clarification only; no behavior change.
+- Open note N01 (product decision, not decided): the `basis` rule of D08 is literal, a `quantity` text that ends in ml, cl or l gives `ml`, so a free text ending in «l» also gives `ml`. Decide whether a digit must precede the unit.
+- Open note N02 (product decision, not decided): a product with no `product_name` looked up by barcode is returned with `name: ""`. Decide whether it is offered, named by its brand or code, or treated as not found.
