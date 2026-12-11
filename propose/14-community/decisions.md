@@ -43,6 +43,7 @@ Release after v0.7.1. One propose and one deliver, REF `14-community`, new spec 
 | D30 | Two notification types, `friend_request_received` and `friend_request_accepted`, both in the group `social`. A block deletes those of the pair. The page `/app/notificaciones` groups by group so that later modules add theirs. No retention limit is set in this propose. The web polls the unread count on load, on focus and every 60 seconds. | `member-global-surfaces.md`; the polling interval is not in the contract. |
 | D31 | Export impact: the social graph and the filed reports join the export of propose 15; notifications are not exported. Deletion cascade as D09. Audit events as D29. | Cross-cutting rules for any new data. |
 | D32 | The friend list shows the streak and this week's sessions of each friend as far as the friend shares them, ordered by handle. No ranking, count of followers or comparison. | `member-global-surfaces.md` Comunidad. |
+| D33 | Review 2026-12-11 (revision `8cf0cf8`), decided autonomously by the orchestrator because it changes no product behavior: (a) the `invalid_handle` error body is `{error:{code:"invalid_handle", reason}}` with `reason` in length, format or reserved; (b) COM-033 is verified also by T03, COM-029 and COM-034 also by T04 and COM-035 also by T06, so T02 tests what it can observe and the later tasks extend the same tests (same names) with the clauses that need their routes; (c) T07 fitos-backend addresses T01 and re-pins the corrected contract. | Findings of T01 and T02, both non-blocking. |
 
 ## Notes
 
