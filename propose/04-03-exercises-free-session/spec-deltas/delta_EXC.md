@@ -102,7 +102,7 @@
 - **Requirement:** EXC-R02
 - **Type:** Success
 - **Given** the seeded catalog with Press banca
-- **When** a member saves Press de banca and Press banca agarre cerrado
+- **When** a member saves Press de banca and Press banca con pausa
 - **Then** both responses are 201, because only names equal after ignoring case, accents and extra whitespace are duplicates
 - **Verification:** Backend: Automated
 

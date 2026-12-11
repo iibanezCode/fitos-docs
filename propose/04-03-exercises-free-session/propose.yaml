@@ -297,7 +297,7 @@ points:
   mode: automated
   platform: Backend
   steps: 'Run the backend suite, which covers: given the seeded catalog with Press
-    banca, when a member saves Press de banca and Press banca agarre cerrado.'
+    banca, when a member saves Press de banca and Press banca con pausa.'
   expected: both responses are 201, because only names equal after ignoring case,
     accents and extra whitespace are duplicates
   participants:
@@ -1307,8 +1307,35 @@ points:
     suite: default
     classname: tests/rtn.test.tsx
     name: the_finish_summary_offers_guardar_como_rutina
+review:
+  reason: Replace the catalog name used as a near-duplicate example in EXC-008
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected:
+  - task: T02
+    repo: fitos-backend
+    reason: EXC-008 example data corrected
+    source: declared
+  - task: T03
+    repo: fitos-backend
+    reason: depends on T02, whose case EXC-008 example data was corrected
+    source: declared
+  - task: T04
+    repo: fitos-backend
+    reason: depends on T02, whose case EXC-008 example data was corrected
+    source: declared
+  - task: T05
+    repo: fitos-backend
+    reason: depends on T02, whose case EXC-008 example data was corrected
+    source: declared
+  - task: T06
+    repo: fitos-backend
+    reason: depends on T02, whose case EXC-008 example data was corrected
+    source: declared
+  decisions: []
 opened: '2026-12-11'
+previous: 5fc95f470b8fa81db95415d2613a0c62a3ad5d2f
 schema: 1
 state: frozen
-base: 5701ae96337c6111fb7ff60770868fd07790a5bd
+base: bb5e373ccc72a83d07dd41d35cc9b305cae173e8
 approved_by: Igor Ibañez
