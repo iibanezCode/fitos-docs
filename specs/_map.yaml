@@ -1,8 +1,8 @@
 schema: 1
-baseline: &id003
+baseline:
   fitos-infra: c2e837e642d18ec599cade71e1bc844695bf4080
   fitos-backend: dab6fc2be91f7a705df45c50c917e527cf5f8c76
-  fitos-web: d00b033da6b4304e3e4d8f769782ffd172f9a334
+  fitos-web: 8b391f4e9aa417fa33fe8cbb60b54c6846293bbe
 spec_modules:
   SYS:
     name: System availability
@@ -74,7 +74,10 @@ spec_modules:
   BDY:
     name: Body measurements
     state: closed
-    sources: *id003
+    sources: &id003
+      fitos-infra: c2e837e642d18ec599cade71e1bc844695bf4080
+      fitos-backend: dab6fc2be91f7a705df45c50c917e527cf5f8c76
+      fitos-web: d00b033da6b4304e3e4d8f769782ffd172f9a334
   TRP:
     name: Training progress
     state: closed

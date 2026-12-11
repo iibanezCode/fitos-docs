@@ -143,14 +143,12 @@
 - **Verification:** Backend: Automated · Web: Automated
 
 ### TRP-R04 · Exercise progression and weekly volume
-- **Statement:** The backend MUST provide, for the last 12 weeks, the top set and the volume per session of a chosen exercise and the sessions and volume of each week; the web MUST draw them with a text summary and a table alternative, and MUST hide a chart with fewer than two points behind an explanatory empty state.
+- **Statement:** The backend MUST provide, for the last 12 weeks, the top set and the volume per session of a chosen exercise and the sessions and volume of each week; the web MUST draw the progression as a line through its points in date order, together with the points, draw the weekly volume as bars, give each chart a text summary and a table alternative, and MUST hide a chart with fewer than two points behind an explanatory empty state.
 - **Evidence** (internal):
   - fitos-backend@dab6fc2be91f7a705df45c50c917e527cf5f8c76 app/progress/records.py:105 · exercise_progression
   - fitos-backend@dab6fc2be91f7a705df45c50c917e527cf5f8c76 app/progress/records.py:127 · weekly_volume
   - fitos-web@d00b033da6b4304e3e4d8f769782ffd172f9a334 app/progress/ExerciseProgression.tsx:18 · ExerciseProgression
   - fitos-web@d00b033da6b4304e3e4d8f769782ffd172f9a334 app/progress/WeeklyVolume.tsx:13 · WeeklyVolume
-
-
 
 #### TRP-015 · An exercise shows its top set and volume per session
 - **Type:** Success
@@ -173,6 +171,14 @@
 - **Given** a member whose chosen exercise has one point and whose weeks hold sessions in only one week
 - **When** the member opens the Entreno segment
 - **Then** the progression and the volume bars are replaced by a short explanation and their tables stay available
+- **Verification:** Web: Automated
+
+
+#### TRP-021 · The progression is drawn as a line
+- **Type:** Success
+- **Given** a member with sessions of an exercise on three different dates, and another with a single session
+- **When** each opens the progression of that exercise
+- **Then** the first sees a line through the three points in date order together with the points, and the second sees the explanation instead of a chart
 - **Verification:** Web: Automated
 
 ### TRP-R05 · Entreno in Progreso and the week summary
@@ -213,3 +219,4 @@
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.7.0 | v0.7.0 | Delivery | TRP-001, TRP-002, TRP-003, TRP-004, TRP-005, TRP-006, TRP-007, TRP-008, TRP-009, TRP-010, TRP-011, TRP-012, TRP-013, TRP-014, TRP-015, TRP-016, TRP-017, TRP-018, TRP-019, TRP-020, TRP-R01, TRP-R02, TRP-R03, TRP-R04, TRP-R05 |
+| v0.7.1 | v0.7.1 | Delivery | TRP-021, TRP-R04 |

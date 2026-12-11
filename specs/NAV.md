@@ -139,6 +139,14 @@
 - **Then** each meets the gates, the week summary, the target sheet and the Hoy changes are drawn inside them and both are listed in DESIGN.md generatedConcepts
 - **Verification:** Web: Manual
 
+
+#### NAV-017 · The accepted concepts are recorded as accepted
+- **Type:** Success
+- **Given** the manifest of the concepts of propose 08ab, which the product owner accepted on 2026-12-10
+- **When** the design gates test reads it
+- **Then** each concept records its acceptance by the product owner on that date and none says that its acceptance is pending
+- **Verification:** Web: Automated
+
 ### NAV-R05 · Color scheme
 - **Statement:** When no saved member theme is active, the web MUST follow the system color scheme, using dark semantic tokens when the system prefers dark and light tokens otherwise. A signed-in member's saved light or dark choice takes precedence as specified by ACC-R03.
 - **Evidence** (internal):
@@ -161,3 +169,4 @@
 | v0.3.1 | v0.3.1 | Delivery | NAV-001, NAV-002, NAV-003, NAV-R01 |
 | v0.4.1 | v0.4.1 | Delivery | NAV-011, NAV-R05 |
 | v0.7.0 | v0.7.0 | Delivery | NAV-012, NAV-013, NAV-014, NAV-015, NAV-016, NAV-R03 |
+| v0.7.1 | v0.7.1 | Delivery | NAV-017 |
