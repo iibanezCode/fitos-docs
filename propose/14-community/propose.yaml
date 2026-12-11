@@ -1567,20 +1567,37 @@ points:
     suite: default
     classname: tests.test_com
     name: test_handle_changes_and_friend_requests_are_rate_limited_per_ip
-review:
-  reason: Add a case and task T08 for the per-IP limit on handle changes and friend
-    requests
+decisions:
+- finding: fitos-backend-T01-Fc55fc8d89ef144f087b63f61a35b508d
+  decision: adapt
+  reason: The contract text and COM-002 now say reason; T07 re-pins the corrected
+    contract and T01 stays implemented.
   actor: Igor Ibañez
-  proposal_changed: true
-  affected:
-  - task: T08
-    repo: fitos-backend
-    reason: task added in review
-    source: declared
-  decisions: []
+- finding: fitos-backend-T02-Fd2762ec4a72c463099117c7097e1bf95
+  decision: adapt
+  reason: COM-033 is also verified by T03, COM-029 and COM-034 by T04 and COM-035
+    by T06, extending the same tests.
+  actor: Igor Ibañez
+- finding: fitos-backend-T02-F7267248187554173b3f7ebd4d3ebc345
+  decision: adapt
+  reason: A new case and the task T08 verify and implement the per-IP limit of handle
+    changes and friend requests.
+  actor: Igor Ibañez
 opened: '2026-12-11'
-previous: 8cf0cf8f9b01d0888757b58e3ca47df7ba4fabed
+previous: 5675b2650e78a0b62969cfae8ea860f91c15506f
+review:
+  reason: Record the decisions of the three findings of 14-community
+  actor: Igor Ibañez
+  proposal_changed: false
+  affected: []
+  decisions:
+  - finding: fitos-backend-T01-Fc55fc8d89ef144f087b63f61a35b508d
+    decision: adapt
+  - finding: fitos-backend-T02-Fd2762ec4a72c463099117c7097e1bf95
+    decision: adapt
+  - finding: fitos-backend-T02-F7267248187554173b3f7ebd4d3ebc345
+    decision: adapt
 schema: 1
 state: frozen
-base: 113209d27fd7ad1a80012f8921f41b15235461f2
+base: 6ef03ce3d832fb5ec54d3f40488e6dde7c06b018
 approved_by: Igor Ibañez
