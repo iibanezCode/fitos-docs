@@ -1245,15 +1245,15 @@ decisions:
   actor: Igor Ibañez
 opened: '2026-12-11'
 schema: 1
-previous: 959d85c5901a6c7d1e34a85549e3876e37294851
+previous: f7f26fc9bba771e9e87e638951c4180dd5a21625
 state: frozen
-base: 959d85c5901a6c7d1e34a85549e3876e37294851
+base: f7f26fc9bba771e9e87e638951c4180dd5a21625
 approved_by: Igor Ibañez
 review:
   reason: Add a food-search-api contract point to OFF-039 so the T10 web task syncs
     the contract
   actor: Igor Ibañez
-  proposal_changed: true
+  proposal_changed: false
   affected:
   - task: T07
     repo: fitos-web
