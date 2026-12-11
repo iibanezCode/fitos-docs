@@ -30,6 +30,7 @@ Proposes 03 (strength logging from scratch) and 04 (custom exercises) of `docs/p
 | D22 | Cross-cutting rules: export impact is that custom exercises belong to the member's data and the export of 14 must include them; deleting the member deletes them; no audit entry is written (15 owns the audit trail); every figure missing is `null` or «Sin registro», never zero; destructive actions are confirmed with their consequence. | Cross-cutting rules of `proposes.md`. |
 | D23 | Task order is one sequential chain, backend first (T01 to T06) and then web (T07 to T11), because `depends_on` only references tasks of the same repo and every web task needs a backend task that precedes it in the chain. | Orchestration choice. |
 | D24 | Review 2026-12-11 (revision `773241b`), decided autonomously because only example data changes: the case EXC-008 used `Press banca agarre cerrado` as a near-duplicate that must be accepted, but that exercise is in the seeded catalog (close-grip-bench-press), so rule D04 answers 409. The example is `Press banca con pausa`, not in the catalog. Rule, contract and assignments are unchanged. | Blocking finding of T02, resolved with `adapt`. |
+| D25 | Review 2026-12-11 (history-api pin), decided autonomously because no behavior changes: the vendored copies of `history-api.md` in fitos-backend and fitos-web stayed at `b8d757e` while the agreement is at `877ed14`, because no point referenced history-api and the helper only syncs referenced contracts. Tasks T12 (fitos-backend, addresses T05, depends on T06) and T12 (fitos-web, addresses T11, depends on T11) are added; SES-032 gains a history-api contract point linked to the existing backend test and to the web vendoring test, which T12 repins to include `history-api.md`. T05 and T11 stay implemented. | Drafting default, adapt. |
 
 ## Notes
 
@@ -37,3 +38,8 @@ Proposes 03 (strength logging from scratch) and 04 (custom exercises) of `docs/p
 - Cases that name both Backend and Web Automated and depend on a shared contract (EXC-NEW-create, EXC-NEW-picker-lists, SES-NEW-free-start, RTN-NEW-from-session) have one contract point with producer and consumer tests.
 - Evidence of closed modules: the harness needs Evidence on every requirement of a modified closed module. RTN-R03 has none; RTN-R01, RTN-R02, SES-R01 to SES-R04 and NAV-R01 to NAV-R05 have it. HIS and TRP are not modified.
 - Out of scope: cardio exercises (07), import aliases (11), editing finished sessions (06), professional templates (13), data export (14), audit trail (15), exercise images, merging two exercises and bulk archive.
+
+## Open notes (for the product owner)
+
+- N-01: D10 (secondary Detalle link in the picker that opens in a new tab) is a drafting default and is not decided; confirm or drop it.
+- N-02: the shape of `session` in the finish response of session-api needs clarification; not decided here.
