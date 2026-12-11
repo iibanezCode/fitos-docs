@@ -22,7 +22,7 @@
 - **Type:** Failure
 - **Given** a signed-in member
 - **When** the member sets `ab`, a handle of 31 characters, `1ana`, `ana.fit`, `_ana` or `admin`
-- **Then** each answer is 422 invalid_handle with code length for `ab` and the 31 characters, format for `1ana`, `ana.fit` and `_ana`, and reserved for `admin`, and the handle is unchanged
+- **Then** each answer is 422 invalid_handle with reason length for `ab` and the 31 characters, format for `1ana`, `ana.fit` and `_ana`, and reserved for `admin`, and the handle is unchanged
 - **Verification:** Backend: Automated
 
 #### COM-003 · A taken handle is refused without regard to case

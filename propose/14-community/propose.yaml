@@ -72,6 +72,7 @@ tasks:
   - COM-021
   - COM-022
   - COM-023
+  - COM-033
 - id: T04
   repo: fitos-backend
   title: Blocks and in-app notifications
@@ -87,6 +88,8 @@ tasks:
   - COM-054
   - COM-055
   - COM-056
+  - COM-029
+  - COM-034
 - id: T02
   repo: fitos-web
   title: Top bar entry, bell and notifications page
@@ -143,6 +146,7 @@ tasks:
   - COM-059
   - COM-060
   - COM-061
+  - COM-035
 - id: T01
   repo: fitos-infra
   title: Compose settings for the operator email and the public flag
@@ -163,6 +167,25 @@ tasks:
   - COM-072
   - COM-073
   - COM-076
+- id: T07
+  repo: fitos-backend
+  title: Pin community-api after the invalid_handle correction
+  depends_on:
+  - T01
+  addresses:
+  - T01
+  cases:
+  - COM-001
+  - COM-002
+  - COM-003
+  - COM-004
+  - COM-005
+  - COM-006
+  - COM-007
+  - COM-008
+  - COM-009
+  - COM-010
+  - COM-011
 sprints:
 - id: 14a-profile-and-friends
   tasks:
@@ -192,11 +215,13 @@ sprints:
     repo: fitos-infra
   - task: T04
     repo: fitos-web
+  - task: T07
+    repo: fitos-backend
 contracts:
   community-api:
     path: community-api.md
-    revision: 28c6796ee135c001aa48accce7aa4f9d0f0a5f2a
-    sha256: bb8153f43643424313b72f8183c371684d568ab0875ef1530efa5a1894d719f0
+    revision: b7232ea4ce8cbaa01fe524c0de6c1bfadca58f94
+    sha256: f5af0f9429e409bc318c94137a99de3ec066818693aa276ed223e81909df5765
 points:
 - case: COM-001
   id: backend
@@ -219,8 +244,8 @@ points:
   platform: Backend
   steps: 'Run the backend suite, which covers: given a signed-in member, when the
     member sets `ab`, a handle of 31 characters, `1ana`, `ana.fit`, `_ana` or `admin`.'
-  expected: each answer is 422 invalid_handle with code length for `ab` and the 31
-    characters, format for `1ana`, `ana.fit` and `_ana`, and reserved for `admin`,
+  expected: each answer is 422 invalid_handle with reason length for `ab` and the
+    31 characters, format for `1ana`, `ana.fit` and `_ana`, and reserved for `admin`,
     and the handle is unchanged
   participants:
   - fitos-backend
@@ -1514,8 +1539,57 @@ points:
   participants:
   - fitos-web
   tests: []
+review:
+  reason: Correct the invalid_handle contract text and reassign COM-029, COM-033,
+    COM-034 and COM-035 verification to later tasks
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected:
+  - task: T01
+    repo: fitos-backend
+    reason: community-api corrected; T01 is implemented and stays, T07 adapts it
+    source: declared
+  - task: T02
+    repo: fitos-backend
+    reason: community-api revision changed and COM-029, COM-033, COM-034, COM-035
+      verification split with later tasks
+    source: declared
+  - task: T03
+    repo: fitos-backend
+    reason: community-api revision changed and COM-033 added
+    source: declared
+  - task: T04
+    repo: fitos-backend
+    reason: community-api revision changed and COM-029 and COM-034 added
+    source: declared
+  - task: T05
+    repo: fitos-backend
+    reason: community-api revision changed
+    source: declared
+  - task: T06
+    repo: fitos-backend
+    reason: community-api revision changed and COM-035 added
+    source: declared
+  - task: T02
+    repo: fitos-web
+    reason: community-api revision changed
+    source: declared
+  - task: T03
+    repo: fitos-web
+    reason: community-api revision changed and invalid_handle read from error.reason
+    source: declared
+  - task: T04
+    repo: fitos-web
+    reason: community-api revision changed
+    source: declared
+  - task: T07
+    repo: fitos-backend
+    reason: task added in review
+    source: declared
+  decisions: []
 opened: '2026-12-11'
+previous: 39f99acd66da0c690c1a9c511103d0258babec98
 schema: 1
 state: frozen
-base: 28c6796ee135c001aa48accce7aa4f9d0f0a5f2a
+base: b7232ea4ce8cbaa01fe524c0de6c1bfadca58f94
 approved_by: Igor Ibañez
