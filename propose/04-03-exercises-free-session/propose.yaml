@@ -1,0 +1,1314 @@
+title: Custom exercises and free sessions
+objective: A member creates their own strength exercises with a name and an optional
+  muscle group and equipment, from the exercise picker or from a new exercise library
+  in Entreno, uses them in routines and sessions, reads the detail of any exercise
+  with their history and last mark, and archives or deletes their own exercises without
+  losing past routines or sessions; a member also starts a strength session without
+  a routine from Entreno libre in the Entreno hero or its empty state, adds exercises
+  as they go, and saves the finished session as a routine with Guardar como rutina.
+  Free sessions count like any session in History, weekly figures, streak and records.
+  Cardio exercises, import aliases, editing finished sessions and sharing exercises
+  are out of scope.
+new_spec_modules:
+  EXC: Exercise library
+tasks:
+- id: T01
+  repo: fitos-backend
+  title: 'Migration: custom exercise columns, comparison key and sessions without
+    a routine'
+  cases:
+  - EXC-001
+  - EXC-002
+- id: T02
+  repo: fitos-backend
+  title: 'Custom exercises: create, validate, unique names, edit, privacy and picker'
+  depends_on:
+  - T01
+  cases:
+  - EXC-003
+  - EXC-004
+  - EXC-005
+  - EXC-006
+  - EXC-007
+  - EXC-008
+  - EXC-009
+  - EXC-010
+  - EXC-011
+  - EXC-012
+  - EXC-014
+  - EXC-013
+  - EXC-022
+- id: T03
+  repo: fitos-backend
+  title: Delete or archive, restore and archived exercises in routines and drafts
+  depends_on:
+  - T02
+  cases:
+  - EXC-015
+  - EXC-016
+  - EXC-017
+  - EXC-018
+  - EXC-019
+  - EXC-020
+  - EXC-021
+- id: T04
+  repo: fitos-backend
+  title: Exercise library list and exercise detail with history summary
+  depends_on:
+  - T03
+  cases:
+  - EXC-023
+  - EXC-024
+  - EXC-025
+  - EXC-026
+- id: T05
+  repo: fitos-backend
+  title: 'Free session: start, name, draft rules, finish and counting in progress
+    and History'
+  depends_on:
+  - T04
+  cases:
+  - SES-019
+  - SES-020
+  - SES-021
+  - SES-022
+  - SES-023
+  - SES-024
+  - SES-025
+  - SES-026
+  - SES-027
+  - SES-028
+  - SES-029
+  - SES-030
+  - SES-031
+  - SES-032
+  - SES-033
+  - SES-034
+- id: T06
+  repo: fitos-backend
+  title: Save a finished session as a routine
+  depends_on:
+  - T05
+  cases:
+  - RTN-020
+  - RTN-021
+  - RTN-022
+  - RTN-023
+  - RTN-024
+- id: T07
+  repo: fitos-web
+  title: 'Design concepts: creation sheet in the picker, exercise library and detail'
+  cases:
+  - NAV-025
+- id: T08
+  repo: fitos-web
+  title: Creation sheet in the exercise picker of the routine editor and the logger
+  depends_on:
+  - T07
+  cases:
+  - EXC-003
+  - EXC-022
+  - EXC-027
+  - EXC-028
+  - EXC-029
+- id: T09
+  repo: fitos-web
+  title: Exercise library, detail, edit and delete or archive screens
+  depends_on:
+  - T08
+  cases:
+  - EXC-030
+  - EXC-031
+  - EXC-032
+  - EXC-033
+  - EXC-034
+  - EXC-035
+  - EXC-036
+  - NAV-024
+- id: T10
+  repo: fitos-web
+  title: 'Design concepts: Entreno libre hero, empty logger and finish summary with
+    Guardar como rutina'
+  depends_on:
+  - T09
+  cases:
+  - NAV-025
+- id: T11
+  repo: fitos-web
+  title: Free session in Entreno and the logger, and Guardar como rutina in the finish
+    summary
+  depends_on:
+  - T10
+  cases:
+  - NAV-021
+  - NAV-022
+  - NAV-023
+  - SES-019
+  - SES-035
+  - SES-036
+  - SES-037
+  - SES-038
+  - SES-039
+  - SES-040
+  - SES-041
+  - RTN-020
+  - RTN-025
+contracts:
+  exercises-api:
+    path: exercises-api.md
+    revision: 877ed140cb5cca1624d38586fec707a289180a89
+    sha256: 0e4a35d7e519970a6bd5806fc32bcb62f5cbe95e0a090fa82f6511328cbb4968
+  routines-api:
+    path: routines-api.md
+    revision: 877ed140cb5cca1624d38586fec707a289180a89
+    sha256: a89c839cc1b17d080d7c7241583df803924925deaeb9bc807bedfa6e23f81ab8
+  session-api:
+    path: session-api.md
+    revision: 877ed140cb5cca1624d38586fec707a289180a89
+    sha256: f583c988a94be468706f8e9879af27486e22b64a674e2c8100b62f8588c2723d
+  history-api:
+    path: history-api.md
+    revision: 877ed140cb5cca1624d38586fec707a289180a89
+    sha256: b1264b28832c319fd0ab70a454d4840eb575a4f2591ae66ad318306c6d683688
+points:
+- case: EXC-001
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a database at the previous revision
+    with a member, the seeded catalog, a routine, a finished session and a draft that
+    reference seeded exercises, when the migration runs.'
+  expected: every seeded exercise keeps its id, slug and name and has no owner, no
+    archive date and the kind strength, the routine, the session and the draft are
+    unchanged, a session without a routine can then be inserted, two members can each
+    hold the name Remo Pendlay while the same member cannot hold the same name twice
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_the_migration_keeps_existing_data_and_prepares_custom_exercises
+- case: EXC-002
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a database upgraded to the new
+    revision with no custom exercise and no free session, and another with one custom
+    exercise and one free session, when the first is downgraded and upgraded again
+    and the second is downgraded.'
+  expected: the first keeps all its rows through both steps, and the second refuses
+    the downgrade with a message that names the custom exercises and free sessions
+    and keeps every row
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_the_migration_can_be_downgraded_and_upgraded_again
+- case: EXC-003
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given a signed-in member, when
+    the member saves the name Remo Pendlay, the muscle group back and the equipment
+    barbell.'
+  expected: the response is 201 with a custom exercise with slug null, kind strength,
+    archived false, the muscle group back and the equipment barbell, and it appears
+    in the picker and in the library of that member
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: exercises-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_member_creates_a_custom_exercise
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: a_member_creates_a_custom_exercise
+- case: EXC-004
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member, when the
+    member saves only the name Hip thrust a una pierna.'
+  expected: the response is 201 with muscle group null and equipment null
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_custom_exercise_needs_only_a_name
+- case: EXC-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a signed-in member, when the
+    member saves an empty name, a name of 81 characters, the muscle group wings, the
+    equipment rope or the kind cardio.'
+  expected: each response is 422 invalid_exercise naming the field and its code required,
+    too_long or invalid_value, and nothing is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_an_invalid_custom_exercise_is_rejected
+- case: EXC-006
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with the custom exercise
+    Remo Pendlay, when the member saves « remo  pendlay » and then Rémo Pendlay.'
+  expected: each response is 409 duplicate_name with the existing exercise (its id,
+    the name Remo Pendlay, custom true, archived false) and no exercise is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_duplicate_of_an_own_exercise_is_rejected
+- case: EXC-007
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the seeded catalog with Press
+    banca and Extensión de tríceps, when a member saves PRESS BANCA and then Extension
+    de triceps without accents.'
+  expected: each response is 409 duplicate_name with the catalog exercise (custom
+    false) and nothing is created, while a search for triceps without the accent still
+    does not return the catalog exercise
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_duplicate_of_a_catalog_exercise_is_rejected
+- case: EXC-008
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the seeded catalog with Press
+    banca, when a member saves Press de banca and Press banca agarre cerrado.'
+  expected: both responses are 201, because only names equal after ignoring case,
+    accents and extra whitespace are duplicates
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_near_duplicate_is_accepted
+- case: EXC-009
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with the custom exercise
+    Remo Pendlay, when another member saves Remo Pendlay.'
+  expected: the response is 201 and each member sees only their own exercise
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_two_members_can_own_the_same_name
+- case: EXC-010
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a custom exercise of one member,
+    when another member reads, edits, deletes or restores it by its id, lists the
+    library and the picker, and sends its id in a routine and in a draft.'
+  expected: the four routes answer 404, the exercise is in none of the lists, the
+    routine and the draft answer 422 unknown_exercise and the exercise is unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_another_member_cannot_reach_a_custom_exercise
+- case: EXC-011
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a custom exercise Remo Pendlay
+    without muscle group, when the owner saves the name Remo Pendlay estricto with
+    the muscle group back and the equipment barbell, then saves the name REMO PENDLAY
+    ESTRICTO, then saves the name Press banca.'
+  expected: the first two answer 200 with the same id and the third answers 409 duplicate_name
+    and keeps the previous name
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_the_owner_edits_a_custom_exercise
+- case: EXC-012
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the seeded catalog, when a member
+    edits, deletes or restores Press banca.'
+  expected: each response is 409 catalog_exercise and the exercise is unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_catalog_exercise_cannot_be_changed
+- case: EXC-014
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given an archived custom exercise,
+    when the owner edits its name.'
+  expected: the response is 409 exercise_archived and the exercise is unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_an_archived_exercise_must_be_restored_before_editing
+- case: EXC-013
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a custom exercise Remo Pendlay
+    used in the routine Pecho y espalda and in a finished session with 50 kg for 10
+    reps, when the owner renames it to Remo Pendlay estricto.'
+  expected: the routine, the session detail, History and the records show the new
+    name with the same exercise id, the record is still 50 kg for 10 reps and the
+    progression keeps its points
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_rename_shows_everywhere_without_changing_the_figures
+- case: EXC-022
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given a member with the custom
+    exercise Remo Pendlay and an archived one, and another member with the custom
+    exercise Remo Zancada, when the member searches remo.'
+  expected: the result has Remo con barra with custom false and Remo Pendlay with
+    custom true and slug null, ordered by name, with no muscle group or equipment,
+    and neither the archived exercise nor Remo Zancada
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: exercises-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_the_picker_offers_the_catalog_and_the_own_exercises
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: the_picker_offers_the_catalog_and_the_own_exercises
+- case: EXC-015
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a custom exercise that no routine,
+    draft or session references, when the owner deletes it.'
+  expected: the response is 200 with outcome deleted and exercise null, reading it
+    answers 404, it leaves the library and its name can be saved again
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_an_unused_exercise_is_deleted_for_good
+- case: EXC-016
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a custom exercise Remo Pendlay
+    used in an active routine and in a finished session, when the owner deletes it.'
+  expected: the response is 200 with outcome archived and archived true, the picker
+    and the default library no longer list it, the archived library does, and the
+    routine and the session detail keep it with its name and an archived flag
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_used_exercise_is_archived_and_kept_where_it_is_used
+- case: EXC-017
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given one custom exercise referenced
+    only by a deleted routine and another referenced only by the current draft, when
+    the owner deletes each.'
+  expected: both answer 200 with outcome archived and the draft keeps its exercise
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_deleted_routine_or_a_draft_also_makes_an_exercise_archive
+- case: EXC-018
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given an archived custom exercise that
+    an existing routine and the current draft already hold, when the member creates
+    a routine with it, adds it to another routine, adds it to the draft, and saves
+    the existing routine and the draft unchanged.'
+  expected: creating and adding answer 422 exercise_archived with the exercise id,
+    and saving the routine and the draft that already hold it answers 200 and keeps
+    it
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_an_archived_exercise_cannot_be_added_but_is_kept_where_it_is
+- case: EXC-019
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given an archived custom exercise,
+    when the owner restores it twice.'
+  expected: both answers are 200 with archived false, the picker lists it again and
+    it can be edited and added to a routine
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_restoring_brings_the_exercise_back
+- case: EXC-020
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given an archived custom exercise Remo
+    Pendlay, when the owner saves Remo Pendlay as a new exercise.'
+  expected: the response is 409 duplicate_name with the existing exercise flagged
+    archived true
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_an_archived_name_stays_reserved
+- case: EXC-021
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a custom exercise used only in
+    one routine, when the member deletes the routine.'
+  expected: the exercise is still in the library and the picker and is not archived
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_a_custom_exercise_survives_deleting_its_routine
+- case: EXC-023
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with the custom exercise
+    Remo Pendlay performed on 9 December 2026 and an archived one Press landmine,
+    and another member with Zancada rusa, when the member lists the library, then
+    with source mine, then with archived true, then with source other.'
+  expected: the first lists the catalog and Remo Pendlay ordered by name ignoring
+    case with the last performed date on Remo Pendlay and no muscle group or equipment
+    on catalog items, the second lists only Remo Pendlay, the third lists only Press
+    landmine and the fourth answers 422 invalid_request
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_the_library_lists_the_catalog_and_the_own_exercises
+- case: EXC-024
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a custom exercise Remo Pendlay
+    in one active routine, performed in a session on 7 December with 60 kg for 8 and
+    60 kg for 6, in a session on 9 December with 62.5 kg for 5, 62.5 kg for 5 and
+    a pending set of 65 kg, and in a deleted session with 70 kg for 5, when the owner
+    reads its detail.'
+  expected: used is true, routines is 1, the summary has 2 sessions and 4 sets, the
+    last performance is the 9 December session with 62.5 kg for 5 twice, and the best
+    set is 62.5 kg for 5 dated 2026-12-09 with that session id
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_the_detail_summarizes_the_history_of_an_exercise
+- case: EXC-025
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a custom exercise never used,
+    when the owner reads its detail.'
+  expected: used is false, routines is 0, sessions and sets are 0 and last and best
+    are null
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_the_detail_of_an_exercise_never_performed_shows_nothing_not_zero
+- case: EXC-026
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the seeded catalog, when a member
+    reads the detail of Press banca after finishing a session with it.'
+  expected: the detail has custom false, muscle group and equipment null and the summary
+    of that member only
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_exc
+    name: test_the_detail_of_a_catalog_exercise_hides_muscle_group_and_equipment
+- case: SES-019
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given a member without a draft
+    who starts on Friday 11 December 2026 in Europe/Madrid, when the member starts
+    a session without a routine.'
+  expected: the response is 201 with a draft that has routine_id null, free true,
+    the name «Entreno 11 dic», no exercise and version 1
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: session-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_a_member_starts_a_free_session
+  - repo: fitos-web
+    suite: default
+    classname: tests/ses.test.tsx
+    name: a_member_starts_a_free_session
+- case: SES-020
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member without a draft, when
+    the member starts with the name « Pierna en casa », then with a blank name after
+    discarding, then with a name of 81 characters.'
+  expected: the first draft is named «Pierna en casa», the second gets the default
+    name and the third answers 422 invalid_name
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_a_free_session_takes_the_given_name
+- case: SES-021
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with a routine, when
+    the member sends a routine and a name together.'
+  expected: the response is 422 invalid_start and no draft is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_starting_from_a_routine_and_with_a_name_is_rejected
+- case: SES-022
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with a draft started
+    from a routine, and another member with a free draft, when each starts a free
+    session and the second also starts from a routine.'
+  expected: each response is 409 draft_exists with the existing draft and no second
+    draft is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_starting_a_free_session_with_a_draft_conflicts
+- case: SES-023
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free draft at version 1 and
+    a draft started from a routine, when the member saves the free draft with the
+    name Pecho y espalda, saves it again without a name, saves it with a blank name,
+    and saves the routine draft with a name.'
+  expected: the first answers 200 with the new name and version 2, the second keeps
+    the name, the third answers 422 invalid_name and the last answers 422 name_not_editable
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_the_name_of_a_free_draft_can_be_edited
+- case: SES-024
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free draft and the exercises
+    Press banca, Remo con barra and the custom Remo Pendlay, when the member saves
+    the draft with Press banca, Remo con barra, Press banca again and Remo Pendlay,
+    each with sets.'
+  expected: the response is 200 and the draft holds the four exercises in that order,
+    Press banca twice with its own sets each time
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_a_free_draft_takes_exercises_repeated_ones_included
+- case: SES-025
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free draft named Pecho y espalda
+    started 50 minutes earlier with Press banca 80 kg for 5 twice, Remo con barra
+    60 kg for 8 and Remo Pendlay 50 kg for 10 completed and one more pending set of
+    50 kg for 10, when the member finishes it.'
+  expected: the response is 201 with duration 3000 s, 4 sets and a volume of 1780
+    kg, the session has routine_id null and the name Pecho y espalda, the pending
+    set is dropped and the draft is deleted
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_a_free_session_finishes_with_its_summary
+- case: SES-026
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free draft with no exercise,
+    and another with one exercise whose sets are pending, when the member finishes
+    each.'
+  expected: both answer 422 no_completed_set and the drafts are kept
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_a_free_draft_without_completed_sets_cannot_finish
+- case: SES-027
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free draft saved from device
+    B as version 3 while device A holds version 2, when device A saves with base_version
+    2.'
+  expected: the response is 409 version_conflict with version 3 and the draft is unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_a_stale_save_of_a_free_draft_conflicts
+- case: SES-028
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free draft with exercises,
+    when the member discards it.'
+  expected: the response is 204 and no draft remains
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_a_free_draft_can_be_discarded
+- case: SES-029
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given this week a session from a routine
+    with 100 kg for 5 and a free session with a volume of 1780 kg, when the member
+    reads the weekly progress and today''s sessions.'
+  expected: the week has 2 sessions and 2280 kg and today's list holds the free session
+    with its name
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_free_sessions_count_in_the_week_and_the_volume
+- case: SES-030
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a complete week with the default
+    target of 3 holding one session from a routine and two free sessions, when the
+    member reads the training progress and then deletes one free session.'
+  expected: the streak is 1 current and 1 best week, and after the deletion the week
+    is not met and both are 0
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_free_sessions_count_towards_the_streak
+- case: SES-031
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a session from a routine with
+    Press banca 80 kg for 5 and a free session that finishes with Press banca 82.5
+    kg for 3 and Remo Pendlay 50 kg for 10 never done before, when the member finishes
+    the free session and reads the records.'
+  expected: new_records holds only Press banca with 82.5 kg and 3 reps, the records
+    show Press banca 82.5 kg for 3 and the first Remo Pendlay is not reported
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_free_sessions_take_part_in_records
+- case: SES-032
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free session named Pecho y
+    espalda and a session from the routine Torso A, when the member lists History
+    and opens the free session.'
+  expected: both are listed newest first with their names and free true for the first
+    only, and the detail has routine_id null, the name and its exercises
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_history_lists_a_free_session_with_its_name
+- case: SES-033
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a finished free session with
+    Press banca 80 kg for 5 twice and no other session with it, when the member asks
+    for the last time of Press banca.'
+  expected: the sets are 80 kg for 5 twice and the date is that of the free session
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_ltima_vez_uses_free_sessions
+- case: SES-034
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a free session finished today
+    with a volume of 1780 kg, when the member deletes it.'
+  expected: the response is 204 and the weekly figures, today's sessions, records
+    and last-time no longer include it
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_deleting_a_free_session_removes_its_figures
+- case: RTN-020
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given the finished free session
+    Pecho y espalda with Press banca 80 kg for 5 twice, Remo con barra 60 kg for 8
+    and Remo Pendlay 50 kg for 10, when the member saves it as a routine without giving
+    a name.'
+  expected: the response is 201 with the active routine Pecho y espalda holding Press
+    banca 2 sets of 5, Remo con barra 1 set of 8 and Remo Pendlay 1 set of 10 in that
+    order, listed without a last performed date, and the session keeps routine_id
+    null
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: routines-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn
+    name: test_a_free_session_is_saved_as_a_routine
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn.test.tsx
+    name: a_free_session_is_saved_as_a_routine
+- case: RTN-021
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a finished session, when the
+    member saves it as a routine with the name Torso libre, with a blank name and
+    with 256 characters.'
+  expected: the first is named Torso libre, the second takes the session name and
+    the third answers 422 invalid_name
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn
+    name: test_the_routine_name_can_be_chosen
+- case: RTN-022
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a finished session with Press
+    banca 80 kg for 5, Remo con barra 60 kg for 8 and Press banca 70 kg for 8 twice,
+    when the member saves it as a routine.'
+  expected: 'the routine has three items in that order: Press banca 1 set of 5, Remo
+    con barra 1 set of 8 and Press banca 2 sets of 8'
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn
+    name: test_a_repeated_exercise_keeps_its_items
+- case: RTN-023
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a session of another member,
+    a deleted session and a draft, when a member saves each as a routine.'
+  expected: each response is 404 and no routine is created
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn
+    name: test_only_the_own_finished_sessions_can_become_routines
+- case: RTN-024
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a finished session with a custom
+    exercise archived afterwards, when the member saves it as a routine.'
+  expected: the response is 201 and the routine holds the archived exercise with the
+    archived flag
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_rtn
+    name: test_an_archived_exercise_does_not_block_the_routine
+- case: NAV-025
+  id: concept-exercises
+  mode: manual
+  platform: Web
+  steps: In the available environment, the person reviews the concepts of the creation
+    sheet, the library and the detail against the design gates.
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    loading, error and saved states and Spanish copy at final length, and all are
+    listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-025
+  id: concept-free-session
+  mode: manual
+  platform: Web
+  steps: In the available environment, the person reviews the concepts of the Entreno
+    libre hero, the empty logger and the finish summary against the design gates.
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    loading, error and saved states and Spanish copy at final length, and all are
+    listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: EXC-027
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member in the routine editor with
+    a typed name and two exercises added, who opens the picker and searches Remo Pendlay
+    without result, when the member chooses Crear «Remo Pendlay», picks Espalda and
+    saves in the sheet.'
+  expected: the sheet opens over the picker with the name filled in, one request creates
+    the exercise with the muscle group back, the exercise is added as the third one
+    and the typed name and the two exercises are unchanged
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: a_member_creates_an_exercise_from_the_picker_without_losing_the_routine
+- case: EXC-028
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the creation sheet opened from the
+    picker, when the member leaves the name empty, then saves Press banca, then saves
+    a new name while the request fails.'
+  expected: an empty name shows «Escribe un nombre» and sends nothing, the duplicate
+    shows «Ya existe Press banca» with the action Usar este ejercicio that adds the
+    existing exercise, and the failure keeps the typed values and offers Reintentar
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: the_sheet_explains_duplicates_and_failures
+- case: EXC-029
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member logging a session whose
+    picker is open, when the member creates the exercise Remo Pendlay from the sheet.'
+  expected: the exercise is added to the session, the draft is saved with it and the
+    sets typed before stay
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: the_same_sheet_works_in_the_session_logger
+- case: EXC-030
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with the catalog, the custom
+    exercises Remo Pendlay and Hip thrust a una pierna, and the archived one Press
+    landmine, when the member follows Biblioteca de ejercicios in Rutinas, searches
+    remo, selects Mis ejercicios and then Archivados.'
+  expected: the library lists the catalog and the own exercises with the label Propio,
+    the search keeps the ones that match, Mis ejercicios keeps the two own ones and
+    Archivados shows only Press landmine with the action Restaurar
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: the_library_is_reached_from_rutinas_and_filters_by_owner
+- case: EXC-031
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member without custom exercises,
+    and a search without result, when the member opens Mis ejercicios and then searches
+    zzz.'
+  expected: Mis ejercicios says «Aún no tienes ejercicios propios» with the action
+    Crear ejercicio and the search says there is no result and offers Crear «zzz»
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: the_library_explains_the_empty_cases
+- case: EXC-032
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a custom exercise with 2 sessions,
+    4 sets and a best set of 62.5 kg for 5, and another never performed, when the
+    member opens the detail of each.'
+  expected: the first shows 2 sesiones, 4 series, the last performance and the best
+    set «62,5 kg × 5», the second shows «Sin registro» for each figure and neither
+    shows a zero
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: the_detail_page_shows_the_summary_and_the_last_mark
+- case: EXC-033
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the edit sheet of a custom exercise
+    used in sessions, when the member changes the name and saves.'
+  expected: the sheet says that the new name will also appear in past sessions and
+    routines before saving, and after saving the detail shows the new name
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: renaming_warns_that_past_sessions_show_the_new_name
+- case: EXC-034
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a used custom exercise and an unused
+    one, each in its detail, when the member chooses Eliminar for each and confirms.'
+  expected: the used one says it will be archived and that its routines and sessions
+    keep it, the unused one says it will be deleted for good, the API is called only
+    after confirming, and the archived one then shows Archivado with Restaurar
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: deleting_asks_for_confirmation_and_states_the_consequence
+- case: EXC-035
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a routine that holds an archived
+    custom exercise, when the member opens it in the editor, reorders and saves, and
+    opens the picker.'
+  expected: the exercise shows the label Archivado, the save sends it, and the picker
+    does not offer it
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/exc.test.tsx
+    name: the_routine_editor_keeps_an_archived_exercise
+- case: EXC-036
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with custom exercises, the member
+    opens the library, the detail, the creation sheet from the picker and the delete
+    confirmation at 1280, 768 and 390 px in light and dark.
+  expected: the layout follows the shell patterns, the sheet fits at 390 px with the
+    keyboard open and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-024
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member in Entreno on a 390 px screen,
+    when the member opens Rutinas and follows Biblioteca de ejercicios.'
+  expected: the library opens at its own route inside Entreno, Rutinas and Sesiones
+    stay the only segments and the bottom bar keeps its four tabs
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: rutinas_links_to_the_library_and_it_is_not_a_destination
+- case: NAV-021
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with routines and no draft,
+    when the member opens Entreno and taps Entreno libre.'
+  expected: the hero shows Empezar for the most recent routine as the primary action
+    and Entreno libre as the secondary one, the tap starts a draft without a routine
+    and opens the logger
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_hero_starts_a_free_session
+- case: NAV-022
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with a draft, free or from
+    a routine, when the member opens Entreno.'
+  expected: the hero shows Sesión en curso with Continuar sesión and no Entreno libre
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: with_a_draft_the_hero_offers_only_to_continue
+- case: NAV-023
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member without routines and without
+    a draft, when the member opens Entreno.'
+  expected: the empty state offers Crear rutina and Entreno libre and the second starts
+    a free session
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_empty_state_offers_a_free_session
+- case: SES-035
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member who just started a free
+    session, when the member sees the logger and chooses Añadir ejercicio.'
+  expected: the logger shows the name, the text «Añade tu primer ejercicio», Terminar
+    disabled and the same full-screen picker as the routine editor, and after choosing
+    Press banca it shows one set row
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ses.test.tsx
+    name: the_empty_logger_invites_to_add_the_first_exercise
+- case: SES-036
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a free session in the logger, when
+    the member edits the name to Pierna en casa.'
+  expected: the draft is saved with that name and the header shows it after reloading
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ses.test.tsx
+    name: the_member_renames_the_free_session_from_the_logger
+- case: SES-037
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a free session with Press banca,
+    when the member adds Press banca again.'
+  expected: the logger flags the repeated exercise as the routine editor does and
+    keeps both
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ses.test.tsx
+    name: the_same_exercise_twice_is_flagged
+- case: SES-038
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a free draft with two exercises and
+    a completed set, when the member reloads the page and opens Entreno.'
+  expected: the hero shows Continuar sesión and the logger shows the same name, exercises
+    and set
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ses.test.tsx
+    name: a_free_draft_resumes_after_reloading
+- case: SES-039
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a draft created on another device
+    while the hero offered Entreno libre, when the member taps Entreno libre.'
+  expected: the sheet offers Continuar, Descartar y empezar and Cancelar, and Descartar
+    y empezar asks for confirmation and then starts the free session
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ses.test.tsx
+    name: the_web_asks_what_to_do_with_an_existing_draft
+- case: SES-040
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a free session with a completed set,
+    when the member chooses to discard it.'
+  expected: a confirmation says that the draft will be lost and only after confirming
+    the draft is discarded and the member returns to Entreno
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ses.test.tsx
+    name: discarding_a_free_session_asks_for_confirmation
+- case: SES-041
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member starting a free session, the
+    member opens the hero, the empty logger, the picker and the finish summary at
+    1280, 768 and 390 px in light and dark.
+  expected: the layout follows the shell patterns, the logger hides the bottom bar
+    and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: RTN-025
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the finish summary of a free session
+    named Pecho y espalda, and that of a session from a routine, when the member opens
+    each and in the first chooses Guardar como rutina and confirms.'
+  expected: only the first offers the action with the name filled in, saving sends
+    the request and shows «Rutina guardada» with a link to the routine and no second
+    save, a failure keeps the summary and offers Reintentar, and the second summary
+    has no such action
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn.test.tsx
+    name: the_finish_summary_offers_guardar_como_rutina
+opened: '2026-12-11'
+schema: 1
+state: frozen
+base: 5701ae96337c6111fb7ff60770868fd07790a5bd
+approved_by: Igor Ibañez
