@@ -31,6 +31,7 @@ Proposes 03 (strength logging from scratch) and 04 (custom exercises) of `docs/p
 | D23 | Task order is one sequential chain, backend first (T01 to T06) and then web (T07 to T11), because `depends_on` only references tasks of the same repo and every web task needs a backend task that precedes it in the chain. | Orchestration choice. |
 | D24 | Review 2026-12-11 (revision `773241b`), decided autonomously because only example data changes: the case EXC-008 used `Press banca agarre cerrado` as a near-duplicate that must be accepted, but that exercise is in the seeded catalog (close-grip-bench-press), so rule D04 answers 409. The example is `Press banca con pausa`, not in the catalog. Rule, contract and assignments are unchanged. | Blocking finding of T02, resolved with `adapt`. |
 | D25 | Review 2026-12-11 (history-api pin), decided autonomously because no behavior changes: the vendored copies of `history-api.md` in fitos-backend and fitos-web stayed at `b8d757e` while the agreement is at `877ed14`, because no point referenced history-api and the helper only syncs referenced contracts. Tasks T12 (fitos-backend, addresses T05, depends on T06) and T12 (fitos-web, addresses T11, depends on T11) are added; SES-032 gains a history-api contract point linked to the existing backend test and to the web vendoring test, which T12 repins to include `history-api.md`. T05 and T11 stay implemented. | Drafting default, adapt. |
+| D26 | Review 2026-12-11 (session-api and Detalle), product owner. (a) N-02: the finish response of session-api is `{session, summary}` and `session` always includes `id` (with `routine_id`, `routine_name`, `finished_at` and `exercises`); text clarification of the contract (revision `0d58d41`), no behavior change, because the backend already returns `session.id` (test_finishing_returns_the_summary). Tasks T13 (fitos-backend, addresses T05 and T12; fitos-web, addresses T11 and T12) vendor the new revision. (b) N-01 / D10: the secondary Detalle link in the picker is deferred and not built in this propose; it stays as a future idea. No case, requirement or delta asks for it. | Product owner. |
 
 ## Notes
 
@@ -41,5 +42,5 @@ Proposes 03 (strength logging from scratch) and 04 (custom exercises) of `docs/p
 
 ## Open notes (for the product owner)
 
-- N-01: D10 (secondary Detalle link in the picker that opens in a new tab) is a drafting default and is not decided; confirm or drop it.
-- N-02: the shape of `session` in the finish response of session-api needs clarification; not decided here.
+- N-01: closed by D26: the secondary Detalle link in the picker is deferred (future idea).
+- N-02: closed by D26: `session` in the finish response always includes `id`; contract clarified.
