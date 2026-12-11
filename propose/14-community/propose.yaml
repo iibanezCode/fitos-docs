@@ -193,6 +193,110 @@ tasks:
   - T02
   cases:
   - COM-078
+- id: T09
+  repo: fitos-backend
+  title: Pin community-api after reporting is allowed with a block
+  priority: 0
+  depends_on:
+  - T05
+  - T07
+  addresses:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T05
+  - T07
+  cases:
+  - COM-001
+  - COM-002
+  - COM-003
+  - COM-004
+  - COM-005
+  - COM-006
+  - COM-007
+  - COM-008
+  - COM-009
+  - COM-010
+  - COM-011
+  - COM-024
+  - COM-025
+  - COM-026
+  - COM-027
+  - COM-028
+  - COM-029
+  - COM-030
+  - COM-031
+  - COM-032
+  - COM-033
+  - COM-034
+  - COM-035
+  - COM-012
+  - COM-013
+  - COM-014
+  - COM-015
+  - COM-016
+  - COM-017
+  - COM-018
+  - COM-019
+  - COM-020
+  - COM-021
+  - COM-022
+  - COM-023
+  - COM-036
+  - COM-037
+  - COM-038
+  - COM-039
+  - COM-040
+  - COM-053
+  - COM-054
+  - COM-055
+  - COM-056
+  - COM-042
+  - COM-043
+  - COM-044
+  - COM-045
+  - COM-046
+  - COM-047
+  - COM-048
+- id: T09
+  repo: fitos-web
+  title: Pin community-api after reporting is allowed with a block
+  priority: 0
+  depends_on:
+  - T04
+  addresses:
+  - T02
+  - T03
+  - T04
+  cases:
+  - NAV-018
+  - NAV-019
+  - NAV-020
+  - COM-057
+  - COM-058
+  - COM-053
+  - COM-006
+  - COM-024
+  - COM-028
+  - COM-030
+  - COM-034
+  - COM-062
+  - COM-063
+  - COM-064
+  - COM-065
+  - COM-066
+  - COM-067
+  - COM-068
+  - COM-012
+  - COM-041
+  - COM-069
+  - COM-070
+  - COM-042
+  - COM-071
+  - COM-072
+  - COM-073
+  - COM-076
 sprints:
 - id: 14a-profile-and-friends
   tasks:
@@ -226,11 +330,15 @@ sprints:
     repo: fitos-backend
   - task: T08
     repo: fitos-backend
+  - task: T09
+    repo: fitos-backend
+  - task: T09
+    repo: fitos-web
 contracts:
   community-api:
     path: community-api.md
-    revision: b7232ea4ce8cbaa01fe524c0de6c1bfadca58f94
-    sha256: f5af0f9429e409bc318c94137a99de3ec066818693aa276ed223e81909df5765
+    revision: 608fd4bfc594214484440f3a3d10935a9ca8d157
+    sha256: 17eea5a2410941a5f2133016cbf31ec34f389da1c040847bad82c0c971df4fe8
 points:
 - case: COM-001
   id: backend
@@ -1584,12 +1692,68 @@ decisions:
     changes and friend requests.
   actor: Igor Ibañez
 opened: '2026-12-11'
-previous: 5675b2650e78a0b62969cfae8ea860f91c15506f
 review:
-  reason: Record the decisions of the three findings of 14-community
+  reason: 'Product owner decision D35: reporting allowed with a block; audit retention
+    belongs to propose 15'
   actor: Igor Ibañez
-  proposal_changed: false
-  affected: []
+  proposal_changed: true
+  affected:
+  - task: T01
+    repo: fitos-backend
+    reason: its contract point COM-006 pins the community-api revision, which changes
+    source: declared
+  - task: T02
+    repo: fitos-backend
+    reason: its contract point COM-024 pins the community-api revision, which changes
+    source: declared
+  - task: T03
+    repo: fitos-backend
+    reason: its contract point COM-012 pins the community-api revision, which changes
+    source: declared
+  - task: T04
+    repo: fitos-backend
+    reason: its contract point COM-053 pins the community-api revision, which changes
+    source: declared
+  - task: T05
+    repo: fitos-backend
+    reason: its contract point COM-042 pins the community-api revision, whose report
+      route now states that a block does not prevent reporting
+    source: declared
+  - task: T07
+    repo: fitos-backend
+    reason: its contract point COM-006 pins the community-api revision, which changes
+    source: declared
+  - task: T02
+    repo: fitos-web
+    reason: its contract point COM-053 pins the community-api revision, which changes
+    source: declared
+  - task: T03
+    repo: fitos-web
+    reason: its contract points COM-006 and COM-024 pin the community-api revision,
+      which changes
+    source: declared
+  - task: T04
+    repo: fitos-web
+    reason: its contract points COM-012 and COM-042 pin the community-api revision,
+      which changes
+    source: declared
+  - task: T06
+    repo: fitos-backend
+    reason: depends on T05, whose case verification and contract revision change
+    source: declared
+  - task: T08
+    repo: fitos-backend
+    reason: depends on T02, whose contract revision changes
+    source: declared
+  - task: T09
+    repo: fitos-backend
+    reason: new task that adapts T01, T02, T03, T04, T05 and T07 to the new community-api
+      revision
+    source: declared
+  - task: T09
+    repo: fitos-web
+    reason: new task that adapts T02, T03 and T04 to the new community-api revision
+    source: declared
   decisions:
   - finding: fitos-backend-T01-Fc55fc8d89ef144f087b63f61a35b508d
     decision: adapt
@@ -1597,7 +1761,8 @@ review:
     decision: adapt
   - finding: fitos-backend-T02-F7267248187554173b3f7ebd4d3ebc345
     decision: adapt
+previous: b764aa05442737da532b74483e800c556fd23414
 schema: 1
 state: frozen
-base: 6ef03ce3d832fb5ec54d3f40488e6dde7c06b018
+base: 608fd4bfc594214484440f3a3d10935a9ca8d157
 approved_by: Igor Ibañez
