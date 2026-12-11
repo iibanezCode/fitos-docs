@@ -1153,6 +1153,30 @@ points:
     suite: default
     classname: tests/off.test.tsx
     name: ajustes_shows_the_attribution
+- case: OFF-039
+  id: contract
+  mode: automated
+  platform: Web
+  steps: 'Run the backend and web suite, which covers: given the service has Avena
+    integral, brand Marca Ejemplo, quantity «500 g», 372 kcal, 13.5 g protein, 58.7
+    g carbohydrates, 7 g fat, 10 g fiber and a serving of 40 g per 100 g, when the
+    member looks up 8410000001013; it pins the food-search-api revision of this agreement.'
+  expected: the response is 200 with basis g, those values, serving_size 40, complete
+    true, missing empty, coherence_warning false, the source link, the attribution,
+    saved_food_id null and cached false
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: food-search-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_off
+    name: test_a_product_is_found_by_its_barcode
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: a_product_is_found_by_its_barcode
 - case: OFF-037
   id: web
   mode: manual
@@ -1212,26 +1236,41 @@ decisions:
     it addresses (T04 and T07), so the implemented T04 and T07 stay usable as dependencies;
     no behavior or test changes.'
   actor: Igor Ibañez
+- finding: fitos-web-T10-F79b63127d4c24f2693af6846960424fe
+  decision: adapt
+  reason: No point of the T10 web cases referenced food-search-api, so the helper
+    could not sync its copy to 99667fe. OFF-039 now has a food-search-api contract
+    point linked to the existing tests that pin the contract revision (backend and
+    web a_product_is_found_by_its_barcode); no new tests and no behavior change.
+  actor: Igor Ibañez
 opened: '2026-12-11'
 schema: 1
-previous: 8784a74d3f73e73175757a6fbe356e9a1e58411f
+previous: 959d85c5901a6c7d1e34a85549e3876e37294851
+state: frozen
+base: 959d85c5901a6c7d1e34a85549e3876e37294851
+approved_by: Igor Ibañez
 review:
-  reason: Make T10 cover every case of the tasks it addresses so T04 and T07 stay
-    usable dependencies
+  reason: Add a food-search-api contract point to OFF-039 so the T10 web task syncs
+    the contract
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T10
-    repo: fitos-backend
-    reason: task definition changed
-    source: derived
+  - task: T07
+    repo: fitos-web
+    reason: OFF-039 gains a food-search-api contract point; the implemented task stays
+      as it is
+    source: declared
+  - task: T09
+    repo: fitos-web
+    reason: depends on T07, whose case verification changes
+    source: declared
   - task: T10
     repo: fitos-web
-    reason: task definition changed
-    source: derived
+    reason: its case OFF-039 gains the food-search-api contract point that lets it
+      sync the contract
+    source: declared
   decisions:
   - finding: fitos-backend-T04-Fea1737765ee0460ba2bf9f8a03d5d850
     decision: adapt
-state: frozen
-base: 8e533af67519346db0908371c75c9f429ccc7085
-approved_by: Igor Ibañez
+  - finding: fitos-web-T10-F79b63127d4c24f2693af6846960424fe
+    decision: adapt
