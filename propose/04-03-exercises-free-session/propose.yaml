@@ -1308,9 +1308,9 @@ points:
     classname: tests/rtn.test.tsx
     name: the_finish_summary_offers_guardar_como_rutina
 review:
-  reason: Replace the catalog name used as a near-duplicate example in EXC-008
+  reason: Link the decision adapt to the blocking finding of EXC-008
   actor: Igor Ibañez
-  proposal_changed: true
+  proposal_changed: false
   affected:
   - task: T02
     repo: fitos-backend
@@ -1332,10 +1332,19 @@ review:
     repo: fitos-backend
     reason: depends on T02, whose case EXC-008 example data was corrected
     source: declared
-  decisions: []
+  decisions:
+  - finding: fitos-backend-T02-Ff3668f933f6e402ba2c4f9046f1f7390
+    decision: adapt
+decisions:
+- finding: fitos-backend-T02-Ff3668f933f6e402ba2c4f9046f1f7390
+  decision: adapt
+  reason: The example name of EXC-008 is replaced by Press banca con pausa, which
+    is not in the seeded catalog; the duplicate rule, the contract and the assignments
+    do not change.
+  actor: Igor Ibañez
 opened: '2026-12-11'
-previous: 5fc95f470b8fa81db95415d2613a0c62a3ad5d2f
+previous: 773241b4e8ed4a27085e5b0f56293860b07f3dd1
 schema: 1
 state: frozen
-base: bb5e373ccc72a83d07dd41d35cc9b305cae173e8
+base: 184e81af1507372edc1224d6ccb691174c5813ee
 approved_by: Igor Ibañez
