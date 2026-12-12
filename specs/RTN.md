@@ -233,6 +233,7 @@
 
 ### RTN-R05 · Routines of one kind
 - **Statement:** A routine MUST be of one kind, strength or cardio, chosen when it is created and never changed; a cardio routine MUST accept only cardio exercises and each item MUST have a duration target of 1 minute to 24 hours or a distance target of 0.01 to 1000 km, at least one of them; a strength routine MUST NOT accept cardio exercises; starting a cardio routine MUST open the cardio logger, duplicating MUST keep the kind and the targets, and a cardio session MUST NOT be saved as a routine.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/routines/service.py:88 · save
 
 
 #### RTN-026 · A member creates a cardio routine

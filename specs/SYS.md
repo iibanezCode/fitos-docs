@@ -58,6 +58,7 @@ Expose current FitOS service availability.
 
 ### SYS-R04 · Web suite reliability
 - **Statement:** The web test suite MUST run on the Node major version that fitos-web requires and MUST pass repeatedly with the same code, without intermittent failures.
+- **Evidence** (internal): fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 package.json:6 · engines.node
 
 
 #### SYS-005 · The web suite is stable on the required Node version

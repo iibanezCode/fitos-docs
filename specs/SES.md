@@ -388,6 +388,7 @@
 
 ### SES-R07 · Strength and cardio never mix
 - **Statement:** A session MUST be strength or cardio, fixed when it starts: a strength draft MUST accept only strength exercises and a cardio draft only cardio entries, a start with a kind and a routine or with an unknown kind MUST be rejected, and one draft per member MUST hold whichever kind either is; the last time of an exercise MUST exist only for strength exercises.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/workouts/service.py:61 · start
 
 
 #### SES-042 · One draft per member whatever its kind

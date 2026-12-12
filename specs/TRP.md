@@ -216,6 +216,9 @@
 
 ### TRP-R06 · Cardio in the target, days and streak
 - **Statement:** A cardio session MUST count as a session in the weekly target, in the active days and in the training streak exactly as a strength session does, and MUST NOT create volume, records, new records or exercise progression; the exercise selector and the weekly volume of Progreso MUST stay strength only and MUST NOT switch to duration or distance for any range.
+- **Evidence** (internal):
+  - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/progress/streak.py:13 · local_days
+  - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/progress/records.py:128 · weekly_volume
 
 
 
@@ -288,6 +291,9 @@
 
 ### TRP-R07 · Cardio block in Progreso
 - **Statement:** The Entreno segment of Progreso MUST show a Cardio block with the sessions, duration and distance per week of the last 12 weeks as bars with a text summary and a table alternative, with «Sin registro» for a missing figure and never zero, an explanatory empty state with the action Registrar cardio when there is no cardio, and no records or progression for cardio; the backend MUST provide the figures with null for what is missing.
+- **Evidence** (internal):
+  - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/progress/cardio.py:18 · cardio_progress
+  - fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 app/progress/CardioProgress.tsx:15 · CardioProgress
 
 
 #### TRP-030 · The cardio figures cover twelve weeks

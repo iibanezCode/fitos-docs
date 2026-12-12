@@ -5,6 +5,7 @@
 
 ### COM-R01 · Handle
 - **Statement:** A member MUST be able to set a handle of 3 to 30 characters that the server stores in lowercase, with only letters, digits, underscore and hyphen, a letter first, not in the reserved list and unique without regard to case; the first handle can be set at any time and later changes MUST be limited to one every 30 days; a released handle MUST resolve to the safe not-found.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/service.py:87 · set_handle
 
 
 
@@ -43,6 +44,7 @@
 
 ### COM-R02 · Profile and per-field visibility
 - **Statement:** The member MUST have a community profile of handle, the account display name, a generated initials avatar, an optional bio of at most 160 characters, and the visibility of display name, bio, training streak and this week's sessions, each `private`, `friends` or `public` and `private` for every field by default; `public` MUST be refused while the public-profile flag, off by default, is off; every visibility change MUST write an audit event; the member MUST be able to preview exactly what a friend and an anonymous visitor see.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/service.py:111 · save_profile
 
 
 
@@ -107,6 +109,7 @@
 
 ### COM-R03 · Allowlist and viewer projection
 - **Statement:** The server MUST return to each viewer only the allowlisted fields that the viewer's relation allows (self, friend, none), with a hidden field absent and never zero; it MUST NOT expose weight, waist, measurements, nutrition, routines, imports, professional data or assistant content under any viewer or plan; a profile with nothing visible, an unknown handle, a released handle and a blocked member MUST all answer the same not-found; visibility and block MUST be re-checked on every request, responses MUST NOT be cached and MUST be marked noindex, and profile lookups MUST be rate-limited per IP.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/profiles.py:34 · project
 
 
 
@@ -221,6 +224,7 @@
 
 ### COM-R04 · Friend requests and friendships
 - **Statement:** Friendships MUST be mutual and created only when the recipient accepts a request sent to an exact handle; the sender MUST need a handle; the member MUST be able to accept, decline, cancel and remove; requests MUST be limited to 10 per member per 24 hours and 3 per target per 30 days, and a member MUST have at most 100 friends; there MUST be no followers, feed, ranking, comments, messaging, search or directory.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/friends.py:76 · send_request
 
 
 
@@ -324,6 +328,7 @@
 
 ### COM-R05 · Blocks
 - **Statement:** A block MUST take effect immediately in both directions: it MUST remove the friendship and the pending requests, hide both profiles, delete the social notifications of the pair and prevent new requests, without telling the blocked member; the blocker MUST be able to list and remove blocks, and removing one MUST NOT restore the friendship.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/blocks.py:21 · create
 
 
 
@@ -377,6 +382,7 @@
 
 ### COM-R06 · Reports and audit
 - **Statement:** A member MUST be able to report another member with a reason and an optional note of at most 500 characters; reports MUST be limited to 5 per member per 24 hours and one open report per reporter and reported member; each report MUST be stored open with a snapshot of what the reporter could see, MUST write an audit event with pseudonyms only, MUST email the operator and MUST NOT notify anyone or change visibility, a friendship or a block; the reporter MUST get only a generic confirmation; reports and their snapshots MUST be deleted after 12 months; there MUST be no administration console or admin role; blocks and visibility changes MUST also be audited.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/reports.py:55 · create
 
 
 
@@ -440,6 +446,7 @@
 
 ### COM-R07 · Operator email
 - **Statement:** Creating a report MUST send an email to `FITOS_OPERATOR_EMAIL`, `operator@fitos.local` by default, with the report id, reason, note, both handles, the snapshot and the time; a failed send MUST NOT fail or lose the report and MUST be recorded on it; no other community event MUST send email.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/reports.py:98 · notify_operator
 
 
 
@@ -478,6 +485,9 @@
 
 ### COM-R08 · Notifications and the bell
 - **Statement:** Friend requests and their acceptance MUST create in-app notifications in the social group, nothing else in this propose; the member MUST be able to list them newest first in pages, read the single unread count and mark some or all as read; the bell MUST show one unread count with no per-type badges, capped as 99+, and `/app/notificaciones` MUST list the notifications grouped by type with a mark-all-read action and an empty state; there MUST be no streak-pressure notification.
+- **Evidence** (internal):
+  - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/notifications.py:16 · notify
+  - fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 app/community/Bell.tsx:6 · Bell
 
 
 
@@ -532,6 +542,7 @@
 
 ### COM-R09 · Account deletion cascade
 - **Statement:** The backend MUST provide a purge of a member's community data that deletes the profile and handle, friend requests, friendships, blocks made and received and notifications, keeps other members' data intact and anonymizes the reports involving the member, keeping only the id, reason, state and date, with the audit events left under their pseudonym; propose 15 MUST call it when account deletion is built.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/purge.py:7 · purge_member_community
 
 
 
@@ -562,6 +573,7 @@
 
 ### COM-R10 · Comunidad screens
 - **Statement:** Comunidad MUST be a global surface at `/app/comunidad` with the own profile and its visibility controls, the handle form, the preview, the friend list, the requests and the add-friend form by exact handle, and a blocked list; every action MUST explain failures in Spanish, destructive actions (remove friend, block, report) MUST be confirmed with their consequences, a gated option MUST explain why it is unavailable, and there MUST be no ranking, follower count or playful language; the public page `/u/[handle]` MUST show only the projection, MUST be `noindex` and MUST show the same safe not-found for every unavailable profile.
+- **Evidence** (internal): fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 app/community/Comunidad.tsx:16 · Comunidad
 
 
 
@@ -667,6 +679,7 @@
 
 ### COM-R11 · Concept and accessibility
 - **Statement:** Comunidad MUST have an accepted concept at 390 and 1280 px in light and dark, with empty, loading, error and saved states, covering the friend list, requests, public profile preview, privacy controls, block and report sheets, the private state and the safe not-found; every screen MUST work at 390, 768 and 1280 px, in both themes and at 200% zoom.
+- **Evidence** (internal): fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 docs/design/concepts/14/manifest.json:1
 
 
 
@@ -697,6 +710,7 @@
 
 ### COM-R12 · Environment settings
 - **Statement:** The compose project MUST pass `FITOS_OPERATOR_EMAIL` and `FITOS_PUBLIC_PROFILE_ENABLED` to the backend only, with `.env.example` documenting both and the flag off by default.
+- **Evidence** (internal): fitos-infra@ed7fae69ccdc82339ab4e8811824ea13705fa720 compose.yaml:15 · backend.environment.FITOS_OPERATOR_EMAIL
 
 
 #### COM-077 · Compose passes the community settings

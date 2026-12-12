@@ -140,6 +140,9 @@
 
 ### ACC-R05 · Spanish number format for weights and volumes
 - **Statement:** Every weight and volume the web shows in kg or lb MUST use the Spanish format, with a comma as the decimal separator, at most one decimal and a dot as the thousands separator from five digits, produced by one shared formatter, so that no screen shows a decimal point.
+- **Evidence** (internal):
+  - fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 app/account/units.ts:7 · formatNumber
+  - fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 app/account/units.ts:8 · formatWeight
 
 
 #### ACC-014 · Weights and volumes use the decimal comma

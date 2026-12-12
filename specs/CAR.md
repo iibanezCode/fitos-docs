@@ -5,6 +5,7 @@
 
 ### CAR-R01 · Cardio data model and migration
 - **Statement:** The migration MUST keep every existing exercise, routine, session and draft unchanged and MUST make the model able to hold cardio exercises, cardio routines with duration and distance targets, and cardio sessions and drafts with ordered entries that carry a duration, an optional distance, optional average heart rate, optional notes and the start of a running timer, without storing a pace; the downgrade MUST be refused without changing data while cardio data exists.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d alembic/versions/0021_cardio.py:34 · upgrade
 
 
 
@@ -26,6 +27,7 @@
 
 ### CAR-R02 · Cardio session logged by hand
 - **Statement:** A member MUST be able to log a finished cardio session at once, without a draft, with one or more ordered entries of cardio exercises, each with a required duration of 1 minute to 24 hours, an optional distance in kilometers from 0.01 to 1000 with at most two decimals, an optional average heart rate that is an integer from 30 to 250 and optional notes of at most 500 characters; the session MUST take the name given or Cardio <d> <mon>, a start that is at most 30 days in the past and not later than now minus its duration, and MUST not need or change the draft of the member.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/workouts/cardio.py:120 · log_by_hand
 
 
 
@@ -124,6 +126,9 @@
 
 ### CAR-R03 · Cardio draft and stopwatch
 - **Statement:** A member MUST be able to start a cardio draft, free or from a cardio routine, that follows the draft rules of strength (one draft per member of either kind, version conflicts, discard, resume on another device) and holds ordered entries; the stopwatch of an entry MUST start, pause and resume through actions stamped with the server clock, at most one entry MUST run at a time, the time of a running entry MUST be derived from the server start mark so that it survives closing the tab or changing device, and the duration of an entry that is not running MUST be adjustable by hand.
+- **Evidence** (internal):
+  - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/workouts/cardio.py:277 · timer
+  - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/workouts/cardio.py:220 · save_draft
 
 
 
@@ -222,6 +227,7 @@
 
 ### CAR-R04 · Finishing a cardio session
 - **Statement:** Finishing a cardio draft MUST stop any running entry, require at least one entry and a valid duration of at least 1 minute in every entry, create a finished cardio session whose duration is the sum of its entry durations, delete the draft and return a summary with the duration, the total distance or none, the number of entries and the average pace or none; a stale version MUST conflict and keep the draft.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/workouts/cardio.py:310 · finish_draft
 
 
 
@@ -260,6 +266,7 @@
 
 ### CAR-R05 · Derived cardio figures
 - **Statement:** The total distance of a cardio session MUST be the sum of the distances of the entries that have one, and none when no entry has one; the average pace in seconds per kilometer MUST be calculated at read time, never stored, as the duration of the entries that have a distance divided by their total distance, rounded to whole seconds, and none without distance; distances MUST be in kilometers whatever the weight unit of the member; a missing figure MUST be none and never zero.
+- **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/workouts/cardio.py:28 · pace
 
 
 
@@ -281,6 +288,9 @@
 
 ### CAR-R06 · Cardio belongs to the member
 - **Statement:** A cardio session and a cardio draft MUST be reachable only by their owner, MUST belong to the data of the member (included in the export of propose 15 and removed when the member's data is removed, with no audit entry written by this propose), and MUST be removed from every figure when deleted.
+- **Evidence** (internal):
+  - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/history/service.py:87 · owned
+  - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/workouts/service.py:18 · current_draft
 
 
 
@@ -294,6 +304,7 @@
 
 ### CAR-R07 · Cardio logger
 - **Statement:** Registrar cardio in Entreno MUST open the cardio logger, which MUST offer a stopwatch mode and a manual mode, start a draft only when the member chooses the first activity in stopwatch mode, show the time of a running entry from the server marks, autosave the draft, explain a save failure with a retry, keep the unsaved input on a version conflict and offer the latest version, allow a next entry, let the member adjust the duration when finishing, ask for confirmation before discarding and show targets when the draft comes from a cardio routine.
+- **Evidence** (internal): fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 app/sessions/CardioLogger.tsx:8 · CardioLogger
 
 
 
@@ -400,6 +411,7 @@
 
 ### CAR-R08 · Manual cardio form
 - **Statement:** The manual form MUST ask for activity, duration in hours and minutes, optional distance in kilometers, optional average heart rate, optional notes and the date and time, MUST use numeric keypads with no steppers, MUST show the exact Spanish messages for each invalid value and MUST work while the member holds a draft of any kind.
+- **Evidence** (internal): fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 app/sessions/CardioManualForm.tsx:12 · CardioManualForm
 
 
 #### CAR-044 · The manual form saves a session
