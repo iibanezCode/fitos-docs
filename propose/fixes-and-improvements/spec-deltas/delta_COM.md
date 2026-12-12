@@ -47,7 +47,7 @@
 - **Priority:** High
 - **Given** Comunidad and the public page built
 - **When** they are used at 390, 360, 768 and 1280 px, in light and dark and at 200% zoom, including the friend rows and the Bloquear and Reportar sheets
-- **Then** no screen overflows horizontally or loses an action, a handle stays on one line and is shortened with an ellipsis when it does not fit, in Amigos, Solicitudes and Miembros bloqueados, avatars keep their size with the initials centred, the sheets are modal, text stays legible and focus order follows the visual order
+- **Then** no screen overflows horizontally or loses an action, a handle stays on one line and is shortened with an ellipsis when it does not fit, in Amigos, Solicitudes and Miembros bloqueados, the date of a request stays on one line or under its handle and never breaks into several lines, also at 768 px, avatars keep their size with the initials centred, the sheets are modal, text stays legible and focus order follows the visual order
 - **Verification:** Web: Manual
 
 #### COM-081 · A member sees their own public page without a biography

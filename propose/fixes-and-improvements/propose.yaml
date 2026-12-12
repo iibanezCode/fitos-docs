@@ -100,6 +100,22 @@ tasks:
   - COM-080
   - COM-076
   - COM-081
+- id: T07
+  repo: fitos-web
+  title: 'Adapt T06: the Solicitudes recibidas row at 768 px keeps its handle and
+    its date legible'
+  addresses:
+  - T06
+  depends_on:
+  - T06
+  cases:
+  - TRP-034
+  - TRP-020
+  - COM-069
+  - COM-070
+  - COM-080
+  - COM-076
+  - COM-081
 contracts: {}
 points:
 - case: NAV-001
@@ -522,8 +538,10 @@ points:
     including the friend rows and the Bloquear and Reportar sheets.
   expected: no screen overflows horizontally or loses an action, a handle stays on
     one line and is shortened with an ellipsis when it does not fit, in Amigos, Solicitudes
-    and Miembros bloqueados, avatars keep their size with the initials centred, the
-    sheets are modal, text stays legible and focus order follows the visual order
+    and Miembros bloqueados, the date of a request stays on one line or under its
+    handle and never breaks into several lines, also at 768 px, avatars keep their
+    size with the initials centred, the sheets are modal, text stays legible and focus
+    order follows the visual order
   participants:
   - fitos-web
   tests: []
@@ -611,28 +629,30 @@ points:
 opened: '2026-12-12'
 schema: 1
 state: frozen
-base: 8b95d52a4c81eecc350887189636a9b4bfe2f722
+base: fcaf7c08f45da7c996c2eb70cc1d712906035c27
 approved_by: Igor Ibañez
 review:
-  reason: T06 adapts T04 after the manual checks of v0.9.1
+  reason: T07 adapts T06 after the COM-076 re-check
   actor: Igor Ibañez
   proposal_changed: true
   affected:
+  - task: T07
+    repo: fitos-web
+    reason: New task that adapts T06 and carries all its cases
+    source: declared
   - task: T06
     repo: fitos-web
-    reason: New task that adapts T04 and carries the cases TRP-034, TRP-020, COM-069,
-      COM-070, COM-080, COM-076 and the own-profile case
+    reason: The verification of COM-076 changes and T06 is implemented, so T07 adapts
+      it and T06 is not reopened
     source: declared
   - task: T04
     repo: fitos-web
-    reason: The verification of TRP-034 and COM-076 changes and T04 is implemented,
-      so T06 adapts it and T04 is not reopened
+    reason: T04 shares the changed case COM-076 and is implemented; it is not reopened
     source: declared
   - task: T05
     repo: fitos-web
-    reason: T06 depends on T05 and the case set of the proposal changes; T05 is implemented
-      and unchanged
+    reason: T05 precedes T06 in the chain and is implemented and unchanged
     source: declared
   decisions: []
-previous: 3d947bf0402e822ee014f45ca6811df3df1094a4
+previous: fcaf7c08f45da7c996c2eb70cc1d712906035c27
 decisions: []
