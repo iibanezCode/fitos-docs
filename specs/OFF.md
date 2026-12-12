@@ -4,14 +4,12 @@
 
 
 ### OFF-R01 · Open Food Facts access
-- **Statement:** The backend MUST query the public Open Food Facts API with an explicit user agent and a base URL read from FITOS_OFF_BASE_URL, sending only the query text or the barcode digits; an attempt MUST time out after 5 seconds and be retried once, a 429 MUST be honored by its Retry-After, and repeated failures MUST back off at 5, 10, 20, 40 and 60 seconds; every failure MUST answer 503 off_unavailable with its reason and the seconds to wait, and a result that could not be fetched MUST never be returned as empty or as not found; found products MUST be cached for 24 hours, never served stale and never cached when not found, and searches MUST never be cached; no test MUST reach the real service.
+- **Statement:** The backend MUST query the public Open Food Facts API with an explicit user agent and a base URL read from FITOS_OFF_BASE_URL, sending only the query text or the barcode digits; an attempt MUST time out after 5 seconds, and a timeout, a connection failure or a 5xx answer MUST be retried once while a 429 and an unreadable answer MUST NOT be retried; a 429 MUST be honored by its Retry-After, 30 seconds when it is absent or invalid and at most 300, and repeated failures MUST back off at 5, 10, 20, 40 and 60 seconds; every failure, an unreadable answer included, MUST answer 503 off_unavailable with its reason and the seconds to wait, and a result that could not be fetched MUST never be returned as empty or as not found; found products MUST be cached for 24 hours, never served stale and never cached when not found, and searches MUST never be cached; no test MUST reach the real service.
 - **Evidence** (internal):
   - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/client.py:128 · fetch_json
   - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/client.py:70 · _retry_after
   - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/cache.py:13 · get_fresh
   - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/config.py:8 · off_settings
-
-
 
 #### OFF-001 · Every request to the service carries the explicit user agent
 - **Type:** Success
@@ -218,12 +216,10 @@
 - **Verification:** Backend: Automated · Web: Automated
 
 ### OFF-R05 · Data quality labels
-- **Statement:** A product MUST be labeled «Datos incompletos» and listed with the missing values when kcal, protein, carbohydrates or fat is absent, and MUST be flagged when its kcal differ more than 20 % from 4·protein + 4·carbohydrates + 9·fat; an incomplete product MUST NOT be logged or saved until the member supplies every missing macro, and no value MUST ever be invented or converted from another unit.
+- **Statement:** A product MUST be labeled «Datos incompletos» and listed with the missing values when kcal, protein, carbohydrates or fat is absent, and MUST be flagged when its kcal differ more than 20 % of the typed or declared kcal from 4·protein + 4·carbohydrates + 9·fat; an incomplete product MUST NOT be logged or saved until the member supplies every missing macro, and no value MUST ever be invented.
 - **Evidence** (internal):
   - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/product.py:36 · to_product
   - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/OffProductDetail.tsx:5 · OffProductDetail
-
-
 
 #### OFF-022 · An incomplete product is labeled and keeps its gaps
 - **Type:** Success
@@ -523,22 +519,21 @@
 
 #### OFF-051 · The search screens have an accepted concept
 - **Type:** Success
-- **Given** the screens built by this propose
+- **Given** the Open Food Facts search screens, each with its concept file
 - **When** the person reviews the search, detail, copy form and Ajustes attribution concept against the design gates
 - **Then** it meets the gates, reuses the shell patterns, shows empty, loading, error, unavailable and saved states and is listed in DESIGN.md generatedConcepts
 - **Verification:** Web: Manual
 
-
 #### OFF-052 · The scan screens have an accepted concept
 - **Type:** Success
-- **Given** the screens built by this propose
+- **Given** the barcode scan screens, each with its concept file
 - **When** the person reviews the barcode scan concept against the design gates
 - **Then** it shows the permission, scanning, unreadable, unsupported and denied states with the typed field, meets the gates and is listed in DESIGN.md generatedConcepts
 - **Verification:** Web: Manual
-
 
 ## 11. History
 
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.8.0 | v0.8.0 | Delivery | OFF-001, OFF-002, OFF-003, OFF-004, OFF-005, OFF-006, OFF-007, OFF-008, OFF-009, OFF-010, OFF-011, OFF-012, OFF-013, OFF-014, OFF-015, OFF-016, OFF-017, OFF-018, OFF-019, OFF-020, OFF-021, OFF-022, OFF-023, OFF-024, OFF-025, OFF-026, OFF-027, OFF-028, OFF-029, OFF-030, OFF-031, OFF-032, OFF-033, OFF-034, OFF-035, OFF-036, OFF-037, OFF-038, OFF-039, OFF-040, OFF-041, OFF-042, OFF-043, OFF-044, OFF-045, OFF-046, OFF-047, OFF-048, OFF-049, OFF-050, OFF-051, OFF-052, OFF-053, OFF-R01, OFF-R02, OFF-R03, OFF-R04, OFF-R05, OFF-R06, OFF-R07, OFF-R08, OFF-R09, OFF-R10, OFF-R11, OFF-R12, OFF-R13 |
+| v0.9.2 | v0.9.2 | Delivery | OFF-039, OFF-051, OFF-052, OFF-R01, OFF-R05 |

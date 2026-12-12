@@ -1,8 +1,8 @@
 schema: 1
 baseline:
   fitos-infra: 84d110ee8cba832751df461fbda02203daa40cd3
-  fitos-backend: c3513108e61646f1052db47302b1855d3823340e
-  fitos-web: 49474c98fa8292fa4371a8fe966d6f043baaa396
+  fitos-backend: e1d355d3652922dc21d9f48a58372c6b9c192596
+  fitos-web: 7a2f06658f87a29f48eb9676723243946448b330
 spec_modules:
   SYS:
     name: System availability

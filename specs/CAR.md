@@ -287,12 +287,10 @@
 - **Verification:** Backend: Automated
 
 ### CAR-R06 · Cardio belongs to the member
-- **Statement:** A cardio session and a cardio draft MUST be reachable only by their owner, MUST belong to the data of the member (included in the export of propose 15 and removed when the member's data is removed, with no audit entry written by this propose), and MUST be removed from every figure when deleted.
+- **Statement:** A cardio session and a cardio draft MUST be reachable only by their owner, MUST belong to the data of the member (included in the export of propose 15 and removed when the member's data is removed, with no audit entry written for them), and MUST be removed from every figure when deleted.
 - **Evidence** (internal):
   - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/history/service.py:87 · owned
   - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/workouts/service.py:18 · current_draft
-
-
 
 #### CAR-031 · Another member cannot reach a cardio session or draft
 - **Type:** Failure
@@ -454,3 +452,4 @@
 | --- | --- | --- | --- |
 | v0.9.0 | v0.9.0 | Delivery | CAR-001, CAR-002, CAR-003, CAR-004, CAR-005, CAR-006, CAR-007, CAR-008, CAR-009, CAR-010, CAR-011, CAR-012, CAR-013, CAR-014, CAR-015, CAR-016, CAR-017, CAR-018, CAR-019, CAR-020, CAR-021, CAR-022, CAR-023, CAR-024, CAR-025, CAR-026, CAR-027, CAR-028, CAR-029, CAR-030, CAR-031, CAR-032, CAR-033, CAR-034, CAR-035, CAR-036, CAR-037, CAR-038, CAR-039, CAR-040, CAR-041, CAR-042, CAR-043, CAR-044, CAR-045, CAR-R01, CAR-R02, CAR-R03, CAR-R04, CAR-R05, CAR-R06, CAR-R07, CAR-R08 |
 | v0.9.1 | v0.9.1 | Delivery | CAR-043, CAR-046, CAR-047 |
+| v0.9.2 | v0.9.2 | Delivery | CAR-R06 |

@@ -182,10 +182,10 @@
 - **Verification:** Web: Automated
 
 ### TRP-R05 · Entreno in Progreso and the week summary
-- **Statement:** The Entreno week summary MUST show the sessions of both kinds, the strength volume, the active days and the target of the current week with the action Editar objetivo, once the member has a session; the Entreno segment of Progreso MUST show the same figures with the target as read-only context, the records, the exercise progression with a strength exercise selector, the weekly volume bars and the Cardio block.
+- **Statement:** The Entreno week summary MUST show the sessions of both kinds, the strength volume, the active days and the target of the current week with the action Editar objetivo, once the member has a session; the Entreno segment of Progreso MUST show the sessions of both kinds, the strength volume and the target as read-only context but not the active days, which only the week summary shows, the records, the exercise progression with a strength exercise selector, the weekly volume bars and the Cardio block.
 - **Evidence** (internal):
-  - fitos-web@d00b033da6b4304e3e4d8f769782ffd172f9a334 app/progress/WeekSummary.tsx:15 · WeekSummary
-  - fitos-web@d00b033da6b4304e3e4d8f769782ffd172f9a334 app/progress/WeekProgress.tsx:15 · WeekProgress
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/progress/WeekSummary.tsx:15 · WeekSummary
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/progress/WeekProgress.tsx:15 · WeekProgress
 
 #### TRP-017 · The week summary lets the member edit the target
 - **Type:** Success
@@ -201,9 +201,8 @@
 - **Priority:** High
 - **Given** a member with several weeks of sessions
 - **When** the member opens Progreso and selects Entreno
-- **Then** the segment shows the week figures with the read-only target, the records list, the exercise progression with a selector and the weekly volume bars, each chart with a text summary and a table
-- **Verification:** Web: Manual
-
+- **Then** the segment shows the sessions, the volume and the read-only target of the week, the records list, the exercise progression with a selector and the weekly volume bars, each chart with a text summary and a table
+- **Verification:** Web: Automated
 
 #### TRP-020 · Entreno in Progreso works at three widths
 - **Type:** Success
@@ -213,12 +212,10 @@
 - **Verification:** Web: Manual
 
 ### TRP-R06 · Cardio in the target, days and streak
-- **Statement:** A cardio session MUST count as a session in the weekly target, in the active days and in the training streak exactly as a strength session does, and MUST NOT create volume, records, new records or exercise progression; the exercise selector and the weekly volume of Progreso MUST stay strength only and MUST NOT switch to duration or distance for any range.
+- **Statement:** A cardio session MUST count as a session in the weekly target, in the active days and in the training streak exactly as a strength session does, and MUST NOT create volume, records, new records or exercise progression; the exercise selector and the weekly volume of Progreso MUST stay strength only and MUST NOT switch to duration or distance.
 - **Evidence** (internal):
   - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/progress/streak.py:13 · local_days
   - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/progress/records.py:128 · weekly_volume
-
-
 
 #### TRP-022 · Cardio sessions reach the weekly target
 - **Type:** Success
@@ -271,7 +268,7 @@
 - **Verification:** Backend: Automated
 
 
-#### TRP-028 · Progreso does not switch the volume for a mostly cardio range
+#### TRP-028 · The weekly volume stays strength only when most sessions are cardio
 - **Type:** Success
 - **Priority:** High
 - **Given** Progreso Entreno where most sessions of the last 12 weeks are cardio
@@ -279,12 +276,11 @@
 - **Then** the volume bars and their text summary describe strength only and say nothing about a switch, the selector lists strength exercises only and the cardio sits only in the Cardio block
 - **Verification:** Web: Automated
 
-
 #### TRP-029 · The week summary counts cardio sessions
 - **Type:** Success
 - **Given** a week with a strength session of 1000 kg and a cardio session
 - **When** the member opens the Entreno week summary and Progreso
-- **Then** the sessions show 2 against the target, the active days count both, the volume shows 1000 kg and the cardio adds nothing to it
+- **Then** the Entreno week summary shows 2 sessions against the target, the active days count both and the volume shows 1000 kg, and Progreso Entreno shows the same 2 sessions and the 1000 kg with the target read-only and without active days, so the cardio adds nothing to the volume
 - **Verification:** Web: Automated
 
 ### TRP-R07 · Cardio block in Progreso
@@ -343,3 +339,4 @@
 | v0.7.1 | v0.7.1 | Delivery | TRP-021, TRP-R04 |
 | v0.9.0 | v0.9.0 | Delivery | TRP-022, TRP-023, TRP-024, TRP-025, TRP-026, TRP-027, TRP-028, TRP-029, TRP-030, TRP-031, TRP-032, TRP-033, TRP-034, TRP-R04, TRP-R05, TRP-R06, TRP-R07 |
 | v0.9.1 | v0.9.1 | Delivery | TRP-020, TRP-034 |
+| v0.9.2 | v0.9.2 | Delivery | TRP-018, TRP-028, TRP-029, TRP-R05, TRP-R06 |

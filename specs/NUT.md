@@ -60,8 +60,7 @@
 - **Given** a member who never opened Nutrición
 - **When** the member reads the meal labels
 - **Then** Desayuno, Comida, Cena and Snacks are returned in that order
-- **Verification:** Backend: Automated · Web: Manual
-
+- **Verification:** Backend: Automated · Web: Automated
 
 #### NUT-007 · A ninth meal label is rejected
 - **Type:** Failure
@@ -76,8 +75,7 @@
 - **Given** a member with entries under Snacks
 - **When** the member renames Snacks to Merienda and moves it before Cena
 - **Then** the new name and order apply to every date and the existing entries appear under Merienda
-- **Verification:** Backend: Automated · Web: Manual
-
+- **Verification:** Backend: Automated · Web: Automated
 
 #### NUT-009 · A label with entries cannot be removed
 - **Type:** Failure
@@ -139,29 +137,25 @@
 - **Given** a member in Europe/Madrid at 23:30 UTC on 31 December
 - **When** the member logs an entry for 2 January and another for 1 January
 - **Then** 2 January is rejected with 422 future_date, 1 January is accepted because it is today in the member's timezone, and the web shows a future day without add actions
-- **Verification:** Backend: Automated · Web: Manual
-
+- **Verification:** Backend: Automated · Web: Automated
 
 #### NUT-016 · Editing an entry recalculates from its snapshot
 - **Type:** Success
 - **Given** an entry of 50 g of Avena whose food was edited afterwards
 - **When** the member changes the quantity to 100 g and moves it to Cena
 - **Then** the values are recomputed from the snapshot, not from the edited food, and the entry appears under Cena
-- **Verification:** Backend: Automated · Web: Manual
-
+- **Verification:** Backend: Automated · Web: Automated
 
 #### NUT-017 · Deleting an entry updates the day
 - **Type:** Success
 - **Given** a day with two entries
 - **When** the member deletes one and another member requests the same entry
 - **Then** the totals drop by its values, the owner gets 204 and the other member gets 404
-- **Verification:** Backend: Automated · Web: Manual
+- **Verification:** Backend: Automated · Web: Automated
 
 ### NUT-R04 · Quick entry
-- **Statement:** The member MUST be able to log kcal and macros typed directly, always marked as a quick entry without a food, with optional fiber, kcal above zero and macros not negative, and an incoherent combination MUST warn without blocking.
+- **Statement:** The member MUST be able to log kcal and macros typed directly, always marked as a quick entry without a food, with optional fiber, kcal above zero and macros not negative, and an incoherent combination, with kcal differing more than 20 % of the typed kcal from 4 kcal per gram of protein and carbohydrates and 9 per gram of fat, MUST warn without blocking.
 - **Evidence** (internal): fitos-backend@66d19ed14335818b89e00d280496c16f68a99a49 app/nutrition/entries.py:77 · create_quick
-
-
 
 #### NUT-018 · A quick entry is saved and badged
 - **Type:** Success
@@ -183,8 +177,8 @@
 - **Type:** Success
 - **Given** a quick entry whose macros imply far fewer kcal than typed
 - **When** the member saves 900 kcal with 10 g protein, 10 g carbohydrates and 5 g fat
-- **Then** the entry is saved with a coherence warning when kcal differ more than 20 % from 4/4/9 and the web shows the warning
-- **Verification:** Backend: Automated · Web: Manual
+- **Then** the entry is saved with a coherence warning when kcal differ more than 20 % of the typed kcal from 4/4/9 and the web shows the warning
+- **Verification:** Backend: Automated · Web: Automated
 
 ### NUT-R05 · Day view
 - **Statement:** Día MUST list the entries of the selected date grouped by meal label and show the day totals of kcal, protein, carbohydrates and fat computed in code from the entries, plus fiber only from entries that have it and marked partial, showing no totals instead of zeros on an empty day and rounding only for display.
@@ -268,12 +262,10 @@
 
 #### NUT-029 · Each new nutrition screen has an accepted concept
 - **Type:** Success
-- **Given** the Día and add food screens built by this propose
+- **Given** the Día and add food screens, each with its concept file
 - **When** the concepts are reviewed against the design gates
 - **Then** each concept meets the gates, reuses the shell patterns and is listed in DESIGN.md generatedConcepts
 - **Verification:** Web: Manual
-
-
 
 ### NUT-R08 · Prefilled nutrient values use the app format
 - **Statement:** A food form prefilled from another source, such as an Open Food Facts copy, MUST show every nutrient value rounded to at most one decimal and with the decimal comma, never the raw float of the source.
@@ -295,3 +287,4 @@
 | --- | --- | --- | --- |
 | v0.2.0 | v0.2.0 | Delivery | NUT-001, NUT-002, NUT-003, NUT-004, NUT-005, NUT-006, NUT-007, NUT-008, NUT-009, NUT-010, NUT-011, NUT-012, NUT-013, NUT-014, NUT-015, NUT-016, NUT-017, NUT-018, NUT-019, NUT-020, NUT-021, NUT-022, NUT-023, NUT-024, NUT-025, NUT-026, NUT-027, NUT-028, NUT-029, NUT-R01, NUT-R02, NUT-R03, NUT-R04, NUT-R05, NUT-R06, NUT-R07 |
 | v0.9.1 | v0.9.1 | Delivery | NUT-030, NUT-R08 |
+| v0.9.2 | v0.9.2 | Delivery | NUT-006, NUT-008, NUT-015, NUT-016, NUT-017, NUT-020, NUT-029, NUT-R04 |

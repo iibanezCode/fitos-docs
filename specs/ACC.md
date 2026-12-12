@@ -153,14 +153,12 @@
 - **Then** in kg they read «83,8 kg», «80 kg», «5837 kg», «16.716 kg» and «29.961,3 kg», in lb they keep at most one decimal with a comma, and none contains a decimal point
 - **Verification:** Web: Automated
 
-
 #### ACC-015 · Every screen shows the Spanish format
 - **Type:** Success
 - **Given** a member with sessions, records, an exercise progression and a weekly volume whose figures have decimals or five digits
 - **When** the member opens Entreno, Progreso with the Entreno segment, a session detail, the history and Hoy
 - **Then** the records, the chart summaries and axes, the tables, the week summary, the session detail, the history and the Hoy tiles show weights and volumes with the decimal comma and, from five digits, the dot as thousands separator, and none shows a decimal point
 - **Verification:** Web: Manual
-
 
 ### ACC-R06 · Decimal entry with comma or point
 - **Statement:** Every numeric field of the web that takes a decimal value (weight and load of the logger, body weight and measurements, cardio distance, food and recipe quantities and servings, and nutrition targets) MUST accept the comma and the point as the decimal separator whatever the language of the browser, through one shared parser, MUST show the value back with the decimal comma and MUST reject any other text with a message in Spanish; integer fields MUST keep a numeric keypad.
@@ -193,3 +191,4 @@
 | v0.1.0 | v0.1.0 | Delivery | ACC-001, ACC-002, ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-008, ACC-009, ACC-010, ACC-011, ACC-012, ACC-013, ACC-R01, ACC-R02, ACC-R03, ACC-R04 |
 | v0.7.1 | v0.7.1 | Delivery | ACC-014, ACC-015, ACC-R05 |
 | v0.9.1 | v0.9.1 | Delivery | ACC-016, ACC-017, ACC-R06 |
+| v0.9.2 | v0.9.2 | Delivery | ACC-014, ACC-015 |

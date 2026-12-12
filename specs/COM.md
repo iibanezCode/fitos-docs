@@ -108,10 +108,8 @@
 - **Verification:** Backend: Automated
 
 ### COM-R03 · Allowlist and viewer projection
-- **Statement:** The server MUST return to each viewer only the allowlisted fields that the viewer's relation allows (self, friend, none), with a hidden field absent and never zero; it MUST NOT expose weight, waist, measurements, nutrition, routines, imports, professional data or assistant content under any viewer or plan; a profile with nothing visible, an unknown handle, a released handle and a blocked member MUST all answer the same not-found; visibility and block MUST be re-checked on every request, responses MUST NOT be cached and MUST be marked noindex, and profile lookups MUST be rate-limited per IP.
+- **Statement:** The server MUST return to each viewer only the allowlisted fields that the viewer's relation allows (self, friend, none), with a hidden field absent and never zero; it MUST NOT expose weight, waist, measurements, nutrition, routines, imports, professional data or assistant content under any viewer or plan; a profile with nothing visible, an unknown handle, a released handle and a blocked member MUST all answer the same not-found, except that filing a report (COM-R06) still succeeds with a block in either direction; visibility and block MUST be re-checked on every request, responses MUST NOT be cached and MUST be marked noindex, and profile lookups, handle changes and friend requests MUST share one limit of 60 requests per minute per IP.
 - **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/profiles.py:34 · project
-
-
 
 #### COM-012 · A friend sees the friends fields
 - **Type:** Success
@@ -327,10 +325,8 @@
 - **Verification:** Backend: Automated
 
 ### COM-R05 · Blocks
-- **Statement:** A block MUST take effect immediately in both directions: it MUST remove the friendship and the pending requests, hide both profiles, delete the social notifications of the pair and prevent new requests, without telling the blocked member; the blocker MUST be able to list and remove blocks, and removing one MUST NOT restore the friendship.
+- **Statement:** A block MUST take effect immediately in both directions: it MUST remove the friendship and the pending requests, hide both profiles, delete the social notifications of the pair and prevent new requests, without telling the blocked member; the blocker MUST be able to list and remove blocks, and removing one MUST NOT restore the friendship; a block MUST NOT stop either member from filing a report against the other (see COM-R06).
 - **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/blocks.py:21 · create
-
-
 
 #### COM-036 · A block works at once in both directions
 - **Type:** Success
@@ -381,10 +377,8 @@
 - **Verification:** Web: Automated
 
 ### COM-R06 · Reports and audit
-- **Statement:** A member MUST be able to report another member with a reason and an optional note of at most 500 characters; reports MUST be limited to 5 per member per 24 hours and one open report per reporter and reported member; each report MUST be stored open with a snapshot of what the reporter could see, MUST write an audit event with pseudonyms only, MUST email the operator and MUST NOT notify anyone or change visibility, a friendship or a block; the reporter MUST get only a generic confirmation; reports and their snapshots MUST be deleted after 12 months; there MUST be no administration console or admin role; blocks and visibility changes MUST also be audited.
+- **Statement:** A member MUST be able to report another member with a reason and an optional note of at most 500 characters, also when a block exists in either direction between them, answering not-found only for an unknown handle; reports MUST be limited to 5 per member per 24 hours and one open report per reporter and reported member; each report MUST be stored open with a snapshot of what the reporter could see, MUST write an audit event with pseudonyms only, MUST email the operator and MUST NOT notify anyone or change visibility, a friendship or a block; the reporter MUST get only a generic confirmation; reports and their snapshots MUST be deleted after 12 months; there MUST be no administration console or admin role; blocks and visibility changes MUST also be audited.
 - **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/reports.py:55 · create
-
-
 
 #### COM-042 · A report is filed
 - **Type:** Success
@@ -493,12 +487,10 @@
 - **Verification:** Backend: Automated
 
 ### COM-R08 · Notifications and the bell
-- **Statement:** Friend requests and their acceptance MUST create in-app notifications in the social group, nothing else in this propose; the member MUST be able to list them newest first in pages, read the single unread count and mark some or all as read; the bell MUST show one unread count with no per-type badges, capped as 99+, and `/app/notificaciones` MUST list the notifications grouped by type with a mark-all-read action and an empty state; there MUST be no streak-pressure notification.
+- **Statement:** Friend requests and their acceptance MUST create in-app notifications in the social group and no other community event MUST create a notification; the member MUST be able to list them newest first in pages, read the single unread count and mark some or all as read; the bell MUST show one unread count with no per-type badges, capped as 99+, and `/app/notificaciones` MUST list the notifications grouped by type with a mark-all-read action and an empty state; there MUST be no streak-pressure notification.
 - **Evidence** (internal):
   - fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/notifications.py:16 · notify
   - fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 app/community/Bell.tsx:6 · Bell
-
-
 
 #### COM-053 · A request notifies the recipient
 - **Type:** Success
@@ -708,20 +700,18 @@
 
 #### COM-074 · The concept files are complete
 - **Type:** Success
-- **Given** the concept manifest of propose 14
+- **Given** the concept manifest of Comunidad
 - **When** the design gates test reads it
 - **Then** it lists the Comunidad concepts with viewports 390 and 1280, themes light and dark, the states empty, loading, error and saved, Spanish copy, semantic tokens and no hex colors
 - **Verification:** Web: Automated
-
 
 #### COM-075 · The Comunidad concepts are accepted
 - **Type:** Success
 - **Priority:** High
 - **Given** the concepts of Comunidad: friend list without rank, requests, public profile preview, privacy controls, block and report sheets, the private state and the safe not-found
 - **When** they are reviewed against the design gates and DESIGN.md
-- **Then** each meets the gates with no playful or gamified language, reuses the canvas, cards and scale, and is listed in DESIGN.md generatedConcepts with an acceptance date before the UI tasks start
+- **Then** each meets the gates with no playful or gamified language, reuses the canvas, cards and scale, and is listed in DESIGN.md generatedConcepts with an acceptance date
 - **Verification:** Web: Manual
-
 
 #### COM-076 · Comunidad works at every width and theme
 - **Type:** Success
@@ -750,3 +740,4 @@
 | --- | --- | --- | --- |
 | v0.8.0 | v0.8.0 | Delivery | COM-001, COM-002, COM-003, COM-004, COM-005, COM-006, COM-007, COM-008, COM-009, COM-010, COM-011, COM-012, COM-013, COM-014, COM-015, COM-016, COM-017, COM-018, COM-019, COM-020, COM-021, COM-022, COM-023, COM-024, COM-025, COM-026, COM-027, COM-028, COM-029, COM-030, COM-031, COM-032, COM-033, COM-034, COM-035, COM-036, COM-037, COM-038, COM-039, COM-040, COM-041, COM-042, COM-043, COM-044, COM-045, COM-046, COM-047, COM-048, COM-049, COM-050, COM-051, COM-052, COM-053, COM-054, COM-055, COM-056, COM-057, COM-058, COM-059, COM-060, COM-061, COM-062, COM-063, COM-064, COM-065, COM-066, COM-067, COM-068, COM-069, COM-070, COM-071, COM-072, COM-073, COM-074, COM-075, COM-076, COM-077, COM-078, COM-R01, COM-R02, COM-R03, COM-R04, COM-R05, COM-R06, COM-R07, COM-R08, COM-R09, COM-R10, COM-R11, COM-R12 |
 | v0.9.1 | v0.9.1 | Delivery | COM-069, COM-070, COM-076, COM-079, COM-080, COM-081 |
+| v0.9.2 | v0.9.2 | Delivery | COM-074, COM-075, COM-R03, COM-R05, COM-R06, COM-R08 |

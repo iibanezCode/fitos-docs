@@ -395,11 +395,10 @@
 
 #### AIA-040 · The chat concept is accepted
 - **Type:** Success
-- **Given** the Asistente screen built by this propose
+- **Given** the Asistente screen with its concept file
 - **When** the concept is reviewed against the design gates
-- **Then** it meets the gates at 390 and 1280 px in light and dark, reuses the shell patterns, shows empty, loading, degraded, off and action card states, and is listed in DESIGN.md generatedConcepts with an acceptance date before the chat UI task starts
+- **Then** it meets the gates at 390 and 1280 px in light and dark, reuses the shell patterns, shows empty, loading, degraded, off and action card states, and is listed in DESIGN.md generatedConcepts with an acceptance date
 - **Verification:** Web: Manual
-
 
 #### AIA-041 · The AI settings reach only the backend
 - **Type:** Success
@@ -422,3 +421,4 @@
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.3.0 | v0.3.0 | Delivery | AIA-001, AIA-002, AIA-003, AIA-004, AIA-005, AIA-006, AIA-007, AIA-008, AIA-009, AIA-010, AIA-011, AIA-012, AIA-013, AIA-014, AIA-015, AIA-016, AIA-017, AIA-018, AIA-019, AIA-020, AIA-021, AIA-022, AIA-023, AIA-024, AIA-025, AIA-026, AIA-027, AIA-028, AIA-029, AIA-030, AIA-031, AIA-032, AIA-033, AIA-034, AIA-035, AIA-036, AIA-037, AIA-038, AIA-039, AIA-040, AIA-041, AIA-042, AIA-R01, AIA-R02, AIA-R03, AIA-R04, AIA-R05, AIA-R06, AIA-R07, AIA-R08, AIA-R09 |
+| v0.9.2 | v0.9.2 | Delivery | AIA-040 |

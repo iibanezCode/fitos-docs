@@ -5,7 +5,10 @@
 
 ### RTN-R01 · Exercise catalog
 - **Statement:** The catalog MUST offer about 60 strength exercises and six cardio exercises with Spanish names and stable English slugs, keep muscle group and equipment without exposing them, and match searches ignoring letter case but not accents.
-- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/catalog/router.py:14 · exercises
+- **Evidence** (internal):
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/catalog/router.py:14 · exercises
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/catalog/service.py:78 · picker
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e alembic/versions/0021_cardio.py:34 · upgrade
 
 #### RTN-001 · Search matches the Spanish name ignoring case
 - **Type:** Success
@@ -31,8 +34,10 @@
 - **Verification:** Backend: Automated
 
 ### RTN-R02 · Create and edit routines
-- **Statement:** A routine MUST have a name and at least one ordered exercise with target sets and reps; edits MUST affect only sessions started afterwards; an archived routine MUST NOT be edited.
-- **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/routines/service.py:28 · save
+- **Statement:** A routine MUST have a name and at least one ordered exercise with the targets of its kind, sets and reps for a strength routine and a duration or a distance for a cardio routine (RTN-R05); edits MUST affect only sessions started afterwards; an archived routine MUST NOT be edited.
+- **Evidence** (internal):
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/routines/service.py:88 · save
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/routines/service.py:72 · check_shape
 
 #### RTN-004 · A member creates a routine
 - **Type:** Success
@@ -83,13 +88,12 @@
 - **Verification:** Web: Automated
 
 
-#### RTN-010 · A routine offers its actions in the detail
+#### RTN-010 · The routine cards have no overflow menu
 - **Type:** Success
-- **Given** a member viewing an active routine, and an archived one
-- **When** the member looks for actions in each detail
-- **Then** the active one offers Editar, Empezar, Duplicar, Archivar and Eliminar, with no overflow menu on the cards, and the archived one offers Restaurar, Duplicar and Eliminar
+- **Given** a member viewing Rutinas with active routines
+- **When** the member looks at the cards
+- **Then** no card has an overflow menu and the actions of a routine are offered in its detail, as RTN-017 describes
 - **Verification:** Web: Manual
-
 
 ### RTN-R03 · Routine lifecycle
 - **Statement:** The member MUST be able to duplicate, archive, restore and delete their own routines. A duplicate MUST be a new active routine named after the original with « (copia)» appended, with the same notes and ordered exercises. An archived routine MUST stay readable but MUST NOT be edited or started, and only active routines MUST be listed by default and offered to start. Deletion MUST be definitive for the member, MUST NOT be offered again, and neither archiving nor deleting MUST remove finished sessions, their routine name or a draft already started from the routine. No member MUST reach another member's routines.
@@ -174,11 +178,10 @@
 - **Verification:** Web: Manual
 
 ### RTN-R04 · Routine from a session
-- **Statement:** The member MUST be able to create a routine from one of their finished sessions: an active routine with the session exercises in order, one item per session exercise, target sets equal to its completed sets and target reps equal to the reps of its first set, named by the member or after the session, leaving the session unchanged and unlinked; the finish summary of a free session MUST offer Guardar como rutina with the name prefilled.
+- **Statement:** The member MUST be able to create a routine from one of their finished strength sessions: an active routine with the session exercises in order, one item per session exercise, target sets equal to its completed sets and target reps equal to the reps of its first set, named by the member or after the session, leaving the session unchanged and unlinked; the finish summary of a free session MUST offer Guardar como rutina with the name prefilled; a cardio session cannot be saved as a routine (RTN-R05).
 - **Evidence** (internal):
-  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/routines/service.py:115 · from_session
-  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/sessions/FinishSummary.tsx:17 · FinishSummary
-
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/routines/service.py:183 · from_session
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/sessions/FinishSummary.tsx:17 · FinishSummary
 
 #### RTN-020 · A free session is saved as a routine
 - **Type:** Success
@@ -328,3 +331,4 @@
 | v0.8.0 | v0.8.0 | Delivery | RTN-020, RTN-021, RTN-022, RTN-023, RTN-024, RTN-025, RTN-R04 |
 | v0.9.0 | v0.9.0 | Delivery | RTN-026, RTN-027, RTN-028, RTN-029, RTN-030, RTN-031, RTN-032, RTN-033, RTN-034, RTN-R01, RTN-R05 |
 | v0.9.1 | v0.9.1 | Delivery | RTN-019, RTN-034, RTN-035 |
+| v0.9.2 | v0.9.2 | Delivery | RTN-010, RTN-R01, RTN-R02, RTN-R04 |

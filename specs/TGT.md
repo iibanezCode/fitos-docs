@@ -4,10 +4,8 @@
 
 
 ### TGT-R01 · Daily target
-- **Statement:** The member MUST be able to set a manual daily target of kcal, protein, carbohydrates and fat with optional fiber, effective from today, with a warning that never blocks saving when kcal differ more than 20 % from 4 kcal per gram of protein and carbohydrates and 9 per gram of fat, and the app MUST never invent a target, and no member MUST reach another member's targets.
+- **Statement:** The member MUST be able to set a manual daily target of kcal, protein, carbohydrates and fat with optional fiber, effective from today, with a warning that never blocks saving when kcal differ more than 20 % of the typed kcal from 4 kcal per gram of protein and carbohydrates and 9 per gram of fat, and the app MUST never invent a target, and no member MUST reach another member's targets.
 - **Evidence** (internal): fitos-backend@42ccc7c889feb60cb0bea369f731f02d8ba3489b app/nutrition/targets.py:53 · put_target
-
-
 
 #### TGT-001 · A target is set from today
 - **Type:** Success
@@ -178,11 +176,10 @@
 
 #### TGT-019 · The target screens have an accepted concept
 - **Type:** Success
-- **Given** the Objetivo segment and the Día summary with remaining built by this propose
+- **Given** the Objetivo segment and the Día summary with remaining, each with its concept file
 - **When** the concept is reviewed against the design gates
 - **Then** it meets the gates, reuses the shell patterns and is listed in DESIGN.md generatedConcepts
 - **Verification:** Web: Manual
-
 
 ## 11. History
 
@@ -190,3 +187,4 @@
 | --- | --- | --- | --- |
 | v0.4.0 | v0.4.0 | Delivery | TGT-001, TGT-002, TGT-003, TGT-004, TGT-005, TGT-006, TGT-007, TGT-008, TGT-009, TGT-010, TGT-011, TGT-012, TGT-013, TGT-014, TGT-015, TGT-016, TGT-017, TGT-018, TGT-019, TGT-R01, TGT-R02, TGT-R03, TGT-R04, TGT-R05 |
 | v0.4.1 | v0.4.1 | Delivery | TGT-018 |
+| v0.9.2 | v0.9.2 | Delivery | TGT-019, TGT-R01 |

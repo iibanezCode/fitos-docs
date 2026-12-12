@@ -6,9 +6,10 @@
 ### HIS-R01 · Session history
 - **Statement:** History MUST list finished sessions of both kinds newest first, show the detail of the member's own sessions, and delete a session after confirmation so that it no longer counts; a strength row shows routine, duration, sets and volume and a cardio row shows duration and, when there is distance, distance and pace.
 - **Evidence** (internal):
-  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/history/router.py:14 · sessions
-  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/history/router.py:27 · remove
-  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/history/ConfirmDelete.tsx:5 · ConfirmDelete
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/history/router.py:14 · sessions
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/history/router.py:27 · remove
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/history/service.py:59 · item
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/history/ConfirmDelete.tsx:5 · ConfirmDelete
 
 #### HIS-001 · Finished sessions are listed newest first
 - **Type:** Success
@@ -44,10 +45,10 @@
 - **Verification:** Backend: Automated · Web: Manual
 
 ### HIS-R02 · Weekly progress
-- **Statement:** Progreso MUST show the completed sessions, strength and cardio, and the volume of the strength sessions of the current Monday-to-Sunday week in the member's timezone, where volume is the sum of load times reps of completed sets, a cardio session adds no volume and a session belongs to the week of its started_at.
+- **Statement:** Progreso MUST show the completed sessions, strength and cardio, and the volume of the strength sessions of the current Monday-to-Sunday week in the member's timezone, where volume is the sum of load times reps of completed sets, a cardio session adds no volume and a session belongs to the week of its started_at; what the Entreno segment of Progreso shows is defined by TRP-R05.
 - **Evidence** (internal):
-  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/progress/service.py:27 · week_progress
-  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/progress/WeekProgress.tsx:14 · WeekProgress
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/progress/service.py:28 · week_progress
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/progress/WeekProgress.tsx:15 · WeekProgress
 
 #### HIS-005 · The weekly figures count the week's sessions
 - **Type:** Success
@@ -106,14 +107,6 @@
 - **When** the member reads today's sessions
 - **Then** only those started on the member's current local day are listed
 - **Verification:** Backend: Automated
-
-
-#### HIS-012 · Progreso shows the weekly segment
-- **Type:** Success
-- **Given** a member with sessions this week
-- **When** the member opens Progreso and selects Entreno
-- **Then** the segment shows the sessions and the volume of the week, with the target as read-only context
-- **Verification:** Web: Manual
 
 
 ### HIS-R03 · Cardio in History and in the weekly figures
@@ -206,6 +199,11 @@
 - **Then** the rows and the detail follow the shell patterns and nothing is clipped
 - **Verification:** Web: Manual
 
+
+## 10. Obsolete
+
+- HIS-012 · Progreso shows the weekly segment · obsolete v0.9.2
+
 ## 11. History
 
 | Date | Source | Change | IDs |
@@ -213,3 +211,4 @@
 | v0.1.0 | v0.1.0 | Delivery | HIS-001, HIS-002, HIS-003, HIS-004, HIS-005, HIS-006, HIS-007, HIS-008, HIS-009, HIS-010, HIS-011, HIS-012, HIS-R01, HIS-R02 |
 | v0.7.0 | v0.7.0 | Delivery | HIS-012 |
 | v0.9.0 | v0.9.0 | Delivery | HIS-013, HIS-014, HIS-015, HIS-016, HIS-017, HIS-018, HIS-019, HIS-020, HIS-021, HIS-022, HIS-R01, HIS-R02, HIS-R03 |
+| v0.9.2 | v0.9.2 | Delivery | HIS-012, HIS-R01, HIS-R02 |

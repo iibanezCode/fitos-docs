@@ -6,8 +6,9 @@
 ### SES-R01 · Session draft
 - **Statement:** A member MUST have at most one draft, strength or cardio, with an integer version; starting a strength routine MUST create one pending set per target set with the target reps and an empty load, and starting a cardio routine MUST create one idle entry per item; a draft MUST be resumable on another device.
 - **Evidence** (internal):
-  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/workouts/service.py:42 · start
-  - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/workouts/service.py:13 · current_draft
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/workouts/service.py:61 · start
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/workouts/service.py:18 · current_draft
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/routines/snapshot.py:7 · start_from_routine
 
 #### SES-001 · Starting a routine creates the draft
 - **Type:** Success
@@ -26,13 +27,12 @@
 - **Verification:** Backend: Automated
 
 
-#### SES-003 · The member chooses what to do with the draft
+#### SES-003 · Starting a routine with a draft asks what to do
 - **Type:** Success
 - **Given** a member with a draft who starts a routine
 - **When** the web asks
-- **Then** a sheet offers continue, discard and start, or cancel
+- **Then** a sheet offers Continuar, Descartar y empezar and Cancelar
 - **Verification:** Web: Automated
-
 
 #### SES-004 · A draft saved on one device resumes on another
 - **Type:** Success
@@ -432,3 +432,4 @@
 | v0.8.0 | v0.8.0 | Delivery | SES-019, SES-020, SES-021, SES-022, SES-023, SES-024, SES-025, SES-026, SES-027, SES-028, SES-029, SES-030, SES-031, SES-032, SES-033, SES-034, SES-035, SES-036, SES-037, SES-038, SES-039, SES-040, SES-041, SES-R05, SES-R06 |
 | v0.9.0 | v0.9.0 | Delivery | SES-042, SES-043, SES-044, SES-045, SES-R01, SES-R07 |
 | v0.9.1 | v0.9.1 | Delivery | SES-017, SES-041 |
+| v0.9.2 | v0.9.2 | Delivery | SES-003, SES-R01 |

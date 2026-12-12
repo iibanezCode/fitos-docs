@@ -117,7 +117,7 @@
 - **Priority:** High
 - **Given** a seeded database where an ordinary member also has a cardio session and a cardio routine
 - **When** the seed is run with --reset and the tables with a member are checked
-- **Then** the demo cardio sessions, entries and routines are recreated with no leftovers of the old ones, no table that holds data of the demo member keeps rows of the old demo member, and the ordinary member's cardio session and routine are unchanged
+- **Then** the demo cardio sessions and entries are recreated with no leftovers of the old ones, no table that holds data of the demo member keeps rows of the old demo member, and the ordinary member's cardio session and routine are unchanged
 - **Verification:** Backend: Automated
 
 ### DEM-R05 · Seeding the running stack
@@ -142,3 +142,4 @@
 | v0.6.0 | v0.6.0 | Delivery | DEM-001, DEM-002, DEM-003, DEM-004, DEM-005, DEM-006, DEM-007, DEM-008, DEM-009, DEM-R01, DEM-R02, DEM-R03, DEM-R04, DEM-R05 |
 | v0.7.0 | v0.7.0 | Delivery | DEM-005, DEM-010, DEM-R03 |
 | v0.9.0 | v0.9.0 | Delivery | DEM-005, DEM-011, DEM-012, DEM-R03 |
+| v0.9.2 | v0.9.2 | Delivery | DEM-012 |

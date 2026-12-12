@@ -6,9 +6,9 @@
 ### EXC-R01 · Custom exercises
 - **Statement:** A member MUST be able to create a custom exercise with a name, a type that is strength or cardio and never changes afterwards and, for a strength exercise only, an optional muscle group and an optional equipment from the allowed lists; a custom exercise MUST be saved as the member's own, MUST appear in their picker, library and routines and sessions, MUST be visible only to its owner and MUST never be offered to or editable by another member.
 - **Evidence** (internal):
-  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:177 · create
-  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:140 · validate
-  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/routines/ExerciseSheet.tsx:1 · ExerciseSheet
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/catalog/service.py:228 · create
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/catalog/service.py:180 · validate
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/routines/ExerciseSheet.tsx:11 · ExerciseSheet
 
 #### EXC-003 · A member creates a custom exercise
 - **Type:** Success
@@ -217,13 +217,11 @@
 - **Verification:** Web: Automated
 
 ### EXC-R05 · Library and detail
-- **Statement:** The library MUST list the catalog and the member's own exercises ordered by name with search, a Mis ejercicios filter and an Archivados view, and the detail of an exercise MUST show its name, its muscle group and equipment when known, the routines that use it, the number of finished sessions and completed sets, the last performance and the best set of the member's finished sessions, with the figures missing shown as «Sin registro» and never as zero; the library MUST be reachable from a link in Rutinas and the detail from the library, and catalog exercises expose no muscle group or equipment.
+- **Statement:** The library MUST list the catalog and the member's own exercises ordered by name with search, a Mis ejercicios filter and an Archivados view, and the detail of a strength exercise MUST show its name, its muscle group and equipment when known, the routines that use it, the number of finished sessions and completed sets, the last performance and the best set of the member's finished sessions, with the figures missing shown as «Sin registro» and never as zero (the detail of a cardio exercise is defined in EXC-R08); the library MUST be reachable from a link in Rutinas and the detail from the library, and catalog exercises expose no muscle group or equipment.
 - **Evidence** (internal):
-  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:72 · library
-  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:98 · history_summary
-  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/exercises/ExerciseLibrary.tsx:13 · ExerciseLibrary
-
-
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/catalog/service.py:87 · library
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/catalog/service.py:138 · history_summary
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/exercises/ExerciseLibrary.tsx:14 · ExerciseLibrary
 
 #### EXC-023 · The library lists the catalog and the own exercises
 - **Type:** Success
@@ -293,12 +291,10 @@
 - **Verification:** Web: Manual
 
 ### EXC-R06 · Picker and creation sheet
-- **Statement:** The exercise picker of the routine editor and of the session logger MUST include the member's own active exercises, marked as propios, and MUST let the member create one from a sheet opened over the picker, without leaving the flow or losing unsaved input; a duplicate name MUST offer the existing exercise, a failed save MUST keep the typed values and offer a retry, and the created exercise MUST be added to the routine or session being edited.
+- **Statement:** The exercise picker of the routine editor and of the session logger MUST include the member's own active exercises of the kind it offers, marked as propios (the cardio pickers are defined in EXC-R08), and MUST let the member create one from a sheet opened over the picker, without leaving the flow or losing unsaved input; a duplicate name MUST offer the existing exercise, a failed save MUST keep the typed values and offer a retry, and the created exercise MUST be added to the routine or session being edited.
 - **Evidence** (internal):
-  - fitos-backend@267422d92348a25f5a0d72b0138e604320a50f1b app/catalog/service.py:65 · picker
-  - fitos-web@a0facb831d0d79e49f5c59a6f78fec6413ee4ede app/routines/ExercisePicker.tsx:7 · ExercisePicker
-
-
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/catalog/service.py:78 · picker
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/routines/ExercisePicker.tsx:7 · ExercisePicker
 
 #### EXC-022 · The picker offers the catalog and the own exercises
 - **Type:** Success
@@ -450,3 +446,4 @@
 | --- | --- | --- | --- |
 | v0.8.0 | v0.8.0 | Delivery | EXC-001, EXC-002, EXC-003, EXC-004, EXC-005, EXC-006, EXC-007, EXC-008, EXC-009, EXC-010, EXC-011, EXC-012, EXC-013, EXC-014, EXC-015, EXC-016, EXC-017, EXC-018, EXC-019, EXC-020, EXC-021, EXC-022, EXC-023, EXC-024, EXC-025, EXC-026, EXC-027, EXC-028, EXC-029, EXC-030, EXC-031, EXC-032, EXC-033, EXC-034, EXC-035, EXC-036, EXC-R01, EXC-R02, EXC-R03, EXC-R04, EXC-R05, EXC-R06, EXC-R07 |
 | v0.9.0 | v0.9.0 | Delivery | EXC-005, EXC-037, EXC-038, EXC-039, EXC-040, EXC-041, EXC-042, EXC-043, EXC-044, EXC-045, EXC-R01, EXC-R08 |
+| v0.9.2 | v0.9.2 | Delivery | EXC-R01, EXC-R05, EXC-R06 |

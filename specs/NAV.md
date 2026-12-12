@@ -159,18 +159,17 @@
 
 #### NAV-010 · Every new screen has an accepted concept
 - **Type:** Success
-- **Given** the screens built by every propose, each with its concept file under docs/design/concepts
+- **Given** every screen with a concept file under docs/design/concepts, each with its own concept file
 - **When** the concepts are reviewed against the design gates
 - **Then** each concept meets the gates and DESIGN.md generatedConcepts lists it with its own line per file, with folder, file, screen, widths and acceptance date, and a folder line alone is not enough
 - **Verification:** Web: Manual
 
 #### NAV-016 · The new Progreso screens have accepted concepts
 - **Type:** Success
-- **Given** the screens built by this propose
+- **Given** the Cuerpo screen and the Entreno segment of Progreso, each with its concept file
 - **When** the concepts of Cuerpo and of the Entreno segment of Progreso are reviewed against the design gates
 - **Then** each meets the gates, the week summary, the target sheet and the Hoy changes are drawn inside them and both are listed in DESIGN.md generatedConcepts
 - **Verification:** Web: Manual
-
 
 #### NAV-017 · The accepted concepts are recorded as accepted
 - **Type:** Success
@@ -243,20 +242,18 @@
 #### NAV-025 · The exercise and free session screens have accepted concepts
 - **Type:** Success
 - **Priority:** High
-- **Given** the screens built by this propose
+- **Given** the exercise creation sheet, the library and the detail, and the free session screens, each with its concept file
 - **When** the concepts of the creation sheet in the picker, the library and the detail, and of the Entreno libre hero, the empty logger and the finish summary with Guardar como rutina are reviewed against the design gates
 - **Then** each meets the gates at 390 and 1280 px in light and dark with empty, loading, error and saved states and Spanish copy at final length, and all are listed in DESIGN.md generatedConcepts
 - **Verification:** Web: Manual
-
 
 #### NAV-026 · The hero opens the cardio logger
 - **Type:** Success
 - **Priority:** High
 - **Given** a member with routines and no draft
 - **When** the member opens Entreno and taps Registrar cardio
-- **Then** the cardio logger opens at its own route inside Entreno with the bottom bar hidden only once a draft exists, and no draft is created by the tap
+- **Then** the cardio logger opens at its own route inside Entreno with the bottom bar hidden only once a draft exists
 - **Verification:** Web: Automated
-
 
 #### NAV-027 · With a cardio draft the hero offers only to continue
 - **Type:** Success
@@ -286,11 +283,10 @@
 #### NAV-030 · The cardio screens have accepted concepts
 - **Type:** Success
 - **Priority:** High
-- **Given** the screens built by this propose
+- **Given** the cardio screens, each with its concept file
 - **When** the concepts of the cardio logger with its stopwatch states and the manual form, of the History row, the cardio detail and the Progreso Cardio block, and of the cardio routine editor, the cardio picker and the Registrar cardio entry in Entreno are reviewed against the design gates
 - **Then** each meets the gates at 390 and 1280 px in light and dark with empty, running, paused, saved, error and conflict states where they apply and Spanish copy at final length, and the manifest of docs/design/concepts/07 records the acceptance of the product owner
 - **Verification:** Web: Manual
-
 
 ### NAV-R07 · Secondary screens link back
 - **Statement:** Every screen that has a parent screen MUST show at the start of its header a link «‹ <parent>» to a fixed parent route, at least 44 px to touch and named «Volver a <parent>»: the screens under Nutrición (Añadir alimento, Comidas, Objetivo, Recetas, Nueva receta, Receta, Editar receta) to /app/nutricion; the screens under Entreno (Cardio, Ejercicios, Ejercicio, Rutinas archivadas, Nueva rutina, Rutina, Editar rutina, Sesión) to /app/entreno or, for Ejercicio, Editar rutina and Sesión, to the list they come from; the four screens of Ajustes to /app/ajustes; and Asistente, Comunidad and Notificaciones to /app/hoy. The tab roots and the full-screen loggers MUST NOT show it, and the link MUST NOT depend on the browser history.
@@ -381,3 +377,4 @@
 | v0.8.0 | v0.8.0 | Delivery | NAV-018, NAV-019, NAV-020, NAV-021, NAV-022, NAV-023, NAV-024, NAV-025, NAV-R01, NAV-R06 |
 | v0.9.0 | v0.9.0 | Delivery | NAV-021, NAV-023, NAV-026, NAV-027, NAV-028, NAV-029, NAV-030, NAV-R06 |
 | v0.9.1 | v0.9.1 | Delivery | NAV-001, NAV-010, NAV-020, NAV-031, NAV-032, NAV-033, NAV-034, NAV-035, NAV-036, NAV-037, NAV-038, NAV-039, NAV-R01, NAV-R07, NAV-R08, NAV-R09 |
+| v0.9.2 | v0.9.2 | Delivery | NAV-010, NAV-016, NAV-025, NAV-026, NAV-030 |

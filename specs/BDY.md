@@ -145,8 +145,7 @@
 - **Given** a member with measurements over several weeks, some of them with waist
 - **When** the member opens Cuerpo
 - **Then** the hero shows the latest weight and its change, the weight chart shows the points and the trend with a text summary and a table, the waist chart appears with three waist values, and the history lists date, weight, waist and note with edit and delete
-- **Verification:** Web: Manual
-
+- **Verification:** Web: Automated
 
 #### BDY-016 · The add sheet is quick to fill
 - **Type:** Success
@@ -169,3 +168,4 @@
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.7.0 | v0.7.0 | Delivery | BDY-001, BDY-002, BDY-003, BDY-004, BDY-005, BDY-006, BDY-007, BDY-008, BDY-009, BDY-010, BDY-011, BDY-012, BDY-013, BDY-014, BDY-015, BDY-016, BDY-017, BDY-R01, BDY-R02, BDY-R03 |
+| v0.9.2 | v0.9.2 | Delivery | BDY-015 |
