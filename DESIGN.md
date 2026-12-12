@@ -29,6 +29,13 @@ designAssets:
     - dashboard_general_mineral_wellness_limpio_2 (bright mint dark palette)
   generatedConcepts:
     - docs/design/concepts/01 (propose 01: auth, Entreno home, session logger; mobile, accepted 2026-12-06)
+    - fitos-web docs/design/concepts/01/concept-01.html (auth; 390 and 1280 px, light and dark; accepted 2026-12-06 with the propose 01 concepts)
+    - fitos-web docs/design/concepts/01/concept-03.html (Hoy empty state; 390 and 1280 px, light and dark; accepted 2026-12-06 with the propose 01 concepts)
+    - fitos-web docs/design/concepts/01/concept-04.html (Entreno home; 390 and 1280 px, light and dark; accepted 2026-12-06 with the propose 01 concepts)
+    - fitos-web docs/design/concepts/01/concept-05.html (routine editor; 390 and 1280 px, light and dark; accepted 2026-12-06 with the propose 01 concepts)
+    - fitos-web docs/design/concepts/01/concept-06.html (session logger with the version conflict; 390 and 1280 px, light and dark; accepted 2026-12-06 with the propose 01 concepts)
+    - fitos-web docs/design/concepts/01/concept-07.html (session detail; 390 and 1280 px, light and dark; accepted 2026-12-06 with the propose 01 concepts)
+    - fitos-web docs/design/concepts/01/concept-08.html (Progreso Entreno; 390 and 1280 px, light and dark; accepted 2026-12-06 with the propose 01 concepts)
     - docs/design/concepts/01/identidad-acceso.html (sign in, register and check email; 390 and 1280 px, light and dark; visual base accepted 2026-12-07)
     - docs/design/concepts/01/identidad-recuperacion.html (verification and password recovery; 390 and 1280 px, light and dark; visual base accepted 2026-12-07)
     - fitos-web docs/design/concepts/01/concept-02.html (onboarding; 390 and 1280 px, light and dark; accepted as drawn 2026-12-07; T03 builds it outside the shell at /onboarding)
