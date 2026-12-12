@@ -1,0 +1,632 @@
+title: Specs cleanup
+objective: 'FitOS gets a spec-only cleanup after v0.9.1 with one product change: the
+  web shows every weight with the format of ACC-014 («80 kg», at most one decimal)
+  through one formatter, so the Progreso body tile no longer reads «80,0 kg». Progreso
+  > Entreno is specified as the sessions, the strength volume and the read-only target,
+  with the active days only in the week summary (TRP-R05, TRP-018, TRP-029); HIS-012
+  is retired in favor of TRP-018. OFF-R01 and OFF-R05 say what the code and the contract
+  do, the 20 % base of the nutrition warnings is stated, the community rate limit
+  and the report with a block get their requirement text (COM-R03, COM-R05, COM-R06),
+  routine, exercise and demo texts distinguish strength from cardio, the wording tied
+  to the propose that built a screen is made neutral, and a few duplicated or unlinked
+  verifications are differentiated or linked to the tests that already exist. No new
+  case, no new test and no backend change. Evidence of the requirements modified by
+  v0.9.0 is refreshed. Out of scope: AIA-017/029 and the cardio of the assistant,
+  new cases for pagination, invalid_kind, error order, TRP-002 and kJ, the _map.yaml
+  pins and the product docs outside the catalog.'
+tasks:
+- id: T01
+  repo: fitos-backend
+  title: Reverify the modified backend cases
+  cases:
+  - DEM-012
+  - NUT-006
+  - NUT-008
+  - NUT-015
+  - NUT-016
+  - NUT-017
+  - NUT-020
+- id: T01
+  repo: fitos-web
+  title: Unify the weight formatter into one and reverify the modified web cases
+  cases:
+  - ACC-014
+  - ACC-015
+  - AIA-040
+  - BDY-015
+  - COM-074
+  - COM-075
+  - HIS-012
+  - NAV-010
+  - NAV-016
+  - NAV-025
+  - NAV-026
+  - NAV-030
+  - NUT-006
+  - NUT-008
+  - NUT-015
+  - NUT-016
+  - NUT-017
+  - NUT-020
+  - NUT-029
+  - OFF-039
+  - OFF-051
+  - OFF-052
+  - REC-022
+  - RTN-010
+  - SES-003
+  - TGT-019
+  - TRP-018
+  - TRP-028
+  - TRP-029
+contracts: {}
+points:
+- case: ACC-014
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given weights of 83.8 kg and 80 kg, volumes
+    of 5837 kg, 16716 kg and 29961.3 kg, and the same figures for a member who shows
+    lb, when the shared formatter renders them.'
+  expected: in kg they read «83,8 kg», «80 kg», «5837 kg», «16.716 kg» and «29.961,3
+    kg», in lb they keep at most one decimal with a comma, and none contains a decimal
+    point
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/acc.test.ts
+    name: weights_and_volumes_use_the_decimal_comma
+- case: ACC-015
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with sessions, records, an exercise
+    progression and a weekly volume whose figures have decimals or five digits, the
+    member opens Entreno, Progreso with the Entreno segment, a session detail, the
+    history and Hoy.
+  expected: the records, the chart summaries and axes, the tables, the week summary,
+    the session detail, the history and the Hoy tiles show weights and volumes with
+    the decimal comma and, from five digits, the dot as thousands separator, and none
+    shows a decimal point
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-010
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the concept files of the propose folders
+    01, 04-03, 05, 07, 08ab, 10a, 10bc, 10de, 12bc and 14, the reviewer checks each
+    against the design gates and against DESIGN.md generatedConcepts.
+  expected: each concept meets the gates and DESIGN.md generatedConcepts lists it
+    with its own line per file, with folder, file, screen, widths and acceptance date,
+    and a folder line alone is not enough
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-016
+  id: concept-cuerpo
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the Cuerpo screen and the Entreno segment
+    of Progreso, each with its concept file, the person reviews the Cuerpo concept
+    against the design gates.
+  expected: each meets the gates, the week summary, the target sheet and the Hoy changes
+    are drawn inside them and both are listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-016
+  id: concept-entreno
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the Cuerpo screen and the Entreno segment
+    of Progreso, each with its concept file, the person reviews the Entreno segment
+    concept against the design gates.
+  expected: each meets the gates, the week summary, the target sheet and the Hoy changes
+    are drawn inside them and both are listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-025
+  id: concept-exercises
+  mode: manual
+  platform: Web
+  steps: In the available environment, the person reviews the concepts of the creation
+    sheet, the library and the detail against the design gates.
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    loading, error and saved states and Spanish copy at final length, and all are
+    listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-025
+  id: concept-free-session
+  mode: manual
+  platform: Web
+  steps: In the available environment, the person reviews the concepts of the Entreno
+    libre hero, the empty logger and the finish summary against the design gates.
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    loading, error and saved states and Spanish copy at final length, and all are
+    listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-030
+  id: concept-logger
+  mode: manual
+  platform: Web
+  steps: In the available environment, the person reviews the concepts of the cardio
+    logger with its stopwatch states and of the manual form against the design gates.
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    running, paused, saved, error and conflict states where they apply and Spanish
+    copy at final length, and the manifest of docs/design/concepts/07 records the
+    acceptance of the product owner
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-030
+  id: concept-history-progress
+  mode: manual
+  platform: Web
+  steps: In the available environment, the person reviews the concepts of the History
+    row, the cardio detail and the Progreso Cardio block against the design gates.
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    running, paused, saved, error and conflict states where they apply and Spanish
+    copy at final length, and the manifest of docs/design/concepts/07 records the
+    acceptance of the product owner
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-030
+  id: concept-routines-entry
+  mode: manual
+  platform: Web
+  steps: In the available environment, the person reviews the concepts of the cardio
+    routine editor, the cardio picker and the Registrar cardio entry in Entreno against
+    the design gates.
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    running, paused, saved, error and conflict states where they apply and Spanish
+    copy at final length, and the manifest of docs/design/concepts/07 records the
+    acceptance of the product owner
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-026
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with routines and no draft,
+    when the member opens Entreno and taps Registrar cardio.'
+  expected: the cardio logger opens at its own route inside Entreno with the bottom
+    bar hidden only once a draft exists
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_hero_opens_the_cardio_logger
+- case: AIA-040
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the Asistente screen with its concept
+    file, the concept is reviewed against the design gates.
+  expected: it meets the gates at 390 and 1280 px in light and dark, reuses the shell
+    patterns, shows empty, loading, degraded, off and action card states, and is listed
+    in DESIGN.md generatedConcepts with an acceptance date
+  participants:
+  - fitos-web
+  tests: []
+- case: COM-074
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the concept manifest of Comunidad,
+    when the design gates test reads it.'
+  expected: it lists the Comunidad concepts with viewports 390 and 1280, themes light
+    and dark, the states empty, loading, error and saved, Spanish copy, semantic tokens
+    and no hex colors
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/com.test.tsx
+    name: the_concept_files_are_complete
+- case: COM-075
+  id: web
+  mode: manual
+  platform: Web
+  steps: 'In the available environment, given the concepts of Comunidad: friend list
+    without rank, requests, public profile preview, privacy controls, block and report
+    sheets, the private state and the safe not-found, they are reviewed against the
+    design gates and DESIGN.md.'
+  expected: each meets the gates with no playful or gamified language, reuses the
+    canvas, cards and scale, and is listed in DESIGN.md generatedConcepts with an
+    acceptance date
+  participants:
+  - fitos-web
+  tests: []
+- case: DEM-012
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a seeded database where an ordinary
+    member also has a cardio session and a cardio routine, when the seed is run with
+    --reset and the tables with a member are checked.'
+  expected: the demo cardio sessions and entries are recreated with no leftovers of
+    the old ones, no table that holds data of the demo member keeps rows of the old
+    demo member, and the ordinary member's cardio session and routine are unchanged
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_reset_removes_the_cardio_data_of_the_demo_member_only
+- case: RTN-010
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member viewing Rutinas with active
+    routines, the member looks at the cards.
+  expected: no card has an overflow menu and the actions of a routine are offered
+    in its detail, as RTN-017 describes
+  participants:
+  - fitos-web
+  tests: []
+- case: SES-003
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the web asks.'
+  expected: A sheet offers Continuar, Descartar y empezar and Cancelar.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ses.test.ts
+    name: the_member_chooses_what_to_do_with_the_draft
+- case: TRP-018
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with several weeks of sessions,
+    when the member opens Progreso and selects Entreno.'
+  expected: the segment shows the sessions, the volume and the read-only target of
+    the week, the records list, the exercise progression with a selector and the weekly
+    volume bars, each chart with a text summary and a table
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/trp.test.tsx
+    name: the_entreno_segment_shows_records_progression_and_volume
+- case: TRP-028
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given Progreso Entreno where most sessions
+    of the last 12 weeks are cardio, when the member reads the weekly volume chart,
+    its summary and the exercise selector.'
+  expected: the volume bars and their text summary describe strength only and say
+    nothing about a switch, the selector lists strength exercises only and the cardio
+    sits only in the Cardio block
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/trp.test.tsx
+    name: progreso_does_not_switch_the_volume_for_a_mostly_cardio_range
+- case: TRP-029
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a week with a strength session of
+    1000 kg and a cardio session, when the member opens the Entreno week summary and
+    Progreso.'
+  expected: the Entreno week summary shows 2 sessions against the target, the active
+    days count both and the volume shows 1000 kg, and Progreso Entreno shows the same
+    2 sessions and the 1000 kg with the target read-only and without active days,
+    so the cardio adds nothing to the volume
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/trp.test.tsx
+    name: the_week_summary_counts_cardio_sessions
+- case: BDY-015
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with measurements over several
+    weeks, some of them with waist, when the member opens Cuerpo.'
+  expected: the hero shows the latest weight and its change, the weight chart shows
+    the points and the trend with a text summary and a table, the waist chart appears
+    with three waist values, and the history lists date, weight, waist and note with
+    edit and delete
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/bdy.test.tsx
+    name: cuerpo_shows_the_figures_the_charts_and_the_history
+- case: NUT-006
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member reads the meal labels.'
+  expected: Desayuno, Comida, Cena and Snacks are returned in that order.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_labels
+    name: test_four_meal_labels_exist_by_default
+- case: NUT-006
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member who never opened Nutrición,
+    when the member reads the meal labels.'
+  expected: Desayuno, Comida, Cena and Snacks are returned in that order
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-labels.test.tsx
+    name: four_meal_labels_are_listed_in_order
+- case: NUT-008
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member renames Snacks to Merienda
+    and moves it before Cena.'
+  expected: the new name and order apply to every date and the existing entries appear
+    under Merienda.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_labels
+    name: test_labels_are_renamed_and_reordered_for_all_days
+- case: NUT-008
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with entries under Snacks,
+    when the member renames Snacks to Merienda and moves it before Cena.'
+  expected: the new name and order apply to every date and the existing entries appear
+    under Merienda
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-labels.test.tsx
+    name: labels_are_renamed_and_reordered
+- case: NUT-015
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member logs an entry for 2 January
+    and another for 1 January.'
+  expected: 2 January is rejected with 422 future_date, 1 January is accepted because
+    it is today in the member's timezone, and the web shows a future day without add
+    actions.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_a_future_date_is_read_only
+- case: NUT-015
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member in Europe/Madrid at 23:30
+    UTC on 31 December, when the member logs an entry for 2 January and another for
+    1 January.'
+  expected: 2 January is rejected with 422 future_date, 1 January is accepted because
+    it is today in the member's timezone, and the web shows a future day without add
+    actions
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-day.test.tsx
+    name: a_future_day_is_marked_and_offers_no_add_action
+- case: NUT-016
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member changes the quantity
+    to 100 g and moves it to Cena.'
+  expected: the values are recomputed from the snapshot, not from the edited food,
+    and the entry appears under Cena.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_editing_an_entry_recalculates_from_its_snapshot
+- case: NUT-016
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given an entry of 50 g of Avena whose food
+    was edited afterwards, when the member changes the quantity to 100 g and moves
+    it to Cena.'
+  expected: the values are recomputed from the snapshot, not from the edited food,
+    and the entry appears under Cena
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-entries.test.tsx
+    name: editing_an_entry_recalculates_from_its_snapshot
+- case: NUT-017
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member deletes one and another
+    member requests the same entry.'
+  expected: the totals drop by its values, the owner gets 204 and the other member
+    gets 404.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_entries
+    name: test_deleting_an_entry_updates_the_day
+- case: NUT-017
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a day with two entries, when the
+    member deletes one and another member requests the same entry.'
+  expected: the totals drop by its values, the owner gets 204 and the other member
+    gets 404
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-entries.test.tsx
+    name: deleting_an_entry_updates_the_day
+- case: NUT-020
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member saves 900 kcal with 10
+    g protein, 10 g carbohydrates and 5 g fat.'
+  expected: The entry is saved with a coherence warning when kcal differ more than
+    20 % of the typed kcal from 4/4/9 and the web shows the warning.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_nut_quick
+    name: test_an_incoherent_quick_entry_warns_but_saves
+- case: NUT-020
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a quick entry whose macros imply
+    far fewer kcal than typed, when the member saves 900 kcal with 10 g protein, 10
+    g carbohydrates and 5 g fat.'
+  expected: the entry is saved with a coherence warning when kcal differ more than
+    20 % of the typed kcal from 4/4/9 and the web shows the warning
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nut-entries.test.tsx
+    name: an_incoherent_quick_entry_shows_the_warning_after_saving
+- case: NUT-029
+  id: web-01
+  mode: manual
+  platform: Web
+  steps: Open docs/design/concepts/10a and review the concept for Día (date strip,
+    pinned summary, meals, empty and future states) at 390 and 1280 px in light and
+    dark.
+  expected: The Día concept meets the design gates and is listed in DESIGN.md generatedConcepts.
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-029
+  id: web-02
+  mode: manual
+  platform: Web
+  steps: Open docs/design/concepts/10a and review the concept for add food (search,
+    quantity sheet, manual food, quick entry) at 390 and 1280 px in light and dark.
+  expected: The add food concept meets the design gates and is listed in DESIGN.md
+    generatedConcepts.
+  participants:
+  - fitos-web
+  tests: []
+- case: TGT-019
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the Objetivo segment and the Día summary
+    with remaining, each with its concept file, the concept is reviewed against the
+    design gates.
+  expected: it meets the gates, reuses the shell patterns and is listed in DESIGN.md
+    generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: REC-022
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the Recetas list and the recipe editor,
+    each with its concept file, the concept is reviewed against the design gates.
+  expected: it meets the gates, reuses the shell patterns and is listed in DESIGN.md
+    generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: OFF-039
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a signed-in member, when the member
+    opens Ajustes > Datos y privacidad.'
+  expected: the text «Datos de Open Food Facts (ODbL)» and its link to the source
+    and the licence are shown
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: ajustes_shows_the_attribution
+- case: OFF-051
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the Open Food Facts search screens, each
+    with its concept file, the person reviews the search, detail, copy form and Ajustes
+    attribution concept against the design gates.
+  expected: it meets the gates, reuses the shell patterns, shows empty, loading, error,
+    unavailable and saved states and is listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: OFF-052
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the barcode scan screens, each with its
+    concept file, the person reviews the barcode scan concept against the design gates.
+  expected: it shows the permission, scanning, unreadable, unsupported and denied
+    states with the typed field, meets the gates and is listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+opened: '2026-12-12'
+schema: 1
+state: frozen
+base: 01de84388100efab3f183e0923cb6294ab7a5efe
+approved_by: Igor Ibañez
