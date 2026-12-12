@@ -50,10 +50,10 @@ the shells must be defined explicitly before feature slicing.
 
 | Destination | Canonical entry | Route |
 | --- | --- | --- |
-| **Importar** | Desktop sidebar > Herramientas; tablet top-bar overflow; mobile avatar menu > Herramientas; Hoy data-status card; empty states; import review notification | `/app/importar` |
-| **Asistente** | Desktop sidebar > Herramientas; tablet top-bar overflow; mobile avatar menu > Herramientas (top-bar icon is a pro shortcut); contextual "Preguntar" actions | `/app/asistente` |
-| **Comunidad** | Desktop sidebar > Herramientas; tablet top-bar overflow; mobile avatar menu > Herramientas; Hoy social card | `/app/comunidad` |
-| **Ajustes y privacidad** | Account row in the desktop/tablet shell; avatar menu on mobile | `/app/ajustes` |
+| **Importar** | Not built yet: its propose fixes the canonical entry without adding a tab or a fifth top-bar control; Hoy data-status card; empty states; import review notification | `/app/importar` |
+| **Asistente** | Top-bar Asistente button on every viewport (NAV-R01, AIA-R09); contextual "Preguntar" actions | `/app/asistente` |
+| **Comunidad** | Top-bar Comunidad button beside Asistente on every viewport (NAV-R01); never a tab, never repeated in the sidebar, rail, bottom bar or Hoy | `/app/comunidad` |
+| **Ajustes y privacidad** | Top-bar profile avatar on every viewport (NAV-R01, NAV-031); Cerrar sesión lives at the end of Ajustes only (NAV-R08) | `/app/ajustes` |
 | **Notificaciones** | Top-bar bell on every viewport | `/app/notificaciones` |
 
 The mobile bottom bar shows only the four primary tabs. The rest are reached through
@@ -62,24 +62,22 @@ as long as they do not become a second navigation system.
 
 ### Shell by viewport
 
-- **Desktop (≥ 1024 px):** fixed 256 px sidebar with the four primary destinations, a
-  **Herramientas** group (Importar, Asistente, Comunidad), and the account row at the
-  bottom. The top bar holds the notification bell. This is the one viewport where the
-  global tools are always visible; do not hide them behind Hoy.
+- **Desktop (≥ 1024 px):** fixed 256 px sidebar with the logo lockup and the four
+  primary destinations, nothing else (no tools group, no account row).
 - **Tablet (768–1023 px and at least 600 px tall):** 72–80 px icon rail with the four
-  primary destinations and the account row. A **Herramientas** overflow and the
-  notification bell sit in the top bar. No drawer in the MVP; one mechanism, not two.
-- **Mobile (< 768 px or shorter than 600 px):** bottom bar with the four destinations.
-  The top bar holds back or page title, the assistant icon for pro members, the bell,
-  and the avatar. Importar, Asistente, and Comunidad live in the avatar menu under
-  **Herramientas**; the top-bar assistant icon is a shortcut, not the only entry, so a
-  free member can still open the Assistant explanation.
+  primary destinations. No drawer in the MVP; one mechanism, not two.
+- **Mobile (< 768 px or shorter than 600 px):** floating bottom bar with the four
+  destinations, inside the safe area. The top bar shows the compact logo mark, or the
+  «‹ <parent>» link on a secondary screen (NAV-R07).
+- **Every viewport:** the top bar holds four trailing controls, Asistente, Comunidad, the
+  notification bell and the profile avatar, each 44 px with an accessible name
+  (NAV-R01). It never repeats the page title: the title is the page's h1. Asistente is
+  always present so a free member can still open the Assistant explanation.
 - **Short landscape (height < 600 px):** uses the mobile shell even when the width is
   768 px or more. Width alone does not select the tablet shell.
 
-The top bar carries at most **three trailing controls** at 44 px each. The page title
-truncates before any control is dropped, and contextual actions live in page content,
-not in the global bar. An import that needs review is a dot on the bell plus the Hoy
+The top bar carries exactly the **four trailing controls** above at 44 px each, and
+no more. Contextual actions live in page content, not in the global bar. An import that needs review is a dot on the bell plus the Hoy
 data-status card, never a text badge in the top bar.
 
 ### 1. Hoy
@@ -324,16 +322,16 @@ count; they are the screens that were designed as desktop tables or long forms.
 - Bottom bar: four items, icon plus 11–12 px label, 44 px minimum target, safe-area
   padding. Labels are **Hoy · Entreno · Nutrición · Progreso**. Do not use the
   longer Stitch label "Nutrición & IA".
-- Active state: `action.primary` icon and label; inactive is `text.secondary`. No solid
-  fill, so the bar stays quiet. Expose the active item with `aria-current="page"`.
-- Top bar: back or page title on the left; at most **three trailing 44 px controls**:
-  assistant (pro members), notification bell, avatar. The title truncates first. There
-  is no text badge in the bar; an import needing review is a dot on the bell plus the
-  Hoy data-status card.
-- Importar, Asistente, Comunidad, and Ajustes live in the avatar menu, grouped as
-  **Herramientas** (Importar, Asistente, Comunidad) and **Cuenta** (Ajustes, sign out).
-  Pro members get an assistant icon in the top bar as a shortcut, and contextual
-  "Preguntar" actions appear in data views.
+- Active state: the active item reads as carved (DESIGN.md v3.0) with `text.primary`;
+  inactive is `text.secondary`. The bar floats above the content. Expose the active item
+  with `aria-current="page"`.
+- Top bar: the logo mark or the back link on the left; four trailing 44 px controls:
+  Asistente, Comunidad, notification bell, profile avatar. No page title and no text
+  badge in the bar; an import needing review is a dot on the bell plus the Hoy
+  data-status card.
+- The avatar opens Ajustes directly; there is no avatar menu. Cerrar sesión is a
+  secondary button at the end of Ajustes. Contextual "Preguntar" actions appear in data
+  views.
 - Hide the bottom bar while the software keyboard is open during logging. Keep inputs and
   primary actions above the visual viewport with `dvh` and `visualViewport` handling.
   Session logging, food entry, and the recipe editor hide the bar by default.
@@ -473,12 +471,13 @@ decision, not a local workaround.
 
 1. **Destination budget.** Never more than four member primary tabs or four professional
    primary tabs. A fifth destination must replace one or become a global surface.
-2. **Global tools never take a tab.** A new occasional tool joins Herramientas; it does
-   not consume a daily slot.
+2. **Global tools never take a tab.** A new occasional tool gets a global entry decided
+   by its propose; it does not consume a daily slot.
 3. **One canonical entry per viewport.** Discovery entries on Hoy, in empty states, and
    in contextual actions are allowed, but the menu entry is fixed by this document.
 4. **One segmented control per screen.** A second filter is a button, menu, or sheet.
-5. **Mobile top bar budget.** Three trailing 44 px controls at most. The title truncates.
+5. **Top bar budget.** Four trailing 44 px controls (Asistente, Comunidad, bell,
+   profile) and no page title.
    No text badges; status is a dot on the bell plus the owning card.
 6. **No dead ends.** Every destination is reachable without a screen that only exists
    inside another screen's content. Every empty state offers a forward action.
@@ -508,7 +507,7 @@ decision, not a local workaround.
 - Hevy, Strong, and MyFitnessPal imports complete on mobile; generic CSV has an explicit
   handoff state, not a compressed table.
 - 844×390 landscape uses the bottom bar, not the tablet rail.
-- The top bar never shows more than three trailing controls or a text badge.
+- The top bar never shows more than its four trailing controls or a text badge.
 - Switching tabs restores scroll, segment, and date; refreshing a deep-linked view
   restores the same state.
 
@@ -589,10 +588,9 @@ Resolved:
   stay outside the tab bar.
 - Four tabs: Hoy, Entreno, Nutrición, Progreso.
 - Comunidad is a global surface, not a fifth tab, for the MVP.
-- Desktop shows the four primary destinations plus a Herramientas group in the sidebar.
-  Tablet uses an icon rail with a top-bar Herramientas overflow. Mobile keeps the
-  global tools in the avatar menu, plus the assistant icon.
-- The mobile top bar has a hard budget of three trailing 44 px controls and no text
+- The sidebar and the rail show only the four primary destinations; Asistente,
+  Comunidad, the bell and the profile live in the top bar at every size.
+- The top bar has a hard budget of four trailing 44 px controls and no text
   badge. Import review is a dot on the bell and the Hoy data-status card.
 - Hoy stacks its three domain cards on mobile; each shows numbers and progress, so it
   never repeats the bottom bar as bare navigation rows.
