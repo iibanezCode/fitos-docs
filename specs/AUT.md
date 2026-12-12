@@ -52,11 +52,10 @@
 #### AUT-005 · An expired or used link is recoverable
 - **Type:** Failure
 - **Priority:** High
-- **Given** a verification token that is expired or already used
-- **When** the visitor opens the link
-- **Then** the response is 410 token_expired_or_used and the web offers to resend the link
+- **Given** a verification token that is expired or already used, and a new token received by email
+- **When** the visitor opens the used link and then opens the new link once from the email in a regular browser
+- **Then** the used link answers 410 token_expired_or_used and the web offers to resend the link, and the new link sends one request, answers 200 and shows «Correo confirmado»
 - **Verification:** Backend: Automated · Web: Manual
-
 
 #### AUT-006 · Resending is limited by a cooldown
 - **Type:** Failure
@@ -161,3 +160,4 @@
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.1.0 | v0.1.0 | Delivery | AUT-001, AUT-002, AUT-003, AUT-004, AUT-005, AUT-006, AUT-007, AUT-008, AUT-009, AUT-010, AUT-011, AUT-012, AUT-013, AUT-014, AUT-015, AUT-R01, AUT-R02, AUT-R03, AUT-R04, AUT-R05 |
+| v0.9.1 | v0.9.1 | Delivery | AUT-005 |

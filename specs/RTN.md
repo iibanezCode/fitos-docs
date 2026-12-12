@@ -170,9 +170,8 @@
 - **Type:** Success
 - **Given** a member with active and archived routines
 - **When** the member opens the routine list, a detail, the delete confirmation and the archived view at 1280, 768 and 390 px in light and dark
-- **Then** the layout follows the shell patterns, the actions are reachable on mobile and nothing is clipped
+- **Then** the layout follows the shell patterns, the actions are reachable on mobile, the Archivada label keeps its distance from Restaurar, Editar is a button like the other actions and nothing is clipped
 - **Verification:** Web: Manual
-
 
 ### RTN-R04 · Routine from a session
 - **Statement:** The member MUST be able to create a routine from one of their finished sessions: an active routine with the session exercises in order, one item per session exercise, target sets equal to its completed sets and target reps equal to the reps of its first set, named by the member or after the session, leaving the session unchanged and unlinked; the finish summary of a free session MUST offer Guardar como rutina with the name prefilled.
@@ -309,8 +308,16 @@
 - **Type:** Success
 - **Given** a member editing a cardio routine
 - **When** the member opens the editor, the cardio picker and the detail at 1280, 768 and 390 px in light and dark and at 200% zoom
-- **Then** the layout follows the shell patterns and nothing is clipped
+- **Then** the layout follows the shell patterns, the picker offers Crear ejercicio de cardio wherever it says the member can create one, and nothing is clipped
 - **Verification:** Web: Manual
+
+
+#### RTN-035 · The cardio picker creates an exercise
+- **Type:** Success
+- **Given** a member in the cardio picker of the routine editor
+- **When** the member presses Crear ejercicio de cardio, names it «Remo en el río» and saves
+- **Then** the creation sheet opens with the kind cardio fixed, the saved exercise is created as a custom cardio exercise and it is selected in the picker
+- **Verification:** Web: Automated
 
 ## 11. History
 
@@ -320,3 +327,4 @@
 | v0.5.0 | v0.5.0 | Delivery | RTN-008, RTN-010, RTN-011, RTN-012, RTN-013, RTN-014, RTN-015, RTN-016, RTN-017, RTN-018, RTN-019, RTN-R02, RTN-R03 |
 | v0.8.0 | v0.8.0 | Delivery | RTN-020, RTN-021, RTN-022, RTN-023, RTN-024, RTN-025, RTN-R04 |
 | v0.9.0 | v0.9.0 | Delivery | RTN-026, RTN-027, RTN-028, RTN-029, RTN-030, RTN-031, RTN-032, RTN-033, RTN-034, RTN-R01, RTN-R05 |
+| v0.9.1 | v0.9.1 | Delivery | RTN-019, RTN-034, RTN-035 |

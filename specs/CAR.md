@@ -405,9 +405,25 @@
 #### CAR-043 · The cardio screens work at three widths
 - **Type:** Success
 - **Given** a member logging cardio
-- **When** the member opens the logger in each state, the manual form and the finish summary at 1280, 768 and 390 px in light and dark and at 200% zoom
-- **Then** the layout follows the shell patterns, the logger hides the bottom bar, the time and the primary action stay reachable and nothing is clipped
+- **When** the member opens the logger in each state, with a version conflict and with a network error, the manual form and the finish summary at 1280, 768, 390 and 360 px in light and dark and at 200% zoom
+- **Then** the layout follows the shell patterns, the logger hides the bottom bar, the time and the primary action stay reachable, the fixed bar and the conflict notice never cover the stopwatch, the digits keep clear of Iniciar and Pausar, Descartar sesión and Confirmar descarte are secondary and not the primary green, and nothing is clipped
 - **Verification:** Web: Manual
+
+
+#### CAR-046 · The save state tells the truth
+- **Type:** Failure
+- **Given** a member logging cardio whose save fails with a network error
+- **When** the member types a value
+- **Then** the screen shows «No guardado» with a retry and never «Guardado» while the last save failed, and shows «Guardado» again after a retry succeeds
+- **Verification:** Web: Automated
+
+
+#### CAR-047 · Ver en Historial opens the Sesiones segment
+- **Type:** Success
+- **Given** a member who has just saved a cardio session by the logger or by the manual form
+- **When** the member presses Ver en Historial
+- **Then** Entreno opens on its Sesiones segment with the new session listed, and the address is the canonical route of that segment
+- **Verification:** Web: Automated
 
 ### CAR-R08 · Manual cardio form
 - **Statement:** The manual form MUST ask for activity, duration in hours and minutes, optional distance in kilometers, optional average heart rate, optional notes and the date and time, MUST use numeric keypads with no steppers, MUST show the exact Spanish messages for each invalid value and MUST work while the member holds a draft of any kind.
@@ -437,3 +453,4 @@
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.9.0 | v0.9.0 | Delivery | CAR-001, CAR-002, CAR-003, CAR-004, CAR-005, CAR-006, CAR-007, CAR-008, CAR-009, CAR-010, CAR-011, CAR-012, CAR-013, CAR-014, CAR-015, CAR-016, CAR-017, CAR-018, CAR-019, CAR-020, CAR-021, CAR-022, CAR-023, CAR-024, CAR-025, CAR-026, CAR-027, CAR-028, CAR-029, CAR-030, CAR-031, CAR-032, CAR-033, CAR-034, CAR-035, CAR-036, CAR-037, CAR-038, CAR-039, CAR-040, CAR-041, CAR-042, CAR-043, CAR-044, CAR-045, CAR-R01, CAR-R02, CAR-R03, CAR-R04, CAR-R05, CAR-R06, CAR-R07, CAR-R08 |
+| v0.9.1 | v0.9.1 | Delivery | CAR-043, CAR-046, CAR-047 |

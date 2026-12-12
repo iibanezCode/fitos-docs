@@ -1,8 +1,8 @@
 schema: 1
-baseline: &id005
-  fitos-infra: ed7fae69ccdc82339ab4e8811824ea13705fa720
-  fitos-backend: b8abd3a0cdcd4865957973c27781c80cc5a14d7d
-  fitos-web: 7bd82e73bd49fe25e8aab4d21a616444ae587e33
+baseline:
+  fitos-infra: 84d110ee8cba832751df461fbda02203daa40cd3
+  fitos-backend: c3513108e61646f1052db47302b1855d3823340e
+  fitos-web: 49474c98fa8292fa4371a8fe966d6f043baaa396
 spec_modules:
   SYS:
     name: System availability
@@ -100,7 +100,10 @@ spec_modules:
   CAR:
     name: Cardio
     state: closed
-    sources: *id005
+    sources:
+      fitos-infra: ed7fae69ccdc82339ab4e8811824ea13705fa720
+      fitos-backend: b8abd3a0cdcd4865957973c27781c80cc5a14d7d
+      fitos-web: 7bd82e73bd49fe25e8aab4d21a616444ae587e33
 entries:
 - id: fitos-infra:service backend @compose.yaml
   repo: fitos-infra

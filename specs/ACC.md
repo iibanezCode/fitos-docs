@@ -161,9 +161,32 @@
 - **Then** the records, the chart summaries and axes, the tables, the week summary, the session detail, the history and the Hoy tiles show weights and volumes with the decimal comma and, from five digits, the dot as thousands separator, and none shows a decimal point
 - **Verification:** Web: Manual
 
+
+### ACC-R06 · Decimal entry with comma or point
+- **Statement:** Every numeric field of the web that takes a decimal value (weight and load of the logger, body weight and measurements, cardio distance, food and recipe quantities and servings, and nutrition targets) MUST accept the comma and the point as the decimal separator whatever the language of the browser, through one shared parser, MUST show the value back with the decimal comma and MUST reject any other text with a message in Spanish; integer fields MUST keep a numeric keypad.
+
+
+#### ACC-016 · The shared parser accepts comma and point
+- **Type:** Success
+- **Priority:** High
+- **Given** the shared decimal parser
+- **When** it reads «52,5», «52.5», « 52,5 », «52,», «1.234,5» and «5,2,1» and «abc»
+- **Then** «52,5», «52.5» and « 52,5 » give 52.5, «52,» gives 52, «1.234,5» gives 1234.5, and «5,2,1» and «abc» are rejected
+- **Verification:** Web: Automated
+
+
+#### ACC-017 · Every decimal field takes a comma
+- **Type:** Success
+- **Priority:** High
+- **Given** a browser in en-US and the fields weight and reps of the logger, body weight, a measurement, the cardio distance, a food quantity, the servings of a recipe and a nutrition target
+- **When** the member types «52,5» in each decimal field and saves
+- **Then** each field is a text field with a decimal keypad, accepts the comma, stores 52.5, shows «52,5» back and shows a message in Spanish for «5,2,1», while reps and sets stay integer fields
+- **Verification:** Web: Automated
+
 ## 11. History
 
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.1.0 | v0.1.0 | Delivery | ACC-001, ACC-002, ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-008, ACC-009, ACC-010, ACC-011, ACC-012, ACC-013, ACC-R01, ACC-R02, ACC-R03, ACC-R04 |
 | v0.7.1 | v0.7.1 | Delivery | ACC-014, ACC-015, ACC-R05 |
+| v0.9.1 | v0.9.1 | Delivery | ACC-016, ACC-017, ACC-R06 |

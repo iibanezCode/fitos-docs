@@ -208,11 +208,9 @@
 #### TRP-020 · Entreno in Progreso works at three widths
 - **Type:** Success
 - **Given** a member with sessions
-- **When** the member opens the week summary, the target sheet and the Entreno segment at 1280, 768 and 390 px in light and dark
-- **Then** the layout follows the shell patterns, the actions are reachable on mobile and nothing is clipped
+- **When** the member opens the week summary, the target sheet and the Entreno segment at 1280, 768, 640, 390 and 360 px in light and dark
+- **Then** the layout follows the shell patterns, the actions are reachable on mobile, the axis labels of the volume and progression charts read in full inside their charts («1 h 40 min», «30.589», «15.294,5») and nothing is clipped
 - **Verification:** Web: Manual
-
-
 
 ### TRP-R06 · Cardio in the target, days and streak
 - **Statement:** A cardio session MUST count as a session in the weekly target, in the active days and in the training streak exactly as a strength session does, and MUST NOT create volume, records, new records or exercise progression; the exercise selector and the weekly volume of Progreso MUST stay strength only and MUST NOT switch to duration or distance for any range.
@@ -332,9 +330,9 @@
 
 #### TRP-034 · The Cardio block works at three widths
 - **Type:** Success
-- **Given** a member with cardio sessions
-- **When** the member opens Progreso Entreno at 1280, 768 and 390 px in light and dark and at 200% zoom
-- **Then** the bars, the summary and the table follow the shell patterns and nothing is clipped
+- **Given** a member with cardio sessions of more than one hour a week
+- **When** the member opens Progreso Entreno at 1280, 768, 640, 390 and 360 px in light and dark and at 200% zoom
+- **Then** the bars, the summary and the table follow the shell patterns, the axis labels read in full («1 h 40 min», «30.589») inside the chart at 640, 390 and 360 px, none starts to the left of its chart, they stay legible, and nothing is clipped
 - **Verification:** Web: Manual
 
 ## 11. History
@@ -344,3 +342,4 @@
 | v0.7.0 | v0.7.0 | Delivery | TRP-001, TRP-002, TRP-003, TRP-004, TRP-005, TRP-006, TRP-007, TRP-008, TRP-009, TRP-010, TRP-011, TRP-012, TRP-013, TRP-014, TRP-015, TRP-016, TRP-017, TRP-018, TRP-019, TRP-020, TRP-R01, TRP-R02, TRP-R03, TRP-R04, TRP-R05 |
 | v0.7.1 | v0.7.1 | Delivery | TRP-021, TRP-R04 |
 | v0.9.0 | v0.9.0 | Delivery | TRP-022, TRP-023, TRP-024, TRP-025, TRP-026, TRP-027, TRP-028, TRP-029, TRP-030, TRP-031, TRP-032, TRP-033, TRP-034, TRP-R04, TRP-R05, TRP-R06, TRP-R07 |
+| v0.9.1 | v0.9.1 | Delivery | TRP-020, TRP-034 |

@@ -162,11 +162,10 @@
 
 #### SES-017 · Add set copies the previous set
 - **Type:** Success
-- **Given** a member logging an exercise with one set
-- **When** the member adds a set
-- **Then** the new set copies reps and load of the previous set, and weight and reps use a numeric keypad with no steppers
+- **Given** a member logging an exercise with one set in a browser in en-US
+- **When** the member adds a set and types «52,5» in the weight
+- **Then** the new set copies reps and load of the previous set, weight takes the comma and shows «52,5», and reps use a numeric keypad with no steppers
 - **Verification:** Web: Manual
-
 
 #### SES-018 · Exercises change during the session
 - **Type:** Success
@@ -323,8 +322,8 @@
 #### SES-041 · The free session screens work at three widths
 - **Type:** Success
 - **Given** a member starting a free session
-- **When** the member opens the hero, the empty logger, the picker and the finish summary at 1280, 768 and 390 px in light and dark
-- **Then** the layout follows the shell patterns, the logger hides the bottom bar and nothing is clipped
+- **When** the member opens the hero, the empty logger, the picker, a logger with series and the finish summary at 1280, 768, 390 and 360 px in light and dark and scrolls to the top, the middle and the end
+- **Then** the layout follows the shell patterns, the logger hides the bottom bar, the fixed Terminar and Descartar bar never covers Añadir serie, Añadir ejercicio or the Peso, Reps and Completada labels, the labels sit in one aligned row per series, Descartar is secondary and not the primary green, and nothing is clipped
 - **Verification:** Web: Manual
 
 ### SES-R06 · Free sessions count like any session
@@ -432,3 +431,4 @@
 | v0.7.0 | v0.7.0 | Delivery | SES-010, SES-R03 |
 | v0.8.0 | v0.8.0 | Delivery | SES-019, SES-020, SES-021, SES-022, SES-023, SES-024, SES-025, SES-026, SES-027, SES-028, SES-029, SES-030, SES-031, SES-032, SES-033, SES-034, SES-035, SES-036, SES-037, SES-038, SES-039, SES-040, SES-041, SES-R05, SES-R06 |
 | v0.9.0 | v0.9.0 | Delivery | SES-042, SES-043, SES-044, SES-045, SES-R01, SES-R07 |
+| v0.9.1 | v0.9.1 | Delivery | SES-017, SES-041 |

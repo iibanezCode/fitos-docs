@@ -274,8 +274,21 @@
 - **Verification:** Web: Manual
 
 
+
+### NUT-R08 · Prefilled nutrient values use the app format
+- **Statement:** A food form prefilled from another source, such as an Open Food Facts copy, MUST show every nutrient value rounded to at most one decimal and with the decimal comma, never the raw float of the source.
+
+
+#### NUT-030 · The Open Food Facts copy shows rounded values
+- **Type:** Success
+- **Given** an Open Food Facts product with protein 6.300000190734863 g per 100 g
+- **When** the member opens the copy form
+- **Then** the protein field shows «6,3» and the other macros show at most one decimal, and saving without edits stores 6.3
+- **Verification:** Web: Automated
+
 ## 11. History
 
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.2.0 | v0.2.0 | Delivery | NUT-001, NUT-002, NUT-003, NUT-004, NUT-005, NUT-006, NUT-007, NUT-008, NUT-009, NUT-010, NUT-011, NUT-012, NUT-013, NUT-014, NUT-015, NUT-016, NUT-017, NUT-018, NUT-019, NUT-020, NUT-021, NUT-022, NUT-023, NUT-024, NUT-025, NUT-026, NUT-027, NUT-028, NUT-029, NUT-R01, NUT-R02, NUT-R03, NUT-R04, NUT-R05, NUT-R06, NUT-R07 |
+| v0.9.1 | v0.9.1 | Delivery | NUT-030, NUT-R08 |

@@ -1,0 +1,78 @@
+id: 4de566241f1d4501
+started: '2026-12-12T16:04:13.189476+00:00'
+state: finished
+complete: true
+artifact_dir: attempts/2b3754e6bcd8dd6a0e10e261-v0.9.1/150382d59440e17d15b740c72b310e03fcf1994ff8ee47c6be35cff94aad7867/4de566241f1d4501
+inputs:
+  definition:
+    repo: fitos-infra
+    name: default
+    command:
+    - sh
+    - scripts/test-ai-env.sh
+    complete:
+    - 0
+    - 1
+    junit:
+    - artifacts/infra-tests.xml
+    requires:
+    - sh
+    - docker
+    - python3
+    resources: []
+    environment: []
+    regression: true
+  candidates:
+    fitos-infra: 84d110ee8cba832751df461fbda02203daa40cd3
+  contracts: {}
+  environment: {}
+reports:
+  junit-0.xml: ea8a260af301e0bed54ab89d5fdcdde1cc3863aa2deadd33fa400e47ea1abd8c
+tests:
+- classname: scripts.test_ai_env
+  name: test_ai_settings_reach_only_the_backend
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_allowed_origins_reach_only_the_backend_with_the_local_default
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_community_settings_reach_only_the_backend_with_their_defaults
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_allowed_origins
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_community_settings
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_off_base_url
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_settings_without_secrets
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_off_base_url_reaches_only_the_backend_with_the_real_default
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_https_and_the_off_base_url
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_allowed_origins_and_the_demo_reset
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_community_settings
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_seed_script_and_credentials
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_seed_demo_script_is_a_posix_sh_executable
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_seed_demo_script_sets_the_permission_only_for_its_run
+  status: passed
+specs_sha: 8b95d52a4c81eecc350887189636a9b4bfe2f722
+exit_code: 0
+duplicate_tests: []
+log: f6bddf44f89ddba3928336423e6b65729e93d521bef89e4fa761249e5a231b74
+finished: '2026-12-12T16:04:14.963399+00:00'

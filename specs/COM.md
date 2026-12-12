@@ -444,6 +444,15 @@
 - **Then** a block_created and a block_removed audit event exist with the times and pseudonyms of both and no handle
 - **Verification:** Backend: Automated
 
+
+#### COM-079 · A report works with a block in either direction
+- **Type:** Success
+- **Priority:** High
+- **Given** the members `ana` and `bea`, with a block between them in one direction and then in the other
+- **When** `ana` reports `bea` and then `bea` reports `ana`
+- **Then** both answers are 201, each report is stored open with its audit and with a null snapshot, because the reporter could see nothing of the reported member at that moment, and neither member is notified
+- **Verification:** Backend: Automated
+
 ### COM-R07 · Operator email
 - **Statement:** Creating a report MUST send an email to `FITOS_OPERATOR_EMAIL`, `operator@fitos.local` by default, with the report id, reason, note, both handles, the snapshot and the time; a failed send MUST NOT fail or lose the report and MUST be recorded on it; no other community event MUST send email.
 - **Evidence** (internal): fitos-backend@b8abd3a0cdcd4865957973c27781c80cc5a14d7d app/community/reports.py:98 · notify_operator
@@ -640,17 +649,15 @@
 - **Priority:** High
 - **Given** a member on the row of the friend `bea`
 - **When** the member chooses Bloquear
-- **Then** the sheet says friendship and requests are removed, neither sees the other and it can be undone from the blocked list, `bea` is not told, and nothing happens until the confirmation
+- **Then** a modal sheet with a focus trap, closed by Escape and returning the focus to its button says friendship and requests are removed, neither sees the other and it can be undone from the blocked list, `bea` is not told, and nothing happens until the confirmation
 - **Verification:** Web: Automated
-
 
 #### COM-070 · The report sheet collects a reason and confirms generically
 - **Type:** Success
 - **Given** a member who opens Reportar on the profile of `bea`
 - **When** the member picks the reason Spam, types a note of 501 characters, shortens it and sends it
-- **Then** the five reasons are offered, the note counter stops at 500, a successful send shows «Hemos recibido tu reporte» without any outcome, and 409 report_open and 429 rate_limited show their own messages
+- **Then** a modal sheet with a focus trap, closed by Escape and returning the focus to its button offers the five reasons, the note counter stops at 500, a successful send shows «Hemos recibido tu reporte» without any outcome, and 409 report_open and 429 rate_limited show their own messages
 - **Verification:** Web: Automated
-
 
 #### COM-071 · The public page shows the projection
 - **Type:** Success
@@ -675,6 +682,22 @@
 - **Given** the page /u/ana
 - **When** it is rendered
 - **Then** its head holds robots `noindex, nofollow`, the web sends X-Robots-Tag `noindex, nofollow` for /u/, and the app has no sitemap entry for it
+- **Verification:** Web: Automated
+
+
+#### COM-080 · A friend row keeps its handle and avatar
+- **Type:** Success
+- **Given** a friend with the handle `agente_cv1`
+- **When** Amigos shows the row at 390, 360 and 1280 px
+- **Then** the handle is one unbroken text, the avatar keeps its size, and Quitar, Bloquear and Reportar are behind a single Más acciones control of at least 44 px
+- **Verification:** Web: Automated
+
+
+#### COM-081 · A member sees their own public page without a biography
+- **Type:** Success
+- **Given** a member with no biography who opens their own page /u/<handle>
+- **When** the page loads and the API answers 200 with the relation self and a null bio
+- **Then** the page shows the name, the initials avatar and what the member shares, with no error message
 - **Verification:** Web: Automated
 
 ### COM-R11 · Concept and accessibility
@@ -704,8 +727,8 @@
 - **Type:** Success
 - **Priority:** High
 - **Given** Comunidad and the public page built
-- **When** they are used at 390, 768 and 1280 px, in light and dark and at 200% zoom
-- **Then** no screen overflows horizontally or loses an action, text stays legible and focus order follows the visual order
+- **When** they are used at 390, 360, 768 and 1280 px, in light and dark and at 200% zoom, including the friend rows and the Bloquear and Reportar sheets
+- **Then** no screen overflows horizontally or loses an action, a handle stays on one line and is shortened with an ellipsis when it does not fit, in Amigos, Solicitudes and Miembros bloqueados, the date of a request stays on one line or under its handle and never breaks into several lines, also at 768 px, avatars keep their size with the initials centred, the sheets are modal, text stays legible and focus order follows the visual order
 - **Verification:** Web: Manual
 
 ### COM-R12 · Environment settings
@@ -726,3 +749,4 @@
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.8.0 | v0.8.0 | Delivery | COM-001, COM-002, COM-003, COM-004, COM-005, COM-006, COM-007, COM-008, COM-009, COM-010, COM-011, COM-012, COM-013, COM-014, COM-015, COM-016, COM-017, COM-018, COM-019, COM-020, COM-021, COM-022, COM-023, COM-024, COM-025, COM-026, COM-027, COM-028, COM-029, COM-030, COM-031, COM-032, COM-033, COM-034, COM-035, COM-036, COM-037, COM-038, COM-039, COM-040, COM-041, COM-042, COM-043, COM-044, COM-045, COM-046, COM-047, COM-048, COM-049, COM-050, COM-051, COM-052, COM-053, COM-054, COM-055, COM-056, COM-057, COM-058, COM-059, COM-060, COM-061, COM-062, COM-063, COM-064, COM-065, COM-066, COM-067, COM-068, COM-069, COM-070, COM-071, COM-072, COM-073, COM-074, COM-075, COM-076, COM-077, COM-078, COM-R01, COM-R02, COM-R03, COM-R04, COM-R05, COM-R06, COM-R07, COM-R08, COM-R09, COM-R10, COM-R11, COM-R12 |
+| v0.9.1 | v0.9.1 | Delivery | COM-069, COM-070, COM-076, COM-079, COM-080, COM-081 |
