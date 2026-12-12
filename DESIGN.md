@@ -684,8 +684,6 @@ These are structural, not wireframes. Layout may evolve; hierarchy, tokens, and 
   is a separate chart in cm, never a dual axis with kg.
 - Training: weekly strength volume first, session frequency and exercise progression
   next; cardio in its own block, never mixed into the volume.
-- Nutrition: average intake over logged days, adherence against the target active each
-  day, and logging consistency shown separately.
 - Every chart has a text summary and a table alternative. Missing data is "sin
   registro", never zero.
 - The only write is add/edit/delete body measurement.
