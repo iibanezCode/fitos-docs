@@ -1,20 +1,32 @@
 ---
-name: FitOS Mineral Wellness
+name: FitOS Nature
 status: active
-version: 1
-supersedes: Warm precision v0
-lastUpdated: "2026-11-09"
+version: "3.0"
+supersedes: Mineral Wellness v2.1
+lastUpdated: "2026-12-13"
 themes:
   default: light
   supported:
     - light
     - dark
-description: An editorial, mineral-toned wellness system for member-owned fitness and nutrition data. Warm stone canvas, sage action color, terracotta attention color, Newsreader headlines, Geist interface text, and a muted nocturnal dark theme.
+  selection: explicit member choice kept in a cookie, no automatic system mode
+description: A warm, tactile wellness system for member-owned fitness and nutrition data. Wood-toned light theme without whites, warm charcoal dark theme, sage action color, terracotta attention color, Fraunces headings and figures, Figtree text and controls, carved content and raised actions.
 designAssets:
   sourceOfTruth:
-    - input_discovery/stitch_fitos_wellness_hub/*/code.html (Tailwind token blocks)
-    - input_discovery/stitch_fitos_wellness_hub/mineral_wellness/DESIGN.md
-    - input_discovery/stitch_fitos_wellness_hub/mineral_nocturnal_muted/DESIGN.md
+    - DESIGN.md (this document)
+    - fitos-web app/design/tokens.css (color roles, shadows and scrim per theme)
+    - fitos-web app/design/scale.css (theme-independent tokens)
+    - fitos-web app/ui/ and the /app/design catalog page (component look and variants)
+  approvedMockups:
+    - assets/design-overhaul-inventario/maquetas/01-hoy-madera-charcoal.html (Hoy, shell and depth recipes; approved 2026-12-12)
+    - assets/design-overhaul-inventario/maquetas/03-logo.html (logo lockup, mark and small mark; approved 2026-12-12)
+    - assets/design-overhaul-inventario/maquetas/04-progreso-graficos.html (Progreso charts, number-first views, weight goal sheet, desktop; approved 2026-12-12)
+    - assets/design-overhaul-inventario/maquetas/05-chat-asistente.html (assistant chat; approved 2026-12-12)
+    - assets/design-overhaul-inventario/maquetas/06-estados-y-errores.html (error, loading and Caddy pages; approved 2026-12-12)
+  logo:
+    - assets/design-overhaul-inventario/logo/ (fitos-lockup, fitos-mark, fitos-mark-small and fitos-app-icon, light and dark, text converted to paths)
+  historical:
+    - input_discovery/stitch_fitos_wellness_hub/ (Mineral Wellness source of truth for v1 to v2.1; history only, not a source for v3.0)
   screenReferences:
     - dashboard_general_mineral_wellness_limpio_1
     - dashboard_general_mineral_wellness_limpio_2
@@ -25,8 +37,10 @@ designAssets:
     - privacidad_salud_mineral_wellness_limpio
     - privacidad_salud_modo_nocturno
   superseded:
+    - input_discovery/stitch_fitos_wellness_hub/*/code.html and the mineral_wellness and mineral_nocturnal_muted DESIGN.md files (superseded by v3.0)
     - input_discovery/stitch_fitos_wellness_hub/nocturnal_mineral/DESIGN.md
     - dashboard_general_mineral_wellness_limpio_2 (bright mint dark palette)
+  pendingConcepts: fitos-web docs/design/concepts/nature-overhaul/ holds the gated concepts of propose nature-overhaul; each one is added to generatedConcepts with its acceptance date by the task that builds its screen
   generatedConcepts:
     - docs/design/concepts/01 (propose 01: auth, Entreno home, session logger; mobile, accepted 2026-12-06)
     - fitos-web docs/design/concepts/01/concept-01.html (auth; 390 and 1280 px, light and dark; accepted 2026-12-06 with the propose 01 concepts)
@@ -72,71 +86,74 @@ designAssets:
     - fitos-web docs/design/concepts/07/concept-06.html (propose 07: Entreno > Registrar cardio entry in the hero, the empty state and the draft in progress, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; accepted 2026-12-11; passes the design gates)
 colors:
   light:
-    canvas: "#FAF6F0"
-    canvas-muted: "#F2ECE1"
-    surface: "#FFFFFF"
-    surface-muted: "#F7F2E9"
-    surface-sunken: "#EAE2D5"
-    text-primary: "#1E2124"
-    text-secondary: "#635C53"
-    text-tertiary: "#6E665C"
-    border-subtle: "#E5DCCE"
-    border-strong: "#D6CBB8"
-    action: "#4D6E4A"
-    action-hover: "#3B5838"
-    action-text: "#3B5838"
-    on-action: "#FFFFFF"
-    action-soft: "#E5EFE3"
-    action-pill: "#EDF5EB"
-    attention: "#D98A6C"
-    attention-text: "#9E5538"
-    attention-soft: "#FDF1EB"
-    caution: "#B45309"
-    caution-soft: "#FEF5E7"
-    danger: "#BA1A1A"
-    focus: "#3B5838"
+    bg-canvas: "#C8AC86"
+    bg-canvas-muted: "#BDA079"
+    surface-card: "#C3A983"
+    surface-muted: "#BB9F79"
+    surface-raised: "#D6BD97"
+    surface-sunken: "#B39771"
+    text-primary: "#241809"
+    text-secondary: "#33241A"
+    text-tertiary: "#483621"
+    border-subtle: "#AE936E"
+    border-strong: "#6B5334"
+    action-primary: "#44603D"
+    action-hover: "#3A5334"
+    action-text: "#2D462A"
+    on-action: "#F1EBDD"
+    action-soft: "#AEBB92"
+    action-pill: "#B9C49F"
+    attention: "#8D4729"
+    attention-text: "#6C2F11"
+    attention-soft: "#D6A97F"
+    caution: "#69400A"
+    caution-soft: "#D9B27A"
+    danger: "#7F1616"
+    focus-ring: "#2F4A2B"
   dark:
-    canvas: "#1F232A"
-    canvas-muted: "#181B21"
-    surface: "#21262E"
-    surface-raised: "#272C35"
-    surface-sunken: "#14171D"
-    text-primary: "#F3F1EC"
-    text-secondary: "#A7ADB8"
-    text-tertiary: "#8B929E"
-    border-subtle: "#2D333D"
-    border-strong: "#38404D"
-    action: "#6F966B"
-    action-hover: "#7AA077"
-    action-text: "#AAD1A5"
-    on-action: "#132312"
-    action-soft: "#2C352F"
-    action-pill: "#26332A"
-    attention: "#B5967F"
-    attention-text: "#D3B49A"
+    bg-canvas: "#262723"
+    bg-canvas-muted: "#1F201D"
+    surface-card: "#1B1C19"
+    surface-muted: "#20211E"
+    surface-raised: "#33352F"
+    surface-sunken: "#151613"
+    text-primary: "#F0EADC"
+    text-secondary: "#B6B09E"
+    text-tertiary: "#A29C8C"
+    border-subtle: "#3A3B35"
+    border-strong: "#7E7F76"
+    action-primary: "#8DB087"
+    action-hover: "#9CC096"
+    action-text: "#A9CCA3"
+    on-action: "#16200F"
+    action-soft: "#2F3A2E"
+    action-pill: "#2A3529"
+    attention: "#E0916F"
+    attention-text: "#E6A88B"
     attention-soft: "#3A2E25"
-    caution: "#C5B59B"
+    caution: "#D3B87A"
     caution-soft: "#3A3327"
     danger: "#FFB4AB"
-    focus: "#AAD1A5"
+    focus-ring: "#A9CCA3"
 typography:
   display:
-    fontFamily: Newsreader
-    fontWeight: "400"
+    fontFamily: Fraunces
+    fontWeight: "500"
   heading:
-    fontFamily: Newsreader
+    fontFamily: Fraunces
     fontWeight: "500"
   body:
-    fontFamily: Geist
+    fontFamily: Figtree
     fontWeight: "400"
   label:
-    fontFamily: Geist
+    fontFamily: Figtree
     fontWeight: "600"
   numeric:
-    fontFamily: Newsreader
-    fontWeight: "400"
+    fontFamily: Fraunces
+    fontWeight: "500"
+    fontFeature: "tabular-nums"
   tabular:
-    fontFamily: Geist
+    fontFamily: Figtree
     fontWeight: "500"
     fontFeature: "tabular-nums"
 rounded:
@@ -145,6 +162,7 @@ rounded:
   md: 0.625rem
   lg: 0.875rem
   xl: 1.25rem
+  2xl: 1.5rem
   full: 9999px
 spacing:
   xs: 0.25rem
@@ -153,6 +171,10 @@ spacing:
   lg: 1.5rem
   xl: 2.5rem
   xxl: 4rem
+depth:
+  content: carved
+  actions: raised
+  page: flat
 breakpoints:
   mobile: 390px
   tablet: 768px
@@ -160,50 +182,53 @@ breakpoints:
   wide: 1440px
 ---
 
-# FitOS Design System — Mineral Wellness
+# FitOS Design System — Nature
 
 ## Overview
 
-**Mineral Wellness** is the visual direction for FitOS. It replaces the provisional "Warm precision" v0 and the earlier "Bio-Precision Engine" reference set.
+**Nature** is the visual direction for FitOS since v3.0. It replaces **Mineral Wellness**
+(v1 to v2.1), which replaced the provisional "Warm precision" v0.
 
-The system reads like a well-made wellness journal rather than a clinical telemetry console or a gym app: warm stone and paper surfaces, sage for action and positive state, terracotta for attention and estimates, an editorial serif for hierarchy, and a precise geometric sans for everything operational.
+The system reads like a well-made object of wood rather than a clinical telemetry console
+or a gym app: a light theme in wood tones without whites, a warm charcoal dark theme, sage
+for action and positive state, terracotta for attention and estimates, Fraunces for
+headings and figures, and Figtree for everything operational. Content is carved into the
+surface and actions float above it.
 
 Core principles:
 
-1. **Grounded, not clinical.** Warm mineral surfaces, soft warm borders, natural accents.
-2. **Editorial hierarchy.** Newsreader carries titles and hero metrics; Geist carries controls and dense data.
-3. **Quiet precision.** Numbers are exact and aligned; detail is progressively disclosed.
-4. **Member-owned.** Privacy, export, and revocation are first-class screens, not buried settings.
-5. **Uncertainty is visible.** Estimates, low confidence, and imported data are labelled.
-6. **Responsive by default.** One system for phone, tablet, and desktop.
-7. **Two themes, one system.** Light is the default; dark is a first-class alternative, not an inverted afterthought.
+1. **Grounded, not clinical.** Warm wood and charcoal surfaces, soft depth, natural accents.
+2. **Editorial hierarchy.** Fraunces carries titles and figures; Figtree carries text and controls.
+3. **Number first.** A view leads with the current value; the chart gives its context.
+4. **Depth has meaning.** Carved surfaces hold content; raised surfaces can be pressed.
+5. **Quiet precision.** Numbers are exact and aligned; detail is progressively disclosed.
+6. **Member-owned.** Privacy, export, and revocation are first-class screens, not buried settings.
+7. **Uncertainty is visible.** Estimates, low confidence, and imported data are labelled.
+8. **One system.** One component layer for every screen, phone to desktop, light and dark.
 
 ## Source of Truth and Precedence
 
-The updated `input_discovery/stitch_fitos_wellness_hub/` set is now the visual source. It is authoritative for color, typography, shell layout, and component look. It is **not** authoritative for product scope, content, or security claims.
+The visual source is this document together with the tokens and the component layer of
+`fitos-web`. When they disagree, use this precedence:
 
-When sources disagree, use this precedence:
+1. **This document** — roles, rules, and decisions.
+2. **`app/design/tokens.css` and `app/design/scale.css`** — the values actually rendered.
+3. **`app/ui/` and the `/app/design` catalog** — the look of each component and variant.
+4. **Accepted gated concepts** (`generatedConcepts`) and, for propose `nature-overhaul`,
+   the approved mockups (`approvedMockups`) — composition and visual weight.
+5. Everything else — historical input.
 
-1. **Tailwind token blocks inside `code.html`** — the values actually rendered.
-2. **`mineral_wellness/DESIGN.md` and `mineral_nocturnal_muted/DESIGN.md`** — intent and rationale.
-3. **Screenshots (`screen.png`)** — composition and visual weight.
-4. Everything else — historical input.
-
-The generated `DESIGN.md` files contain drift and must be read with care:
-
-| Drift | Resolution |
-| --- | --- |
-| `mineral_wellness/DESIGN.md` specifies Manrope for body text and a `#E2DBD0` canvas. | The HTML uses **Geist** and **`#FAF6F0`**. Geist and the HTML values win. |
-| `mineral_wellness/DESIGN.md` specifies `#5F825C` primary. | The screens use **`#4D6E4A`** (hover `#3B5838`). HTML wins. |
-| Light screens use three different shell colors (`#EFE9DF`/`#E4DCCB`, `#F2ECE1`, `#FAF6F0`). | Normalize to the shared token config: canvas `#FAF6F0`, app rail `#F2ECE1`, cards `#FFFFFF`. |
-| Dark screens split into two systems: muted sage (`#7AA077`) and bright mint (`#75DAA8`). | **Muted wins.** `nocturnal_mineral/DESIGN.md` and `dashboard_general_mineral_wellness_limpio_2` are superseded. |
-| Dark cards use smaller corner radii than light cards. | One radius scale for both themes. Theme changes color, not geometry. |
-
-Other `code.html` files in that folder are reference implementations, not templates to copy literally. Rebuild with project components and semantic tokens.
+The Stitch set in `input_discovery/stitch_fitos_wellness_hub/` was the source for v1 to
+v2.1. It is history now: it is not a source for color, type, depth or components, and no
+Stitch output is used to decide the design. Changes are made in CSS and code against this
+document.
 
 ## Reference Content Is Not Product Scope
 
-The screens depict a clinical performance director ("Dr. Alex Vance", HRV, TSS, CGM, glucose, micronutrients, multiple live sources, "FitOS Engine v2.4"). That persona is **mock content**. The MVP member remains an autonomous general-public user.
+The historical Stitch screens depict a clinical performance director ("Dr. Alex Vance",
+HRV, TSS, CGM, glucose, micronutrients, multiple live sources, "FitOS Engine v2.4"). That
+persona is **mock content**. The MVP member remains an autonomous general-public user.
+The same applies to any mockup: it validates components and composition, not product scope.
 
 Never implement, because a reference screen shows it:
 
@@ -216,7 +241,7 @@ Privacy screens must describe the **real** security model: Argon2id password has
 
 ## Design Stability Contract
 
-The direction is now confirmed. Execution details may still be refined, but changes must not be ad hoc.
+The direction is confirmed. Execution details may still be refined, but changes must not be ad hoc.
 
 ### Stable
 
@@ -225,239 +250,313 @@ The direction is now confirmed. Execution details may still be refined, but chan
 - Accessibility rules: contrast, focus visibility, keyboard access, touch targets, non-color status.
 - Responsive breakpoints and mobile behavior.
 - Information hierarchy, provenance, and uncertainty rules.
-- Editorial serif for titles and hero metrics; Geist for controls and body.
+- Fraunces for headings and figures; Figtree for text and controls.
+- Carved content and raised actions.
+- One shared component layer (`app/ui/`).
 
 ### Refinable without a new direction
 
-- Exact hex values within the same mineral/sage/terracotta family.
-- Spacing rhythm, shadow depth, and component micro-layout.
-- Chart styling and component micro-layout within the chosen libraries.
+- Exact hex values within the same wood/charcoal/sage/terracotta family, after a new contrast measurement.
+- Spacing rhythm, shadow depth, motion timing, and component micro-layout.
+- Chart styling within the own-SVG chart family.
 - Screen composition, as long as hierarchy and provenance rules survive.
 
 ### Requires a versioned decision
 
-- Replacing the serif/sans pairing.
+- Replacing the serif/sans pairing (v3.0 replaced Newsreader + Geist with Fraunces + Figtree).
+- Replacing the carved/raised depth system.
 - Moving to a high-contrast, neon, or clinical visual language.
-- Dropping dark mode.
-- Introducing a second design system for the professional surface.
+- Dropping dark mode or adding an automatic theme.
+- Introducing a second design system or component layer, including for the professional surface.
 
 ### Implementation rule
 
-- Feature code consumes **semantic tokens or CSS variables**, never raw hex values.
+- Feature code consumes **tokens and `app/ui/` components**, never raw hex, `rgb()` or `rgba()` values.
 - A palette change is a theme-layer change plus a contrast and visual pass, not a feature rewrite.
-- Feature specs reference roles (`action.primary`, `attention.estimate`), not colors.
+- Feature specs reference roles (`action-primary`, `attention-text`), not colors.
 - Update this document and its changelog when the system changes.
 
 ## Token Architecture
 
-| Layer | Examples | Stability |
-| --- | --- | --- |
-| Brand primitives | `stone-50`, `sage-600`, `terracotta-400` | Refinable |
-| Semantic roles | `bg.canvas`, `surface.card`, `text.primary`, `action.primary`, `attention.estimate` | Stable contract |
-| Component tokens | `button.primary.bg`, `card.border`, `input.focus.ring` | Mostly stable |
-| Feature code | `bg-canvas`, `text-primary`, `bg-action` | Stable API |
+| Layer | Where | Contents | Stability |
+| --- | --- | --- | --- |
+| Theme tokens | `app/design/tokens.css` | The 24 color roles, the `--shadow-*` recipes and `--scrim`, with identical names in light and dark. | Stable contract |
+| Scale tokens | `app/design/scale.css` | Fonts, type scale, radii, spacing, control heights, icon sizes, motion (durations and easings), z-index layers. Theme-independent. | Stable contract |
+| Base | `app/design/base.css` | Element defaults, focus ring, `sr-only`, reduced-motion rule. | Mostly stable |
+| Components | `app/ui/` with `app/ui/ui.css` | `ui-*` classes for every shared component and variant. | Stable API |
+| Feature CSS | each feature folder | Layout only: grids, gaps, order, widths. | Free |
 
-CSS variables are defined once per theme and mapped into Tailwind. Components never branch on theme manually.
-
-```css
-:root {
-  --bg-canvas: #FAF6F0;
-  --surface-card: #FFFFFF;
-  --text-primary: #1E2124;
-  --action-primary: #4D6E4A;
-  --attention-estimate: #9E5538;
-  --focus-ring: #3B5838;
-}
-
-.dark {
-  --bg-canvas: #1F232A;
-  --surface-card: #21262E;
-  --text-primary: #F3F1EC;
-  --action-primary: #6F966B;
-  --attention-estimate: #D3B49A;
-  --focus-ring: #AAD1A5;
-}
-```
+- Every theme block in `tokens.css` defines the same names. `tests/tokens.test.ts` pins
+  the 24 roles as 6-digit hex values in `:root` and `.dark`, the documented contrast
+  pairs, and the same shadow and scrim names in both themes.
+- Feature CSS consumes tokens only: no hex, `rgb()`, `rgba()` or literal shadow in a
+  feature file. A value that is missing becomes a token first.
+- Feature CSS never defines buttons, fields, dialogs, cards, chips or other component
+  looks; those live in `ui.css` (see *Components*).
+- Components never branch on theme; the theme class swaps the token values.
 
 ## Color
 
-### Light theme (default)
+The light theme is **wood**: every surface is a wood tone, with no white surface or white
+text. The dark theme is **warm charcoal**. Sage (`action-*`) marks action and positive
+state; terracotta (`attention-*`) marks attention and estimates. The values were measured
+on 2026-12-12 (84 WCAG pairs, 0 failures; see *Measured contrast*).
+
+### Light theme — wood (default)
 
 | Role | Value | Use |
 | --- | --- | --- |
-| `bg.canvas` | `#FAF6F0` | App background and content canvas. |
-| `bg.canvas-muted` | `#F2ECE1` | Sidebar/rail, secondary panels. |
-| `surface.card` | `#FFFFFF` | Cards, sheets, inputs. |
-| `surface.muted` | `#F7F2E9` | Recessed rows, table headers, hover fills. |
-| `surface.sunken` | `#EAE2D5` | Tracks, inactive segments, wells. |
-| `text.primary` | `#1E2124` | Headings and primary text. |
-| `text.secondary` | `#635C53` | Metadata, descriptions. |
-| `text.tertiary` | `#6E665C` | Small auxiliary text. Do not use the raw `#877E73` from the screens for small text; it fails AA. |
-| `border.subtle` | `#E5DCCE` | Dividers, input borders. |
-| `border.strong` | `#D6CBB8` | Card outlines and structural boundaries. |
-| `action.primary` | `#4D6E4A` | Primary buttons, active navigation, chart series 1. |
-| `action.hover` | `#3B5838` | Hover and pressed state. |
-| `action.text` | `#3B5838` | Sage text, links, and emphasis. |
-| `on-action` | `#FFFFFF` | Text and icons on a filled sage surface. |
-| `action.soft` | `#E5EFE3` | Selected rows, subtle positive tint. |
-| `action.pill` | `#EDF5EB` | Success/active chips. |
-| `attention` | `#D98A6C` | Attention fills, icons, decorative accents. **Never small text.** |
-| `attention.text` | `#9E5538` | Terracotta text: estimates, review labels, links. |
-| `attention.soft` | `#FDF1EB` | Estimate/review backgrounds. |
-| `caution` | `#B45309` | Caution text, icons, and chart lines. |
-| `caution.soft` | `#FEF5E7` | Caution background. |
-| `danger` | `#BA1A1A` | Errors and destructive actions. |
-| `focus` | `#3B5838` | Focus ring. |
+| `bg-canvas` | `#C8AC86` | Page background; flat. |
+| `bg-canvas-muted` | `#BDA079` | Sidebar and rail background. |
+| `surface-card` | `#C3A983` | Carved content: cards, wells, lists, chart wells, fields. |
+| `surface-muted` | `#BB9F79` | Table headers and hover fills, with neutral text only. |
+| `surface-raised` | `#D6BD97` | Raised actions: buttons, bottom navigation, sheets, chips, tooltips. |
+| `surface-sunken` | `#B39771` | Meter and ring tracks, skeletons, inactive fills. **No text.** |
+| `text-primary` | `#241809` | Headings, figures and primary text. |
+| `text-secondary` | `#33241A` | Metadata, descriptions, inactive navigation. |
+| `text-tertiary` | `#483621` | Small auxiliary text, axis labels, neutral chart series. |
+| `border-subtle` | `#AE936E` | Dividers and chart grid lines. Decorative only. |
+| `border-strong` | `#6B5334` | Outline of fields and controls (3:1). |
+| `action-primary` | `#44603D` | Primary button fill, meter fill, chart series 1. |
+| `action-hover` | `#3A5334` | Hover and pressed primary fill. |
+| `action-text` | `#2D462A` | Sage text and links. |
+| `on-action` | `#F1EBDD` | Text and icons on a sage or terracotta fill. |
+| `action-soft` | `#AEBB92` | Selected rows, positive tint. |
+| `action-pill` | `#B9C49F` | Positive or active chips. |
+| `attention` | `#8D4729` | Terracotta fills, dots, goal line, bell count. **Never text.** |
+| `attention-text` | `#6C2F11` | Terracotta text: estimates, review labels, goal label. |
+| `attention-soft` | `#D6A97F` | Estimate and review backgrounds. |
+| `caution` | `#69400A` | Caution text, icons and chart series 3. |
+| `caution-soft` | `#D9B27A` | Caution background. |
+| `danger` | `#7F1616` | Errors and destructive actions. |
+| `focus-ring` | `#2F4A2B` | Focus ring. |
 
-### Dark theme
+### Dark theme — warm charcoal
 
 | Role | Value | Use |
 | --- | --- | --- |
-| `bg.canvas` | `#1F232A` | App background and content canvas. |
-| `bg.canvas-muted` | `#181B21` | Sidebar/rail, header. |
-| `surface.card` | `#21262E` | Cards and inputs. |
-| `surface.raised` | `#272C35` | Nested panels, hovered rows. |
-| `surface.sunken` | `#14171D` | Tracks and wells. |
-| `text.primary` | `#F3F1EC` | Headings and primary text. |
-| `text.secondary` | `#A7ADB8` | Metadata, descriptions. |
-| `text.tertiary` | `#8B929E` | Auxiliary text. |
-| `border.subtle` | `#2D333D` | Dividers and input borders. |
-| `border.strong` | `#38404D` | Card outlines. |
-| `action.primary` | `#6F966B` | Primary buttons and active navigation. |
-| `action.hover` | `#7AA077` | Hover and pressed state. |
-| `action.text` | `#AAD1A5` | Links, emphasis text, chart series 1. |
-| `on-action` | `#132312` | Text and icons on a filled sage surface. |
-| `action.soft` | `#2C352F` | Selected rows and subtle tint. |
-| `action.pill` | `#26332A` | Success/active chips. |
-| `attention` | `#B5967F` | Attention fills and icons. |
-| `attention.text` | `#D3B49A` | Terracotta text and estimates. |
-| `attention.soft` | `#3A2E25` | Estimate/review background. |
-| `caution` | `#C5B59B` | Caution text, icons, and fill. |
-| `caution.soft` | `#3A3327` | Caution background. |
+| `bg-canvas` | `#262723` | Page background; flat. |
+| `bg-canvas-muted` | `#1F201D` | Sidebar and rail background. |
+| `surface-card` | `#1B1C19` | Carved content: cards, wells, lists, chart wells, fields. |
+| `surface-muted` | `#20211E` | Table headers and hover fills. |
+| `surface-raised` | `#33352F` | Raised actions: buttons, bottom navigation, sheets, chips, tooltips. |
+| `surface-sunken` | `#151613` | Meter and ring tracks, skeletons, inactive fills. **No text.** |
+| `text-primary` | `#F0EADC` | Headings, figures and primary text. |
+| `text-secondary` | `#B6B09E` | Metadata, descriptions, inactive navigation. |
+| `text-tertiary` | `#A29C8C` | Small auxiliary text, axis labels, neutral chart series. |
+| `border-subtle` | `#3A3B35` | Dividers and chart grid lines. Decorative only. |
+| `border-strong` | `#7E7F76` | Outline of fields and controls (3:1). |
+| `action-primary` | `#8DB087` | Primary button fill, meter fill, chart series 1. |
+| `action-hover` | `#9CC096` | Hover and pressed primary fill. |
+| `action-text` | `#A9CCA3` | Sage text and links. |
+| `on-action` | `#16200F` | Text and icons on a sage or terracotta fill. |
+| `action-soft` | `#2F3A2E` | Selected rows, positive tint. |
+| `action-pill` | `#2A3529` | Positive or active chips. |
+| `attention` | `#E0916F` | Terracotta fills, dots, goal line, bell count. **Never text.** |
+| `attention-text` | `#E6A88B` | Terracotta text: estimates, review labels, goal label. |
+| `attention-soft` | `#3A2E25` | Estimate and review backgrounds. |
+| `caution` | `#D3B87A` | Caution text, icons and chart series 3. |
+| `caution-soft` | `#3A3327` | Caution background. |
 | `danger` | `#FFB4AB` | Errors and destructive actions. |
-| `focus` | `#AAD1A5` | Focus ring. |
+| `focus-ring` | `#A9CCA3` | Focus ring. |
 
 Rules:
 
-- Primary buttons are solid sage with white text in light (`#4D6E4A` / `#FFFFFF`, 5.8:1) and dark text in dark (`#6F966B` / `#132312`, 4.9:1). Never use white on the dark sage.
+- **No text on `surface-sunken`.** It is only for tracks, skeletons and inactive fills.
+- **`border-strong` is the outline of fields and controls.** `border-subtle`, carved
+  shadows and raised shadows never count as an accessible boundary.
+- **Colored text uses the text roles.** Sage text is `action-text`, terracotta text is
+  `attention-text`. `action-primary` and `attention` are fills only (buttons, series,
+  dots, meters).
+- Colored text (`action-text`, `attention-text`, `danger`) sits on `bg-canvas`,
+  `surface-card`, `surface-raised` or its own soft fill, not on `surface-muted`.
+- Primary buttons are solid `action-primary` with `on-action` text (5.9:1 light, 7.0:1 dark).
 - Terracotta is an attention signal, not an error color. Errors use `danger`.
 - Never communicate status with color alone; pair with text or an icon.
-- Do not gradient base surfaces. Keep a subtle sage wash, under 8% opacity and never behind
-  body text, only on the Hoy header and the empty-state hero. All other cards are flat.
+- No gradients on base surfaces and no wash behind text. Depth comes from the carved and
+  raised recipes (see *Shape and Elevation*), not from tints.
 
 ### Data visualization
 
 | Series | Light | Dark | Meaning |
 | --- | --- | --- | --- |
-| 1 | `#4D6E4A` | `#AAD1A5` | Primary trend: volume, calories, main metric. |
-| 2 | `#9E5538` | `#B5967F` | Comparison or secondary metric. |
-| 3 | `#B45309` | `#C5B59B` | Estimates, caution, target line. |
-| 4 | `#6A8E8A` | `#7E9E9A` | Optional fourth series (eucalyptus, from the design-system file, not present in screens). |
-| Grid | `#EAE2D5` | `#2D333D` | Grid lines and axes. |
-| Track | `#EAE2D5` | `#14171D` | Bar/ring background. |
+| 1 | `action-primary` `#44603D` | `action-primary` `#8DB087` | Primary trend: weight trend, volume, calories, main metric. |
+| 2 | `attention` `#8D4729` | `attention` `#E0916F` | Comparison or secondary metric. |
+| 3 | `caution` `#69400A` | `caution` `#D3B87A` | Estimates or caution. |
+| 4 | `text-tertiary` `#483621` | `text-tertiary` `#A29C8C` | Optional fourth series, neutral. |
+| Goal | `attention`, dashed | `attention`, dashed | Weight goal line, labelled «Meta N kg» in `attention-text`. |
+| Raw points | `text-secondary`, dimmed | `text-secondary`, dimmed | Individual measurements behind a trend. |
+| Grid | `border-subtle` | `border-subtle` | Grid lines; decorative. |
+| Track | `surface-sunken` | `surface-sunken` | Meter and ring background. |
 
-Charts cap at four series. Use semantic token colors and direct labels; do not add pattern
-fills in the MVP. Range charts use dash variation only for a target line, never for a
-series. Any chart too dense for four series falls back to the accessible table.
+Every series color reaches 3:1 on the carved chart well (`surface-card`): series 1
+3.1:1 / 7.1:1, series 2 3.0:1 / 6.9:1, series 3 4.0:1 / 8.9:1, series 4 5.1:1 / 6.3:1
+(light / dark). Charts cap at four series. Use semantic tokens and direct labels; no
+pattern fills. Dash variation is reserved for the goal line, never for a series. Any
+chart too dense for four series falls back to the accessible table.
 
 ### Measured contrast
 
-| Pair | Ratio | Verdict |
-| --- | --- | --- |
-| `#1E2124` on `#FAF6F0` | 15.0:1 | Pass |
-| `#635C53` on `#FAF6F0` | 6.1:1 | Pass |
-| `#6E665C` on `#FAF6F0` | 5.3:1 | Pass (use instead of `#877E73`) |
-| `#FFFFFF` on `#4D6E4A` | 5.8:1 | Pass |
-| `#4D6E4A` on `#FFFFFF` | 5.8:1 | Pass |
-| `#9E5538` on `#FAF6F0` | 5.1:1 | Pass for text |
-| `#9E5538` on `#FDF1EB` | 5.0:1 | Pass |
-| `#B45309` on `#FEF5E7` | 4.7:1 | Pass |
-| `#D97706` on `#FEF5E7` | 3.0:1 | **Fail for text** — decorative fill only |
-| `#D98A6C` on `#FFFFFF` | 2.7:1 | **Fail** — fill/icon only |
-| `#877E73` on `#FAF6F0` | 3.7:1 | **Fail for small text** |
-| `#F3F1EC` on `#1F232A` | 14.0:1 | Pass |
-| `#A7ADB8` on `#1F232A` | 7.0:1 | Pass |
-| `#7AA077` on `#1F232A` | 5.4:1 | Pass |
-| `#6F966B` on `#1F232A` | 4.7:1 | Pass |
-| `#132312` on `#6F966B` | 4.9:1 | Pass |
-| `#AAD1A5` on `#1F232A` | 9.3:1 | Pass |
-| `#B5967F` on `#1F232A` | 5.7:1 | Pass |
-| `#8B929E` on `#1F232A` | 5.0:1 | Pass |
+WCAG 2.x ratios measured on the final palette (2026-12-12). Minimum 4.5:1 for text and
+3:1 for UI components and chart marks (WCAG 1.4.11). All 84 pairs pass.
 
-Re-check contrast whenever a token changes. Target WCAG 2.1 AA: 4.5:1 for normal text, 3:1 for large text and UI boundaries.
+| Pair | Light | Dark | Minimum |
+| --- | --- | --- | --- |
+| `text-primary` on `bg-canvas` | 8.02 | 12.53 | 4.5 (text) |
+| `text-secondary` on `bg-canvas` | 6.89 | 6.94 | 4.5 (text) |
+| `text-tertiary` on `bg-canvas` | 5.32 | 5.49 | 4.5 (text) |
+| `text-primary` on `surface-card` | 7.71 | 14.27 | 4.5 (text) |
+| `text-secondary` on `surface-card` | 6.62 | 7.90 | 4.5 (text) |
+| `text-tertiary` on `surface-card` | 5.11 | 6.25 | 4.5 (text) |
+| `text-primary` on `surface-muted` | 6.90 | 13.49 | 4.5 (text) |
+| `text-secondary` on `surface-muted` | 5.93 | 7.47 | 4.5 (text) |
+| `text-tertiary` on `surface-muted` | 4.57 | 5.91 | 4.5 (text) |
+| `text-primary` on `surface-raised` | 9.58 | 10.35 | 4.5 (text) |
+| `text-secondary` on `surface-raised` | 8.23 | 5.73 | 4.5 (text) |
+| `text-tertiary` on `surface-raised` | 6.35 | 4.54 | 4.5 (text) |
+| `action-text` on `bg-canvas` | 4.80 | 8.49 | 4.5 (text) |
+| `attention-text` on `bg-canvas` | 4.73 | 7.40 | 4.5 (text) |
+| `danger` on `bg-canvas` | 4.78 | 8.85 | 4.5 (text) |
+| `action-text` on `surface-card` | 4.61 | 9.66 | 4.5 (text) |
+| `attention-text` on `surface-card` | 4.54 | 8.43 | 4.5 (text) |
+| `danger` on `surface-card` | 4.60 | 10.08 | 4.5 (text) |
+| `action-text` on `surface-raised` | 5.73 | 7.01 | 4.5 (text) |
+| `attention-text` on `surface-raised` | 5.64 | 6.11 | 4.5 (text) |
+| `danger` on `surface-raised` | 5.71 | 7.31 | 4.5 (text) |
+| `on-action` on `action-primary` | 5.92 | 6.97 | 4.5 (text) |
+| `on-action` on `action-hover` | 7.16 | 8.33 | 4.5 (text) |
+| `text-primary` on `action-soft` | 8.53 | 9.92 | 4.5 (text) |
+| `text-primary` on `action-pill` | 9.47 | 10.68 | 4.5 (text) |
+| `attention-text` on `attention-soft` | 4.79 | 6.47 | 4.5 (text) |
+| `text-primary` on `attention-soft` | 8.14 | 10.96 | 4.5 (text) |
+| `caution` on `caution-soft` | 4.53 | 6.48 | 4.5 (text) |
+| `text-primary` on `caution-soft` | 8.76 | 10.40 | 4.5 (text) |
+| `border-strong` on `surface-card` | 3.20 | 4.23 | 3 (UI) |
+| `border-strong` on `bg-canvas` | 3.33 | 3.71 | 3 (UI) |
+| `border-strong` on `surface-raised` | 3.98 | 3.07 | 3 (UI) |
+| `focus-ring` on `bg-canvas` | 4.54 | 8.49 | 3 (UI) |
+| `focus-ring` on `surface-card` | 4.37 | 9.66 | 3 (UI) |
+| `focus-ring` on `surface-raised` | 5.43 | 7.01 | 3 (UI) |
+| `action-primary` on `surface-card` | 3.12 | 7.09 | 3 (UI) |
+| `action-primary` on `bg-canvas` | 3.25 | 6.22 | 3 (UI) |
+| `attention` on `surface-card` | 3.04 | 6.89 | 3 (UI) |
+| `attention` on `bg-canvas` | 3.16 | 6.05 | 3 (UI) |
+| `text-tertiary` on `surface-card` | 5.11 | 6.25 | 3 (UI) |
+| `action-primary` (series) on `surface-card` | 3.12 | 7.09 | 3 (UI) |
+| `attention` (series) on `surface-card` | 3.04 | 6.89 | 3 (UI) |
+
+Shadows and the scrim are not solid colors and are judged visually. Re-measure whenever a
+color token changes; `tests/tokens.test.ts` keeps the documented pairs. Target WCAG 2.1
+AA: 4.5:1 for normal text, 3:1 for large text, UI boundaries and chart marks.
 
 ## Typography
 
-**Newsreader** (Google Fonts, optical size axis) for display and editorial hierarchy. **Geist** for interface text, controls, and dense data.
+**Fraunces** (Google Fonts, variable) for headings and figures. **Figtree** for text,
+labels and controls. Both load with `next/font/google` in `app/layout.tsx` and expose the
+CSS variables `--font-fraunces` and `--font-figtree`; `scale.css` maps them to
+`--font-display` (Fraunces, then Georgia, serif) and `--font-body` (Figtree, then
+system-ui, sans-serif). Geist and Newsreader are retired and no longer imported.
 
 | Style | Family | Size / line height | Weight | Use |
 | --- | --- | --- | --- | --- |
-| Display | Newsreader | 56 / 60 | 400 | Marketing and large hero only. |
-| Page title (H1) | Newsreader | 36 / 42 desktop, 30 / 36 mobile | 400–500 | Page title, one per screen. |
-| Section title (H2) | Newsreader | 24 / 32 | 500 | Major sections. |
-| Card title (serif) | Newsreader | 20 / 28 | 500 | Dashboard and feature cards. |
-| Card title (sans) | Geist | 15 / 22 | 600 | Dense list and panel titles. |
-| Body | Geist | 14 / 22 | 400 | Default interface text. |
-| Body small | Geist | 13 / 20 | 400 | Metadata, helper text. |
-| Body micro | Geist | 12 / 18 | 400 | Captions and units. |
-| Label | Geist | 12 / 16 | 500–600 | Field labels, chips, table headers. |
-| Eyebrow | Geist | 11 / 14, `0.08em` tracking, uppercase | 600 | Section eyebrows only. |
-| Hero metric | Newsreader | 40–48 / 1.05, `tracking-tight` | 400 | KPI values, calorie totals. |
-| Tabular number | Geist | 13–14 / 20, `tabular-nums` | 500 | Tables, set lists, aligned figures. |
+| Hero number | Fraunces | 56 / 56 desktop, 48 / 48 mobile, tabular | 500 | Current value of a Stat, kcal of the day. |
+| Page title (H1) | Fraunces | 32 / 38 desktop, 28 / 32 mobile | 500 | Page title, one per screen. |
+| Section title (H2) | Fraunces | 22 / 28 | 500 | Major sections, dialog and sheet titles. |
+| Card title | Fraunces | 19 / 24 | 500 | Card and panel titles. |
+| Figure | Fraunces | 17–20 / 1.1, tabular | 500 | List values, tooltip values, ring labels, assistant facts. |
+| Body | Figtree | 15 / 22 | 400 | Default text. |
+| Body small | Figtree | 13 / 18 | 400–500 | Metadata, helper text, meter labels. |
+| Label | Figtree | 14 / 20 | 600 | Buttons, field labels, segmented options. |
+| Caption | Figtree | 12 / 16 | 500 | Units, axis labels, chips, table headers. |
+| Eyebrow | Figtree | 11 / 14, `0.08em` tracking, uppercase | 600 | Section eyebrows only. |
+| Tabular number | Figtree | 13–15 / 20, `tabular-nums` | 500 | Table cells, set rows, inline aligned figures. |
+
+The sizes are tokens in `scale.css` (`--text-hero`, `--text-h1`, `--text-h2`,
+`--text-title`, `--text-figure`, `--text-body`, `--text-small`, `--text-label`,
+`--text-caption`, `--text-eyebrow`); feature CSS does not set font sizes in pixels.
 
 Rules:
 
-- Use `font-variant-numeric: tabular-nums` for any number that must align in a column or update in place.
-- Hero metrics may use Newsreader; tabular data uses Geist.
-- Mobile reduces the page title and hero metric by one step; body copy stays at 14 px minimum, with 12–13 px reserved for metadata and units.
-- Spanish copy uses sentence case. Reserve uppercase for short eyebrows and labels.
+- Figures use Fraunces with `font-variant-numeric: tabular-nums`; a unit next to a figure
+  is Figtree in `text-secondary` at caption or body-small size.
+- Dense tables and figures inside running text use Figtree with `tabular-nums`.
+- Mobile reduces the page title and the hero number by one step; body copy stays at
+  15 px, with 12–13 px reserved for metadata, units and captions.
+- Spanish copy uses sentence case. Reserve uppercase for short eyebrows.
 - Do not use italic except for a deliberate editorial emphasis, never for form labels or data.
 - Maximum reading width ~68 characters.
 
+## Identity and Metadata
+
+- **Logo.** A growth ring with a Fraunces **F** inside: a sage arc (progress) and a
+  terracotta dot (where you are), on a faint ink ring. The SVG files have the text
+  converted to paths and exist in light and dark: `fitos-lockup`, `fitos-mark`,
+  `fitos-mark-small` and `fitos-app-icon`.
+- **Lockup** (mark plus the Fraunces wordmark, «Fit» in `text-primary` and «OS» in
+  `action-primary`): desktop sidebar, auth screens and the root error pages.
+- **Compact mark** (ring and F only): mobile top bar, tablet rail, assistant avatar and
+  `global-error`. At 32 px or less use `fitos-mark-small`: heavier stroke and no dot.
+- The logo has an accessible name «FitOS» where it stands alone; next to a visible
+  «FitOS» it is decorative.
+- **Favicon:** `app/icon.svg`, a light Fraunces F on a rounded sage square, with a dark
+  variant. The ring with the F is for the shell, the lockup and the app icon, not the favicon.
+- **Apple touch icon:** the approved app icon (`fitos-app-icon`).
+- **Viewport and theme color:** `viewport-fit=cover` with safe-area insets honored by the
+  shell; `color-scheme` matches the active theme; `theme-color` is `#C8AC86` in light and
+  `#262723` in dark (each theme's `bg-canvas`).
+- No web manifest.
+
 ## Layout
 
-### Desktop shell (≥ 1024 px)
+### Shell at every size
 
-- Fixed sidebar: **256 px** (`w-64`), full height, muted canvas background.
-- Sidebar order: wordmark, the four primary destinations, a **Herramientas** group
-  (Importar, Asistente, Comunidad), then the account row at the bottom. Do not hide the
-  global tools behind Hoy or the avatar on desktop; the sidebar is their canonical home.
-- Fixed top bar: **64 px** (`h-16`), offset by the sidebar, translucent canvas with blur and a 1 px bottom border.
-- Top bar content: notification bell only. No global search. The account entry is the
-  sidebar account row, not a second avatar in the top bar.
-- Content: padding 32 px, inner max-width **1240 px**, 12-column grid with 24 px gutters.
-- Common composition: 4 KPI cards on one row; then a 7/5 or 8/4 column split for primary and secondary panels.
-- Card padding 20–24 px; section gap 20–32 px.
+- **Top bar:** flat on the canvas, 64 px. The trailing controls are, in this order,
+  **Asistente**, **Comunidad**, the **bell** with a single unread count, and the
+  **profile avatar** that opens Ajustes; each is at least 44 px with an accessible name
+  (NAV-R01). No global search, no sync or status pill, no text badge.
+- **No duplicated title.** When the page renders its own `h1` (through `PageHeader`), the
+  top bar shows no section title. Nested routes show a back link on the left.
+- **Cerrar sesión** lives only at the end of Ajustes, as a secondary button without
+  confirmation. The shell and the page footers carry no sign-out control.
+- The shell stays mounted while a route loads or the session is revalidated; loading and
+  errors render inside the content area (see *Empty, loading, and error states*).
+
+### Desktop (≥ 1024 px)
+
+- Fixed sidebar: **256 px**, full height, `bg-canvas-muted`, separated from the content
+  by a 1 px inset line. The **logo lockup** sits at the top, then the four primary
+  destinations. The active destination is carved (`surface-card` with `--shadow-carved`)
+  in `text-primary`; inactive ones are `text-secondary`.
+- Top bar offset by the sidebar; content padding 32 px, inner max-width **1240 px**,
+  12-column grid with 24 px gutters.
+- Common composition: a row of Stat cards, then a 7/5 or 8/4 split for primary and
+  secondary panels. Card padding 20–24 px; section gap 20–32 px.
 
 ### Tablet (768–1023 px, at least 600 px tall)
 
-- Sidebar collapses to an **icon rail** (72–80 px) with the four primary destinations
-  and the account row at the bottom. Labels appear on hover and focus; every icon has an
-  accessible name. This is a decision, not an option: no drawer in the MVP.
-- Global tools move to a **Herramientas** overflow in the top bar. The top bar also holds
-  the bell, so the top bar has two trailing controls, not three. The avatar is not
-  duplicated in the bar.
-- Top bar remains 64 px; no global search.
-- Content uses an 8-column grid, 24 px margins, 20 px gutters.
-- KPI cards go 2×2; two-column panels become stacked or 1:1.
+- **Icon rail** (76 px) with the **compact mark** at the top and the four primary
+  destinations; the active one is carved. Labels appear as a `Tooltip` on hover and
+  focus; every icon has an accessible name. No drawer.
+- Content uses an 8-column grid, 24 px margins, 20 px gutters; Stat cards go 2×2;
+  two-column panels stack or go 1:1.
 - Viewports shorter than 600 px use the mobile shell even at tablet width, so landscape
-  phones keep the bottom bar.
+  phones keep the bottom navigation.
 
 ### Mobile (< 768 px)
 
-- No sidebar. Top bar 56–64 px with back or page title, at most three trailing 44 px
-  controls (assistant for pro members, bell, avatar), and no text badge. The title
-  truncates before a control is dropped.
-- Bottom navigation with four destinations: **Hoy, Entreno, Nutrición, Progreso**.
-  Importar, Asistente, Comunidad, and Ajustes live in the avatar menu; notifications use
-  the bell. The assistant icon in the top bar is a pro shortcut, not the only entry.
-- Active bottom item uses `action.primary` for icon and label; inactive uses
-  `text.secondary`. No solid fill and no per-item pill.
-- Single column, 16 px margins, 16 px gutters.
-- Cards full width, 16–20 px padding.
+- Top bar with the **compact mark** (or a back link) on the left and the four trailing
+  controls; their text labels are visually hidden below 480 px.
+- **Floating bottom navigation** with four destinations: **Hoy, Entreno, Nutrición,
+  Progreso**. It is a raised pill (`surface-raised`, `--shadow-raised`, `--radius-2xl`)
+  inset 12 px from the sides and 12 px plus `env(safe-area-inset-bottom)` from the
+  bottom, on its own layer (`--z-nav`). The active tab is carved with `text-primary`
+  and exposes `aria-current="page"`; inactive tabs are `text-secondary`. The content
+  reserves bottom padding for the bar and the safe area.
+- Single column, 16 px margins and gutters; cards full width, 16–20 px padding.
 - Tables become stacked definition rows with visible labels.
-- Sticky primary action on long forms, with safe-area padding.
-- Charts simplify: fewer ticks, one series highlighted, text summary always visible.
+- Sticky primary action on long forms (`ActionBar`), with safe-area padding.
+- Charts simplify: fewer ticks, one series highlighted, the number and the text summary
+  always visible.
 
 ### Shell invariants
 
@@ -465,12 +564,22 @@ These are non-negotiable; `docs/information-architecture.md` owns the full rule 
 
 - Four primary destinations maximum for members; four for trainers, three for
   nutritionists.
-- Global tools never take a tab and always have one canonical entry per viewport.
+- Global tools never take a tab and always have one canonical entry per viewport;
+  Asistente and Comunidad live in the top bar.
 - One segmented control per screen; range and filter controls are buttons or sheets.
-- Mobile top bar: three trailing controls maximum, no text badges.
+- Top bar: the four NAV-R01 controls and no text badges.
 - Each tab preserves its stack and scroll; in-tab state is URL-addressable.
-- Focused flows hide the bottom bar; list/detail keeps it; back restores the exact
+- Focused flows hide the bottom navigation; list/detail keeps it; back restores the exact
   state.
+
+### Breakpoints
+
+- The breakpoints are **768 px** (tablet) and **1024 px** (desktop), plus the rail's
+  **600 px** minimum height; `app/shell/breakpoints.ts` holds the same values.
+- Feature and component CSS use only these: `min-width: 768px`, `min-width: 1024px`, their
+  complements `max-width: 767px` and `max-width: 1023px`, and `min-height: 600px` for the
+  shell. 390 and 1440 px are design and test viewports, not breakpoints. Media queries
+  cannot read CSS variables, so these values stay literal and are checked by tests.
 
 ### Spacing
 
@@ -483,119 +592,312 @@ These are non-negotiable; `docs/information-architecture.md` owns the full rule 
 
 ## Shape and Elevation
 
+### Radii
+
 | Token | Value | Use |
 | --- | --- | --- |
-| `xs` | 4 px | Checkboxes, tiny tags. |
-| `sm` | 6 px | Compact controls, avatar fallback. |
-| `md` | 10 px | Compact controls and small buttons. |
-| `lg` | 14 px | Buttons, navigation items, segmented controls. |
-| `xl` | 20 px | Cards, panels, modals. |
-| `full` | 9999 px | Status chips, avatars, toggles. |
+| `--radius-xs` | 4 px | Checkboxes, tiny tags. |
+| `--radius-sm` | 6 px | Table cells, small inner elements. |
+| `--radius-md` | 10 px | Tooltips, skeleton lines, inner rows. |
+| `--radius-lg` | 14 px | Buttons, fields, navigation items, segmented options. |
+| `--radius-xl` | 20 px | Cards, wells, callouts, dialogs. |
+| `--radius-2xl` | 24 px | Floating bottom navigation, top corners of bottom sheets. |
+| `--radius-full` | 9999 px | Chips, badges, avatars, meters, toggles, icon buttons. |
 
-- Cards use `xl` (20 px); navigation items and buttons use `lg` (14 px).
-- Do not mix radii inside one component group.
-- Shadows are warm-tinted and restrained:
-  - Light: `0 1px 2px rgba(40,30,20,0.04)`, `0 8px 24px -4px rgba(50,47,44,0.06)`.
-  - Dark: `0 1px 2px rgba(0,0,0,0.25)`, `0 8px 24px -4px rgba(0,0,0,0.30)`.
-- Depth comes from tonal layers and 1 px borders first; shadow only for floating or interactive cards.
+- Do not mix radii inside one component group; geometry is the same in both themes.
+- No literal radius in feature or component CSS; use the tokens.
+
+### Depth system
+
+Depth is **soft** and carries meaning: **content is carved, actions float.**
+
+| Level | Recipe | Surface | Used by |
+| --- | --- | --- | --- |
+| **Flat** | No shadow. | `bg-canvas`, `bg-canvas-muted` | Page background, top bar, sidebar, page sections. |
+| **Carved** (inset) | Dark inset shadow from the top left plus a light rim at the bottom right. | `surface-card` | Data cards, wells, lists, chart wells, fields, the assistant's answers, the active navigation tab, the segmented track. |
+| **Carved small** | The same recipe, tighter. | `surface-sunken` or `surface-card` | Meter and ring tracks, skeletons, the sheet grab handle. |
+| **Raised** | Double drop shadow plus an inner top highlight. | `surface-raised` | Buttons, the bottom navigation, sheets and dialogs, chips and pills, tooltips, the segmented thumb, the toast. |
+| **Raised primary** | Raised plus a soft sage halo. | `action-primary` | The primary button. |
+| **Pressed** | Short drop shadow plus a small inset. | same as raised | `:active` state of raised controls. |
+
+Theme tokens in `tokens.css` (same names in light and dark):
+
+| Token | Recipe |
+| --- | --- |
+| `--shadow-carved` | `inset 2px 3px 6px <shade>, inset -2px -3px 5px <rim>` |
+| `--shadow-carved-sm` | `inset 1px 2px 3px <shade>, inset -1px -1px 2px <rim>` |
+| `--shadow-raised` | `0 8px 16px <drop>, 0 2px 3px <drop>, inset 0 1px 0 <rim>` |
+| `--shadow-raised-sm` | `0 6px 12px <drop>, 0 2px 3px <drop>, inset 0 1px 0 <rim>` |
+| `--shadow-halo` | `0 8px 18px <drop>, 0 0 14px color-mix(in srgb, var(--action-primary) 45%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.25)` |
+| `--shadow-pressed` | `0 1px 2px <drop>, inset 0 1px 3px <shade>` |
+| `--scrim` | Backdrop of dialogs and sheets. |
+
+| Tone | Light (wood) | Dark (charcoal) |
+| --- | --- | --- |
+| `<shade>` | `rgba(54, 35, 15, 0.42)` | `rgba(0, 0, 0, 0.62)` |
+| `<rim>` | `rgba(236, 214, 176, 0.55)` | `rgba(255, 248, 230, 0.07)` |
+| `<drop>` | `rgba(54, 35, 15, 0.38)` | `rgba(0, 0, 0, 0.60)` |
+| `--scrim` | `rgba(36, 24, 9, 0.48)` | `rgba(0, 0, 0, 0.60)` |
+
+`tokens.css` may name the three tones as helper variables; feature and component CSS use
+only the `--shadow-*` recipes and `--scrim`.
+
+Rules:
+
+- Carved holds what you read; raised is what you press. A carved surface is never a
+  button, and a raised surface is never a passive data container, except a raised
+  emphasis `Card` (see *Components*).
+- Do not nest carved in carved; inside a carved card use dividers (`border-subtle`) or
+  carved-small tracks.
+- A shadow is never the only boundary of a control: fields and outlined controls carry a
+  1 px `border-strong` outline.
+- Text never sits on `surface-sunken`.
+
+### Motion
+
+Motion tokens live in `scale.css`:
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--duration-fast` | 120 ms | Tooltip fade, hover color. |
+| `--duration-base` | 150 ms | Press and hover lift of raised controls. |
+| `--duration-medium` | 200 ms | Dialog, sheet and toast entry. |
+| `--duration-grow` | 600 ms | Bars growing on chart entry. |
+| `--duration-draw` | 900 ms | Line stroke drawing on chart entry. |
+| `--duration-pulse` | 1400 ms | Skeleton pulse cycle. |
+| `--ease-out` | `ease-out` | Entries and growth. |
+| `--ease-in-out` | `ease-in-out` | Pulse. |
+
+- Every transition and animation applies only under `prefers-reduced-motion:
+  no-preference`. With reduced motion, state changes are instant, raised controls do
+  not move, charts render complete and skeletons do not pulse.
+- Raised controls lift 1 px on hover and drop 1 px with `--shadow-pressed` on press.
+- No count-up numbers, parallax, looping decoration or celebration animation.
+
+### Layers, sizes and icons
+
+Scale tokens in `scale.css`:
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--control-height` | 44 px | Minimum height of every button, field, segmented option and icon button. |
+| `--control-height-lg` | 48 px | Full-width actions in forms and sheets, the chat composer. |
+| `--icon-sm` | 16 px | Icons inside chips, callouts and fields. |
+| `--icon-md` | 20 px | Navigation, buttons and icon buttons. |
+| `--icon-lg` | 24 px | Empty states. |
+| `--z-sticky` | 10 | `ActionBar` and sticky summaries. |
+| `--z-nav` | 20 | Top bar and floating bottom navigation. |
+| `--z-toast` | 30 | Toast. |
+| `--z-tooltip` | 40 | Tooltip and chart tooltip. |
+
+Dialogs and sheets open with `showModal()` and live in the browser's top layer, so they
+need no z-index. Feature CSS uses no literal z-index.
 
 ## Components
 
+### Component layer (`app/ui/`)
+
+Every shared component lives in `fitos-web` `app/ui/`, styled by its own `app/ui/ui.css`
+with `ui-*` classes built on the tokens. Screens compose these components and add layout
+only.
+
+**Consistency rule.**
+
+- Screens only mount `app/ui/` components for buttons, fields, dialogs, cards, chips and
+  the other components below.
+- If a variant is missing, it is added to `app/ui/` (component, `ui.css` and the catalog),
+  never styled in the screen.
+- A test fails on a direct `<button>`, `<input>`, `<select>`, `<textarea>` or `<dialog>`
+  outside `app/ui/`, and on button, field or dialog styles outside `ui.css`. Its list of
+  exceptions names, per entry, the task that removes it, and must reach zero.
+- **Catalog page `/app/design`:** signed-in, not in the navigation, `noindex`, no member
+  data. It shows every component and variant in light and dark side by side.
+
 ### Application shell
 
-- **Sidebar:** wordmark at top (serif, 20 px), the four primary destinations, then a
-  **Herramientas** group (Importar, Asistente, Comunidad) at 14 px with 20 px icons,
-  then the account row at the bottom. No undefined status card.
-- **Active navigation:** solid `action.primary` fill with contrasting text, `lg` radius. Inactive: `text.secondary`, hover `surface.muted`.
-- **Top bar:** notification bell only; the account entry is the sidebar account row. The
-  bell carries a single unread count; an import needing review is a dot on the bell,
-  never a separate text badge.
-- **No global search field and no sync/status pill.**
-- **Mobile bottom bar:** icon plus label, active in `action.primary` without a fill; the
-  active item exposes `aria-current="page"`.
+- **Sidebar:** logo lockup at the top, then the four primary destinations at 14 px with
+  20 px icons. The active destination is carved; inactive is `text-secondary` with a
+  `surface-muted` hover.
+- **Rail:** compact mark, four icons, carved active item, `Tooltip` labels.
+- **Top bar:** the four NAV-R01 controls as `IconButton`s; the bell carries a single
+  unread count in a `Badge` (`attention` fill, `on-action` text); an import needing review
+  is a dot on the bell, never a separate text badge; the profile control is the `Avatar`.
+- **Bottom navigation:** floating and raised; icon plus label; carved active tab with
+  `aria-current="page"`.
 
-### Buttons
+### Buttons — `Button`, `ButtonLink`, `IconButton`
 
-- **Primary:** `action.primary` fill, contrasting text, 14 px radius, 36–40 px height on desktop and 44 px minimum on mobile, 12–14 px semibold text.
-- **Secondary:** `surface.card` fill, 1 px `border.subtle`, `text.primary`; hover `surface.muted`.
-- **Ghost:** transparent, `text.secondary`; hover `surface.muted`.
-- **Destructive:** `danger` text or fill with a confirmation step. Never a bare icon-only destructive action.
-- **Icon button:** 36–40 px square, `md`/`lg` radius, 1 px border, centered 20 px icon.
-- Every interactive element has a visible focus ring: 2 px `focus` at 2 px offset, or an equivalent verified ring.
+- **Primary:** `action-primary` fill, `on-action` label, `--shadow-halo`. One per card or section.
+- **Secondary:** `surface-raised` fill, `text-primary` label, `--shadow-raised-sm`.
+- **Tertiary:** no fill or shadow, `action-text` label; for low-emphasis actions next to others.
+- **Danger:** `danger` label, no fill; always followed by a `ConfirmDialog` unless the
+  action is reversible by spec. Never a bare icon-only destructive action.
+- **States:** `busy` keeps the width, shows a `Spinner` and sets `aria-busy`; `disabled`
+  drops the shadow and lowers contrast without going below 3:1 for its boundary.
+- Height `--control-height` (44 px) at every width; `--control-height-lg` (48 px) for
+  full-width actions. Label 14/20 Figtree 600; radius `lg`.
+- `ButtonLink` has the same variants for navigation and renders a link.
+- **IconButton:** 44 px circle, raised-small, `--icon-md` icon, required accessible name;
+  quiet variant without fill for list rows.
+- Every interactive element has a visible focus ring: 2 px `focus-ring` at 3 px offset.
 
-### Cards and KPI tiles
+### Cards — `Card`, `ListRow`, `Stat`
 
-- `surface.card`, 1 px `border.strong`, 20 px radius, restrained shadow.
-- KPI tile: 12 px label, hero metric in Newsreader with a small sans unit, optional delta with arrow and sign, optional progress track, optional provenance caption.
-- Do not place more than one primary action in a card.
-- Avoid nesting cards more than two levels; use `surface.muted` rows inside a card instead.
+- **`Card`** variants: **carved** (default for content: data cards, wells, lists),
+  **raised** (an emphasis card that holds a decision, such as the assistant's proposal),
+  **flat** (grouping on the canvas without depth). Radius `xl`, padding 16 px mobile and
+  20–24 px desktop. At most one primary action per card; nest at most two levels.
+- **`ListRow`:** a row inside a carved list, 44–52 px minimum, divided by `border-subtle`;
+  variants with an action (`IconButton` or `Button`) and with a chevron (the whole row is
+  a link). A selected row is raised.
+- **`Stat`:** label, value in Fraunces with tabular figures, unit in Figtree, optional
+  change in a raised pill and optional goal. Sizes: hero (56/48 px) and compact (17–20 px,
+  for list values, tooltips and assistant facts). Provenance caption when the value is
+  imported or estimated.
 
-### Inputs and forms
+### Meters — `Meter`, `Ring`
 
-- 44 px minimum height on touch; 1 px `border.subtle`; `surface.card`; 14 px radius.
-- Label above the field; helper text below; error text in `danger` with an icon.
-- Focus: `action.primary` border plus a 2–3 px soft sage ring.
-- Placeholders never replace labels.
-- Numeric fields use the right `inputmode` and tabular numerals.
-- Validation appears inline and on submit; never move focus without announcing the error.
+- **`Meter`:** carved-small track on `surface-sunken`, `action-primary` fill, radius
+  `full`; label and value in text beside it (the bar is never the only channel). Over
+  target, the fill turns `attention` and the text says so.
+- **`Ring`:** the same in a circle, with the figure in Fraunces at its center (weekly
+  session target, kcal of the day).
+- Both expose `role="meter"` or a text equivalent with the value, minimum and maximum.
 
-### Chips, badges, and status
+### Inputs and forms — `Field`, `Select`, `Textarea`, `NumberField`
 
-- Full-radius pills, 12 px label, optional 8 px dot.
-- Positive/active: `action.pill` background with `action.hover` text.
-- Estimate/review: `attention.soft` with `attention.text`.
-- Caution: `caution.soft` with `caution` text.
-- Neutral: `surface.muted` with `text.secondary`.
-- Blocked/error: danger tint with `danger` text.
+- One `Field` wrapper gives label above, control, hint below and error below.
+- The control is carved (`surface-card`, `--shadow-carved-sm`) with a 1 px
+  `border-strong` outline, radius `lg`, height `--control-height`.
+- Focus: the 2 px `focus-ring` outline; error: `danger` outline, an icon and the message
+  linked with `aria-describedby`.
+- `Select` has its own arrow on a native `<select>`. `Textarea` can grow with its content.
+- `NumberField` is built on `DecimalInput`: Spanish decimal comma, the right
+  `inputmode`, tabular numerals and a unit inside the field.
+- Placeholders never replace labels. Validation appears inline and on submit; never move
+  focus without announcing the error.
+
+### Dialogs and sheets — `Dialog`, `ConfirmDialog`, `Sheet`
+
+- One `Dialog` on the native `<dialog>` with `showModal()` and `aria-modal="true"`, with
+  an `open` fallback for jsdom. No manual focus trap.
+- Bottom sheet on mobile (raised, top corners `2xl`, grab handle), centered dialog on
+  desktop (raised, radius `xl`). Backdrop `--scrim`.
+- Escape and a backdrop click close it; focus returns to the control that opened it.
+- Title in Fraunces (H2 size); actions at the end, primary last on desktop and first
+  in a full-width stack on mobile.
+- **`ConfirmDialog`:** title, consequence in one sentence, the confirming action
+  (`danger` when destructive) and Cancelar. Replaces every `window.confirm`.
+- **`Sheet`:** forms and pickers (measurement, weight goal, targets).
+
+### Navigation and segmented controls — `Segmented`, `Tabs`
+
+- **`Segmented`:** carved track with a raised thumb on the selected option; options
+  44 px high. **One segmented control per screen.** It switches views inside a tab. A
+  date, range or filter is a compact button or a sheet, never a second row of pills.
+- **`Tabs`:** the same look with real tab semantics: `role="tablist"`, `role="tab"` with
+  `aria-selected` and `aria-controls`, `role="tabpanel"`, and arrow keys, Home and End.
+- Primary destinations live in the shell only. Never duplicate them as a segment.
+- Breadcrumbs only on deep detail pages. Icon-only controls need an accessible name.
+
+### Badges, chips, and status — `Badge`, `Chip`
+
+- **`Chip`:** raised pill (`--shadow-raised-sm`, radius `full`, caption text), for
+  selectable filters, sources and the change pill of a `Stat`.
+- **`Badge`:** flat pill with a soft fill for status:
+  - Positive or active: `action-pill` with `text-primary`.
+  - Estimate or review: `attention-soft` with `attention-text`.
+  - Caution: `caution-soft` with `caution` text.
+  - Neutral: `surface-muted` with `text-secondary`.
+  - Error: `danger` text with an icon.
+  - Count (bell): `attention` fill with `on-action` text.
 - Always include text; a dot alone is not a status.
+
+### Feedback — `Callout`, `Toast`, `Spinner`, `Tooltip`
+
+- **`Callout`:** carved block with an icon, a bold first line and an optional action;
+  variants info, caution, error (`role="alert"` only for errors that need attention now)
+  and estimate. Retry offers a secondary «Reintentar».
+- **`Toast`:** raised, short-lived confirmation (for example «Guardado») in a
+  `role="status"` region at `--z-toast`; never the only place an error is shown.
+- **`Spinner`:** only inside a busy `Button` or a small inline wait; never for page-level loading.
+- **`Tooltip`:** raised, radius `md`, on hover and focus, never the only place of
+  essential information.
+
+### Page structure — `PageHeader`, `ActionBar`, `Avatar`, `MacroLine`, `Timer`
+
+- **`PageHeader`:** the page `h1`, an optional subtitle, the segmented control and page
+  actions. It is the only place a page title is rendered.
+- **`ActionBar`:** sticky raised bar for the primary action of long forms and the
+  session logger, with safe-area padding, at `--z-sticky`.
+- **`Avatar`:** 36–40 px in the top bar, 64 px on profiles; generated initials in
+  Figtree 600 on a deterministic token color. No photo; never carries status.
+- **`MacroLine`:** «P · C · G · Fibra» with values in tabular figures; one component for
+  every place macros are listed.
+- **`Timer`:** carved container, time in Fraunces with tabular figures, `role="timer"`
+  and a visible running or paused state in text.
+
+### Charts — `ChartFrame`, `LineChart`, `BarChart`, `Sparkline`, `ChartTooltip`, `DataTable`
+
+- **Number first.** A chart view leads with a `Stat`: the current value large in Fraunces
+  with its unit, the change in a raised pill, and the goal when it exists. The chart sits
+  below it in a carved well.
+- **Own SVG**, no chart library. `ChartFrame` owns the viewBox, the scales with round
+  ticks, the grid (`border-subtle`), the axes (`text-tertiary`, caption size) and the
+  centering of the plot at every width.
+- `LineChart`: smoothed trend in series 1 with a light area, raw points dimmed, the last
+  point highlighted. `BarChart`: the current week highlighted, the others lighter.
+  `Sparkline`: trend only, for Hoy and compact rows.
+- **Weight goal:** a dashed `attention` line labelled «Meta N kg» in `attention-text`.
+  The goal is also named in the `Stat` and the text summary («X kg restantes», «Meta
+  alcanzada» in neutral tone); the figures come from the server (`contracts/progress-api.md`).
+- **Interaction:** the value and date appear in a raised `ChartTooltip` on hover or touch;
+  the chart is focusable, arrow keys move the point and Escape hides it.
+- **Entry motion:** the stroke draws and bars grow on entry, only without reduced motion.
+- Every chart has a text summary and a **«Ver datos»** disclosure with one shared
+  `DataTable`; missing data is «sin registro», never zero.
+- At most four series, direct labels, color never the only channel, no pattern fills.
+- No range selector (range stays in propose 08c), no projections and no prediction or
+  expected-progress bands.
+- Dark charts use the same roles; the theme swaps their values.
 
 ### Tables and lists
 
-- Header row in `surface.muted`, 12 px semibold labels, left aligned.
-- Rows 44–52 px, 1 px `border.subtle` dividers, tabular numerals.
+- `DataTable`: header row in `surface-muted` with caption-size labels, left aligned;
+  rows 44–52 px with `border-subtle` dividers and tabular numerals.
 - Source/provenance column or caption for imported data.
-- On mobile, convert rows to stacked label/value blocks; never horizontal-scroll primary data.
+- On mobile, rows become stacked label/value blocks; never horizontal-scroll primary data.
 - Sort and filter controls are visible text controls, not hidden behind an unlabeled icon.
-
-### Navigation and segmented controls
-
-- Segmented control sits in a `surface.muted` tray with `lg` radius; the active segment is `surface.card` with a 1 px border and a subtle shadow.
-- Tabs use the same geometry as segmented controls; do not mix underline tabs and pill tabs in one screen.
-- **One segmented control per screen.** It switches views inside a tab. A date, range,
-  or filter is a compact button or a sheet, never a second row of pills.
-- Primary destinations live in the shell only. Never duplicate them as a segment.
-- Breadcrumbs only on deep detail pages.
-- Icon-only controls need an accessible name; the mobile top bar never exceeds three
-  trailing controls.
-
-### Charts
-
-- Sage primary line/area, terracotta comparison, caution for estimates or target lines.
-- Muted grid, no 3D, no heavy gradients, no animated flourishes.
-- Always provide a text summary and an accessible data table alternative.
-- Label axes with units and show the date range.
-- Distinguish exact and estimated series with both color and line style.
-- Dark charts use the dark series tokens; never reuse light grid colors.
 
 ### Import review
 
 - Two-column desktop layout: source/preview on the left, extracted or mapped fields on the right.
 - Mobile: stacked with a sticky confirm bar.
 - Each field shows value, unit, and confidence (`Alta`, `Media`, `Baja`, `Revisar`).
-- Estimates use `attention.soft` plus explanatory text, never color alone.
+- Estimates use `attention-soft` plus explanatory text, never color alone.
 - Duplicates and unmapped items are grouped, not hidden in a long list.
 - Primary: `Confirmar y guardar`; secondary: `Descartar`. Destructive batch actions require a typed or explicit confirmation.
 
 ### Assistant
 
 - Clear scope statement: answers use the member's data only.
-- Suggested prompts as chips.
+- No suggested prompts or streaming: the chat shows the member's question and the
+  complete answer.
 - Answers cite the data range used and link to the underlying record.
 - Proposed writes appear as a supervised action card with **Revisar** and **Descartar**;
   Revisar opens the owning screen prefilled, and the save there is the acceptance. No
-  silent writes.
+  silent writes. Descartar asks through a `ConfirmDialog`.
 - Denied or out-of-scope requests explain the limit without leaking data.
-- Keep chat bubbles low-contrast and readable; the member's messages use `action.primary` with contrasting text, the assistant uses `surface.muted`.
+- The assistant's answers are carved wells with the compact mark as avatar; the member's
+  messages are the only solid color (`action-primary` with `on-action`).
+- The proposal card is a raised `Card` with a «Propuesta» eyebrow, a Fraunces title, a
+  carved list of entries and the two buttons (Revisar primary, Descartar secondary).
+- Server-calculated facts are compact `Stat`s in a carved block; sources are `Chip`s.
+- The composer is fixed at the bottom: a carved `Textarea` that grows, a counter and a
+  round send `IconButton` named «Enviar». Enter sends, Shift+Enter adds a line, IME
+  composition is respected, and an empty or busy composer does not send.
+- The conversation opens at the last message and scrolls when a new one arrives; while
+  busy, a dot indicator keeps «Estoy preparando una respuesta…» for screen readers.
 
 ### Privacy and professional access
 
@@ -607,11 +909,11 @@ These are non-negotiable; `docs/information-architecture.md` owns the full rule 
 
 ### Social surfaces
 
-- **Streak badge:** compact pill in the Hoy header, for example "4 semanas". Numeric,
+- **Streak badge:** compact pill on the Hoy Entreno card, for example "4 semanas". Numeric,
   no flame icon, no countdown, no loss-pressure copy.
 - **Visibility chip:** text chip using the status palette: "Privado" (neutral),
   "Amigos" (sage tint), "Público" (terracotta tint). Text always accompanies color.
-- **Avatar:** 32–40 px circle of generated initials in Geist medium on a deterministic
+- **Avatar:** the `Avatar` component: generated initials in Figtree on a deterministic
   token color. There is no photo upload in the MVP, and the avatar never carries status.
 - **Friend row:** avatar, display name or handle, streak, weekly consistency, and an
   overflow action for remove, block, or report. No ranking position and no
@@ -620,15 +922,30 @@ These are non-negotiable; `docs/information-architecture.md` owns the full rule 
   only the allowlisted metrics. A private profile shows a minimal neutral page.
 - **Privacy controls:** one decision per row with plain-language explanation; the
   member can preview the public view before enabling it.
-- Social screens use the same canvas, cards, and type scale as the rest of the app.
+- Social screens use the same canvas, components, and type scale as the rest of the app.
   Do not introduce a separate playful or gamified visual language.
 
-### Empty, loading, and error states
+### Empty, loading, and error states — `EmptyState`, `Skeleton`
 
-- Empty states explain what will appear and offer one primary action.
-- Skeletons match the final layout; avoid spinners for page-level content.
-- Errors state what happened, what to do, and whether data was saved.
-- Destructive failures keep the user's input and offer a retry.
+- **`EmptyState`:** the compact mark or a `--icon-lg` icon, a Fraunces title, one
+  sentence on what will appear and one primary action.
+- **`Skeleton`:** carved-small blocks on `surface-sunken` that match the final layout,
+  with a pulse that is off under reduced motion, plus a visually hidden
+  `role="status"` «Cargando…». No spinner for page-level content.
+- Errors state what happened, what to do, and whether data was saved; they use a
+  `Callout` with «Reintentar». Destructive failures keep the member's input.
+- **App pages** (Spanish copy, no traces or internal codes):
+  - `not-found`: lockup, a large «404» in Fraunces `text-tertiary`, a title and a way
+    back (to Hoy inside `/app`, to the start outside it).
+  - `error`: the shell stays mounted; the content shows a `Callout` with «Reintentar»
+    (calls `reset()`) and «Ir a Hoy».
+  - `global-error`: replaces the whole layout, so it carries its own compact mark and
+    one «Recargar» button.
+  - `loading`: the `Skeleton` inside the mounted shell.
+- **Caddy 502/503:** a static page served by `handle_errors` with inline styles, system
+  fonts (a system serif for the title, `system-ui` for text) and no app or web fonts. It
+  uses the palette hex values inline and follows the system color scheme, since it has no
+  access to the theme cookie. `/` must keep answering 200 for the frontend healthcheck.
 
 ## Screen Patterns
 
@@ -638,18 +955,22 @@ These are structural, not wireframes. Layout may evolve; hierarchy, tokens, and 
 
 - Read-only daily briefing: no logging, starting, editing, or uploading. The only
   interactions are navigation shortcuts and a quiet layout customization control.
-- Page title, date, greeting, summary line, and a streak badge.
-- Three domain tiles: training, nutrition, progress. Each navigates; none is an action.
-- Supporting modules: week strip, today timeline, weekly pulse, highlights,
-  professional, data status, and social, in that default order.
+- Page title (through `PageHeader`), date, greeting, and summary line; the streak badge
+  sits on the Entreno card.
+- Three domain cards, each a carved card that navigates; none is an action:
+  - **Entreno:** the weekly session target as a `Ring` and the streak badge.
+  - **Nutrición:** the day's kcal as a `Ring` and the macros as `Meter`s.
+  - **Progreso:** the current weight as a `Stat`, a `Sparkline`, and the goal with
+    «Faltan N kg» with a `Meter`, or «Meta alcanzada», when a weight goal exists.
+- The cards have the same content at every width: three stacked cards on mobile, one row
+  of three on desktop.
+- Below the cards, today's sessions. There is no next-session card, no per-day week
+  dots and no celebration. Later modules (weekly pulse, highlights, professional, data
+  status, social) follow `docs/hoy-dashboard.md` when a propose builds them.
 - Social and professional cards appear only when sharing or a relationship is active.
-- On mobile the three domain tiles collapse into one compact 3-up strip (number, label,
-  delta), not three full navigation rows; the sparkline is dropped because the week
-  strip carries the shape. Desktop keeps the richer tiles.
-- Maximum 3–4 primary cards above the fold on mobile; the compact domain strip always
-  remains visible. The first screen must include at least one item the member does not
-  already know, such as a highlight, a pending proposal, or the next session. The layout
-  is customizable, but the header and the domain strip stay fixed.
+- The first screen must include at least one item the member does not already know,
+  such as a highlight, a pending proposal, or the distance to a target. The layout is
+  customizable, but the header and the three domain cards stay fixed.
 
 ### 2. Training
 
@@ -680,13 +1001,16 @@ These are structural, not wireframes. Layout may evolve; hierarchy, tokens, and 
 - Two segments: Cuerpo and Entreno. This is the screen's only segmented control.
 - No range control: Cuerpo covers the last 90 days and Entreno the current week and the
   last 12 weeks.
-- Weight: latest value, change over the range, raw points plus smoothed trend. Waist
-  is a separate chart in cm, never a dual axis with kg.
+- Weight: number first (latest value, change over the range and the goal when it
+  exists), then raw points plus smoothed trend and the dashed goal line. Waist is a
+  separate chart in cm, never a dual axis with kg.
 - Training: weekly strength volume first, session frequency and exercise progression
   next; cardio in its own block, never mixed into the volume.
 - Every chart has a text summary and a table alternative. Missing data is "sin
   registro", never zero.
-- The only write is add/edit/delete body measurement.
+- The only writes are add/edit/delete body measurement and set, change or remove the
+  weight goal (a sheet in Cuerpo, offered once there is at least one measurement; see
+  `contracts/progress-api.md`).
 
 ### 5. Import center
 
@@ -704,7 +1028,7 @@ Available with pro membership or an active coach benefit; free members see a cal
 feature explanation with the input disabled, not hidden, and a link to Ajustes > Plan.
 There is no waitlist or request form.
 
-- Conversation with scope statement and suggested questions.
+- Conversation with scope statement; no suggested questions.
 - Answer with data range and source summary.
 - Supervised action cards with **Revisar** and **Descartar**, limited to logging a meal,
   creating a routine, or adjusting a nutrition target. Revisar opens the owning screen
@@ -772,40 +1096,59 @@ There is no waitlist or request form.
 
 | Viewport | Behavior |
 | --- | --- |
-| 390×844 | Single column; top bar + bottom nav; cards full width; tables become stacked rows; 44 px touch targets; sticky primary actions; simplified charts with text summary. |
-| 768×1024 | Icon rail or drawer; 8-column grid; 2×2 KPI tiles; two-column panels only when each column stays ≥ 320 px. |
-| 1280×800+ | 256 px sidebar; 64 px top bar; 12-column grid; 1240 px content cap; 7/5 or 8/4 panel splits. |
+| 390×844 | Single column; top bar with the compact mark + floating bottom navigation; cards full width; tables become stacked rows; 44 px touch targets; sticky primary actions; simplified charts with the number and text summary; dialogs as bottom sheets. |
+| 768×1024 | Icon rail with the compact mark; 8-column grid; 2×2 Stat cards; two-column panels only when each column stays ≥ 320 px. |
+| 1280×800+ | 256 px sidebar with the lockup; 64 px top bar; 12-column grid; 1240 px content cap; 7/5 or 8/4 panel splits; centered dialogs. |
 | 1440+ | Keep the 1240 px content cap; do not stretch forms or reading text. |
 
 Additional rules:
 
 - Test at 200% zoom; no horizontal scrolling for primary content.
 - Long Spanish labels wrap rather than truncate, unless a tooltip or accessible alternative exists.
-- Bottom sheets become dialogs on desktop; dialogs trap focus and restore it on close.
+- Bottom sheets become centered dialogs on desktop; focus stays in the open dialog and returns on close.
 - Do not hide critical actions behind hover-only interactions.
 
-## Dark Mode
+## Theme and Dark Mode
 
-- Light is the default; the member selects light or dark explicitly in Ajustes. The system
-  preference does not switch the theme automatically.
-- Dark uses the same component geometry and spacing; only color roles change.
-- Never auto-invert images, charts, or logos. Provide dark assets or token-aware charts.
-- Elevation is expressed with lighter surfaces (`#21262E` → `#272C35`), not brighter shadows.
-- Borders carry more structural weight in dark; use `border.strong` on cards.
-- Test every screen in both themes before considering a feature complete.
+- Two values, `light` and `dark`; light is the default. There is no automatic or
+  system mode: the operating-system preference never switches the app theme.
+- The last choice is kept in a cookie. An inline script in the root layout reads it
+  before hydration and sets the theme class (`light` or `dark`) and `color-scheme` on
+  `<html>`, so the first paint already has the right theme (no flash). Without a cookie,
+  the theme is light.
+- Public screens (login, registro and the other screens outside the shell) respect the
+  cookie. When a signed-in member's profile loads, the saved profile theme is applied and
+  written to the cookie; changing the theme in Ajustes updates both.
+- No backend or contract change: `Profile.theme` stays `light|dark`.
+- `tokens.css` keeps light values in `:root` and dark values in `.dark` with identical
+  names; any other block it keeps for the tests holds the same names and values. Because
+  the script always sets a theme class, the system preference only reaches a page that
+  runs without JavaScript.
+- `theme-color` and `color-scheme` follow the active theme (see *Identity and Metadata*).
+- Dark uses the same component geometry, spacing and depth recipes; only token values
+  change. Raised surfaces are lighter (`surface-raised`) and carved ones darker
+  (`surface-card`) than the canvas, with stronger shades and a faint rim.
+- Never auto-invert images, charts, or the logo. Use the dark logo files and token-aware charts.
+- Test every screen in both themes before considering a feature complete; the
+  `/app/design` catalog shows both side by side.
 
 ## Accessibility Baseline
 
 - Target WCAG 2.1 AA.
-- Text contrast ≥ 4.5:1; large text and UI boundaries ≥ 3:1.
-- Do not use `#877E73`, `#D98A6C`, or `#D97706` for small text in light mode; use `text.tertiary` and the accessible text roles.
+- Text contrast ≥ 4.5:1; large text, UI boundaries and chart marks ≥ 3:1.
+- No text on `surface-sunken`; `action-primary` and `attention` are never text; colored
+  text uses `action-text`, `attention-text` or `danger`.
+- Field and control boundaries use `border-strong`; a shadow is not a boundary.
 - Visible focus ring on every interactive element.
-- Full keyboard access to primary flows; focus trap in dialogs; restore focus on close.
+- Full keyboard access to primary flows; modal dialogs keep focus inside and restore it on close.
+- Tabs and segmented controls work with arrow keys; tabs expose `aria-controls`.
 - Form fields have persistent labels, helper text, and associated errors.
 - Status is communicated with text/icon, not color alone.
-- Charts have a text summary and accessible table alternative.
-- Touch targets ≥ 44×44 px on mobile.
-- Respect `prefers-reduced-motion`; the pulsing live dot and count-up animations are optional.
+- Charts have a text summary and accessible table alternative; the chart tooltip is
+  reachable with the keyboard.
+- Touch targets ≥ 44×44 px at every width.
+- Respect `prefers-reduced-motion`: no transition or animation runs under `reduce`.
+- Loading states announce «Cargando…» through a visually hidden status.
 - Use `lang="es"` for Spanish content; tag mixed-language text correctly.
 - Placeholder text is never the only instruction.
 
@@ -829,42 +1172,60 @@ Additional rules:
 
 ### Do
 
-- Use warm stone canvases, white cards, sage actions, and terracotta attention.
-- Use Newsreader for page titles, section titles, and hero metrics.
-- Use Geist for body, labels, controls, and tabular numbers.
+- Use wood surfaces in light and warm charcoal in dark, sage for actions and terracotta for attention.
+- Carve content (data cards, wells, lists, chart wells, fields) and raise actions (buttons, navigation, sheets, chips, tooltips).
+- Use Fraunces for page titles, section titles and figures, with tabular figures.
+- Use Figtree for text, labels and controls.
+- Lead data views with the number; put the chart in a carved well below it.
+- Build every screen from `app/ui/` components; add a missing variant to `app/ui/` and the catalog.
+- Use `border-strong` to outline fields and controls.
+- Use `action-text` and `attention-text` for colored text.
 - Keep the 256/64 shell and 1240 px content cap on desktop.
 - Show provenance and confidence next to imported or AI-generated data.
 - Keep one primary action per card or section.
-- Design mobile first, then expand.
-- Reuse semantic tokens; add a role before adding a one-off color.
+- Design mobile first, then expand; check light and dark.
+- Reuse tokens; add a role or token before adding a one-off value.
 
 ### Don't
 
-- Don't copy the clinical persona, telemetry, or security claims from the reference screens.
-- Don't use pure black, neon mint, glassmorphism, or decorative gradients.
+- Don't use white surfaces or white cards, pure black, neon mint, glassmorphism, or decorative gradients.
+- Don't put text on `surface-sunken`, or use `action-primary` or `attention` as text color.
+- Don't use raw hex, `rgb()`, `rgba()`, literal shadows, radii, font sizes or z-index in feature CSS.
+- Don't write a direct `<button>`, `<input>`, `<select>`, `<textarea>` or `<dialog>`, or style buttons, fields or dialogs, outside `app/ui/`.
+- Don't make carved surfaces look pressable or raised surfaces hold passive data.
+- Don't animate without checking `prefers-reduced-motion`.
+- Don't add Recharts or another chart library, range selectors, projections or prediction bands.
+- Don't use Stitch output or any generator as a source of truth for the design.
+- Don't copy the clinical persona, telemetry, or security claims from reference screens.
 - Don't use terracotta for errors or color-only status.
-- Don't introduce a second visual system for the professional surface.
+- Don't introduce a second visual system or component layer, including for the professional surface.
 - Don't shrink dark-mode radii or spacing.
-- Don't use raw hex values in feature components.
+- Don't duplicate the page title in the top bar.
 - Don't hide revocation, export, or deletion in deep settings.
 - Don't present estimates as exact measurements.
 
 ## Design Decisions
 
-1. Name and wordmark: resolved. FitOS stays the working name, with a typographic wordmark
-   in Newsreader and no custom logo mark in the MVP.
-2. Icons: resolved. lucide-react at a fixed 1.5 px stroke.
-3. Charts: resolved. Recharts, at most four series with direct labels, semantic token
-   colors, a table alternative, and no pattern fills. The final data-viz scale values
-   remain an implementation detail.
+1. Name and identity: resolved in v3.0. FitOS keeps its name. The logo is a growth ring
+   with a Fraunces F inside, a sage arc (progress) and a terracotta dot (where you are).
+   The full lockup («Fit» in ink, «OS» in sage) is for desktop; the compact mark is for
+   mobile and the shell, with a heavier stroke and no dot at 32 px or less. The favicon
+   is a light Fraunces F on a rounded sage square. See *Identity and Metadata*.
+2. Icons: resolved. lucide-react at a fixed 1.5 px stroke, sized with the `--icon-*` tokens.
+3. Charts: resolved in v3.0. Own SVG components in `app/ui/` (`ChartFrame`, `LineChart`,
+   `BarChart`, `Sparkline`, `ChartTooltip`, `DataTable`), no Recharts or other chart
+   library. Number first, at most four series with direct labels, semantic token colors,
+   a «Ver datos» table, no pattern fills, no range selector and no projections.
 4. Professional density: resolved. Compact table with a detail panel on desktop and
    stacked rows on mobile.
-5. Imagery: resolved. No stock photography; typographic empty states with restrained
-   illustration and the sage wash.
-6. Sage wash: resolved. Header and empty-state hero only; all other cards are flat.
-7. Theme selection is explicit in Ajustes, with light as the default. Dark is in scope and
-   is the first descope if the schedule slips.
-8. High-contrast theme: resolved. Not in the MVP; light and muted dark only.
+5. Imagery: resolved. No stock photography; typographic empty states with the logo mark
+   or a single icon, no illustration and no wash.
+6. Depth: resolved in v3.0. Content is carved and actions are raised; the page background
+   is flat. Depth is soft. The sage wash is retired.
+7. Theme selection is explicit, with light as the default and no automatic mode. The
+   choice is kept in a cookie read before hydration; Ajustes changes it and the saved
+   profile theme updates it.
+8. High-contrast theme: resolved. Not in the MVP; light and dark only.
 9. Streak badge: resolved. Weeks only, no progress ring. Current-week progress appears in
    the detail sheet.
 10. Avatar policy: resolved. Generated initials only; photo upload with moderation is
@@ -872,6 +1233,24 @@ Additional rules:
 
 ## Changelog
 
+- **v3.0 (2026-12-13) — Nature.** Propose `nature-overhaul`, release v0.10.0. Renames the
+  direction from Mineral Wellness to Nature and replaces the Stitch set as source of
+  truth with this document, the tokens and `app/ui/`. Palette: light in wood tones
+  without whites and dark in warm charcoal, sage `action-*` and terracotta `attention-*`,
+  the same 24 roles re-measured (84 WCAG pairs, 0 failures), no text on `surface-sunken`,
+  `border-strong` as the control outline. Type: Fraunces for headings and figures and
+  Figtree for text and controls, through `next/font/google`, replacing Newsreader and
+  Geist. Depth: carved content and raised actions with `--shadow-*` and `--scrim` tokens
+  per theme, plus motion, type scale, control heights, z-index, icon and radius tokens in
+  `scale.css`, with reduced-motion respected. Identity: growth-ring logo, lockup, compact
+  mark, sage favicon, theme colors and no manifest. Theme: light by default, explicit
+  choice kept in a cookie read before hydration, no system mode. Components: one shared
+  layer in `app/ui/` with `ui.css`, a consistency test with an exceptions list that goes
+  to zero, and the `/app/design` catalog. Charts: number first, own SVG with tooltip,
+  keyboard and entry motion, the weight goal line, no range selector. Shell: floating
+  bottom navigation, logo in the shell, no duplicated title, Cerrar sesión only in
+  Ajustes. Adds app error and loading pages and the Caddy 502/503 page. Rewrites Design
+  Decisions 1, 3, 5, 6 and 7.
 - **v2.1 (2026-12-06) — Staged destinations.** The four member destinations are the target
   shell. A destination ships only once it has behavior: propose 01 shows Hoy, Entreno and
   Progreso, and Nutrición joins with propose 10, with no disabled placeholder. The logger
