@@ -378,7 +378,7 @@ Log a cardio session by hand and see it in History and in cardio metrics.
 - A session is strength or cardio, never both.
 - Cardio exercises in the catalog (extends 04's type field).
 - History row for cardio: duration and distance instead of volume.
-- Progreso: volume switches to duration or distance for a mostly-cardio range and says so in the summary. Define "mostly".
+- Progreso: the volume stays strength only and never switches; cardio has its own block (decided in 07, D07 and D20).
 - Weekly session target counts cardio sessions; confirm.
 
 ### Cases to write

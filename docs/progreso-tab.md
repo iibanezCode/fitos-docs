@@ -82,7 +82,7 @@ not a second segmented control.
 
 | # | Module | Question | Content | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | Range control | Over what period? | 7 / 30 / 90 days; 7 is the initial default, longer ranges unlock with history | Applies to all segments |
+| 1 | Range control | Over what period? | Superseded by 08ab D06: there is no range control | Cuerpo covers the last 90 days and Entreno the current week and the last 12 weeks |
 | 2 | Cross-domain summary | What is the headline? | One sentence from the active domain, no score | Replaced by a domain-specific summary on scroll |
 | 3 | Body hero | Where is my weight? | Latest weight, change over the range, trend direction | Only when measurements exist |
 | 4 | Weight chart | Is the trend real? | Raw points plus smoothed trend, target-free | Text summary and table |
@@ -117,13 +117,14 @@ not a second segmented control.
 
 ### Entreno
 
-- Summary: sessions in the range, sessions per week, active days, and volume or
-  duration depending on the mix.
-- Volume chart: weekly bars. For a mostly cardio range, switch to duration or distance
-  and say so in the summary.
-- Frequency: sessions per week and active days, with the member's weekly target as
-  context. The target comes from Entreno: member-set, default 3 sessions per week, and
-  read-only here.
+- Summary: the sessions of both kinds and the strength volume of the current week, with
+  the member's weekly target as read-only context. The active days appear only in the
+  week summary of Entreno and in Hoy, not here.
+- Volume chart: weekly bars of strength volume only. It never switches to duration or
+  distance; cardio sits in its own Cardio block (sessions, duration and distance per
+  week).
+- Frequency: sessions per week, with the member's weekly target as context. The target
+  comes from Entreno: member-set, default 3 sessions per week, and read-only here.
 - Exercise progression: choose a canonical exercise; chart the top completed set
   weight per session and the session volume. Show the latest sets and the best set.
 - Records: heaviest completed set per exercise, with reps as context. No estimated
@@ -159,7 +160,7 @@ not a second segmented control.
 - **Waist:** cm with one decimal, charted separately from weight. Waist stays cm even
   when weight is displayed in lb.
 - **Volume:** sum of `weight × reps` for completed strength sets, as defined in the
-  training model. Cardio ranges use duration or distance instead.
+  training model. Cardio never adds volume; it has its own Cardio block.
 - **Frequency:** completed sessions and distinct active days in the selected range.
   Weeks are Monday–Sunday in the member's timezone.
 - **Exercise progression:** per canonical exercise, the top completed set by weight
@@ -221,11 +222,11 @@ not a second segmented control.
 
 Confirmed:
 
-- Three segments: Cuerpo, Entreno, Nutrición.
-- Default range starts at 7 days; 30 days unlocks with at least 30 days of domain
-  history and becomes the default, 90 days unlocks at 90.
-- Weekly volume is the first training metric, switching to duration/distance for a
-  mostly cardio range.
+- Two segments: Cuerpo and Entreno. Nutrición has its own tab.
+- No range selector: Cuerpo summarizes the last 90 days and Entreno the current week
+  and the last 12 weeks.
+- Weekly volume is the first training metric and is strength only; it never switches
+  to duration or distance. Cardio has its own block.
 - Nutrition averages use logged days only, with logging consistency shown separately.
 - Body measurements are the only write in the tab.
 - Weekly training target is the one defined in Entreno: member-set, default 3 sessions

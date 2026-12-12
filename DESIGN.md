@@ -677,14 +677,13 @@ These are structural, not wireframes. Layout may evolve; hierarchy, tokens, and 
 
 ### 4. Progress
 
-- Three segments: Cuerpo, Entreno, Nutrición. This is the screen's only segmented
-  control.
-- Range control starts at 7 days; 30 and 90 days appear as history accumulates. It is a
-  compact "7 días ▾" button that opens a sheet, not a second segmented row.
+- Two segments: Cuerpo and Entreno. This is the screen's only segmented control.
+- No range control: Cuerpo covers the last 90 days and Entreno the current week and the
+  last 12 weeks.
 - Weight: latest value, change over the range, raw points plus smoothed trend. Waist
   is a separate chart in cm, never a dual axis with kg.
-- Training: weekly volume first, session frequency and exercise progression next;
-  duration or distance for a mostly cardio range.
+- Training: weekly strength volume first, session frequency and exercise progression
+  next; cardio in its own block, never mixed into the volume.
 - Nutrition: average intake over logged days, adherence against the target active each
   day, and logging consistency shown separately.
 - Every chart has a text summary and a table alternative. Missing data is "sin

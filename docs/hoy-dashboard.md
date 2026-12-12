@@ -498,7 +498,7 @@ domain strip stay fixed; the default order above is the one most members should 
   smoothed moving average belongs to Progreso and is not shown here.
 - Historical calorie adherence uses the target that was active on each day, not
   today's target.
-- For a mostly cardio week, show duration or distance instead of strength volume.
+- Hoy never switches the volume: strength volume counts strength sessions only, and a cardio session counts as a session in the week and adds no volume.
 - If data is stale or an import failed, say so in the data status card.
 
 ## Part 7: What not to put on Hoy

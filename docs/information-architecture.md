@@ -169,7 +169,7 @@ Empty state: "Aún no hay comidas" with "Buscar alimento", "Crear receta", and
 
 Purpose: interpret trends across domains.
 
-Three segments: Cuerpo, Entreno, and Nutrición. Detailed modules, chart rules, and
+Two segments: Cuerpo and Entreno. Detailed modules, chart rules, and
 resolved decisions are in `docs/progreso-tab.md`.
 
 Segments inside the tab:
