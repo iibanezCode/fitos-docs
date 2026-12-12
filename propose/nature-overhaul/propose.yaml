@@ -1,0 +1,1385 @@
+title: Nature visual overhaul and weight goal
+objective: 'FitOS moves to the Nature design (DESIGN.md v3.0): a wood light theme
+  and a warm charcoal dark theme with measured contrast, Fraunces for headings and
+  figures and Figtree for text, carved content and raised actions, the growth-ring
+  logo and a favicon, and one shared component layer in app/ui that every screen mounts,
+  locked by a consistency test that ends with no exceptions and shown in an /app/design
+  catalog. The theme is chosen light or dark, light by default, and painted before
+  hydration from a cookie; the shell stays mounted between screens; Next gains not-found,
+  error, global error and loading pages and Caddy a static page for 502 and 503. Every
+  dialog uses one native Dialog. Charts are own SVG with the figure first and the
+  value on hover, touch and keys. Hoy adds a Nutrición card, the weekly ring, the
+  weight sparkline and the goal; the member can set one weight goal in Cuerpo, computed
+  by the server and seeded for the demo member; the assistant chat opens at the latest
+  message and sends with Enter. Out of scope: emails, a web manifest, professional
+  views, assistant streaming or suggestions, the range selector (08c), a next-session
+  card, celebrations, goal projections and the earlier backlog.'
+new_spec_modules:
+  DSN: Design system
+tasks:
+- id: T01
+  repo: fitos-backend
+  title: 'Weight goal: model, routes and the goal in the body summary'
+  priority: 30
+  cases:
+  - BDY-018
+  - BDY-019
+  - BDY-020
+  - BDY-021
+  - BDY-022
+- id: T02
+  repo: fitos-backend
+  title: Demo seed with a weight goal
+  priority: 29
+  depends_on:
+  - T01
+  cases:
+  - DEM-013
+- id: T01
+  repo: fitos-infra
+  title: Caddy error page for 502 and 503 with / still answering 200
+  priority: 28
+  cases:
+  - SYS-008
+  - SYS-009
+- id: T01
+  repo: fitos-web
+  title: One shared helper for the eighteen style and markup tests
+  priority: 20
+  cases:
+  - SYS-010
+- id: T02
+  repo: fitos-web
+  title: 'Foundations: palette and depth tokens, scale, Fraunces and Figtree, base,
+    metadata and icons'
+  priority: 19
+  depends_on:
+  - T01
+  cases:
+  - DSN-001
+  - DSN-002
+  - DSN-003
+  - DSN-004
+  - DSN-005
+  - DSN-006
+  - DSN-018
+- id: T03
+  repo: fitos-web
+  title: Theme cookie before hydration, shell kept mounted and the error and loading
+    pages
+  priority: 18
+  depends_on:
+  - T02
+  cases:
+  - NAV-011
+  - NAV-050
+  - NAV-046
+  - DSN-020
+  - DSN-021
+  - DSN-022
+  - DSN-023
+  - NAV-049
+- id: T04
+  repo: fitos-web
+  title: Shared component layer in app/ui, consistency lock and the /app/design catalog
+  priority: 17
+  depends_on:
+  - T03
+  cases:
+  - DSN-007
+  - DSN-008
+  - DSN-010
+  - DSN-011
+- id: T05
+  repo: fitos-web
+  title: One Dialog on native dialog and the migration of every sheet and confirmation
+  priority: 16
+  depends_on:
+  - T04
+  cases:
+  - DSN-012
+  - DSN-013
+  - DSN-014
+  - AIA-045
+- id: T06
+  repo: fitos-web
+  title: 'Shell: floating navigation, logo, single title and Cerrar sesión in Ajustes'
+  priority: 15
+  depends_on:
+  - T05
+  cases:
+  - NAV-047
+  - NAV-048
+  - NAV-035
+  - DSN-019
+  - DSN-024
+- id: T07
+  repo: fitos-web
+  title: 'Hoy pilot: rings, Nutrición card, weight sparkline and goal'
+  priority: 14
+  depends_on:
+  - T06
+  cases:
+  - NAV-014
+  - NAV-040
+  - NAV-041
+  - NAV-042
+  - NAV-043
+  - NAV-044
+  - NAV-045
+  - NAV-049
+  - DSN-025
+- id: T08
+  repo: fitos-web
+  title: Nutrición on the shared components, source tabs and scanner sheet
+  priority: 13
+  depends_on:
+  - T07
+  cases:
+  - OFF-054
+  - OFF-055
+  - DSN-026
+- id: T09
+  repo: fitos-web
+  title: 'Progreso: chart family, two-column desktop and the weight goal'
+  priority: 12
+  depends_on:
+  - T08
+  cases:
+  - DSN-015
+  - DSN-016
+  - DSN-017
+  - BDY-018
+  - BDY-021
+  - BDY-023
+  - BDY-024
+  - BDY-017
+  - NAV-049
+  - DSN-027
+- id: T10
+  repo: fitos-web
+  title: 'Entreno: routines, exercises, loggers with the timer, sessions and history'
+  priority: 11
+  depends_on:
+  - T09
+  cases:
+  - CAR-048
+  - DSN-028
+- id: T11
+  repo: fitos-web
+  title: 'Asistente: chat redesign, latest message and Enter to send'
+  priority: 10
+  depends_on:
+  - T10
+  cases:
+  - AIA-043
+  - AIA-044
+  - NAV-049
+  - DSN-029
+- id: T12
+  repo: fitos-web
+  title: Comunidad on the shared components
+  priority: 9
+  depends_on:
+  - T11
+  cases:
+  - DSN-030
+- id: T13
+  repo: fitos-web
+  title: Auth, onboarding and Cuenta on the shared components
+  priority: 8
+  depends_on:
+  - T12
+  cases:
+  - DSN-031
+- id: T14
+  repo: fitos-web
+  title: Empty, loading and error states with motion, and the empty exceptions list
+  priority: 7
+  depends_on:
+  - T13
+  cases:
+  - DSN-009
+  - DSN-006
+  - DSN-032
+sprints:
+- id: foundations-and-hoy
+  tasks:
+  - task: T01
+    repo: fitos-backend
+  - task: T02
+    repo: fitos-backend
+  - task: T01
+    repo: fitos-infra
+  - task: T01
+    repo: fitos-web
+  - task: T02
+    repo: fitos-web
+  - task: T03
+    repo: fitos-web
+  - task: T04
+    repo: fitos-web
+  - task: T05
+    repo: fitos-web
+  - task: T06
+    repo: fitos-web
+  - task: T07
+    repo: fitos-web
+- id: screens
+  tasks:
+  - task: T08
+    repo: fitos-web
+  - task: T09
+    repo: fitos-web
+  - task: T10
+    repo: fitos-web
+  - task: T11
+    repo: fitos-web
+  - task: T12
+    repo: fitos-web
+  - task: T13
+    repo: fitos-web
+  - task: T14
+    repo: fitos-web
+contracts:
+  progress-api:
+    path: progress-api.md
+    revision: d6e23f338abd58537958ccd7894082d8f334e851
+    sha256: 496c91eb5472e474aa1903c5a6cd68c1440b7e30a8e4f2dc8d28df2a89e7b394
+points:
+- case: AIA-043
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a conversation with thirty messages,
+    when the member opens it and then sends a question that gets a reply.'
+  expected: the latest message is in view on opening, the reply is scrolled into view
+    when it arrives, and the dots indicator with its hidden text shows while the reply
+    is pending
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-chat.test.tsx
+    name: the_chat_opens_and_stays_at_the_latest_message
+- case: AIA-044
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the composer, when the member types
+    a question and presses Enter, types two lines with Shift+Enter, presses Enter
+    during an IME composition, presses Enter on an empty field and presses Enter while
+    a reply is pending.'
+  expected: only the first and the second Enter after the two lines send, the lines
+    are kept, the field grows with them up to its maximum and then scrolls, and the
+    composition, the empty field and the pending reply send nothing
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-chat.test.tsx
+    name: enter_sends_and_shift_enter_adds_a_line
+- case: AIA-045
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a pending proposal card, when the
+    member presses Descartar, cancels, presses it again and confirms.'
+  expected: a ConfirmDialog asks «¿Descartar esta propuesta?», cancelling keeps the
+    proposal and returns focus to Descartar, confirming discards it, and window.confirm
+    is never called
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ai-chat.test.tsx
+    name: descartar_asks_with_a_confirmation_dialog
+- case: BDY-018
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given a member whose latest
+    measurement is 81.9 kg on 14 September and an older one of 82.4 kg, and another
+    member, when the member sets a goal of 77.0 kg and reads the body summary, and
+    the other member reads theirs.'
+  expected: the response is 200 with weight_kg 77.0, start_kg 81.9 and set_on 14 September,
+    the summary returns that goal with remaining_kg, progress and reached, and the
+    other member's summary has goal null
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: progress-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_bdy_goal
+    name: test_a_goal_is_set_with_the_latest_weight_as_its_start
+  - repo: fitos-web
+    suite: default
+    classname: tests/progress-api.test.ts
+    name: the_goal_is_set_and_read_from_the_body_summary
+- case: BDY-019
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a member with measurements and
+    a member without any, when the first sends a goal without weight, with 19.9 kg,
+    with 500.1 kg and with 77.25 kg, and the second sends 77.0 kg.'
+  expected: the first gets 422 invalid_goal with the field weight_kg and the code
+    required, range or decimals, the second gets 409 no_measurements, and nothing
+    is saved
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_bdy_goal
+    name: test_an_invalid_goal_is_rejected
+- case: BDY-020
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a goal of 77.0 kg with start
+    81.9 kg and a later measurement of 79.3 kg, when the member changes the goal to
+    75.0 kg, edits the 81.9 kg measurement to 82.0 kg, then removes the goal and sets
+    76.0 kg.'
+  expected: after the change and the edit the start is still 81.9 kg with its date,
+    and after removing and setting again the start is 79.3 kg with its date
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_bdy_goal
+    name: test_changing_the_goal_keeps_its_start
+- case: BDY-021
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend and web suite, which covers: given a member with a goal
+    and a member without one, when each removes the goal and reads the body summary.'
+  expected: both get 204 and the summary has goal null
+  participants:
+  - fitos-backend
+  - fitos-web
+  contract: progress-api
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_bdy_goal
+    name: test_a_goal_can_be_removed
+  - repo: fitos-web
+    suite: default
+    classname: tests/progress-api.test.ts
+    name: the_goal_is_removed
+- case: BDY-022
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given a loss goal of 77.0 kg from 81.9
+    kg with a last trend value of 79.3 kg, a loss goal reached at 76.8 kg, a gain
+    goal of 70.0 kg from 64.0 kg with only two measurements and a latest weight of
+    66.0 kg, and a goal equal to its start, when the body summary is read for each.'
+  expected: the first returns remaining_kg 2.3, progress 0.53 and reached false, the
+    second remaining_kg 0, progress 1 and reached true, the third uses the latest
+    weight and returns remaining_kg 4.0, progress 0.33 and reached false, and the
+    fourth returns reached true
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_bdy_goal
+    name: test_the_server_computes_what_remains_for_a_loss_and_a_gain
+- case: BDY-023
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member in Cuerpo with measurements
+    and no goal, the same member with a goal, a member who shows lb, and a member
+    without measurements, when each looks for the goal and the first three open the
+    sheet, type a value with a comma and save, change it or press Quitar meta.'
+  expected: «Fijar meta» opens a sheet with a decimal keypad and the latest weight
+    as the future start, saving sends kg and shows the goal, changing it says the
+    start is kept, Quitar meta removes it, the lb member types and reads lb while
+    kg is sent, and the member without measurements is not offered a goal
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/bdy.test.tsx
+    name: the_goal_sheet_sets_changes_and_removes_the_goal
+- case: BDY-024
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with a goal of 77.0 kg from
+    81.9 kg and 2.3 kg remaining, and a member who reached it, when each opens Cuerpo.'
+  expected: the weight chart shows a dashed line labelled «Meta 77,0 kg» inside its
+    range and the summary names the goal, the card shows «Faltan 2,3 kg», a meter
+    at the progress and «Partida 81,9 kg» with its date, and the second sees «Meta
+    alcanzada» with a full meter
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/bdy.test.tsx
+    name: cuerpo_draws_the_goal_and_what_remains
+- case: BDY-017
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with measurements and a goal,
+    a member without a goal and a member without measurements, each opens Cuerpo at
+    1280, 768 and 390 px in light and dark.
+  expected: from 1024 px the weight card sits in the first column and the waist and
+    history in the second, below that one column, tables become stacked rows without
+    horizontal scrolling, the goal sheet is a bottom sheet below 768 px, and nothing
+    is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: CAR-048
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a cardio draft with a running entry,
+    a paused entry, and a member who switches to the manual mode while the stopwatch
+    view is focused, when the logger renders each.'
+  expected: the running time is a timer with tabular Fraunces figures inside a carved
+    frame and a running indicator named «En marcha», the paused one shows «En pausa»
+    without the indicator, and switching to manual leaves the focused view and shows
+    the bottom bar again
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: the_stopwatch_reads_as_a_running_timer
+- case: DEM-013
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given an empty database, when the seed
+    runs and the body summary of the demo member is read, and the seed runs again.'
+  expected: the demo member has one goal below the latest weight whose start and date
+    are the first seeded measurement, the summary shows it not reached with remaining
+    kg and a progress between 0 and 1, and the second run changes nothing
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_dem
+    name: test_the_demo_member_has_a_weight_goal
+- case: DSN-001
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given tokens.css with the light and dark
+    blocks, when the token test measures the pairs that DESIGN.md v3.0 lists.'
+  expected: the 24 roles exist in both themes as six-digit hex, every text pair reaches
+    4.5:1, every outline and graphic pair reaches 3:1, and no light surface role is
+    white
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/tokens.test.ts
+    name: the_palette_meets_the_measured_contrasts
+- case: DSN-002
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given tokens.css and scale.css, when the
+    token test reads the light and dark blocks and scale.css.'
+  expected: both themes define the same shadow, halo and scrim names, and scale.css
+    defines the motion, type scale, control height, z-index, radius and icon tokens
+    once, outside the theme blocks
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/tokens.test.ts
+    name: both_themes_define_the_same_depth_tokens
+- case: DSN-003
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given every CSS file under app, when the
+    style test resolves each var() reference and looks for raw colors.'
+  expected: every reference names a token defined in tokens.css, scale.css or ui.css,
+    so --status-error, --text, --surface and --border no longer appear, and no feature
+    CSS contains a hex, rgb or rgba color
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/design-system.test.ts
+    name: feature_css_uses_only_defined_tokens
+- case: DSN-004
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the root layout, when the layout
+    test renders it.'
+  expected: the document carries the --font-fraunces and --font-figtree variables,
+    base.css sets headings and figures in Fraunces with tabular numbers and the body
+    in Figtree, and neither Geist nor Newsreader is imported
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/design-system.test.ts
+    name: the_layout_loads_only_fraunces_and_figtree
+- case: DSN-005
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the nine concept files of docs/design/concepts/01,
+    when the design gates test reads them.'
+  expected: each uses --font-fraunces and --font-figtree, none loads Geist or Newsreader
+    or redefines their variables, and the gates still pass
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/design-gates.test.ts
+    name: the_01_concepts_use_the_new_font_variables
+- case: DSN-006
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given every CSS file under app, when the
+    style test reads each transition and animation.'
+  expected: each is declared inside a no-preference reduced-motion query or is cancelled
+    under reduce, and its duration and easing come from the motion tokens
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/design-system.test.ts
+    name: motion_stops_under_reduced_motion
+- case: DSN-007
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a fixture screen with a direct button
+    element and a field style in its CSS, and the same screen built with Button and
+    Field, when the consistency test checks both.'
+  expected: the first fails naming the file, the element and the style, and the second
+    passes
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/consistency.test.ts
+    name: a_direct_control_outside_ui_fails_the_check
+- case: DSN-008
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the exceptions list of the consistency
+    test, when the test reads it.'
+  expected: each entry is an existing file with a direct element or style and names
+    a task of this propose that removes it, and a file without violations cannot stay
+    listed
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/consistency.test.ts
+    name: every_exception_names_its_task
+- case: DSN-009
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the web at the end of the propose,
+    when the consistency test runs.'
+  expected: the exceptions list is empty and no file under app outside app/ui has
+    a direct control element or a button, field or dialog style
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/consistency.test.ts
+    name: no_exception_remains
+- case: DSN-010
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the components exported by app/ui,
+    when the catalog page renders.'
+  expected: each exported component appears with its variants and its busy, disabled,
+    empty and error states where it has them, once in a light panel and once in a
+    dark panel
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ui-catalog.test.tsx
+    name: the_catalog_shows_every_component
+- case: DSN-010
+  id: web-manual
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the components exported by app/ui, the
+    catalog page renders.
+  expected: each exported component appears with its variants and its busy, disabled,
+    empty and error states where it has them, once in a light panel and once in a
+    dark panel
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-011
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a visitor and a signed-in member,
+    when each opens /app/design.'
+  expected: the visitor is sent to log in, the member sees the catalog, the page declares
+    noindex and no sidebar, rail, bottom bar or top bar entry links to it
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ui-catalog.test.tsx
+    name: the_catalog_is_private_and_unlisted
+- case: DSN-012
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a screen that opens a Dialog from
+    a button, with jsdom falling back to the open attribute, when the member opens
+    it, tabs through it, presses Escape, opens it again and clicks the backdrop, and
+    opens it while its action is running.'
+  expected: it is a dialog element with aria-modal and an accessible name, focus starts
+    inside and stays inside, Escape and the backdrop close it and focus returns to
+    the button, and while the action runs neither closes it
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ui-dialog.test.tsx
+    name: the_shared_dialog_handles_focus_and_closing
+- case: DSN-013
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the screens of the web, when the
+    consistency test looks for dialog elements, role dialog or alertdialog, focus
+    traps and window.confirm outside app/ui.'
+  expected: none remains, and every sheet and confirmation of INVENTARIO §5 opens
+    through Dialog, ConfirmDialog or Sheet
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/consistency.test.ts
+    name: one_dialog_implementation_remains
+- case: DSN-014
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given each sheet and dialog of the web in the
+    demo, with Bloquear, Reportar and the scanner opened where the environment allows,
+    the reviewer opens and closes each at 390 and 1280 px in light and dark.
+  expected: each is a bottom sheet at 390 and centered at 1280, with the scrim behind
+    it, Escape and the backdrop closing it, focus returning to its opener and its
+    actions raised
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-015
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the weight chart with twelve points
+    and the weekly volume chart, when the member moves the pointer over a point, touches
+    another, focuses the chart and presses the arrow keys, then Escape.'
+  expected: a raised label shows the value with its unit and the date of the point
+    under the pointer or the key, the arrows move one point at a time without leaving
+    the series, and Escape hides the label
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ui-charts.test.tsx
+    name: a_point_shows_its_value_on_hover_touch_and_keys
+- case: DSN-016
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given every chart of Progreso, Hoy and
+    the assistant, when the chart test renders them.'
+  expected: each is an image with a text summary, offers «Ver datos» with a table
+    of its values, draws at most four series with direct labels and uses tokens for
+    every color
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ui-charts.test.tsx
+    name: every_chart_has_a_summary_and_a_table
+- case: DSN-017
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the Cuerpo and Entreno charts in the
+    demo, the reviewer opens them at 390, 768 and 1280 px in light and dark.
+  expected: each plot spans its well with the first and last dates at its ends, the
+    axis labels keep their size, the ticks are round numbers and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-018
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the root layout and the app folder,
+    when the metadata test reads them.'
+  expected: the viewport declares viewport-fit cover, the color scheme and a theme
+    color for light and one for dark from the canvas tokens, app/icon.svg and the
+    apple touch icon exist, and no manifest is declared or served
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/design-system.test.ts
+    name: the_document_declares_the_theme_color_viewport_and_icons
+- case: DSN-019
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a signed-in member at 1280 and 390
+    px and a visitor on login, when each screen renders.'
+  expected: the sidebar shows the lockup named FitOS, the mobile top bar and login
+    show the mark named FitOS, and no screen shows the old text wordmark
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_shell_and_public_screens_show_the_logo
+- case: DSN-020
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a visitor on /no-existe and a signed-in
+    member on /app/no-existe, when each page renders.'
+  expected: both answer 404, the visitor sees «No encontramos esta página» with the
+    logo and Ir a Hoy, and the member sees «Esta página no existe» inside the shell
+    with Ir a Hoy
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/error-pages.test.tsx
+    name: an_unknown_route_shows_the_spanish_not_found_page
+- case: DSN-020
+  id: web-manual
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a visitor on /no-existe and a signed-in
+    member on /app/no-existe, each page renders.
+  expected: both answer 404, the visitor sees «No encontramos esta página» with the
+    logo and Ir a Hoy, and the member sees «Esta página no existe» inside the shell
+    with Ir a Hoy
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-021
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a screen under /app whose render
+    throws, when the error boundary renders and the member presses Reintentar.'
+  expected: the shell stays, a callout says «No se ha podido cargar esta pantalla»
+    with Reintentar and Ir a Hoy and no stack trace, and Reintentar calls reset
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/error-pages.test.tsx
+    name: a_failing_screen_offers_reintentar
+- case: DSN-022
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a failure of the root layout, when
+    the global error page renders.'
+  expected: it renders its own html and body in Spanish with the logo, «Algo ha fallado»
+    and a Recargar button, and no stack trace
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/error-pages.test.tsx
+    name: the_global_error_offers_recargar
+- case: DSN-023
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a route under /app that is still
+    loading, when its loading page renders.'
+  expected: the shell stays, carved skeleton blocks are hidden from assistive technology
+    and a visually hidden status says «Cargando…», and the pulse runs only without
+    reduced motion
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/error-pages.test.tsx
+    name: a_loading_route_shows_the_skeleton
+- case: DSN-024
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a signed-in member in the demo, the reviewer
+    opens Hoy, the four Ajustes screens, Notificaciones and the catalog at 390 and
+    1280 px in light and dark.
+  expected: the sidebar, the floating bottom bar, the top bar and Ajustes follow DESIGN.md
+    v3.0, the active tab is carved and the screens keep the statement of DSN-R10
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-025
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the demo member and a new member without
+    data, the reviewer opens Hoy and the streak detail at 390 and 1280 px in light
+    and dark.
+  expected: both match the accepted Hoy concept and keep the statement of DSN-R10
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-026
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the demo member, the reviewer opens Día,
+    Añadir alimento with its modes and sources, Comidas, Objetivo, Recetas, a recipe,
+    the recipe editor and every nutrition sheet at 390 and 1280 px in light and dark.
+  expected: each keeps the statement of DSN-R10, Día's summary no longer shows content
+    through it, Editar and Eliminar differ and invalid fields show the danger color
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-027
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the demo member, a member without measurements
+    and a member without a goal, the reviewer opens Cuerpo, the goal sheet, the measurement
+    sheet and the Entreno segment at 390 and 1280 px in light and dark.
+  expected: each matches the accepted Progreso concept and keeps the statement of
+    DSN-R10
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-028
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the demo member with routines, sessions,
+    a strength draft and a cardio draft, the reviewer opens Entreno, Rutinas, a routine,
+    the editor, Ejercicios, an exercise, the session logger, the cardio logger with
+    its stopwatch, the manual cardio form, a session detail and the history at 390
+    and 1280 px in light and dark.
+  expected: each keeps the statement of DSN-R10, the finish actions float above the
+    content and the safe area, and Registrar cardio is a styled button link
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-029
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the assistant on with the fake provider,
+    a conversation with figures and sources, a pending proposal and a degraded reply,
+    the reviewer opens Asistente at 390 and 1280 px in light and dark.
+  expected: it matches the accepted Asistente concept, the proposal card is legible
+    in dark and the screen keeps the statement of DSN-R10
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-030
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given two demo members who follow each other,
+    with a request, a notification and a public profile, the reviewer opens Comunidad,
+    a profile, Solicitudes, Notificaciones and the Bloquear and Reportar sheets at
+    390 and 1280 px in light and dark.
+  expected: each keeps the statement of DSN-R10 and the default button is the same
+    as in the rest of the web
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-031
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a visitor and a new member, the reviewer
+    opens login, registro, check your email, password recovery, onboarding and the
+    four Ajustes screens at 390 and 1280 px in light and dark.
+  expected: the cards are carved, the fields carved with the border-strong outline,
+    the primary action raised with its halo, the logo shown, and each keeps the statement
+    of DSN-R10
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-032
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the 43 routes captured before the overhaul
+    in capturas-estado-actual and the stack rebuilt from the candidates, the reviewer
+    captures each at 390 and 1280 px in light and dark and measures the contrast of
+    the real tokens in the browser.
+  expected: every route keeps the statement of DSN-R10, every measured pair meets
+    the DESIGN.md minimum and no route regressed against its before capture
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-014
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with measurements today
+    and in the last 14 days, and a member with one measurement, when each opens Hoy.'
+  expected: the first sees the latest weight, the 14-day change, the trend as a sparkline
+    and the waist only if recorded, and the second sees the latest weight with «Sin
+    tendencia todavía» and no sparkline
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.ts
+    name: hoy_shows_the_latest_weight_and_its_change
+- case: NAV-040
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with a target of 3, 4 sessions
+    this week and 30589 kg of volume, and a member with no sessions this week, when
+    each opens Hoy.'
+  expected: the first sees a full ring read as «4 de 3 sesiones» with «30.589 kg»
+    of volume, and the second an empty ring read as «0 de 3 sesiones»
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/hoy.test.tsx
+    name: hoy_shows_the_week_against_the_target_as_a_ring
+- case: NAV-041
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with a target of 2180 kcal,
+    140 g protein, 240 g carbohydrates and 70 g fat, and 1480 kcal, 96 g, 148 g and
+    34 g logged today, when the member opens Hoy.'
+  expected: the Nutrición card shows 1.480 of 2.180 kcal as a ring, «700 kcal restantes»
+    and three meters with 96 / 140 g, 148 / 240 g and 34 / 70 g, and links to Nutrición
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/hoy.test.tsx
+    name: hoy_shows_todays_kcal_and_macros_against_the_target
+- case: NAV-042
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member without a daily target and
+    1480 kcal logged today, when the member opens Hoy.'
+  expected: the Nutrición card shows «1.480 kcal hoy» and the grams of each macro
+    without ring or meters, and a quiet link to set a target
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/hoy.test.tsx
+    name: without_a_target_hoy_shows_the_totals
+- case: NAV-043
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with a target and nothing
+    logged today, and a member whose day fails to load, when each opens Hoy.'
+  expected: the first sees an empty ring, «Aún no has registrado comidas hoy» and
+    Añadir comida, and the second sees the card's error with a retry while the other
+    cards stay
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/hoy.test.tsx
+    name: without_entries_hoy_offers_anadir_comida
+- case: NAV-044
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with a goal of 77.0 kg,
+    2.3 kg remaining and progress 0.5, a member who reached the goal and a member
+    who shows weights in lb, when each opens Hoy.'
+  expected: the first sees «Meta 77,0 kg», «Faltan 2,3 kg» and a half-full meter,
+    the second «Meta alcanzada» with a full meter, the third the same figures in lb,
+    and a member without a goal sees neither
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/hoy.test.tsx
+    name: hoy_shows_what_remains_to_the_weight_goal
+- case: NAV-045
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with active routines, when
+    the member opens Hoy.'
+  expected: no card proposes a next session or an estimated duration, and the only
+    actions are the card links, the streak badge and the empty-state shortcut
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/hoy.test.tsx
+    name: hoy_shows_no_next_session_card
+- case: NAV-046
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a signed-in member on Hoy, and the
+    same member whose session expires before the next move, when the member goes to
+    Entreno and then to Progreso with a segment in the URL.'
+  expected: the shell, its top bar and its navigation stay mounted, «Comprobando tu
+    sesión…» never replaces them, the session is checked again on each move, and after
+    the expiry the move ends on log in with the screen as next
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: moving_between_screens_keeps_the_shell
+- case: NAV-047
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member below 768 px, when the shell
+    renders and the member scrolls to the end of a long screen.'
+  expected: the bottom bar floats on its own layer with the safe-area inset, the active
+    tab is carved, and the last content stays reachable above it
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_bottom_bar_floats_inside_the_safe_area
+- case: NAV-047
+  id: web-manual
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member below 768 px, the shell renders
+    and the member scrolls to the end of a long screen.
+  expected: the bottom bar floats on its own layer with the safe-area inset, the active
+    tab is carved, and the last content stays reachable above it
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-048
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given hoy, Entreno, Nutrición, Progreso,
+    Asistente, Comunidad and Ajustes, when each renders in the shell.'
+  expected: each has one h1, the top bar shows no section title, and Hoy does not
+    repeat «Hoy» as a heading of its cards
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: each_screen_shows_its_title_once
+- case: NAV-049
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the concept files of docs/design/concepts/nature-overhaul
+    for the error pages, Hoy, Progreso and Asistente, built from the mockups the product
+    owner accepted on 2026-12-12, when the design gates test reads them and the reviewer
+    checks each against the gates.'
+  expected: each meets the gates, records its acceptance in its manifest, draws the
+    states listed in its mockup, and DESIGN.md generatedConcepts lists it with its
+    own line
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/design-gates.test.ts
+    name: the_overhaul_concepts_meet_the_design_gates
+- case: NAV-049
+  id: concept-errores
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the concept file of the error, not-found,
+    loading and proxy pages in docs/design/concepts/nature-overhaul and its accepted
+    mockup, the reviewer checks it against the design gates and DESIGN.md generatedConcepts.
+  expected: it meets the gates, draws the states of its mockup, records its acceptance
+    in the manifest and has its own line in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-049
+  id: concept-hoy
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the concept file of Hoy in docs/design/concepts/nature-overhaul
+    and its accepted mockup, the reviewer checks it against the design gates and DESIGN.md
+    generatedConcepts.
+  expected: it meets the gates, draws the states of its mockup, records its acceptance
+    in the manifest and has its own line in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-049
+  id: concept-progreso
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the concept file of Cuerpo, the goal
+    sheet and the Entreno segment of Progreso in docs/design/concepts/nature-overhaul
+    and its accepted mockup, the reviewer checks it against the design gates and DESIGN.md
+    generatedConcepts.
+  expected: it meets the gates, draws the states of its mockup, records its acceptance
+    in the manifest and has its own line in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-049
+  id: concept-asistente
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the concept file of Asistente in docs/design/concepts/nature-overhaul
+    and its accepted mockup, the reviewer checks it against the design gates and DESIGN.md
+    generatedConcepts.
+  expected: it meets the gates, draws the states of its mockup, records its acceptance
+    in the manifest and has its own line in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-011
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a visitor whose browser has no theme
+    cookie and one whose cookie holds dark, both with the system set to dark, when
+    each opens login and registro.'
+  expected: the first sees the light theme and the second the dark theme, whatever
+    the system prefers
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/theme.test.tsx
+    name: public_screens_use_the_last_chosen_theme
+- case: NAV-011
+  id: web-manual
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a visitor whose browser has no theme
+    cookie and one whose cookie holds dark, both with the system set to dark, each
+    opens login and registro.
+  expected: the first sees the light theme and the second the dark theme, whatever
+    the system prefers
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-050
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member whose saved theme is dark
+    on a browser with the system set to light and no cookie, and the same member after
+    choosing light in Preferencias, when the member opens Hoy, reloads and logs out.'
+  expected: the first load applies dark as soon as the profile arrives and stores
+    it in the cookie, every later paint, login included, starts in the stored theme
+    before hydration without showing the other, and after choosing light the cookie
+    and the next paint are light
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/theme.test.tsx
+    name: the_chosen_theme_is_painted_first
+- case: NAV-050
+  id: web-manual
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member whose saved theme is dark on
+    a browser with the system set to light and no cookie, and the same member after
+    choosing light in Preferencias, the member opens Hoy, reloads and logs out.
+  expected: the first load applies dark as soon as the profile arrives and stores
+    it in the cookie, every later paint, login included, starts in the stored theme
+    before hydration without showing the other, and after choosing light the cookie
+    and the next paint are light
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-035
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a signed-in member on Hoy, Entreno
+    and Ajustes at 390, 768 and 1280 px in light and dark, when the member looks for
+    Cerrar sesión and presses it.'
+  expected: it appears only at the end of Ajustes, as a secondary styled button of
+    at least 44 px with the shell typography, Hoy and Entreno no longer show it at
+    their foot, and pressing it ends the session
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: cerrar_sesion_lives_at_the_end_of_ajustes
+- case: NAV-035
+  id: web-manual
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a signed-in member on Hoy, Entreno and
+    Ajustes at 390, 768 and 1280 px in light and dark, the member looks for Cerrar
+    sesión and presses it.
+  expected: it appears only at the end of Ajustes, as a secondary styled button of
+    at least 44 px with the shell typography, Hoy and Entreno no longer show it at
+    their foot, and pressing it ends the session
+  participants:
+  - fitos-web
+  tests: []
+- case: OFF-054
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given añadir alimento, when the member
+    focuses «Mis alimentos», presses the right and left arrows, and selects Entrada
+    rápida in the ways to log.'
+  expected: the arrows move the selection between the two tabs, each tab controls
+    its own panel by aria-controls and the selected one is the only one in the tab
+    order, and the ways to log are one segmented control with the selected one pressed
+    and no button styled as primary by its position
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: the_sources_are_tabs_and_the_ways_to_log_a_segmented_control
+- case: OFF-055
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a supported touch browser whose camera
+    takes a moment to start, and one whose camera fails, when the member taps Escanear
+    código, waits, and in the second taps it and then the backdrop.'
+  expected: the first sheet shows a starting indicator and then the reticle over the
+    video, the second shows the failure inside the sheet with the typed-code field,
+    and the backdrop closes it and stops the camera
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: the_scanner_sheet_shows_its_states
+- case: SYS-008
+  id: infra
+  mode: automated
+  platform: Infra
+  steps: 'Run the infra suite, which covers: given the Caddyfile and the error page
+    in fitos-infra, when the infra test reads them.'
+  expected: handle_errors serves the page for 502 and 503 outside /api, the page is
+    Spanish with inline styles and no external resource, and the compose file mounts
+    it in the Caddy container
+  participants:
+  - fitos-infra
+  tests:
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: test_caddy_serves_the_static_page_for_502_and_503
+- case: SYS-009
+  id: infra
+  mode: manual
+  platform: Infra
+  steps: In the available environment, given the stack running from the candidates,
+    the person requests / and /app, stops the frontend container, requests them and
+    /api/health again, and starts it.
+  expected: / answers 200 with the frontend running and the frontend is healthy, with
+    it stopped both answer 502 with «FitOS no responde ahora mismo» in the system
+    scheme while /api/health keeps answering, and after starting it everything answers
+    as before
+  participants:
+  - fitos-infra
+  tests: []
+- case: SYS-010
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the shared style helper and a stylesheet
+    written once minified and once with one declaration per line, when the helper
+    reads both and the eighteen style and markup tests run.'
+  expected: the helper returns the same rules, properties and token references for
+    both, and the eighteen tests assert through it with no regular expression on CSS
+    or TSX text
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/style-helper.test.ts
+    name: the_helper_reads_minified_and_expanded_css_alike
+opened: '2026-12-13'
+schema: 1
+state: frozen
+base: d6e23f338abd58537958ccd7894082d8f334e851
+approved_by: Igor Ibañez
