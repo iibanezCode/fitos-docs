@@ -116,6 +116,23 @@ tasks:
   - COM-080
   - COM-076
   - COM-081
+- id: T08
+  repo: fitos-web
+  title: 'Adapt T04 and T06: regression guards for the chart axis gutter and the Comunidad
+    row layout'
+  addresses:
+  - T04
+  - T06
+  depends_on:
+  - T07
+  cases:
+  - TRP-034
+  - TRP-020
+  - COM-069
+  - COM-070
+  - COM-080
+  - COM-076
+  - COM-081
 contracts: {}
 points:
 - case: NAV-001
@@ -629,30 +646,25 @@ points:
 opened: '2026-12-12'
 schema: 1
 state: frozen
-base: fcaf7c08f45da7c996c2eb70cc1d712906035c27
+base: 55996eb8d1120efbdbb0a502cbb1bf9635209de5
 approved_by: Igor Ibañez
 review:
-  reason: T07 adapts T06 after the COM-076 re-check
+  reason: T08 adapts T04 and T06 so the delivery has current implementations
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T07
+  - task: T08
     repo: fitos-web
-    reason: New task that adapts T06 and carries all its cases
-    source: declared
-  - task: T06
-    repo: fitos-web
-    reason: The verification of COM-076 changes and T06 is implemented, so T07 adapts
-      it and T06 is not reopened
+    reason: New task that addresses T04 and T06 with all their cases
     source: declared
   - task: T04
     repo: fitos-web
-    reason: T04 shares the changed case COM-076 and is implemented; it is not reopened
+    reason: T08 replaces its stale agreement; T04 is implemented and not reopened
     source: declared
-  - task: T05
+  - task: T06
     repo: fitos-web
-    reason: T05 precedes T06 in the chain and is implemented and unchanged
+    reason: T08 replaces its stale agreement; T06 is implemented and not reopened
     source: declared
   decisions: []
-previous: fcaf7c08f45da7c996c2eb70cc1d712906035c27
+previous: 55996eb8d1120efbdbb0a502cbb1bf9635209de5
 decisions: []
