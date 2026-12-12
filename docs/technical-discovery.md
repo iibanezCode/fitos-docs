@@ -158,9 +158,9 @@ API conventions:
 - Mobile web camera scanning, with a typed-code fallback and a manual-entry path.
 - Camera access requires a secure context: HTTPS or localhost. Document a trusted local HTTPS path (for example mkcert) for phone demos; a phone on plain HTTP over the LAN will not receive permission, and typed-code entry remains the fallback.
 - Request permission only after an explicit member action. Denial, unsupported browsers, and unreadable codes fall back without blocking the add flow.
-- Use a maintained scanning library with a feature-detect path; do not depend on a single browser API.
+- Decode on the device with the browser's BarcodeDetector (ean_13, ean_8, upc_a) and no third-party library, behind a feature-detect path; where it does not exist (for example Safari and iPhone) the typed code is the only path (10de, D14).
 - No image is uploaded or retained for barcode scanning. Decode locally and send only the code.
-- Desktop uses typed barcode lookup; webcam scanning is not in the MVP.
+- Desktop uses typed barcode lookup; webcam scanning is not offered (only touch devices in a secure context scan).
 
 ### Hevy and Strong
 
