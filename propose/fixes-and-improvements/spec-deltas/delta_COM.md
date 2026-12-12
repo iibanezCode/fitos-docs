@@ -47,5 +47,14 @@
 - **Priority:** High
 - **Given** Comunidad and the public page built
 - **When** they are used at 390, 360, 768 and 1280 px, in light and dark and at 200% zoom, including the friend rows and the Bloquear and Reportar sheets
-- **Then** no screen overflows horizontally or loses an action, a handle never breaks letter by letter, avatars keep their size, the sheets are modal, text stays legible and focus order follows the visual order
+- **Then** no screen overflows horizontally or loses an action, a handle stays on one line and is shortened with an ellipsis when it does not fit, in Amigos, Solicitudes and Miembros bloqueados, avatars keep their size with the initials centred, the sheets are modal, text stays legible and focus order follows the visual order
 - **Verification:** Web: Manual
+
+#### COM-081 · A member sees their own public page without a biography
+- **Delta:** new
+- **Requirement:** COM-R10
+- **Type:** Success
+- **Given** a member with no biography who opens their own page /u/<handle>
+- **When** the page loads and the API answers 200 with the relation self and a null bio
+- **Then** the page shows the name, the initials avatar and what the member shares, with no error message
+- **Verification:** Web: Automated

@@ -84,6 +84,22 @@ tasks:
   - NAV-010
   - NAV-039
   - AUT-005
+- id: T06
+  repo: fitos-web
+  title: 'Adapt T04: chart axis labels at narrow widths, unbroken handles, centred
+    avatar initials and the own public page without a biography'
+  addresses:
+  - T04
+  depends_on:
+  - T05
+  cases:
+  - TRP-034
+  - TRP-020
+  - COM-069
+  - COM-070
+  - COM-080
+  - COM-076
+  - COM-081
 contracts: {}
 points:
 - case: NAV-001
@@ -424,8 +440,9 @@ points:
     than one hour a week, the member opens Progreso Entreno at 1280, 768, 640, 390
     and 360 px in light and dark and at 200% zoom.
   expected: the bars, the summary and the table follow the shell patterns, the axis
-    labels read in full («1 h 40 min») and stay legible at 390 and 360 px, and nothing
-    is clipped
+    labels read in full («1 h 40 min», «30.589») inside the chart at 640, 390 and
+    360 px, none starts to the left of its chart, they stay legible, and nothing is
+    clipped
   participants:
   - fitos-web
   tests: []
@@ -503,9 +520,10 @@ points:
   steps: In the available environment, given Comunidad and the public page built,
     they are used at 390, 360, 768 and 1280 px, in light and dark and at 200% zoom,
     including the friend rows and the Bloquear and Reportar sheets.
-  expected: no screen overflows horizontally or loses an action, a handle never breaks
-    letter by letter, avatars keep their size, the sheets are modal, text stays legible
-    and focus order follows the visual order
+  expected: no screen overflows horizontally or loses an action, a handle stays on
+    one line and is shortened with an ellipsis when it does not fit, in Amigos, Solicitudes
+    and Miembros bloqueados, avatars keep their size with the initials centred, the
+    sheets are modal, text stays legible and focus order follows the visual order
   participants:
   - fitos-web
   tests: []
@@ -561,20 +579,60 @@ points:
   participants:
   - fitos-infra
   tests: []
+- case: TRP-020
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with sessions, the member opens
+    the week summary, the target sheet and the Entreno segment at 1280, 768, 640,
+    390 and 360 px in light and dark.
+  expected: the layout follows the shell patterns, the actions are reachable on mobile,
+    the axis labels of the volume and progression charts read in full inside their
+    charts («1 h 40 min», «30.589», «15.294,5») and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: COM-081
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with no biography who opens
+    their own page /u/<handle>, when the page loads and the API answers 200 with the
+    relation self and a null bio.'
+  expected: the page shows the name, the initials avatar and what the member shares,
+    with no error message
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/com.test.tsx
+    name: a_member_sees_their_own_public_page_without_a_biography
 opened: '2026-12-12'
 schema: 1
 state: frozen
-base: cbc794ad40cb65f2010228ad1a7147f4ccbebaa2
+base: 8b95d52a4c81eecc350887189636a9b4bfe2f722
 approved_by: Igor Ibañez
 review:
-  reason: Correct the snapshot of COM-079 to null when a block hides the profile
+  reason: T06 adapts T04 after the manual checks of v0.9.1
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T01
-    repo: fitos-backend
-    reason: The case COM-079 and its point change their expected snapshot, so the
-      plan of the task is rebuilt
+  - task: T06
+    repo: fitos-web
+    reason: New task that adapts T04 and carries the cases TRP-034, TRP-020, COM-069,
+      COM-070, COM-080, COM-076 and the own-profile case
+    source: declared
+  - task: T04
+    repo: fitos-web
+    reason: The verification of TRP-034 and COM-076 changes and T04 is implemented,
+      so T06 adapts it and T04 is not reopened
+    source: declared
+  - task: T05
+    repo: fitos-web
+    reason: T06 depends on T05 and the case set of the proposal changes; T05 is implemented
+      and unchanged
     source: declared
   decisions: []
-previous: cbc794ad40cb65f2010228ad1a7147f4ccbebaa2
+previous: 3d947bf0402e822ee014f45ca6811df3df1094a4
+decisions: []
