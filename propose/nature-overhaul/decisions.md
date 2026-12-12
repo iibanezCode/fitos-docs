@@ -26,5 +26,6 @@ Scope agreed with the product owner on 2026-12-12 and 2026-12-13. The working re
 | D20 | Cerrar sesión moves to the end of Ajustes only. | Product owner (G14). |
 | D21 | The goal belongs to the member's data (export of propose 15, removal with the member's data), as CAR-R06 does for cardio. | Drafting default on the existing rule. |
 | D22 | Tasks are chained one at a time in fitos-web (T01–T14); the backend goal and the Caddy page come first by priority. ACC is unchanged: ACC-R03 still holds the saved theme. | Drafting default. |
+| D23 | Planning note for fitos-web T03: `app/design/tokens.css` still has the `@media (prefers-color-scheme: dark) :root:not(.light)` block, which contradicts NAV-R05 (no automatic mode); with the pre-hydration script it never applies. T03 removes it and updates the `design-gates` test that pins the three-block structure, keeping NAV-011 and NAV-050 green. | Found after freezing (2026-12-13); agreed with the product owner. |
 
 Out of scope: emails (plain text), a web manifest, professional views, assistant streaming or suggestions, the range selector (08c), a next-session card, celebrations, goal projections, and the earlier backlog (HIS-022, NAV-010 for 12bc, the `_map.yaml` pins).
