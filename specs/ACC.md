@@ -164,6 +164,9 @@
 
 ### ACC-R06 · Decimal entry with comma or point
 - **Statement:** Every numeric field of the web that takes a decimal value (weight and load of the logger, body weight and measurements, cardio distance, food and recipe quantities and servings, and nutrition targets) MUST accept the comma and the point as the decimal separator whatever the language of the browser, through one shared parser, MUST show the value back with the decimal comma and MUST reject any other text with a message in Spanish; integer fields MUST keep a numeric keypad.
+- **Evidence** (internal):
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/shared/decimal.ts:7 · parseDecimal
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/shared/DecimalInput.tsx:7 · DecimalInput
 
 
 #### ACC-016 · The shared parser accepts comma and point

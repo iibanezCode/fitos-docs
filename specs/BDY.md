@@ -5,6 +5,11 @@
 
 ### BDY-R01 · Body measurements
 - **Statement:** The member MUST be able to add, edit and delete their own measurements, each with a required weight from 20.0 to 500.0 kg with at most one decimal, an optional waist from 30.0 to 300.0 cm with at most one decimal and an optional note of at most 200 characters, one measurement per date and none after today in the member's timezone; the latest measurement MUST be the one with the most recent date; no member MUST reach another member's measurements; the web MUST ask for confirmation before deleting and MUST show weights in the member's unit while the backend stores kg.
+- **Evidence** (internal):
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/progress/measurements.py:47 · parse
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/progress/measurements.py:125 · create
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/progress/MeasurementSheet.tsx:20 · MeasurementSheet
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/progress/ConfirmMeasurementDelete.tsx:6 · ConfirmMeasurementDelete
 
 
 
@@ -75,6 +80,7 @@
 
 ### BDY-R02 · Weight trend and summary
 - **Statement:** The backend MUST compute the body summary over the last 90 days: a trend point only where at least three measurements fall in the 7 days ending that date, or else in the 14 days ending it, as their mean; no trend from fewer than three measurements; the change over the window as the last trend value minus the first; a waist chart only with at least three waist values; and a simple 14-day change for Hoy only with at least three measurements in those days. There MUST be no weight goal, prediction or composite score.
+- **Evidence** (internal): fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/progress/body.py:22 · body_summary
 
 
 
@@ -112,6 +118,9 @@
 
 ### BDY-R03 · Cuerpo in Progreso
 - **Statement:** Progreso MUST offer the segments Cuerpo and Entreno with Cuerpo selected by default and addressable by URL; Cuerpo MUST show the latest weight and its change, the weight chart with its trend or «Sin tendencia todavía», the waist chart when available, the measurement history and an add-measurement sheet with a numeric keypad, and MUST show «Registra tu primer peso» when there are no measurements; every chart MUST have a text summary and a table alternative and the screen MUST work at 390, 768 and 1280 px in both themes.
+- **Evidence** (internal):
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/progress/ProgressSegments.tsx:3 · ProgressSegments
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/progress/Body.tsx:21 · Body
 
 
 #### BDY-013 · Progreso offers Cuerpo and Entreno

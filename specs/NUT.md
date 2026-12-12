@@ -277,6 +277,9 @@
 
 ### NUT-R08 · Prefilled nutrient values use the app format
 - **Statement:** A food form prefilled from another source, such as an Open Food Facts copy, MUST show every nutrient value rounded to at most one decimal and with the decimal comma, never the raw float of the source.
+- **Evidence** (internal):
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/OffCopyForm.tsx:6 · OffCopyForm
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/shared/decimal.ts:22 · formatDecimal
 
 
 #### NUT-030 · The Open Food Facts copy shows rounded values

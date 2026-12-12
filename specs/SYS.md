@@ -72,6 +72,10 @@ Expose current FitOS service availability.
 
 ### SYS-R05 · Allowed origins and demo reset documented
 - **Statement:** Compose MUST pass FITOS_ALLOWED_ORIGINS to the backend with http://localhost:8080 and http://127.0.0.1:8080 as default, .env.example and the fitos-infra README MUST document it for the login over HTTPS from another device, and the README MUST say to run seed-demo.sh --reset before each manual delivery check.
+- **Evidence** (internal):
+  - fitos-infra@84d110ee8cba832751df461fbda02203daa40cd3 compose.yaml:10 · backend.environment.FITOS_ALLOWED_ORIGINS
+  - fitos-infra@84d110ee8cba832751df461fbda02203daa40cd3 .env.example:32 · FITOS_ALLOWED_ORIGINS
+  - fitos-infra@84d110ee8cba832751df461fbda02203daa40cd3 README.md:117
 
 
 #### SYS-006 · The allowed origins are configurable

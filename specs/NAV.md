@@ -294,6 +294,9 @@
 
 ### NAV-R07 · Secondary screens link back
 - **Statement:** Every screen that has a parent screen MUST show at the start of its header a link «‹ <parent>» to a fixed parent route, at least 44 px to touch and named «Volver a <parent>»: the screens under Nutrición (Añadir alimento, Comidas, Objetivo, Recetas, Nueva receta, Receta, Editar receta) to /app/nutricion; the screens under Entreno (Cardio, Ejercicios, Ejercicio, Rutinas archivadas, Nueva rutina, Rutina, Editar rutina, Sesión) to /app/entreno or, for Ejercicio, Editar rutina and Sesión, to the list they come from; the four screens of Ajustes to /app/ajustes; and Asistente, Comunidad and Notificaciones to /app/hoy. The tab roots and the full-screen loggers MUST NOT show it, and the link MUST NOT depend on the browser history.
+- **Evidence** (internal):
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/shell/TopBar.tsx:6 · TopBar
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/shell/destinations.ts:22 · backForPath
 
 
 
@@ -323,6 +326,9 @@
 
 ### NAV-R08 · Shell controls are styled and reachable
 - **Statement:** Cerrar sesión MUST be a styled secondary button of at least 44 px at every width, and every button and link the member presses MUST be at least 44 px to touch (the Cuerpo and Entreno links of Progreso, the inline links of the screens and Editar in a routine included), with no inline link squeezed between two buttons.
+- **Evidence** (internal):
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/shell/Shell.tsx:17 · Shell
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/shell/shell.css:47 · logout-button
 
 
 
@@ -343,6 +349,9 @@
 
 ### NAV-R09 · Spanish dates and counts
 - **Statement:** Dates MUST read in Spanish with only their first letter in capitals («Viernes, 11 de diciembre de 2026», never «De») and counts MUST agree in number («1 ejercicio», «2 ejercicios»).
+- **Evidence** (internal):
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/progress/format.ts:7 · formatToday
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/shared/plural.ts:2 · exerciseCount
 
 
 #### NAV-037 · The date of Hoy reads in Spanish

@@ -118,6 +118,10 @@
 
 ### HIS-R03 · Cardio in History and in the weekly figures
 - **Statement:** History MUST list cardio sessions with strength sessions, a cardio row showing its type, duration and, only when there is distance, the distance and the average pace instead of sets and volume, and its detail MUST list its entries; a cardio session MUST count as a session in the weekly figures and today's sessions and MUST add no volume; deleting it MUST need the same confirmation as any session and remove it from every figure.
+- **Evidence** (internal):
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/history/service.py:59 · item
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/history/service.py:99 · session_payload
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/history/SessionHistory.tsx:10 · SessionHistory
 
 
 #### HIS-013 · History lists cardio and strength sessions together

@@ -5,6 +5,11 @@
 
 ### OFF-R01 · Open Food Facts access
 - **Statement:** The backend MUST query the public Open Food Facts API with an explicit user agent and a base URL read from FITOS_OFF_BASE_URL, sending only the query text or the barcode digits; an attempt MUST time out after 5 seconds and be retried once, a 429 MUST be honored by its Retry-After, and repeated failures MUST back off at 5, 10, 20, 40 and 60 seconds; every failure MUST answer 503 off_unavailable with its reason and the seconds to wait, and a result that could not be fetched MUST never be returned as empty or as not found; found products MUST be cached for 24 hours, never served stale and never cached when not found, and searches MUST never be cached; no test MUST reach the real service.
+- **Evidence** (internal):
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/client.py:128 · fetch_json
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/client.py:70 · _retry_after
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/cache.py:13 · get_fresh
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/config.py:8 · off_settings
 
 
 
@@ -77,6 +82,7 @@
 
 ### OFF-R02 · Nutrition search needs a session
 - **Statement:** Every Open Food Facts route MUST answer 401 without a session.
+- **Evidence** (internal): fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/router.py:42 · product_by_code
 
 
 
@@ -89,6 +95,10 @@
 
 ### OFF-R03 · Product by barcode
 - **Statement:** The member MUST be able to look up a product by a barcode of 8, 12, 13 or 14 digits and receive its name, brand, basis, values per 100 g or 100 ml, optional fiber and serving size, whether it is complete, its source link and attribution, and the id of the member's own copy when there is one; a code that is not found, or whose product has no name, MUST answer 404 and the web MUST then offer to create a manual food; the basis MUST be ml only when the quantity text ends in a number followed by ml, cl or l; a malformed code MUST be rejected without calling the service.
+- **Evidence** (internal):
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/router.py:42 · product_by_code
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/product.py:36 · to_product
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/off.ts:38 · validCode
 
 
 
@@ -144,6 +154,9 @@
 
 ### OFF-R04 · Search by name or brand
 - **Statement:** The member MUST be able to search Open Food Facts by name or brand with an explicit submit and a query of 2 to 100 characters, receive pages of 20 products in the order of the service with the total, and tell an empty result apart from an unavailable service; products with no name or code MUST be left out.
+- **Evidence** (internal):
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/search.py:43 · search
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/OffSearch.tsx:9 · OffSearch
 
 
 
@@ -206,6 +219,9 @@
 
 ### OFF-R05 · Data quality labels
 - **Statement:** A product MUST be labeled «Datos incompletos» and listed with the missing values when kcal, protein, carbohydrates or fat is absent, and MUST be flagged when its kcal differ more than 20 % from 4·protein + 4·carbohydrates + 9·fat; an incomplete product MUST NOT be logged or saved until the member supplies every missing macro, and no value MUST ever be invented or converted from another unit.
+- **Evidence** (internal):
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/product.py:36 · to_product
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/OffProductDetail.tsx:5 · OffProductDetail
 
 
 
@@ -227,6 +243,9 @@
 
 ### OFF-R06 · Local corrected copy
 - **Statement:** The member MUST be able to save a product as a copy of their own, optionally with corrected values, whose values the server takes from the product and the member's corrections only; the copy MUST carry source off, the brand and the barcode, MUST be editable and deletable like any food without changing the cached product, MUST NOT be rewritten by later changes in the service, MUST be unique per member and barcode, and MUST NOT be saved while a required macro is missing.
+- **Evidence** (internal):
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/off/saved.py:38 · save
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/OffCopyForm.tsx:6 · OffCopyForm
 
 
 
@@ -289,6 +308,9 @@
 
 ### OFF-R07 · Open Food Facts copies are not ingredients
 - **Statement:** A food with source off MUST NOT be accepted as a recipe ingredient and the recipe editor MUST NOT offer it, explaining that a manual food with the same values can be used instead.
+- **Evidence** (internal):
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/nutrition/recipes.py:51 · _ingredients
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/RecipeEditor.tsx:17 · RecipeEditor
 
 
 
@@ -301,6 +323,9 @@
 
 ### OFF-R08 · Open Food Facts in Añadir alimento
 - **Statement:** Añadir alimento MUST offer «Mis alimentos» and «Open Food Facts», with a search by name or brand and a field for the barcode in the second, keep creating a manual food always visible, show loading, empty, not found, unavailable and saved states, show for each product its name, brand, values per 100 and source, open a detail from which the member saves it and adds it to the day, and when the service is unavailable keep the member's own foods working and offer a retry only after the wait.
+- **Evidence** (internal):
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/AddFood.tsx:24 · AddFood
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/OffSearch.tsx:9 · OffSearch
 
 
 
@@ -355,6 +380,9 @@
 
 ### OFF-R09 · Open Food Facts attribution
 - **Statement:** The text «Datos de Open Food Facts (ODbL)» with a link to the source MUST be visible in the detail of an Open Food Facts product, in the quantity step and the detail of a copy with source off, and in Ajustes > Datos y privacidad.
+- **Evidence** (internal):
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/FoodAttribution.tsx:4 · FoodAttribution
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/account/DataPrivacy.tsx:3 · DataPrivacy
 
 
 
@@ -376,6 +404,10 @@
 
 ### OFF-R10 · Barcode scanning on the device
 - **Statement:** Where the browser offers BarcodeDetector with EAN-13, EAN-8 and UPC-A, in a secure context and on a touch device, the member MUST be able to scan a code with the camera only after tapping Escanear código; frames MUST be decoded on the device with no third-party library, only a code with a valid check digit MUST be accepted, only its digits MUST be sent, no image MUST be uploaded or kept, and the camera MUST stop when a code is read, the sheet closes or the screen is left.
+- **Evidence** (internal):
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/scan.ts:23 · scanSupport
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/scan.ts:17 · validGtin
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/ScanSheet.tsx:8 · ScanSheet
 
 
 
@@ -422,6 +454,9 @@
 
 ### OFF-R11 · Typed barcode and scan fallbacks
 - **Statement:** Typing the code MUST always be available; when the browser has no BarcodeDetector, the page is not a secure context, the device has no touch screen, the camera permission is denied or no camera exists, the scan button MUST NOT be offered or MUST explain why, the typed field MUST be usable, and a code that cannot be read within 20 seconds MUST be explained without blocking the add flow.
+- **Evidence** (internal):
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/ScanSheet.tsx:8 · ScanSheet
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/scan.ts:3 · scanReasons
 
 
 
@@ -468,6 +503,9 @@
 
 ### OFF-R12 · HTTPS and configuration documentation
 - **Statement:** The fitos-infra README MUST explain how to serve FitOS over HTTPS with mkcert or on localhost so a phone can use the camera, state that typed codes work without it, and document FITOS_OFF_BASE_URL with its default, and compose MUST pass it to the backend with the real service as default.
+- **Evidence** (internal):
+  - fitos-infra@84d110ee8cba832751df461fbda02203daa40cd3 compose.yaml:15 · backend.environment.FITOS_OFF_BASE_URL
+  - fitos-infra@84d110ee8cba832751df461fbda02203daa40cd3 README.md:42
 
 
 
@@ -480,6 +518,7 @@
 
 ### OFF-R13 · Design gates for Open Food Facts
 - **Statement:** The Open Food Facts search with its detail and the barcode scan with its fallbacks MUST each have an accepted concept at 390 and 1280 px in light and dark that reuses the shell patterns, shows empty, loading, error, unavailable and saved states, drafts Spanish copy at final length and records any deviation from DESIGN.md.
+- **Evidence** (internal): fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 docs/design/concepts/10de/manifest.json:1
 
 
 #### OFF-051 · The search screens have an accepted concept

@@ -361,6 +361,11 @@
 
 ### EXC-R08 · Cardio exercises
 - **Statement:** The catalog MUST include six cardio exercises (Correr, Caminar, Bicicleta, Remo, Elíptica and Natación) with stable slugs, a member MUST be able to create, edit, archive, restore and delete custom cardio exercises under the same name, privacy and archive rules as strength exercises but with no muscle group and no equipment; the picker MUST offer only strength exercises unless the cardio kind is asked for, and the library MUST filter by kind; a cardio exercise MUST NOT be accepted by strength routines and drafts nor a strength exercise by cardio ones; the detail of a cardio exercise MUST summarize its sessions, duration and distance with «Sin registro» for what is missing, and the web MUST offer the kind in the creation sheet and keep each picker to the kind of its context.
+- **Evidence** (internal):
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/catalog/service.py:119 · cardio_summary
+  - fitos-backend@c3513108e61646f1052db47302b1855d3823340e app/catalog/service.py:87 · library
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/exercises/ExerciseDetail.tsx:13 · ExerciseDetail
+  - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/routines/ExerciseSheet.tsx:11 · ExerciseSheet
 
 
 #### EXC-037 · The catalog has six cardio exercises
