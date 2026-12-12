@@ -9,7 +9,7 @@
 - **Priority:** High
 - **Given** the members `ana` and `bea`, with a block between them in one direction and then in the other
 - **When** `ana` reports `bea` and then `bea` reports `ana`
-- **Then** both answers are 201, each report is stored open with its snapshot and audit and neither member is notified
+- **Then** both answers are 201, each report is stored open with its audit and with a null snapshot, because the reporter could see nothing of the reported member at that moment, and neither member is notified
 - **Verification:** Backend: Automated
 
 #### COM-069 · The block sheet explains its consequences

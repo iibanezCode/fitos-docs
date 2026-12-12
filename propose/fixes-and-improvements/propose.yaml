@@ -436,8 +436,9 @@ points:
   steps: 'Run the backend suite, which covers: given the members `ana` and `bea`,
     with a block between them in one direction and then in the other, when `ana` reports
     `bea` and then `bea` reports `ana`.'
-  expected: both answers are 201, each report is stored open with its snapshot and
-    audit and neither member is notified
+  expected: both answers are 201, each report is stored open with its audit and with
+    a null snapshot, because the reporter could see nothing of the reported member
+    at that moment, and neither member is notified
   participants:
   - fitos-backend
   tests:
@@ -563,5 +564,17 @@ points:
 opened: '2026-12-12'
 schema: 1
 state: frozen
-base: 2f791d33f292825800e058a94d1e48e2b1bf0285
+base: cbc794ad40cb65f2010228ad1a7147f4ccbebaa2
 approved_by: Igor Ibañez
+review:
+  reason: Correct the snapshot of COM-079 to null when a block hides the profile
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected:
+  - task: T01
+    repo: fitos-backend
+    reason: The case COM-079 and its point change their expected snapshot, so the
+      plan of the task is rebuilt
+    source: declared
+  decisions: []
+previous: cbc794ad40cb65f2010228ad1a7147f4ccbebaa2
