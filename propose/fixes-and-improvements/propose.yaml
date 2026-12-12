@@ -1,0 +1,567 @@
+title: Fixes and improvements
+objective: 'FitOS gets the accumulated fixes and improvements after v0.9.0 with no
+  new feature: every secondary screen links back to its fixed parent, the profile
+  sits in the top bar at every width, Cerrar sesión and the touch targets are styled
+  and reach 44 px, the logger, the cardio logger, the Cardio chart, the friend rows
+  and the routine screens stop clipping or covering controls at 390 and 360 px, Bloquear
+  and Reportar become modal sheets, the cardio routine picker can create an exercise,
+  decimal fields accept the comma, the Open Food Facts copy and the dates and counts
+  of Hoy read in Spanish, a report with a block answers 201 with a test, compose passes
+  FITOS_ALLOWED_ORIGINS and the README explains it with the demo reset, and the concepts
+  are listed by file in DESIGN.md. The cases SES-041, TRP-034 and COM-076 that failed
+  their manual check are verified again. Out of scope: the AI assistant, the 12-month
+  audit retention, the secondary Detalle link and the spec cleanup, which follows
+  with dsdd-specs.'
+tasks:
+- id: T01
+  repo: fitos-backend
+  title: Report with a block in either direction answers 201
+  cases:
+  - COM-079
+- id: T01
+  repo: fitos-infra
+  title: Allowed origins in compose and the README, and the demo reset before a delivery
+  cases:
+  - SYS-006
+  - SYS-007
+- id: T01
+  repo: fitos-web
+  title: 'Shell: profile in the top bar, back links, Cerrar sesión, touch targets
+    and Ver en Historial'
+  cases:
+  - NAV-001
+  - NAV-020
+  - NAV-031
+  - NAV-032
+  - NAV-033
+  - NAV-034
+  - NAV-035
+  - NAV-036
+  - CAR-047
+- id: T02
+  repo: fitos-web
+  title: 'Formats: decimal entry with comma, Open Food Facts copy rounding, Spanish
+    dates and counts'
+  depends_on:
+  - T01
+  cases:
+  - ACC-016
+  - ACC-017
+  - SES-017
+  - NUT-030
+  - NAV-037
+  - NAV-038
+- id: T03
+  repo: fitos-web
+  title: 'Training screens: logger layout and Descartar style, cardio logger states,
+    routine lists and the cardio picker'
+  depends_on:
+  - T02
+  cases:
+  - SES-041
+  - CAR-043
+  - CAR-046
+  - RTN-019
+  - RTN-034
+  - RTN-035
+- id: T04
+  repo: fitos-web
+  title: 'Cardio chart axis labels and Comunidad: modal sheets and friend rows'
+  depends_on:
+  - T03
+  cases:
+  - TRP-034
+  - COM-069
+  - COM-070
+  - COM-080
+  - COM-076
+- id: T05
+  repo: fitos-web
+  title: Concept manifest of 07, per-file concept entries and the email link check
+  depends_on:
+  - T04
+  cases:
+  - NAV-010
+  - NAV-039
+  - AUT-005
+contracts: {}
+points:
+- case: NAV-001
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a signed-in member on a 1280 px screen,
+    the member opens the app.
+  expected: The sidebar shows Hoy, Entreno, Progreso and Nutrición and nothing else,
+    and the profile in the top bar opens Ajustes.
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-020
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member at 390, 768 and 1280 px in light
+    and dark, the member sees the top bar with Asistente, Comunidad, the bell and
+    the profile.
+  expected: all four controls are in the top bar at the three widths, each is visible,
+    at least 44 px to touch, legible with an icon or avatar of at least 24 px and
+    not overlapping, there is no horizontal scroll, and where labels do not fit the
+    icon keeps an accessible name
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-031
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a signed-in member at 390, 768 and
+    1280 px, when the member opens the app and presses the profile control.'
+  expected: the top bar has one profile link named «Perfil y ajustes» to /app/ajustes,
+    the sidebar and the icon rail have no profile entry and the four tabs are unchanged
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_profile_lives_in_the_top_bar_only
+- case: NAV-032
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member on each Nutrición screen
+    opened by direct link, when the member presses its back link.'
+  expected: each shows «‹ Nutrición» named «Volver a Nutrición» and the link opens
+    /app/nutricion without using the browser history
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: nutrici_n_screens_link_back_to_nutrici_n
+- case: NAV-033
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member on each Entreno screen opened
+    by direct link, when the member presses its back link.'
+  expected: 'each shows its link named «Volver a …» to its fixed parent: Entreno,
+    Ejercicios, the routine or the Sesiones segment'
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: entreno_screens_link_back_to_their_list
+- case: NAV-034
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member on each of those screens
+    opened by direct link, when the member presses its back link.'
+  expected: the four Ajustes screens link to Ajustes, the other three link to Hoy,
+    the tab roots show no back link and the loggers keep their own exit
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: ajustes_and_the_top_bar_screens_link_back
+- case: NAV-035
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a signed-in member on Hoy, Entreno and
+    Ajustes at 390, 768 and 1280 px in light and dark, the member looks for Cerrar
+    sesión and presses it.
+  expected: it is a secondary styled button of at least 44 px high with the shell
+    typography, it is reachable without overlapping other controls, and pressing it
+    ends the session
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-036
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member on Progreso, the routine list
+    and detail and Ajustes at 390 px and at 200% zoom, the member measures the links
+    and buttons.
+  expected: the Cuerpo and Entreno links, the inline links and Editar measure at least
+    44 px in height and width, and Editar is a button in the action row, not an underlined
+    link between buttons
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-037
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member opening Hoy on Friday 11
+    December 2026, when Hoy renders its header.'
+  expected: the date reads «Viernes, 11 de diciembre de 2026», with the particles
+    «de» in lower case
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_date_of_hoy_reads_in_spanish
+- case: NAV-038
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a session of one exercise, a session
+    of two and a routine of one exercise, when Hoy, History, the finish summary and
+    the routine saved message show them.'
+  expected: they read «1 ejercicio» and «2 ejercicios», and no screen shows «1 ejercicios»
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: counts_agree_in_number
+- case: NAV-010
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the concept files of the propose folders
+    01, 04-03, 05, 07, 08ab, 10a, 10bc, 10de, 12bc and 14, the reviewer checks each
+    against the design gates and against DESIGN.md generatedConcepts.
+  expected: each concept meets the gates and DESIGN.md generatedConcepts lists it
+    with its own line per file, with folder, file, screen, widths and acceptance date,
+    and a folder line alone is not enough
+  participants:
+  - fitos-web
+  tests: []
+- case: NAV-039
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the manifest of docs/design/concepts/07,
+    when the design gates test reads it.'
+  expected: every deviation reads as one clear sentence about DESIGN.md generatedConcepts
+    and none contradicts itself, in the same form as the manifests of 04-03, 05, 08ab
+    and 14
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.ts
+    name: the_manifest_of_the_07_concepts_is_consistent
+- case: ACC-016
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the shared decimal parser, when it
+    reads «52,5», «52.5», « 52,5 », «52,», «1.234,5», «5,2,1» and «abc».'
+  expected: «52,5», «52.5» and « 52,5 » give 52.5, «52,» gives 52, «1.234,5» gives
+    1234.5, and «5,2,1» and «abc» are rejected
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/acc.test.ts
+    name: the_shared_parser_accepts_comma_and_point
+- case: ACC-017
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the decimal fields of the logger,
+    the body forms, the cardio form, the food and recipe forms and the target form,
+    when the member types «52,5» in each and saves, and «5,2,1» in one.'
+  expected: each field accepts the comma, stores 52.5, shows «52,5» back and shows
+    a message in Spanish for «5,2,1», while reps and sets stay integer fields
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/acc.test.tsx
+    name: every_decimal_field_takes_a_comma
+- case: SES-017
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member logging an exercise with one
+    set in a browser in en-US, the member adds a set and types «52,5» in the weight.
+  expected: the new set copies reps and load of the previous set, weight takes the
+    comma and shows «52,5», and reps use a numeric keypad with no steppers
+  participants:
+  - fitos-web
+  tests: []
+- case: NUT-030
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given an Open Food Facts product with protein
+    6.300000190734863 g per 100 g, when the member opens the copy form and saves without
+    edits.'
+  expected: the protein field shows «6,3» and the other macros show at most one decimal,
+    and saving without edits stores 6.3
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: the_open_food_facts_copy_shows_rounded_values
+- case: SES-041
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member starting a free session, the
+    member opens the hero, the empty logger, the picker, a logger with series and
+    the finish summary at 1280, 768, 390 and 360 px in light and dark and scrolls
+    to the top, the middle and the end.
+  expected: the layout follows the shell patterns, the logger hides the bottom bar,
+    the fixed Terminar and Descartar bar never covers Añadir serie, Añadir ejercicio
+    or the Peso, Reps and Completada labels, the labels sit in one aligned row per
+    series, Descartar is secondary and not the primary green, and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: CAR-043
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member logging cardio, the member opens
+    the logger in each state, with a version conflict and with a network error, the
+    manual form and the finish summary at 1280, 768, 390 and 360 px in light and dark
+    and at 200% zoom.
+  expected: the layout follows the shell patterns, the logger hides the bottom bar,
+    the time and the primary action stay reachable, the fixed bar and the conflict
+    notice never cover the stopwatch, the digits keep clear of Iniciar and Pausar,
+    Descartar sesión and Confirmar descarte are secondary and not the primary green,
+    and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: CAR-046
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member logging cardio whose save
+    fails with a network error, when the member types a value and then retries successfully.'
+  expected: the screen shows «No guardado» with a retry and never «Guardado» while
+    the last save failed, and shows «Guardado» again after a retry succeeds
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: the_save_state_tells_the_truth
+- case: CAR-047
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member who has just saved a cardio
+    session by the logger and by the manual form, when the member presses Ver en Historial.'
+  expected: Entreno opens on its Sesiones segment with the new session listed, and
+    the address is the canonical route of that segment
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/car.test.tsx
+    name: ver_en_historial_opens_the_sesiones_segment
+- case: RTN-019
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with active and archived routines,
+    the member opens the routine list, a detail, the delete confirmation and the archived
+    view at 1280, 768 and 390 px in light and dark.
+  expected: the layout follows the shell patterns, the actions are reachable on mobile,
+    the Archivada label keeps its distance from Restaurar, Editar is a button like
+    the other actions and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: RTN-034
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member editing a cardio routine, the
+    member opens the editor, the cardio picker and the detail at 1280, 768 and 390
+    px in light and dark and at 200% zoom.
+  expected: the layout follows the shell patterns, the picker offers Crear ejercicio
+    de cardio wherever it says the member can create one, and nothing is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: RTN-035
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member in the cardio picker of
+    the routine editor, when the member presses Crear ejercicio de cardio, names it
+    «Remo en el río» and saves.'
+  expected: the creation sheet opens with the kind cardio fixed, the saved exercise
+    is created as a custom cardio exercise and it is selected in the picker
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/rtn.test.tsx
+    name: the_cardio_picker_creates_an_exercise
+- case: TRP-034
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a member with cardio sessions of more
+    than one hour a week, the member opens Progreso Entreno at 1280, 768, 640, 390
+    and 360 px in light and dark and at 200% zoom.
+  expected: the bars, the summary and the table follow the shell patterns, the axis
+    labels read in full («1 h 40 min») and stay legible at 390 and 360 px, and nothing
+    is clipped
+  participants:
+  - fitos-web
+  tests: []
+- case: COM-079
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the members `ana` and `bea`,
+    with a block between them in one direction and then in the other, when `ana` reports
+    `bea` and then `bea` reports `ana`.'
+  expected: both answers are 201, each report is stored open with its snapshot and
+    audit and neither member is notified
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_com
+    name: test_a_report_is_filed_with_a_block_in_either_direction
+- case: COM-069
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member on the row of the friend
+    `bea`, when the member chooses Bloquear.'
+  expected: a modal sheet with a focus trap, closed by Escape and returning the focus
+    to its button says friendship and requests are removed, neither sees the other
+    and it can be undone from the blocked list, `bea` is not told, and nothing happens
+    until the confirmation
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/com.test.tsx
+    name: the_block_sheet_explains_its_consequences
+- case: COM-070
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member who opens Reportar on the
+    profile of `bea`, when the member picks the reason Spam, types a note of 501 characters,
+    shortens it and sends it.'
+  expected: a modal sheet with a focus trap, closed by Escape and returning the focus
+    to its button offers the five reasons, the note counter stops at 500, a successful
+    send shows «Hemos recibido tu reporte» without any outcome, and 409 report_open
+    and 429 rate_limited show their own messages
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/com.test.tsx
+    name: the_report_sheet_collects_a_reason_and_confirms_generically
+- case: COM-080
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a friend with the handle `agente_cv1`,
+    when Amigos shows the row.'
+  expected: the handle is one unbroken text, the avatar keeps its size, and Quitar,
+    Bloquear and Reportar are behind a single Más acciones control
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/com.test.tsx
+    name: a_friend_row_keeps_its_handle_and_avatar
+- case: COM-076
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given Comunidad and the public page built,
+    they are used at 390, 360, 768 and 1280 px, in light and dark and at 200% zoom,
+    including the friend rows and the Bloquear and Reportar sheets.
+  expected: no screen overflows horizontally or loses an action, a handle never breaks
+    letter by letter, avatars keep their size, the sheets are modal, text stays legible
+    and focus order follows the visual order
+  participants:
+  - fitos-web
+  tests: []
+- case: AUT-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the visitor opens the link.'
+  expected: The response is 410 token_expired_or_used and the web offers to resend
+    the link.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_auth_verify
+    name: test_aut_005_expired_or_used_link_is_410
+- case: AUT-005
+  id: web
+  mode: manual
+  platform: Web
+  steps: In the available environment, given a used verification token and a new token
+    received by email, the visitor opens the used link and then opens the new link
+    once from the Mailpit message in a regular browser.
+  expected: the used link answers 410 token_expired_or_used and the web offers to
+    resend the link, and the new link sends one request, answers 200 and shows «Correo
+    confirmado»
+  participants:
+  - fitos-web
+  tests: []
+- case: SYS-006
+  id: infra
+  mode: manual
+  platform: Infra
+  steps: In the available environment, given the compose project, `.env.example` and
+    the fitos-infra README, the stack starts with and without FITOS_ALLOWED_ORIGINS
+    and a phone logs in over HTTPS.
+  expected: the backend receives the variable with the two local origins as default,
+    the login over the HTTPS origin works when it is listed and the README and `.env.example`
+    explain it
+  participants:
+  - fitos-infra
+  tests: []
+- case: SYS-007
+  id: infra
+  mode: manual
+  platform: Infra
+  steps: In the available environment, given the fitos-infra README and a stack with
+    demo data dirtied by manual tests, the person follows the README to reset the
+    demo before a delivery check.
+  expected: the README names seed-demo.sh --reset as a step before each manual delivery
+    check and the reset leaves the demo member with the seeded data only
+  participants:
+  - fitos-infra
+  tests: []
+opened: '2026-12-12'
+schema: 1
+state: frozen
+base: 2f791d33f292825800e058a94d1e48e2b1bf0285
+approved_by: Igor Ibañez
