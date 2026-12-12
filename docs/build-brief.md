@@ -89,7 +89,7 @@ The target is the full dossier MVP, not a narrower import-only slice. It include
 - Log cardio sessions with duration, distance, and optional heart rate.
 - History list and session detail.
 - Basic progress views: weekly volume, session frequency, exercise progression.
-- Minimal body measurements (weight, optional waist) and a trend view.
+- Minimal body measurements (weight, optional waist), a trend view, and one optional weight goal.
 - Trainer-assigned routines as member-owned snapshots with provenance.
 
 ### Nutrition
@@ -263,8 +263,8 @@ The MVP is accepted when all of the following are true:
 ### Source material
 
 - `input_discovery/FitOS_dossier_discovery_y_definicion.md` is the consolidated discovery source. It remains a working document and is not rewritten by this brief.
-- `input_discovery/stitch_fitos_wellness_hub/` contains the updated Stitch set: eight screens in light and dark, plus the `mineral_wellness` and `mineral_nocturnal_muted` design-system files. These define the visual direction, but their clinical persona and security claims are mock content, not product scope.
-- The visual direction is **Mineral Wellness**, documented in `DESIGN.md`: warm stone canvas, sage action color, terracotta attention color, Newsreader + Geist typography, light default with a muted dark theme. Semantic token roles, accessibility rules, and responsive behavior are the stable contract; exact palette values may still be refined.
+- `input_discovery/stitch_fitos_wellness_hub/` contains the updated Stitch set: eight screens in light and dark, plus the `mineral_wellness` and `mineral_nocturnal_muted` design-system files. They defined the original visual direction, now superseded by `DESIGN.md` v3.0; their clinical persona and security claims are mock content, not product scope.
+- The visual direction is the **nature** system of `DESIGN.md` v3.0 (propose `nature-overhaul`, v0.10.0): wood-toned light canvas, warm charcoal dark theme, sage action color, terracotta attention color, Fraunces for headings and numbers, Figtree for interface text, own SVG charts where the number leads and the chart gives context, light default with a dark alternative (no automatic or system mode). It replaces Mineral Wellness (Newsreader + Geist). Semantic token roles, accessibility rules, and responsive behavior are the stable contract; exact palette values may still be refined.
 
 ### Confirmed decisions carried into this brief
 
@@ -281,7 +281,7 @@ The MVP is accepted when all of the following are true:
 - Food data: Open Food Facts + manual foods.
 - AI: provider-agnostic adapter.
 - Product UI: Spanish-first, i18n-ready.
-- Visual direction: Mineral Wellness, light default with a muted dark theme.
+- Visual direction: nature (`DESIGN.md` v3.0), light default with a warm charcoal dark theme.
 
 ### Scope guardrail
 

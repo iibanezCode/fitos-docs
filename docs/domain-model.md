@@ -19,6 +19,7 @@
 | Set | Performed repetitions and weight inside a session exercise. | Member |
 | Body Measurement | Dated weight and optional waist measurement used for progress trends. | Member |
 | Weekly Session Target | Effective-dated weekly session goal used for weekly consistency and the streak. | Member |
+| Weight Goal | Optional target weight with the starting weight and date stored when it was set; no history. | Member |
 | Food | Canonical food item with nutrient data. | Shared library or member-created |
 | Food Nutrient | One nutrient amount per basis quantity for a food. | Food record |
 | Recipe | Reusable preparation made of ingredients. | Member |
@@ -43,6 +44,7 @@ The member is always the owner of wellness data. A professional relationship nev
 - A `Professional Relationship` has one or more `Grants`. Each grant covers exactly one `Access Scope`.
 - A `Member` creates many `Routines` and `Sessions`. A `Session` may reference a `Routine`, but remains independent after creation.
 - A `Member` records zero or more `Body Measurements`, each with a date and canonical units.
+- A `Member` has at most one `Weight Goal`. It can be set only with at least one `Body Measurement`, keeps its start when edited, and takes a new start only when removed and set again; remaining kilograms and progress are computed at read time.
 - A `Routine` contains ordered `Routine Items`; each item references a canonical `Exercise` and target sets.
 - A `Session` contains ordered `Session Exercises`; each contains `Sets` or cardio metrics.
 - An `Exercise` has many `Exercise Aliases`, each scoped to a `Source Provider`.

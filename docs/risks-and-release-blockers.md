@@ -48,8 +48,8 @@ Resolved before implementation. Record each as a short ADR when its area starts:
    attempts per minute per IP and email.
 9. Backups: resolved. age-encrypted local `pg_dump` and MinIO archive, with a restore
    script verified once before the demo.
-10. Libraries: resolved. Recharts for charts, next-intl for i18n with Spanish as the
-    default locale.
+10. Libraries: resolved. Own SVG chart components in `app/ui/` (no chart library),
+    next-intl for i18n with Spanish as the default locale.
 11. API client: resolved. openapi-typescript for types plus openapi-fetch for calls.
 12. Assistant conversations: resolved. Retained for 90 days after the last message, then hard-deleted with
     their message content; only an expiry audit event remains. Member deletion is immediate.
@@ -124,8 +124,8 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 - AI is accessed through a provider-agnostic adapter with DevExpert Inference as the default.
 - Import fixtures are synthetic and documented; no real member exports are used.
 - The local Docker Compose environment is the acceptance and demo environment.
-- The updated Stitch set defines the visual direction ("Mineral Wellness"). Its clinical persona, telemetry, and security claims are mock content and must not expand product scope. The exact palette may still be refined through semantic tokens.
-- Light is the default theme; dark is a supported alternative derived from `mineral_nocturnal_muted`. While dark is in scope, feature work is not complete until it has been checked in both themes.
+- The visual direction is `DESIGN.md` v3.0 (nature-overhaul), which replaces the Stitch-derived "Mineral Wellness". The Stitch set's clinical persona, telemetry, and security claims are mock content and must not expand product scope. The exact palette may still be refined through semantic tokens.
+- Light is the default theme; dark (warm charcoal) is a supported alternative, chosen explicitly, with no automatic or system mode. While dark is in scope, feature work is not complete until it has been checked in both themes.
 - No real users, production traffic, or legal compliance review are part of MVP acceptance.
 
 ## Accepted Limitations
@@ -162,7 +162,7 @@ Resolved before implementation. Record each as a short ADR when its area starts:
 | Design drifts between screens | High | Medium | Semantic tokens in one theme layer, shared components, visual review in feature acceptance, no raw hex in feature code. |
 | Mobile navigation chrome exceeds 390 px | Medium | Medium | Top bar capped at three trailing controls, no text badges, title truncates first; test at 390×844 with the longest Spanish labels. |
 | Tab state or back behavior is lost between screens | Medium | Medium | Per-tab stack and scroll restoration, URL-addressable in-tab state, push/replace rules, and the navigation acceptance checks in `docs/information-architecture.md`. |
-| Design direction changes late | Medium | Medium | Direction is confirmed in `DESIGN.md` v1; semantic roles stay stable and palette refinements are theme-only plus contrast/visual checks. |
+| Design direction changes late | Medium | Medium | Direction is confirmed in `DESIGN.md` v3.0; semantic roles stay stable and palette refinements are theme-only plus contrast/visual checks. |
 | Clinical content or security claims are copied from reference screens | Medium | High | `DESIGN.md` explicitly separates visual reference from product scope; privacy copy must match the implemented security model and pass review. |
 | Light and dark themes drift apart | Medium | Medium | One component set, two token mappings; both themes checked in feature acceptance; screenshot review of primary screens. |
 | Dependency or version churn breaks the build | Medium | Medium | Pin versions, lockfiles, Docker images, renovate/manual review, reproducible compose. |

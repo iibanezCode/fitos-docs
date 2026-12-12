@@ -24,7 +24,7 @@ The full dossier MVP is the target. The sequencing below protects the core loop 
 - Member profile: display name, timezone, locale, units (kg/lb display, metric
   storage).
 - Role-aware routing for member and professional surfaces.
-- Light and dark themes with semantic design tokens and base components from `DESIGN.md`; light is the default and the member selects the theme explicitly in Ajustes.
+- Light and dark themes with semantic design tokens and base components from `DESIGN.md`; light is the default and the member selects the theme explicitly in Ajustes. There are two values, `light|dark`, and no automatic or system mode; the last choice is also kept in a cookie so no page flashes the wrong theme.
 - Test harness: pytest, Vitest, Playwright, lint/type checks.
 
 **Acceptance:** a new member can register, verify, sign in, complete a profile, and reach an empty dashboard from a clean `docker compose up`.
@@ -39,6 +39,7 @@ The full dossier MVP is the target. The sequencing below protects the core loop 
 - Session history and detail.
 - Progress views: weekly volume, session frequency, exercise progression.
 - Minimal body measurements (weight, optional waist) and a trend view.
+- One optional weight goal per member, with no history; the server computes the remaining kilograms, the progress, and whether it is reached.
 
 **Acceptance:** create a routine, log a session, see it in history, log a body weight entry, and verify the progress views reflect only completed, non-deleted sessions and measurements.
 
@@ -191,6 +192,7 @@ and then reverts to free with all data intact.
 - Direct messaging, comments, or a social graph beyond mutual friends.
 - Sharing nutrition, weight, meals, body measurements, or professional data
   publicly.
+- Goal-date projections, predictions, or expected-progress bands for the weight goal.
 - Public production deployment, SLAs, or multi-region operations.
 - Product-market validation as a build gate.
 
@@ -324,3 +326,14 @@ Never descope:
   countdown.
 - Free assistant state: resolved. A calm explanation of the feature and pro, with a link
   to Ajustes > Plan; no waitlist or request form.
+- Weight goal: resolved in `nature-overhaul` (v0.10.0). One optional goal per member,
+  set, edited or removed from Progreso > Cuerpo, with no history. The server stores the
+  starting weight and computes the remaining kilograms, the progress, and whether the goal
+  is reached (`progress-api`). No goal-date projections, predictions, or expected-progress
+  bands.
+- Visual overhaul: resolved in `nature-overhaul` (v0.10.0). `DESIGN.md` v3.0 (wood and warm
+  charcoal palette, Fraunces + Figtree, own SVG charts, shared `app/ui/` components) is
+  applied to every screen, with error pages in the app and in Caddy. Out of this scope:
+  emails stay plain text, no PWA manifest, no professional views, no streaming or
+  suggestions in the assistant, no range selector on Progreso charts (08c), no
+  celebrations, and no «Siguiente sesión» card on Hoy.

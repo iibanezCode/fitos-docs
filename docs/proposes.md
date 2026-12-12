@@ -11,7 +11,7 @@ Ordered list of proposes derived from the [proposal backlog](proposal-backlog.md
 | --- | --- |
 | `none` | `DESIGN.md` defines the pattern in words only. No reference screen exists. |
 | `partial` | A Stitch reference screen exists for part of the surface, with mock content that must not be copied. |
-| `covered` | A reference screen exists and matches the product scope. No propose reaches this level today. |
+| `covered` | A reference screen exists and matches the product scope. Only `nature-overhaul` reaches this level, with its approved mockups. |
 
 | # | Propose | Status | Depends on | Design coverage | Scope |
 | --- | --- | --- | --- | --- | --- |
@@ -30,6 +30,7 @@ Ordered list of proposes derived from the [proposal backlog](proposal-backlog.md
 | 13 | Professional collaboration | `preliminary` | 01, 09 | `none` | Invitation, scoped access, revocation. Routine assignment and nutrition-target proposals as separate proposes. |
 | 14 | Comunidad | `preliminary` | 01 | `partial` | Opt-in visibility, blocking, reporting, portability before enabling public profiles. |
 | 15 | Portability | `preliminary` | grows with each domain | `partial` | Member data export and account deletion as supported data domains grow. |
+| — | Visual overhaul and weight goal (`nature-overhaul`, v0.10.0) | `decided` | v0.9.2 delivered | `covered` | `DESIGN.md` v3.0 applied to every screen through shared `app/ui/` components, own SVG charts, two-value theme kept in a cookie, error pages; Hoy with Entreno, Nutrición and Progreso cards; one optional weight goal in Progreso > Cuerpo. One propose and one deliver. See [nature-overhaul](#nature-overhaul-visual-overhaul-and-weight-goal). |
 
 Dependencies are my reading of the backlog (for example, Imports needs entitlements for the monthly quota). Adjust them when drafting.
 
@@ -409,7 +410,7 @@ Records, training streaks and body measurements in Progreso.
 
 - Trend: 7-day moving average with a 14-day fallback; no trend from two points; method stated in plain language. Hoy shows a simple 14-day delta, not the same calculation.
 - Waist is its own chart in cm, only with three or more measurements in range; never a dual axis with kg.
-- No weight goal, no predictions, no body fat, no composite score (`progreso-tab.md`).
+- No weight goal, no predictions, no body fat, no composite score (`progreso-tab.md`). Later, `nature-overhaul` (v0.10.0) adds one optional weight goal; predictions, goal-date projections and expected-progress bands stay out.
 - Records are computed at read time, ties broken by reps then date; no estimated 1RM and no badges.
 - Streak is weeks only, locked target per week, no flame, no countdown, no loss-pressure copy.
 - Range starts at 7 days; 30 and 90 unlock with history and 30 becomes the default once available.
@@ -629,6 +630,30 @@ Export contains every domain with provenance; deletion removes files; profession
 ### Design
 
 Reference: Stitch privacy screens, minus the encryption claims. The security model must be described literally (Argon2id, `HttpOnly` cookies, private storage with time-limited access, scoped grants, audit events). Concept needed: Datos y privacidad, export progress and result, deletion confirmation with consequences, audit list.
+
+## nature-overhaul Visual overhaul and weight goal
+
+`decided` · depends on v0.9.2 delivered · design coverage `covered` · release v0.10.0
+
+### Outcome
+
+Every screen redrawn with `DESIGN.md` v3.0 (wood-toned light theme, warm charcoal dark theme, sage and terracotta accents, Fraunces + Figtree, carved and floating surfaces, ring logo), and one optional weight goal in Progreso.
+
+### Scope
+
+- Foundations: tokens split into theme-dependent `tokens.css` and theme-independent `scale.css`; Fraunces and Figtree through `next/font/google`; theme `light|dark` with light default and the last choice in a cookie read before hydration (no flash, no backend change); favicon, `theme-color` per theme and `color-scheme`; error and loading pages in Next and a Caddy `handle_errors` page for 502 and 503 while `/` keeps answering 200.
+- Shared components in `app/ui/` with a single `Dialog` on the native `<dialog>`, own SVG charts (value on hover, touch and keyboard; entry animation only without `prefers-reduced-motion`), a `/app/design` catalog page with session and `noindex`, and a test that fails on direct buttons, fields or dialogs outside `app/ui/`.
+- Hoy: Entreno (weekly target ring, sessions and volume, streak badge), Nutrición (kcal against the target, remaining kcal and macro meters from `GET /nutrition/day`) and Progreso (latest weight, 14-day change, sparkline, goal) cards, plus today's sessions (`hoy-dashboard.md`).
+- Weight goal: `PUT` and `DELETE /body/goal` and `goal` in `GET /progress/body` (`progress-api`); goal line, goal card meter and goal sheet in Progreso > Cuerpo; the demo seed sets one (`progreso-tab.md`).
+- Behavior fixes carried by the redesign: assistant proposal card in dark, `SessionGuard`, chat opening at the last message with a fixed composer and Enter to send, «Descartar propuesta» with a confirmation dialog, and sign-out only at the end of Ajustes.
+
+### Out of scope
+
+Plain-text emails stay as they are; no PWA manifest; no professional views; no assistant streaming or suggestions; no range selector (08c); no celebrations; no «Siguiente sesión» card; no goal-date projections, predictions or expected-progress bands.
+
+### Design
+
+Approved mockups for Hoy, Progreso (mobile and desktop, goal sheet and states), the assistant chat and the error pages. Each screen task turns its mockup into a gated concept under `fitos-web/docs/design/concepts/nature-overhaul/`. Delivery pauses for review after Hoy, the pilot screen; the release is one deliver at the end.
 
 ## Cross-cutting rules for every propose
 

@@ -90,7 +90,7 @@ Patterns that do **not** fit FitOS's MVP:
 | --- | --- | --- |
 | Training | Sessions, exercises, sets, reps, weight, volume, duration, cardio distance and optional heart rate, routines, assigned routines, source/provenance. | Sleep, HRV, resting heart rate, readiness, strain, TSS, RPE, planned schedule, wearable data. |
 | Nutrition | Meals, meal items, foods, recipes, calories, protein/carbs/fat, daily targets, professional-proposed targets, source/provenance, estimates. | Water, fasting, micronutrient scoring, CGM/glucose, photo estimation. |
-| Progress | Weight, optional waist, dated measurements, trends. | Body fat, progress photos, full circumference suite, weight goals, target weight. |
+| Progress | Weight, optional waist, dated measurements, trends, one optional weight goal with server-computed remaining kilograms and progress. | Body fat, progress photos, full circumference suite, goal-date projections, predictions. |
 | Imports | Batch status, source, counts, unresolved review items, provenance. | Real-time sync, wearable imports. |
 | Professionals | Relationships, scopes, pending routine assignment or target proposal. | Messaging, video, real-time chat, full meal-plan assignment. |
 | AI | Extraction review queue and assistant (separate screen). | Autonomous writes, medical advice. |
@@ -111,7 +111,7 @@ module.
 | # | Module | Question it answers | Primary data | Visual | Navigation |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Daily header | What day is it, and is there anything here yet? | Date, today's log counts, streak | Serif date, greeting, summary line, streak badge | Streak sheet |
-| 2 | Domain tiles | How am I doing in training, nutrition, and progress? | Sessions/volume, calories/macros, weight/waist | Three tiles with one big number, one secondary, one sparkline or bar; a compact 3-up strip on mobile | Entreno, Nutrición, Progreso |
+| 2 | Domain tiles | How am I doing in training, nutrition, and progress? | Sessions/volume, calories/macros, weight/waist | Three cards with one big number, one secondary, and a ring, meter or sparkline; in one row on desktop and stacked on mobile | Entreno, Nutrición, Progreso |
 | 3 | Week strip | Did I show up this week? | 7 days × training, nutrition, weight | 3-row, 7-column filled/partial/empty grid | Progreso weekly |
 | 4 | Today timeline | What happened today, in order? | Sessions, meals, measurements, imports, proposals | Vertical timeline with time, icon, summary, source badge | Relevant detail |
 | 5 | Weekly pulse | Is the week trending in the right direction? | Volume by day, calories vs target by day | Two small-multiple charts with a text summary | Progreso |
@@ -124,7 +124,7 @@ module.
 **Layout customization** is a mode, not a visible card: the member can show, hide,
 and reorder modules 3–8 and 10, with the header and the three domain tiles fixed.
 Preferences persist per member and can be reset to the default. On mobile the domain
-module renders as the compact 3-up strip described in Part 5; it stays one fixed module.
+module renders as the stacked cards described in Part 5; it stays one fixed module.
 
 ### 1. Daily header
 
@@ -144,23 +144,27 @@ and a tiny visual. It never shows a full chart.
 **Entreno**
 
 - Primary: sessions this week, for example "2 sesiones".
-- Secondary: volume this week, for example "12.450 kg", or duration if volume is
-  not meaningful for the week.
+- Secondary: strength volume this week, for example "12.450 kg". It never switches to
+  duration; a cardio session counts as a session and adds no volume.
 - Context: "Última: Torso A · ayer" only when the most recently performed unarchived
   routine was performed within the last 30 days. Older routines add no context, and the
   tile still links to Entreno.
-- Visual: 7-day bar sparkline of volume.
-- Empty: "Sin sesiones esta semana".
+- Visual: weekly target ring with sessions against the target (for example "4/3") and
+  the streak badge when there is a streak.
+- Empty: "0 sesiones esta semana" with the ring at 0.
 - Do not say "hoy toca" unless a routine is explicitly scheduled. FitOS has
   routines, not a weekly calendar, in the MVP.
 
 **Nutrición**
 
-- Primary: "1.680 / 2.400 kcal" when a target exists; otherwise "1.680 kcal".
-- Secondary: protein "120 / 160 g"; if no target, "120 g".
-- Context: "2 comidas registradas".
-- Visual: calorie progress bar plus two or three macro bars.
-- Empty: "Sin comidas hoy".
+- Data: `GET /nutrition/day` (`totals`, `target`, `remaining`); nothing is computed on Hoy.
+- With a target: a ring with today's kcal against the target, the remaining kcal (for
+  example "700 kcal restantes de 2.180 kcal"), and protein, carbs and fat as meters
+  against their targets.
+- Without a target: today's kcal and the grams of each macro, without ring or meters, and
+  a quiet link to set a target (for example "Fijar un objetivo").
+- Empty: "Aún no has registrado comidas hoy" and an «Añadir comida» link that opens
+  Nutrición; Hoy never opens the form itself.
 - If the data is imported or estimated, show a small source/estimate badge.
 
 **Progreso**
@@ -170,7 +174,10 @@ and a tiny visual. It never shows a full chart.
   otherwise "Sin tendencia todavía". This is a simple delta; the smoothed line in
   Progreso is a different calculation.
 - Context: waist "84 cm" only if recorded.
-- Visual: weight sparkline.
+- Visual: weight trend sparkline; with a weight goal the goal is a dashed line on it.
+- Goal: with a weight goal, "Meta 77,0 kg" and "Faltan 2,3 kg" with a meter of the
+  progress, or a neutral "Meta alcanzada"; the remaining kilograms and the progress come
+  from `goal` of `GET /progress/body`. Without a goal the tile shows no goal line.
 - Empty: "Sin mediciones".
 
 ### 3. Week strip
@@ -462,9 +469,9 @@ without the privacy matrix, blocking, and deletion/export coverage.
 ### Mobile
 
 1. Header with streak badge.
-2. One compact 3-up domain strip. Each cell: icon, label, primary number, delta. It is
-   one module, not three stacked navigation rows, and never a carousel. The sparkline is
-   dropped on mobile because the week strip carries the shape.
+2. The three domain cards, stacked, with the same content as on desktop (since
+   nature-overhaul; see the staging section at the end). They are one fixed module and
+   never a carousel.
 3. Week strip.
 4. Today timeline.
 5. Weekly pulse, two stacked small charts.
@@ -473,15 +480,15 @@ without the privacy matrix, blocking, and deletion/export coverage.
 8. Data status card.
 9. Social card, if sharing is enabled and there are friends.
 
-Above the fold at 390×844: header, compact domain strip, week strip, and the start of
-the timeline. The first screen must include at least one item the member does not
-already know — a highlight, a pending proposal, or the next session. No horizontal
+Above the fold at 390×844: header and the domain cards. The first screen must include
+at least one item the member does not already know, such as a highlight, a pending
+proposal, or the distance to a target. No horizontal
 carousel that hides a domain. The layout is customizable, but the header and the
-domain strip stay fixed; the default order above is the one most members should see.
+domain cards stay fixed; the default order above is the one most members should see.
 
 ## Part 6: Visual and data rules
 
-- Hero numbers use Newsreader; labels and tabular numbers use Geist.
+- Hero numbers use Fraunces; labels and tabular numbers use Figtree.
 - Sparklines have no axes. Weekly charts have minimal axes and a text summary.
 - Color is never the only signal; pair it with an icon, label, or pattern.
 - All data cards are navigation links with visible focus states and 44 px targets.
@@ -607,3 +614,16 @@ Included in propose 01:
 - Empty state: "Tu resumen aparecerá aquí cuando registres tu primera sesión." with one navigation shortcut, **Crear tu primera rutina**, that opens Entreno. Hoy stays read-only: the shortcut is a link, not a form. Importar is not offered until it exists (propose 11).
 
 Not included: week strip, weekly pulse, highlights, professional, data status and social cards, and layout customization. Each arrives with the propose that provides its data. The tile for Nutrición and the streak badge join with proposes 10 and 08b.
+
+## Delivery staging: nature-overhaul (v0.10.0)
+
+The visual overhaul redraws Hoy with the shared components of `DESIGN.md` v3.0 and only with data the API already returns, plus the new weight goal (`progress-api`, "Weight goal"). Hoy stays read-only: every card is a link to its tab.
+
+- Daily header: date, greeting and the count of today's sessions, as before.
+- Three domain cards, in one row on desktop and stacked on mobile:
+  - **Entreno**: ring of the weekly session target (sessions against the target), sessions and strength volume this week, and the streak badge that opens the streak sheet.
+  - **Nutrición**: from `GET /nutrition/day`. With a target, a ring with today's kcal against the target, the remaining kcal, and protein, carbs and fat as meters. Without a target, the grams without meters and a quiet link to set one. Without entries today, an empty line and an «Añadir comida» link to Nutrición.
+  - **Progreso**: latest weight, the change over 14 days, and a trend sparkline. With a weight goal, the goal line on the sparkline and «Faltan N kg» with a meter, or «Meta alcanzada» in a neutral tone. Without a goal, no goal line or meter.
+- Today's sessions below the cards, each linking to its detail. The empty state for a member without sessions stays.
+
+Out of this release: a «Siguiente sesión» card (FitOS has no next-routine concept and no estimated duration; it needs a propose of its own), per-day dots of the week (the API returns `active_days` only as a number), celebrations, and the other modules of Part 4 that are still not delivered (week strip, weekly pulse, highlights, professional, data status and social cards, layout customization).

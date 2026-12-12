@@ -91,9 +91,11 @@ Contents:
 
 - Greeting, date, and one summary line computed from today's data.
 - A training-streak badge for the member.
-- Three domain tiles: **Entreno** (sessions/volume this week), **Nutrición**
-  (calories and protein vs target, meals logged), **Progreso** (weight and trend).
-  Each tile is a navigation shortcut, not an action.
+- Three domain tiles: **Entreno** (weekly target ring, sessions and volume this week,
+  streak badge), **Nutrición** (today's kcal against the target with remaining kcal and
+  macro meters), **Progreso** (latest weight, 14-day change, trend sparkline, and the
+  distance to the weight goal when there is one). Each tile is a navigation shortcut,
+  not an action.
 - A 7-day consistency strip for training, nutrition, and weight.
 - A today timeline of sessions, meals, measurements, imports, and professional
   proposals.
@@ -342,18 +344,17 @@ count; they are the screens that were designed as desktop tables or long forms.
 
 ### Hoy on mobile
 
-- Priority order: header, one compact three-domain strip, week strip, first timeline
-  item.
-- The three domain tiles become one **3-up strip** (icon, label, primary number, delta),
-  not three stacked full rows and not a carousel. Each cell is a 44 px navigation
-  target; the sparkline is dropped because the week strip already carries the shape.
+- Priority order: header, the three domain cards, week strip, first timeline item.
+- Since nature-overhaul the three domain cards stack with the same content as on
+  desktop (ring, meters, sparkline), not as a carousel. Each card is one navigation
+  target of at least 44 px and shows numbers the bottom bar does not.
 - No domain may be hidden behind a swipe.
 - Replace the main chart with the week strip and two small weekly charts. Hoy is a
   briefing, not a second analytics screen.
 - No quick actions or bottom sheets for logging. Cards only navigate.
-- Above the fold: header, compact domain strip, week strip, and the start of the
-  timeline. At least one item the member does not already know — a highlight, a pending
-  proposal, or the next session — appears on the first screen.
+- Above the fold: header and the domain cards. At least one item the member does not
+  already know, such as a highlight, a pending proposal, or the distance to a target,
+  appears on the first screen.
 
 ### Entreno on mobile
 
@@ -593,8 +594,8 @@ Resolved:
   global tools in the avatar menu, plus the assistant icon.
 - The mobile top bar has a hard budget of three trailing 44 px controls and no text
   badge. Import review is a dot on the bell and the Hoy data-status card.
-- Hoy uses a compact 3-up domain strip on mobile; it does not repeat the bottom bar with
-  three full navigation rows.
+- Hoy stacks its three domain cards on mobile; each shows numbers and progress, so it
+  never repeats the bottom bar as bare navigation rows.
 - Ajustes is a grouped index; every section is a subroute, including Perfil and
   Preferencias. "Datos y privacidad" is `/app/ajustes/datos`.
 - Professional shell: four tabs for trainers (Clientes, Plantillas, Invitaciones,

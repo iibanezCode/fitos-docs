@@ -19,12 +19,12 @@ The stack below is the committed direction. Versions are pinned at implementatio
 | Layer | Choice | Why |
 | --- | --- | --- |
 | Frontend | Next.js App Router + React + TypeScript | Responsive webapp, routing, server components, strong ecosystem. |
-| Styling | Tailwind CSS + shadcn/ui primitives | Semantic CSS variables and accessible components without a heavy design system. Light and dark themes share one component set. |
-| Typography | Newsreader + Geist via `next/font` | Editorial hierarchy with a precise interface sans; self-hosted fonts avoid layout shift. |
+| Styling | Plain CSS with semantic custom properties + own `app/ui/` component layer | Semantic CSS variables and accessible components without a heavy design system. Light and dark themes share one component set. |
+| Typography | Fraunces + Figtree via `next/font/google` | Fraunces for headings and numbers, Figtree for interface text; self-hosted fonts avoid layout shift. |
 | Frontend data | TanStack Query + typed API client | Explicit server-state handling and cache invalidation after writes. |
 | Forms/validation | React Hook Form + Zod | Shared client-side validation with clear field errors. |
 | i18n | next-intl | Spanish-first with message catalogs ready for another locale. |
-| Charts | Recharts | Accessible, composable progress charts with a table alternative and no chart animation. |
+| Charts | Own SVG components in `app/ui/` (no chart library) | Accessible, composable progress charts with a table alternative; entry animation only without `prefers-reduced-motion`. |
 | Backend | Python + FastAPI | Learning goal outside Spring Boot; strong typing, OpenAPI and async support. |
 | Validation | Pydantic v2 | Request/response contracts and parser output validation. |
 | ORM/migrations | SQLAlchemy 2 + Alembic | Explicit relational model and versioned schema. |
@@ -39,15 +39,17 @@ The stack below is the committed direction. Versions are pinned at implementatio
 
 ### Design token implementation
 
-`DESIGN.md` v1 ("Mineral Wellness") is the confirmed visual direction. Keep it isolated from application code:
+`DESIGN.md` v3.0 (nature-overhaul: wood-toned light theme, warm charcoal dark theme, sage and terracotta accents, Fraunces + Figtree) is the confirmed visual direction. Keep it isolated from application code:
 
-- Define CSS custom properties (or a single Tailwind theme extension) with three layers: raw palette, semantic roles, and component tokens.
+- Define CSS custom properties with three layers: raw palette, semantic roles, and component tokens.
 - Components and pages consume semantic tokens only; no hex values in feature components.
 - A palette change must be a theme-layer change plus contrast and visual checks, not a feature rewrite.
 - Semantic roles, accessibility rules, and responsive behavior are the stable contract; exact palette values may still be refined.
-- Light is the default theme. Dark is selected with a `class="dark"` strategy on `<html>` from the member's explicit setting; there is no automatic `prefers-color-scheme` switch. Persist the choice without a flash of the wrong theme.
-- Load Newsreader and Geist with `next/font` (self-hosted, `display: swap`) and expose them as CSS variables.
-- Charts must read the same semantic tokens and switch with the theme; no hard-coded light-mode chart colors.
+- Split tokens by theme: colors, shadows and scrim live in `tokens.css` with a light and a dark set; motion, type scale, control heights, z-index and icon sizes live in the theme-independent `scale.css`. The token tests require the same shadow and scrim tokens in both themes.
+- The theme has two values, `light|dark`, and light is the default. Dark is selected with a `class="dark"` strategy on `<html>` from the member's explicit setting; there is no automatic `prefers-color-scheme` switch and no system option. The last choice is also kept in a cookie that a script reads before hydration, so no page flashes the wrong theme, sign-in and registration included. This needs no backend or contract change.
+- Load Fraunces and Figtree with `next/font/google` (self-hosted at build time, `display: swap`) and expose them as `--font-fraunces` and `--font-figtree`. Geist and Newsreader are no longer loaded.
+- Shared components live in `app/ui/` with their own `ui.css` and `ui-*` classes (Button, Dialog, Card, Field, Stat, Meter, Badge, Callout and the chart family). Feature CSS does not define buttons, fields or dialogs; a missing variant is added to `ui/`, not built in a screen. `Dialog` uses the native `<dialog>` with `showModal()`.
+- Charts are own SVG components in `app/ui/` (`ChartFrame`, `LineChart`, `BarChart`, `Sparkline`, `Ring`, `Meter`, `ChartTooltip` and one `DataTable`). They read the same semantic tokens and switch with the theme; no hard-coded light-mode chart colors. They show the value on hover, touch and keyboard (arrows move, Escape hides) and animate on entry only without `prefers-reduced-motion`. There is no range selector.
 - Use lucide-react at a fixed 1.5 px stroke. Do not mix icon sets.
 - Add a small visual regression check for the primary screens in both themes once the UI stabilizes.
 
@@ -260,7 +262,7 @@ Docker Compose services:
 | `mailpit` | Local SMTP + web inbox | Development only. |
 | `backend` | FastAPI API | Runs migrations or waits for a migrate job. |
 | `frontend` | Next.js | Talks to backend through Caddy. |
-| `caddy` | Reverse proxy | Single entry point for the demo. |
+| `caddy` | Reverse proxy | Single entry point for the demo. Serves a minimal static error page (`handle_errors`) for 502 and 503. |
 | `migrate` (optional) | Alembic upgrade | One-shot, ordered before backend. |
 | `seed` (optional) | Demo data | Explicit command, not automatic in production. |
 
@@ -272,6 +274,7 @@ Operational rules:
 - Ports are documented and configurable to avoid collisions.
 - Logs go to stdout as structured JSON.
 - Local-only TLS is optional; Caddy handles routing. No public domain or certificate automation is required.
+- Error pages: the web app has its own `not-found`, `error`, `global-error` and `loading` pages in Spanish; Caddy's `handle_errors` serves a minimal static page (inline styles, no fonts, no app) for 502 and 503. `/` keeps answering 200 so the frontend healthcheck stays healthy.
 - A `make demo-reset` or equivalent command rebuilds volumes and reseeds demo data.
 - Backups and restore are documented even in the local environment.
 
@@ -355,8 +358,8 @@ Resolved before implementation. Record each as a short ADR when its area starts:
   rotation; login 5 attempts per minute per IP and email.
 - Backup encryption: resolved. age-encrypted local dumps and MinIO archive, with a restore
   script verified once before the demo.
-- Chart and i18n libraries: resolved. Recharts with accessible table alternatives;
-  next-intl with Spanish as the default locale.
+- Chart and i18n libraries: resolved. Own SVG charts in `app/ui/` with accessible table
+  alternatives (no chart library); next-intl with Spanish as the default locale.
 - API client: resolved. openapi-typescript for types plus openapi-fetch for calls.
 - Seed exercise dataset: resolved. An original, hand-curated list of about 100 common
   exercises with factual attributes, written in the repo; no licensed database or
