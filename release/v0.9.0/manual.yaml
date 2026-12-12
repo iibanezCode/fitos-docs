@@ -1,0 +1,314 @@
+manual:
+- point: ACC-001/web
+  signature: fd2fdcdb5cec6b36c44c155cf53811049e05c9b1107869ebdca958489e61bb02
+  result: passed
+  actor: Igor Ibañez
+  id: 4eb9f872b9674ff0
+  recorded: '2026-12-12T00:08:33.451977+00:00'
+- point: AUT-005/web
+  signature: 37a23e5601831c3ae036fdcc08308169d2c646b41aa002153eac5dd517adcb58
+  result: passed
+  actor: Igor Ibañez
+  id: ece90918b3f448c0
+  recorded: '2026-12-12T00:08:33.452036+00:00'
+- point: BDY-015/web
+  signature: 11406c010b13245cd0ea5b2c412258ef6a3af16f5000c65b2ae85561f8ce01bc
+  result: passed
+  actor: Igor Ibañez
+  id: 3fe997d84eba4dfc
+  recorded: '2026-12-12T00:08:33.452078+00:00'
+- point: CAR-043/web
+  signature: 70ba10d8b4e9b7fe8cc819698799e917ec0e7ab5c1fa51d1ee300a6764514d22
+  result: passed
+  actor: Igor Ibañez
+  id: 80a701a786a64c69
+  recorded: '2026-12-12T00:08:33.452113+00:00'
+- point: COM-075/web
+  signature: 7373ccb0ea5baded832b149dd7e756b341d3fe2b1e45d88519d63c884ee54718
+  result: passed
+  actor: Igor Ibañez
+  id: 20a0ca544f014d8d
+  recorded: '2026-12-12T00:08:33.452131+00:00'
+- point: COM-076/web
+  signature: 73fec4423bd63f420635008f8082f2f5dd61dcbeb98dacae47510ce809e71f95
+  result: failed
+  actor: Igor Ibañez
+  id: 2028597e42374779
+  recorded: '2026-12-12T00:08:33.452152+00:00'
+- point: DEM-009/infra
+  signature: 33525cda2c8e9b5e27c19e0e5d9c8aaf2e952cac5c9bcbaa82fff66158c1a12d
+  result: passed
+  actor: Igor Ibañez
+  id: 52e5a544ac524a4a
+  recorded: '2026-12-12T00:08:33.452191+00:00'
+- point: EXC-036/web
+  signature: fbb9f47e622016e2d1495f4dab2f02bfbe67184e44502b45951fd99679c0b64b
+  result: passed
+  actor: Igor Ibañez
+  id: 49d8c5caa24c4943
+  recorded: '2026-12-12T00:08:33.452206+00:00'
+- point: HIS-004/web
+  signature: da988337e99ba05b0ec5fe5715fbd2ed10c3dd213c04742776bb4acf47dd4aa5
+  result: passed
+  actor: Igor Ibañez
+  id: 2cccf4826b214f0f
+  recorded: '2026-12-12T00:08:33.452220+00:00'
+- point: HIS-012/web
+  signature: c2b88e97c8401cdd2691d94103e2f2e2d6f0fc9c7f7e532f18d5d392fc064726
+  result: passed
+  actor: Igor Ibañez
+  id: fd29e82c4c9b4d14
+  recorded: '2026-12-12T00:08:33.452233+00:00'
+- point: HIS-022/web
+  signature: d2b0abc6d44359eb71aa53109b1b6452d04b26e9c34289d54df22fba67ea6969
+  result: passed
+  actor: Igor Ibañez
+  id: b2b4e79cf807473c
+  recorded: '2026-12-12T00:08:33.452250+00:00'
+- point: NAV-001/web
+  signature: 186a92dc0de260e00781b339e061ddd493ba2c9c537bdefba076f17e7ff9b0de
+  result: passed
+  actor: Igor Ibañez
+  id: 832c1eba51134812
+  recorded: '2026-12-12T00:08:33.452273+00:00'
+- point: NAV-002/web
+  signature: 76d98ef537f35c3f535ee0a0d6fabb6f3b89d9c80f58c95a20f86bc60acc6a00
+  result: passed
+  actor: Igor Ibañez
+  id: f9248a29921746fa
+  recorded: '2026-12-12T00:08:33.452285+00:00'
+- point: NAV-003/web
+  signature: e98d4be537466639c88235fec81393861bf5ae1e04e453deb45c3e8b2b8db964
+  result: passed
+  actor: Igor Ibañez
+  id: 74c623dc87b541aa
+  recorded: '2026-12-12T00:08:33.452298+00:00'
+- point: NAV-004/web
+  signature: 33763ce62b31d0c07bd24f6946ce1656258414d63200bd1de912fbbb670492c0
+  result: passed
+  actor: Igor Ibañez
+  id: db39313fd9b04a53
+  recorded: '2026-12-12T00:08:33.452310+00:00'
+- point: NAV-006/web
+  signature: ed9512fb6f4dd6365ed92b94fd0280f61713101f489eccebf5b76d14d397767e
+  result: passed
+  actor: Igor Ibañez
+  id: 66ed2ed925554e0a
+  recorded: '2026-12-12T00:08:33.452322+00:00'
+- point: NAV-007/web
+  signature: 203b06fe1b5f14ea743aef59f81afa99b90515c8229240b56a504cfea887ed40
+  result: passed
+  actor: Igor Ibañez
+  id: fa2a6b70b8d94623
+  recorded: '2026-12-12T00:08:33.452334+00:00'
+- point: NAV-008/web
+  signature: 45db0c08ecab480041e32b02038c15b9043e90772e28e18aa7587b92f3d2a874
+  result: passed
+  actor: Igor Ibañez
+  id: ab408c07a7b94b13
+  recorded: '2026-12-12T00:08:33.452345+00:00'
+- point: NAV-010/concept-01
+  signature: aa9164251e20e7dfdbb7c292729ae61d7f4edad7f4d333c06ca36da2a568ea0f
+  result: passed
+  actor: Igor Ibañez
+  id: 77b90a5d96eb4781
+  recorded: '2026-12-12T00:08:33.452359+00:00'
+- point: NAV-010/concept-02
+  signature: c0dec5b6310b923aa1acd5546274597a2148c4d1cead2b657e0471c156e1e511
+  result: passed
+  actor: Igor Ibañez
+  id: 7d697b56bdfd460a
+  recorded: '2026-12-12T00:08:33.452368+00:00'
+- point: NAV-010/concept-03
+  signature: 733e9b49abd6eac9acb530401d0aa3eba3fcc50504e9b4d0697f785ab6f4fc56
+  result: passed
+  actor: Igor Ibañez
+  id: 3537a4e9df4f4efb
+  recorded: '2026-12-12T00:08:33.452378+00:00'
+- point: NAV-010/concept-04
+  signature: b83191b3b04aa7200e0f114f7e8d9591bb6f69b5c5c574b9983f5796f5fc78a0
+  result: passed
+  actor: Igor Ibañez
+  id: d442e6da3c934015
+  recorded: '2026-12-12T00:08:33.452387+00:00'
+- point: NAV-010/concept-05
+  signature: 1d3ff264758dda765901b35715d6ded1de1ec4fe72038c30316f627286f70e5b
+  result: passed
+  actor: Igor Ibañez
+  id: d260a0f4f2f94bc1
+  recorded: '2026-12-12T00:08:33.452398+00:00'
+- point: NAV-010/concept-06
+  signature: cda02c41dbd7543a3bc75c2933bd593801f3b0fe2dd168460e3140f8229d997d
+  result: passed
+  actor: Igor Ibañez
+  id: cea9182ddf554c9c
+  recorded: '2026-12-12T00:08:33.452408+00:00'
+- point: NAV-010/concept-07
+  signature: 653448fea7afc02c417bd3c040431e41bf09c8258e0f4e0224935c0a4a022d18
+  result: passed
+  actor: Igor Ibañez
+  id: 29e48fdc2ad24800
+  recorded: '2026-12-12T00:08:33.452417+00:00'
+- point: NAV-010/concept-08
+  signature: d6f94336690cf03a897b6d2ecc6e041d08d9dff9a20c8bd0a0a25e39355e6908
+  result: passed
+  actor: Igor Ibañez
+  id: f74ace09bf9e479b
+  recorded: '2026-12-12T00:08:33.452429+00:00'
+- point: NAV-010/concept-09
+  signature: 62318aeda7d894b35ce0dcdb1e601ec1fda0f173b50e5585e21e2ef7d6cb363c
+  result: passed
+  actor: Igor Ibañez
+  id: c3ecd2e91b484ba8
+  recorded: '2026-12-12T00:08:33.452439+00:00'
+- point: NAV-011/web
+  signature: 7d2a8dc6a574a284960f0ec7ab13e0e3830b730a0f1ab5b66e21bed8722793ae
+  result: passed
+  actor: Igor Ibañez
+  id: 30ee4f9e13784fd0
+  recorded: '2026-12-12T00:08:33.452465+00:00'
+- point: NAV-016/concept-cuerpo
+  signature: bb504dd56cac65b01e572744fa2c031b51421f5e855289f08005e01ce7d3b565
+  result: passed
+  actor: Igor Ibañez
+  id: 8e39c6e9ca5b4013
+  recorded: '2026-12-12T00:08:33.452478+00:00'
+- point: NAV-016/concept-entreno
+  signature: c2273cc63c92a3568f861963f61daeb85d2d7269d1f76daeb6546f4c94a0f45c
+  result: passed
+  actor: Igor Ibañez
+  id: 99268b1e704f4f5b
+  recorded: '2026-12-12T00:08:33.452491+00:00'
+- point: NAV-020/web
+  signature: 859023cec55cefce9e48b7155b1f59b125802021518792c82faebf50789b4f1a
+  result: passed
+  actor: Igor Ibañez
+  id: 0ac8740f3fea498a
+  recorded: '2026-12-12T00:08:33.452564+00:00'
+- point: NAV-025/concept-exercises
+  signature: 11be1b3878b7a3a30713501997a4cfa141231ce66f58c277c30774b164adfbc5
+  result: passed
+  actor: Igor Ibañez
+  id: 32708f6c5bde4b17
+  recorded: '2026-12-12T00:08:33.452578+00:00'
+- point: NAV-025/concept-free-session
+  signature: ff9c3bff0fb5343f3466c3df44feb93cf2fe456a1780a7eae80f50bd139b6784
+  result: passed
+  actor: Igor Ibañez
+  id: e822e57f89364842
+  recorded: '2026-12-12T00:08:33.452588+00:00'
+- point: NAV-030/concept-history-progress
+  signature: 94478124a3618517f5b5e9e48cb5bc806d63ae931a0fbe8ab5282ad964d2f133
+  result: passed
+  actor: Igor Ibañez
+  id: 8ccd55a2ace74fc0
+  recorded: '2026-12-12T00:08:33.452604+00:00'
+- point: NAV-030/concept-logger
+  signature: b3546821454201663087cfea51b2cbd24570cb4725717f60eb27651f9a70c82d
+  result: passed
+  actor: Igor Ibañez
+  id: 1b7b448b804e4082
+  recorded: '2026-12-12T00:08:33.452615+00:00'
+- point: NAV-030/concept-routines-entry
+  signature: 039f52a6f8cf8df2debaafd24faccb5fb6cf901b4b0a5ac2ac49537a29fd6936
+  result: passed
+  actor: Igor Ibañez
+  id: f159d23753e54058
+  recorded: '2026-12-12T00:08:33.452626+00:00'
+- point: OFF-040/web-manual
+  signature: 32d1c53f38dd9d3475137d65d8e44d675e94ab74e7557e014e864db8d6ea81a9
+  result: omitted
+  actor: Igor Ibañez
+  reason: 'No hay un dispositivo táctil con BarcodeDetector: iPhone (iOS no ofrece
+    BarcodeDetector) y en escritorio la página no ofrece la cámara por diseño (solo
+    puntero táctil). Probado en el iPhone en v0.8.0: la página avisa de que el navegador
+    no puede leer códigos y permite teclear.'
+  id: 69e32f999fce4ded
+  recorded: '2026-12-12T00:08:33.452644+00:00'
+- point: RTN-010/web
+  signature: bd584053da38e3e427dbbff2e316eee16658efdfce2a8730f50a3574e1166ea6
+  result: passed
+  actor: Igor Ibañez
+  id: b1fda93c9f5d4a12
+  recorded: '2026-12-12T00:08:33.452656+00:00'
+- point: RTN-019/web
+  signature: afe6f3128df796549e9787cdd5225764c087ce0ce30c1084b76715806c879515
+  result: passed
+  actor: Igor Ibañez
+  id: 892ca01c6b7141bd
+  recorded: '2026-12-12T00:08:33.452671+00:00'
+- point: RTN-034/web
+  signature: 95160b1a6c0bcadd9069dc3f75e5dcd1cab25a5572a589715ac8beec8391746d
+  result: passed
+  actor: Igor Ibañez
+  id: 688c8f6bad3744fc
+  recorded: '2026-12-12T00:08:33.452684+00:00'
+- point: SES-004/web
+  signature: 9a9ad2c0303c35f696f6d22e1a75d8b317cf44f7b3e3ae88df25987095049fcd
+  result: passed
+  actor: Igor Ibañez
+  id: fff9ea7a8d944824
+  recorded: '2026-12-12T00:08:33.452698+00:00'
+- point: SES-017/web
+  signature: 0fdfe15ad3b141125f8bfa12d564fcd5df8f9d8b48c8d7f43867656121aeef87
+  result: passed
+  actor: Igor Ibañez
+  id: 95659580a2b149b3
+  recorded: '2026-12-12T00:08:33.452708+00:00'
+- point: SES-041/web
+  signature: 6f4c314cfef3fa282520db21e54f4bc2c146182dfbc64bd64621ababf60ac74b
+  result: failed
+  actor: Igor Ibañez
+  id: 2f7334cb997b4941
+  recorded: '2026-12-12T00:08:33.452722+00:00'
+- point: SYS-003/web-connected
+  signature: 06f5fca0b29a8c62368dd172ffb85582cf0bd027aa8efff03da8a8e3fd21dd02
+  result: passed
+  actor: Igor Ibañez
+  id: 99ca8e2ba92141bd
+  recorded: '2026-12-12T00:08:33.452735+00:00'
+- point: TRP-017/web-manual
+  signature: f471739705c7e2c21e561b8801765f28187838a4a4055bde2225722c61792041
+  result: passed
+  actor: Igor Ibañez
+  id: fab2afea947b4223
+  recorded: '2026-12-12T00:08:33.452746+00:00'
+- point: TRP-018/web
+  signature: 4b111b66f47dc558ebc0ea4210c681fb9aae2e9d59b2655c9abb7c6f61f1ec8a
+  result: passed
+  actor: Igor Ibañez
+  id: 0386aa81c2bc4463
+  recorded: '2026-12-12T00:08:33.452757+00:00'
+- point: TRP-020/web
+  signature: ea371e1cc1a41607256eba2a3bc5ad7a1422cf91da1ad5a6551ee7404552cc9f
+  result: passed
+  actor: Igor Ibañez
+  id: fadc3d4e6de44673
+  recorded: '2026-12-12T00:08:33.452767+00:00'
+- point: TRP-034/web
+  signature: 072000a0f9c2c515f79021752cfe0b200bd5cfd22bd184bf9572d28c919f13b2
+  result: failed
+  actor: Igor Ibañez
+  id: 62f3e980835e43c4
+  recorded: '2026-12-12T00:08:33.452780+00:00'
+exceptions:
+- attempt: 62f3e980835e43c4
+  reason: La etiqueta del eje Y de la gráfica de duración del bloque Cardio de Progreso
+    se recorta («h 40 min» en lugar de «1 h 40 min») a 768, 640, 390 y 360 px en claro
+    y oscuro, y a 390 las etiquetas del eje miden unos 6 px. Resumen, barras y tabla
+    son correctos. Se corrige en la propose de correcciones.
+  point: TRP-034/web
+  actor: Igor Ibañez
+- attempt: 2f7334cb997b4941
+  reason: En el logger de entreno libre a 390 px los botones fijos Terminar y Descartar
+    tapan parcialmente «Añadir serie» y «Añadir ejercicio», y las etiquetas Peso,
+    Reps y Completada quedan descolocadas. La funcionalidad es utilizable. Se corrige
+    en la propose de correcciones.
+  point: SES-041/web
+  actor: Igor Ibañez
+- attempt: 2028597e42374779
+  reason: En la fila de amigo a 390 y 360 px el @handle se parte carácter a carácter
+    y el avatar se aplasta; Bloquear y Reportar son paneles en línea y no hojas modales.
+    Sin scroll horizontal ni acciones perdidas. Se corrige en la propose de correcciones.
+  point: COM-076/web
+  actor: Igor Ibañez

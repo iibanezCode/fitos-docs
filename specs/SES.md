@@ -4,12 +4,10 @@
 
 
 ### SES-R01 · Session draft
-- **Statement:** A member MUST have at most one draft with an integer version; starting a routine MUST create one pending set per target set with the target reps and an empty load; a draft MUST be resumable on another device.
+- **Statement:** A member MUST have at most one draft, strength or cardio, with an integer version; starting a strength routine MUST create one pending set per target set with the target reps and an empty load, and starting a cardio routine MUST create one idle entry per item; a draft MUST be resumable on another device.
 - **Evidence** (internal):
   - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/workouts/service.py:42 · start
   - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/workouts/service.py:13 · current_draft
-
-
 
 #### SES-001 · Starting a routine creates the draft
 - **Type:** Success
@@ -387,6 +385,44 @@
 - **Then** the response is 204 and the weekly figures, today's sessions, records and last-time no longer include it
 - **Verification:** Backend: Automated
 
+
+### SES-R07 · Strength and cardio never mix
+- **Statement:** A session MUST be strength or cardio, fixed when it starts: a strength draft MUST accept only strength exercises and a cardio draft only cardio entries, a start with a kind and a routine or with an unknown kind MUST be rejected, and one draft per member MUST hold whichever kind either is; the last time of an exercise MUST exist only for strength exercises.
+
+
+#### SES-042 · One draft per member whatever its kind
+- **Type:** Failure
+- **Priority:** High
+- **Given** a member with a strength draft and another member with a cardio draft
+- **When** the first starts a cardio draft and the second starts a strength session from a routine
+- **Then** each answer is 409 draft_exists with the existing draft of the other kind and no second draft is created
+- **Verification:** Backend: Automated
+
+
+#### SES-043 · A strength draft stays strength
+- **Type:** Success
+- **Priority:** High
+- **Given** a free strength draft
+- **When** the member reads it, saves it with the cardio exercise Correr, saves it with entries and finishes it with a completed set
+- **Then** the draft has kind strength and entries [], the first save answers 422 wrong_kind, the second 422 draft_kind_mismatch and the finish summary has kind strength with its sets, volume and new_records
+- **Verification:** Backend: Automated
+
+
+#### SES-044 · An invalid start is rejected
+- **Type:** Failure
+- **Given** a member with a cardio routine and no draft
+- **When** the member starts with the routine and the kind cardio, and with the kind yoga
+- **Then** both answer 422 invalid_start and no draft is created
+- **Verification:** Backend: Automated
+
+
+#### SES-045 · There is no last time for a cardio exercise
+- **Type:** Failure
+- **Given** a member with a finished cardio session with Correr
+- **When** the member asks for the last time of Correr
+- **Then** the response is 404
+- **Verification:** Backend: Automated
+
 ## 11. History
 
 | Date | Source | Change | IDs |
@@ -394,3 +430,4 @@
 | v0.1.0 | v0.1.0 | Delivery | SES-001, SES-002, SES-003, SES-004, SES-005, SES-006, SES-007, SES-008, SES-009, SES-010, SES-011, SES-012, SES-013, SES-014, SES-015, SES-016, SES-017, SES-018, SES-R01, SES-R02, SES-R03, SES-R04 |
 | v0.7.0 | v0.7.0 | Delivery | SES-010, SES-R03 |
 | v0.8.0 | v0.8.0 | Delivery | SES-019, SES-020, SES-021, SES-022, SES-023, SES-024, SES-025, SES-026, SES-027, SES-028, SES-029, SES-030, SES-031, SES-032, SES-033, SES-034, SES-035, SES-036, SES-037, SES-038, SES-039, SES-040, SES-041, SES-R05, SES-R06 |
+| v0.9.0 | v0.9.0 | Delivery | SES-042, SES-043, SES-044, SES-045, SES-R01, SES-R07 |

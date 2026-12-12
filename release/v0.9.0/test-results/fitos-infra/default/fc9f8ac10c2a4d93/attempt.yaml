@@ -1,0 +1,69 @@
+id: fc9f8ac10c2a4d93
+started: '2026-12-11T18:09:47.224675+00:00'
+state: finished
+complete: true
+artifact_dir: attempts/2b3754e6bcd8dd6a0e10e261-v0.9.0/ae7195776af03601d4d139db54297a5d04ead72cf9b5b1c20f890ff037fa14d2/fc9f8ac10c2a4d93
+inputs:
+  definition:
+    repo: fitos-infra
+    name: default
+    command:
+    - sh
+    - scripts/test-ai-env.sh
+    complete:
+    - 0
+    - 1
+    junit:
+    - artifacts/infra-tests.xml
+    requires:
+    - sh
+    - docker
+    - python3
+    resources: []
+    environment: []
+    regression: true
+  candidates:
+    fitos-infra: ed7fae69ccdc82339ab4e8811824ea13705fa720
+  contracts: {}
+  environment: {}
+reports:
+  junit-0.xml: 4ae96bf1f633c9d784ec8b3171fb2790adaa4ecad46dbb7a97b98b2c3da6d1f5
+tests:
+- classname: scripts.test_ai_env
+  name: test_ai_settings_reach_only_the_backend
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_community_settings_reach_only_the_backend_with_their_defaults
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_community_settings
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_off_base_url
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_settings_without_secrets
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_off_base_url_reaches_only_the_backend_with_the_real_default
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_https_and_the_off_base_url
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_community_settings
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_seed_script_and_credentials
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_seed_demo_script_is_a_posix_sh_executable
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_seed_demo_script_sets_the_permission_only_for_its_run
+  status: passed
+specs_sha: 87b9a06063caf59841b7bfd63f33712449dc5fc1
+exit_code: 0
+duplicate_tests: []
+log: 580babf6e85f6f60d4a2f9cf376377503fa1dbaf557a5036d6a4e0021cd54004
+finished: '2026-12-11T18:09:48.842264+00:00'
