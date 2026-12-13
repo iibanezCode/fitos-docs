@@ -121,7 +121,12 @@
 
 ### NAV-R05 · Color scheme
 - **Delta:** modified
+- **Reason:** Evidence refreshed to the cookie theme script (statement unchanged).
 - **Statement:** The web MUST use the light theme by default and the dark theme only when it is chosen, with no automatic mode that follows the system. The last choice on a browser MUST be kept in a cookie and applied by a script before the first paint on every screen, the public ones included, so that no other theme is painted first; a signed-in member's saved choice (ACC-R03) MUST take precedence and update the cookie.
+- **Evidence** (internal):
+  - fitos-web@e4c3fbc16a2465f7a429beda06e92cc35de7cb1c app/design/tokens.css:37 · data-theme
+  - fitos-web@e4c3fbc16a2465f7a429beda06e92cc35de7cb1c app/design/theme.ts:21 · themeScript
+  - fitos-web@e4c3fbc16a2465f7a429beda06e92cc35de7cb1c app/account/ProfileProvider.tsx:11 · theme
 
 #### NAV-011 · Public screens use the last chosen theme
 - **Delta:** modified

@@ -1381,5 +1381,158 @@ points:
 opened: '2026-12-13'
 schema: 1
 state: frozen
-base: d6e23f338abd58537958ccd7894082d8f334e851
+base: 7e3cf9ced5c555aa6a328439ee533c9f12fd86fd
 approved_by: Igor Ibañez
+decisions:
+- finding: fitos-backend-T01-Fe6090fdc7378439ca60a0b1982bef3b1
+  decision: resolved
+  reason: The copy and lock of the exercises contract in fitos-backend and fitos-web
+    now match the published revision 6b570b4 (commits 53ddac4 and e4c3fbc); the doc-only
+    wording fix in fitos-docs is not vendored by any task.
+  actor: Igor Ibañez
+- finding: fitos-web-T03-Fa6f1fde7041a41c3bb0402b1ea3bb70e
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T03-Fcedb1a8d681e4c52939f7761e0167a01
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T03-Fd8bc5ef18ce84af6974e851c3ad5d1ee
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T04-F6d5489dde6824e15a5ea86e8bb19cbf9
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T05-F90fb6dcb7a164735b5997d31bfcfbe69
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T06-F4b0eeebd00bc400b9f8fcae2856364b1
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T07-F899615d1345d497491ff164023c8c4b1
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T07-F287edaf2b4494917be1bcb545d9ee3e5
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T08-F9a446efb54d644f183cc4f591868611a
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T09-F99420a0a200a4049b870bb2cbb255d6f
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T10-F83b5dd8c53964a9389aa16e72d8ba58e
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T11-F29850c2fd0404af685915de7bdf62e99
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T12-F604da05b2a8d4bbdb31fdfa28eeef121
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T13-F80b63ad304f54470944ddcd2b6c1ec55
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+- finding: fitos-web-T14-F9ee0ef3a615c470288ed3e1d44a37343
+  decision: resolved
+  reason: DESIGN.md was updated in fitos-docs commit 7e3cf9c to match what the task
+    built and the product owner accepted; the frozen case statements stay as written
+    and the accepted deviations are recorded in the finding and the task plan. No
+    scope change.
+  actor: Igor Ibañez
+previous: 391c56d6d84a3d2f567b9f97d8d435eb0022c740
+review:
+  reason: Record the disposition of the 16 nature-overhaul findings (DESIGN.md updated
+    in 7e3cf9c) and refresh the NAV-R05 evidence to the cookie theme script; statements
+    unchanged
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected: []
+  decisions:
+  - finding: fitos-backend-T01-Fe6090fdc7378439ca60a0b1982bef3b1
+    decision: resolved
+  - finding: fitos-web-T03-Fa6f1fde7041a41c3bb0402b1ea3bb70e
+    decision: resolved
+  - finding: fitos-web-T03-Fcedb1a8d681e4c52939f7761e0167a01
+    decision: resolved
+  - finding: fitos-web-T03-Fd8bc5ef18ce84af6974e851c3ad5d1ee
+    decision: resolved
+  - finding: fitos-web-T04-F6d5489dde6824e15a5ea86e8bb19cbf9
+    decision: resolved
+  - finding: fitos-web-T05-F90fb6dcb7a164735b5997d31bfcfbe69
+    decision: resolved
+  - finding: fitos-web-T06-F4b0eeebd00bc400b9f8fcae2856364b1
+    decision: resolved
+  - finding: fitos-web-T07-F899615d1345d497491ff164023c8c4b1
+    decision: resolved
+  - finding: fitos-web-T07-F287edaf2b4494917be1bcb545d9ee3e5
+    decision: resolved
+  - finding: fitos-web-T08-F9a446efb54d644f183cc4f591868611a
+    decision: resolved
+  - finding: fitos-web-T09-F99420a0a200a4049b870bb2cbb255d6f
+    decision: resolved
+  - finding: fitos-web-T10-F83b5dd8c53964a9389aa16e72d8ba58e
+    decision: resolved
+  - finding: fitos-web-T11-F29850c2fd0404af685915de7bdf62e99
+    decision: resolved
+  - finding: fitos-web-T12-F604da05b2a8d4bbdb31fdfa28eeef121
+    decision: resolved
+  - finding: fitos-web-T13-F80b63ad304f54470944ddcd2b6c1ec55
+    decision: resolved
+  - finding: fitos-web-T14-F9ee0ef3a615c470288ed3e1d44a37343
+    decision: resolved
