@@ -26,11 +26,18 @@ repos:
   platform: Backend
   suites:
     default:
-      command: [sh, -c, "python -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt && .venv/bin/python -m pytest -n 4 --dist loadfile --junitxml=artifacts/backend-tests.xml"]
+      command: [sh, -c, "python -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt && .venv/bin/python -m pytest -n 4 --dist loadfile --junitxml=artifacts/backend-tests.xml ${DSDD_SELECTED_FILES:-}"]
       complete: [0, 1]
       junit: [artifacts/backend-tests.xml]
       requires: [sh, python]
       regression: true
+      select:
+        mapper: pytest-module
+        guard:
+          - tests/test_*openapi*.py
+          - tests/test_*contract*.py
+          - tests/test_dem.py
+          - tests/test_*security*.py
 - name: fitos-web
   path: ../fitos-web
   integration: develop
@@ -38,8 +45,10 @@ repos:
   platform: Web
   suites:
     default:
-      command: [sh, -c, "npm ci --no-audit --no-fund && npx vitest run --reporter=junit --outputFile=artifacts/web-tests.xml"]
+      command: [sh, -c, "npm ci --no-audit --no-fund && npx vitest run --reporter=junit --outputFile=artifacts/web-tests.xml ${DSDD_SELECTED_FILES:-}"]
       complete: [0, 1]
       junit: [artifacts/web-tests.xml]
       requires: [sh, node, npm, npx]
       regression: true
+      select:
+        mapper: path
