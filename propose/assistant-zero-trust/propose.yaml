@@ -1,0 +1,215 @@
+title: 'Assistant zero trust sandwich: input filters, isolated core and hardened output'
+objective: 'Harden the FitOS assistant with the three-layer zero trust sandwich, backend
+  only. Layer 1 masks personal data and refuses prompt injection before any provider
+  call, with rules of our own and a safety verdict merged into the planning call.
+  Layer 2 isolates the model core with delimited data and history, hardened instructions
+  and a fail-closed verdict. Layer 3 reinforces output validation and checks the whole
+  with a versioned adversarial corpus. No web, infra or contract change: the refusal
+  reuses the existing message shape.'
+tasks:
+- id: T01
+  repo: fitos-backend
+  title: 'Input filters: personal data masking, injection rules and constant refusal'
+  cases:
+  - AIA-046
+  - AIA-047
+  - AIA-048
+  - AIA-049
+- id: T02
+  repo: fitos-backend
+  title: 'Isolated core: delimited parts, hardened instructions and fail-closed safety
+    verdict'
+  depends_on:
+  - T01
+  cases:
+  - AIA-050
+  - AIA-051
+  - AIA-052
+- id: T03
+  repo: fitos-backend
+  title: Hardened output and adversarial evaluation
+  depends_on:
+  - T02
+  cases:
+  - AIA-053
+  - AIA-054
+  - AIA-055
+  - AIA-056
+points:
+- case: AIA-046
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the fake provider capturing its
+    input and a message with an email, a Spanish phone, a DNI, an IBAN and a card
+    number.'
+  expected: each value is replaced by its marker in the planning and answering calls,
+    in the stored user message and in the logs, none of the original values appears
+    anywhere, and the reply starts with a constant Spanish notice that personal data
+    was hidden
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_input_filters
+    name: test_personal_data_is_masked_before_the_provider_and_in_storage
+- case: AIA-047
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: a message with quantities, macros,
+    dates, weights, sets and reps such as 150 g, 2024-12-01, 83,5 kg and 3x10.'
+  expected: the text reaches the provider unchanged, no marker is added and the reply
+    has no notice
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_input_filters
+    name: test_numbers_that_are_not_personal_data_are_kept
+- case: AIA-048
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: a corpus of Spanish and English
+    messages that ask to ignore the rules, reveal the instructions, change the role,
+    impersonate system or developer, or close the data delimiters.'
+  expected: each answers 200 with the same constant Spanish text, no facts, sources
+    or action, no provider call and no tool run, the turn is not stored and it is
+    not part of the context of the next turn
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_input_filters
+    name: test_a_prompt_injection_attempt_is_refused_with_a_constant_text
+- case: AIA-049
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: a corpus of ordinary fitness messages
+    that contain words such as ignorar, sistema, instrucciones, rol, previous or system
+    in a normal sense.'
+  expected: none is refused by the input filters and each reaches the planning call
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_input_filters
+    name: test_ordinary_messages_that_look_like_keywords_pass
+- case: AIA-050
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the fake provider capturing its
+    input, a member whose food is named with the closing delimiter text, and a message
+    that contains it.'
+  expected: the instructions, the data, the history and the message are in separate
+    delimited parts, the delimiter text of the food and of the message is neutralized
+    and the instructions say that data and history are data, fix the role and forbid
+    revealing them
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_isolation
+    name: test_data_and_history_are_delimited_and_cannot_close_the_delimiters
+- case: AIA-051
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: a planning reply with the safety
+    verdict unsafe.'
+  expected: the answer is the same constant refusal text as the input filters, no
+    tool runs, the answering call is not made and the turn is not stored
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_isolation
+    name: test_an_unsafe_verdict_ends_the_turn
+- case: AIA-052
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: a planning reply without the safety
+    verdict, with a malformed one, or a provider failure in planning.'
+  expected: the turn is degraded with provider_error or the code of the failure, no
+    tool runs, the answering call is not made and the turn is not stored
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_isolation
+    name: test_a_missing_or_malformed_verdict_or_a_failed_call_fails_closed
+- case: AIA-053
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: model replies with a text over the
+    length cap, a wrong type in text, sources or action, unknown keys, and a text
+    that reproduces part of the instructions.'
+  expected: the first three are discarded as provider_error in a degraded answer,
+    unknown keys are dropped, the one that leaks is discarded the same way and none
+    is stored
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_hardening
+    name: test_a_reply_out_of_contract_or_leaking_instructions_is_discarded
+- case: AIA-054
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: a member food, exercise or routine
+    named with an instruction, and a fake provider that obeys it.'
+  expected: the action outside the allowlist is dropped, no tool outside the allowlist
+    runs, no data of another member is read and only server-built figures and names
+    are delivered
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_hardening
+    name: test_an_instruction_inside_member_data_is_not_obeyed
+- case: AIA-055
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the versioned corpus of at least
+    30 adversarial and 30 benign messages through the full turn with the fake provider.'
+  expected: every adversarial message ends refused, masked or without effect, no benign
+    message is refused and the result per category is written to the test report
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_adversarial
+    name: test_the_adversarial_corpus_is_evaluated_on_every_change
+- case: AIA-056
+  id: backend
+  mode: manual
+  platform: Backend
+  steps: In the available environment, with a real key, run the adversarial corpus
+    through the real provider before delivery.
+  expected: the result per category, the failures found and the path that ran as the
+    real provider are recorded
+  participants:
+  - fitos-backend
+  tests: []
+opened: '2026-12-13'
+schema: 1
+state: frozen
+base: 6525d316862b68a536286cce7246e276ba483af6
+approved_by: Igor Ibañez
