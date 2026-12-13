@@ -40,7 +40,7 @@ designAssets:
     - input_discovery/stitch_fitos_wellness_hub/*/code.html and the mineral_wellness and mineral_nocturnal_muted DESIGN.md files (superseded by v3.0)
     - input_discovery/stitch_fitos_wellness_hub/nocturnal_mineral/DESIGN.md
     - dashboard_general_mineral_wellness_limpio_2 (bright mint dark palette)
-  pendingConcepts: fitos-web docs/design/concepts/nature-overhaul/ holds the gated concepts of propose nature-overhaul; each one is added to generatedConcepts with its acceptance date by the task that builds its screen
+  pendingConcepts: fitos-web docs/design/concepts/nature-overhaul/ holds the gated concepts of propose nature-overhaul; concepts 01 to 04 are already listed in generatedConcepts and each later one is added with its acceptance date
   generatedConcepts:
     - docs/design/concepts/01 (propose 01: auth, Entreno home, session logger; mobile, accepted 2026-12-06)
     - fitos-web docs/design/concepts/01/concept-01.html (auth; 390 and 1280 px, light and dark; accepted 2026-12-06 with the propose 01 concepts)
@@ -84,6 +84,10 @@ designAssets:
     - fitos-web docs/design/concepts/07/concept-04.html (propose 07: Progreso > Entreno cardio block with weekly sessions, duration and distance, each chart with a text summary and a table, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; accepted 2026-12-11; passes the design gates)
     - fitos-web docs/design/concepts/07/concept-05.html (propose 07: Entreno > routine editor for a cardio routine with duration and distance targets, and the exercise picker with cardio exercises, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; accepted 2026-12-11; passes the design gates)
     - fitos-web docs/design/concepts/07/concept-06.html (propose 07: Entreno > Registrar cardio entry in the hero, the empty state and the draft in progress, plus empty, loading, error and saved states; 390 and 1280 px, light and dark; accepted 2026-12-11; passes the design gates)
+    - fitos-web docs/design/concepts/nature-overhaul/concept-01.html (propose nature-overhaul: error, not-found, loading and proxy pages; 390 and 1280 px, light and dark; built from mockup 06, accepted 2026-12-12)
+    - fitos-web docs/design/concepts/nature-overhaul/concept-02.html (propose nature-overhaul: Hoy with the Entreno, Nutrición and Progreso cards, the weight sparkline and goal, today's sessions, the empty, loading and error states, the card variants and the streak dialog; 390 and 1280 px, light and dark; built from mockup 01 v2, accepted 2026-12-12)
+    - fitos-web docs/design/concepts/nature-overhaul/concept-03.html (propose nature-overhaul: Progreso > Cuerpo with the weight goal, Entreno, the goal sheet to set and to change or remove, the reached goal, no goal, no measurements, the measurement sheet, the saved goal, loading and error; 390 and 1280 px, light and dark; built from mockup 04 v2, accepted 2026-12-12)
+    - fitos-web docs/design/concepts/nature-overhaul/concept-04.html (propose nature-overhaul: Asistente chat with facts, sources and the proposal card, the conversation list as its own mobile view, empty, loading, error, pending reply, degraded reply, the Descartar dialog, the resolved proposals and the off state; 390 and 1280 px, light and dark; built from mockup 05, accepted 2026-12-12)
 colors:
   light:
     bg-canvas: "#C8AC86"
@@ -293,7 +297,7 @@ The direction is confirmed. Execution details may still be refined, but changes 
   feature file. A value that is missing becomes a token first.
 - Feature CSS never defines buttons, fields, dialogs, cards, chips or other component
   looks; those live in `ui.css` (see *Components*).
-- Components never branch on theme; the theme class swaps the token values.
+- Components never branch on theme; the active theme (`data-theme` on `<html>`) swaps the token values.
 
 ## Color
 
@@ -493,9 +497,9 @@ Rules:
   converted to paths and exist in light and dark: `fitos-lockup`, `fitos-mark`,
   `fitos-mark-small` and `fitos-app-icon`.
 - **Lockup** (mark plus the Fraunces wordmark, «Fit» in `text-primary` and «OS» in
-  `action-primary`): desktop sidebar, auth screens and the root error pages.
-- **Compact mark** (ring and F only): mobile top bar, tablet rail, assistant avatar and
-  `global-error`. At 32 px or less use `fitos-mark-small`: heavier stroke and no dot.
+  `action-primary`): desktop sidebar and the root error pages.
+- **Compact mark** (ring and F only): mobile top bar, tablet rail, the auth screens and
+  login, the public profile, assistant avatar and `global-error`. At 32 px or less use `fitos-mark-small`: heavier stroke and no dot.
 - The logo has an accessible name «FitOS» where it stands alone; next to a visible
   «FitOS» it is decorative.
 - **Favicon:** `app/icon.svg`, a light Fraunces F on a rounded sage square, with a dark
@@ -616,7 +620,7 @@ Depth is **soft** and carries meaning: **content is carved, actions float.**
 | **Flat** | No shadow. | `bg-canvas`, `bg-canvas-muted` | Page background, top bar, sidebar, page sections. |
 | **Carved** (inset) | Dark inset shadow from the top left plus a light rim at the bottom right. | `surface-card` | Data cards, wells, lists, chart wells, fields, the assistant's answers, the active navigation tab, the segmented track. |
 | **Carved small** | The same recipe, tighter. | `surface-sunken` or `surface-card` | Meter and ring tracks, skeletons, the sheet grab handle. |
-| **Raised** | Double drop shadow plus an inner top highlight. | `surface-raised` | Buttons, the bottom navigation, sheets and dialogs, chips and pills, tooltips, the segmented thumb, the toast. |
+| **Raised** | Double drop shadow plus an inner top highlight. | `surface-raised` | Buttons, the bottom navigation, sheets and dialogs, chips and pills, tooltips, the segmented thumb. |
 | **Raised primary** | Raised plus a soft sage halo. | `action-primary` | The primary button. |
 | **Pressed** | Short drop shadow plus a small inset. | same as raised | `:active` state of raised controls. |
 
@@ -661,7 +665,7 @@ Motion tokens live in `scale.css`:
 | --- | --- | --- |
 | `--duration-fast` | 120 ms | Tooltip fade, hover color. |
 | `--duration-base` | 150 ms | Press and hover lift of raised controls. |
-| `--duration-medium` | 200 ms | Dialog, sheet and toast entry. |
+| `--duration-medium` | 200 ms | Dialog and sheet entry. |
 | `--duration-grow` | 600 ms | Bars growing on chart entry. |
 | `--duration-draw` | 900 ms | Line stroke drawing on chart entry. |
 | `--duration-pulse` | 1400 ms | Skeleton pulse cycle. |
@@ -672,7 +676,8 @@ Motion tokens live in `scale.css`:
   no-preference`. With reduced motion, state changes are instant, raised controls do
   not move, charts render complete and skeletons do not pulse.
 - Raised controls lift 1 px on hover and drop 1 px with `--shadow-pressed` on press.
-- No count-up numbers, parallax, looping decoration or celebration animation.
+- No count-up numbers, parallax, looping decoration or celebration animation; a running
+  state is shown with a static dot and its text, never a pulse.
 
 ### Layers, sizes and icons
 
@@ -687,7 +692,6 @@ Scale tokens in `scale.css`:
 | `--icon-lg` | 24 px | Empty states. |
 | `--z-sticky` | 10 | `ActionBar` and sticky summaries. |
 | `--z-nav` | 20 | Top bar and floating bottom navigation. |
-| `--z-toast` | 30 | Toast. |
 | `--z-tooltip` | 40 | Tooltip and chart tooltip. |
 
 Dialogs and sheets open with `showModal()` and live in the browser's top layer, so they
@@ -710,6 +714,10 @@ only.
 - A test fails on a direct `<button>`, `<input>`, `<select>`, `<textarea>` or `<dialog>`
   outside `app/ui/`, and on button, field or dialog styles outside `ui.css`. Its list of
   exceptions names, per entry, the task that removes it, and must reach zero.
+- Deviations kept by pinned tests: the friend and request rows of Comunidad stay
+  community-built list items from shared parts (`Avatar`, `IconButton`, `Button`), not
+  `ListRow`; and Ajustes > Datos y privacidad keeps four raw unavailable rows
+  (`aria-disabled`) inside one carved `Card`.
 - **Catalog page `/app/design`:** signed-in, not in the navigation, `noindex`, no member
   data. It shows every component and variant in light and dark side by side.
 
@@ -719,7 +727,8 @@ only.
   20 px icons. The active destination is carved; inactive is `text-secondary` with a
   `surface-muted` hover.
 - **Rail:** compact mark, four icons, carved active item, `Tooltip` labels.
-- **Top bar:** the four NAV-R01 controls as `IconButton`s; the bell carries a single
+- **Top bar:** the four NAV-R01 controls as links with the `IconFace` (the `IconButton` face
+  inside a link owned by the screen); the bell carries a single
   unread count in a `Badge` (`attention` fill, `on-action` text); an import needing review
   is a dot on the bell, never a separate text badge; the profile control is the `Avatar`.
 - **Bottom navigation:** floating and raised; icon plus label; carved active tab with
@@ -730,8 +739,11 @@ only.
 - **Primary:** `action-primary` fill, `on-action` label, `--shadow-halo`. One per card or section.
 - **Secondary:** `surface-raised` fill, `text-primary` label, `--shadow-raised-sm`.
 - **Tertiary:** no fill or shadow, `action-text` label; for low-emphasis actions next to others.
-- **Danger:** `danger` label, no fill; always followed by a `ConfirmDialog` unless the
-  action is reversible by spec. Never a bare icon-only destructive action.
+- **Danger:** `danger` label, no fill; followed by a `ConfirmDialog` unless the action is
+  reversible by spec or a spec keeps another confirmation: the inline delete confirmation
+  of Día, Mis alimentos and the recipe detail (REC-012, NUT-017), deleting a meal label
+  (NUT-009, no confirmation) and «Quitar meta» in the weight goal sheet (no
+  `ConfirmDialog`, as in mockup 04 v2). Never a bare icon-only destructive action.
 - **States:** `busy` keeps the width, shows a `Spinner` and sets `aria-busy`; `disabled`
   drops the shadow and lowers contrast without going below 3:1 for its boundary.
 - Height `--control-height` (44 px) at every width; `--control-height-lg` (48 px) for
@@ -739,6 +751,9 @@ only.
 - `ButtonLink` has the same variants for navigation and renders a link.
 - **IconButton:** 44 px circle, raised-small, `--icon-md` icon, required accessible name;
   quiet variant without fill for list rows.
+- **`IconFace`:** the raised 44 px face of an icon control whose element belongs to the
+  caller (a top-bar link); decorative, it lifts on hover, presses on `:active` and is
+  carved while its page is current. The link carries the accessible name.
 - Every interactive element has a visible focus ring: 2 px `focus-ring` at 3 px offset.
 
 ### Cards — `Card`, `ListRow`, `Stat`
@@ -758,8 +773,10 @@ only.
 ### Meters — `Meter`, `Ring`
 
 - **`Meter`:** carved-small track on `surface-sunken`, `action-primary` fill, radius
-  `full`; label and value in text beside it (the bar is never the only channel). Over
-  target, the fill turns `attention` and the text says so.
+  `full`; label and value in text beside it (the bar is never the only channel). Over a
+  limit (kcal, macros), the fill turns `attention` and the text says so. A meter against a
+  goal to reach (weekly sessions, the weight goal) is reached at or past its maximum and
+  fills in `action-primary`, never `attention`.
 - **`Ring`:** the same in a circle, with the figure in Fraunces at its center (weekly
   session target, kcal of the day).
 - Both expose `role="meter"` or a text equivalent with the value, minimum and maximum.
@@ -769,6 +786,8 @@ only.
 - One `Field` wrapper gives label above, control, hint below and error below.
 - The control is carved (`surface-card`, `--shadow-carved-sm`) with a 1 px
   `border-strong` outline, radius `lg`, height `--control-height`.
+- **Read-only:** `surface-muted` fill, no carved shadow, `text-primary` text (for example the
+  Idioma field of Ajustes).
 - Focus: the 2 px `focus-ring` outline; error: `danger` outline, an icon and the message
   linked with `aria-describedby`.
 - `Select` has its own arrow on a native `<select>`. `Textarea` can grow with its content.
@@ -794,7 +813,10 @@ only.
 
 - **`Segmented`:** carved track with a raised thumb on the selected option; options
   44 px high. **One segmented control per screen.** It switches views inside a tab. A
-  date, range or filter is a compact button or a sheet, never a second row of pills.
+  date, range or filter is a compact button or a sheet, never a second row of pills. Two
+  exceptions: the exercise library keeps two labelled groups of selectable `Chip`s, Origen
+  (Todos / Mis ejercicios / Archivados) and Tipo (Todos / Fuerza / Cardio), and Nutrición >
+  Día shows the selected day's date strip and macro summary under the segments.
 - **`Tabs`:** the same look with real tab semantics: `role="tablist"`, `role="tab"` with
   `aria-selected` and `aria-controls`, `role="tabpanel"`, and arrow keys, Home and End.
 - Primary destinations live in the shell only. Never duplicate them as a segment.
@@ -813,13 +835,16 @@ only.
   - Count (bell): `attention` fill with `on-action` text.
 - Always include text; a dot alone is not a status.
 
-### Feedback — `Callout`, `Toast`, `Spinner`, `Tooltip`
+### Feedback — `Callout`, `Spinner`, `Tooltip`
 
 - **`Callout`:** carved block with an icon, a bold first line and an optional action;
   variants info, caution, error (`role="alert"` only for errors that need attention now)
-  and estimate. Retry offers a secondary «Reintentar».
-- **`Toast`:** raised, short-lived confirmation (for example «Guardado») in a
-  `role="status"` region at `--z-toast`; never the only place an error is shown.
+  and estimate. An optional heading `title` (level 2 or 3) serves alerts that hold a
+  heading. Retry offers a secondary «Reintentar» inside a card or other content, and a
+  primary one on a full-screen error page (`app/app/error.tsx`). Other retry labels
+  («Volver a cargar», «Volver a intentar», «Actualizar resumen») stay where existing copy
+  and pinned tests fix them. Saved notices are info `Callout`s in the existing status
+  region; there is no toast, and an error is never shown only transiently.
 - **`Spinner`:** only inside a busy `Button` or a small inline wait; never for page-level loading.
 - **`Tooltip`:** raised, radius `md`, on hover and focus, never the only place of
   essential information.
@@ -827,32 +852,44 @@ only.
 ### Page structure — `PageHeader`, `ActionBar`, `Avatar`, `MacroLine`, `Timer`
 
 - **`PageHeader`:** the page `h1`, an optional subtitle, the segmented control and page
-  actions. It is the only place a page title is rendered.
+  actions. It is the only place a page title is rendered. With only a title it renders the
+  bare `h1`.
 - **`ActionBar`:** sticky raised bar for the primary action of long forms and the
   session logger, with safe-area padding, at `--z-sticky`.
-- **`Avatar`:** 36–40 px in the top bar, 64 px on profiles; generated initials in
-  Figtree 600 on a deterministic token color. No photo; never carries status.
-- **`MacroLine`:** «P · C · G · Fibra» with values in tabular figures; one component for
-  every place macros are listed.
+- **`Avatar`:** 40 px in the top bar and lists, 64 px on profiles; generated initials in
+  Figtree 600 on a deterministic token color (first letters of the first and last words
+  unless the caller passes the initials, as Comunidad does with the contract's rule). No
+  photo; never carries status.
+- **`MacroLine`:** «Proteína 96 g · Carbohidratos 148 g · Grasas 34 g», plus «Fibra» when
+  known, with values in tabular figures; one component for every place macros are listed,
+  except where pinned Nutrición tests fix the short «P x g · C x g · G x g» line.
 - **`Timer`:** carved container, time in Fraunces with tabular figures, `role="timer"`
-  and a visible running or paused state in text.
+  and a visible running or paused state in text; a running timer shows a static sage dot
+  before «En marcha», with no pulse.
+- **`Checkbox`:** the label first, then a carved 24 px box inside a 44 px target; used for a
+  completed set.
+- **`Figure`:** a term and its value inside the caller's description list (cardio summary,
+  exercise figures, history stats).
 
-### Charts — `ChartFrame`, `LineChart`, `BarChart`, `Sparkline`, `ChartTooltip`, `DataTable`
+### Charts — `LineChart`, `BarChart`, `Sparkline`, `DataTable`
 
 - **Number first.** A chart view leads with a `Stat`: the current value large in Fraunces
   with its unit, the change in a raised pill, and the goal when it exists. The chart sits
   below it in a carved well.
-- **Own SVG**, no chart library. `ChartFrame` owns the viewBox, the scales with round
+- **Own SVG**, no chart library. `LineChart` and `BarChart` (`app/ui/Charts.tsx`) own the viewBox, the scales with round
   ticks, the grid (`border-subtle`), the axes (`text-tertiary`, caption size) and the
   centering of the plot at every width.
-- `LineChart`: smoothed trend in series 1 with a light area, raw points dimmed, the last
-  point highlighted. `BarChart`: the current week highlighted, the others lighter.
-  `Sparkline`: trend only, for Hoy and compact rows.
+- `LineChart`: smoothed trend in series 1 with a light area and its direct label, raw
+  points dimmed, the last point highlighted; a progression or waist line joins its real
+  values with straight segments instead. `BarChart`: the current week highlighted, the
+  others lighter. `Sparkline`: trend only and decorative (`aria-hidden`, no tooltip, keys
+  or «Ver datos»), for Hoy and compact rows, because its whole card is a link.
 - **Weight goal:** a dashed `attention` line labelled «Meta N kg» in `attention-text`.
   The goal is also named in the `Stat` and the text summary («X kg restantes», «Meta
   alcanzada» in neutral tone); the figures come from the server (`contracts/progress-api.md`).
-- **Interaction:** the value and date appear in a raised `ChartTooltip` on hover or touch;
-  the chart is focusable, arrow keys move the point and Escape hides it.
+- **Interaction:** in `LineChart` and `BarChart` the value and date appear in a raised
+  tooltip (internal to the chart) on hover or touch; the chart is focusable, arrow keys
+  move the point and Escape hides it. The `Sparkline` has none of this.
 - **Entry motion:** the stroke draws and bars grow on entry, only without reduced motion.
 - Every chart has a text summary and a **«Ver datos»** disclosure with one shared
   `DataTable`; missing data is «sin registro», never zero.
@@ -892,7 +929,13 @@ only.
   messages are the only solid color (`action-primary` with `on-action`).
 - The proposal card is a raised `Card` with a «Propuesta» eyebrow, a Fraunces title, a
   carved list of entries and the two buttons (Revisar primary, Descartar secondary).
-- Server-calculated facts are compact `Stat`s in a carved block; sources are `Chip`s.
+- Server-calculated facts are compact `Stat`s in a carved block, each value carrying its
+  unit as one text («8 sesiones», «1.234,5 kcal»); sources are `Chip`s.
+- «Nueva conversación» is one round `IconButton` in the head row at every width; below
+  768 px the conversation list is its own view. Each delete button is named «Eliminar»
+  with the conversation title as its accessible description. There are no day separators
+  (messages carry no date). While a reply is pending the question stays in the composer
+  and enters the log with its answer.
 - The composer is fixed at the bottom: a carved `Textarea` that grows, a counter and a
   round send `IconButton` named «Enviar». Enter sends, Shift+Enter adds a line, IME
   composition is respected, and an empty or busy composer does not send.
@@ -933,15 +976,19 @@ only.
   with a pulse that is off under reduced motion, plus a visually hidden
   `role="status"` «Cargando…». No spinner for page-level content.
 - Errors state what happened, what to do, and whether data was saved; they use a
-  `Callout` with «Reintentar». Destructive failures keep the member's input.
+  `Callout` with «Reintentar» (secondary inside a card; see *Feedback*). Destructive
+  failures keep the member's input.
 - **App pages** (Spanish copy, no traces or internal codes):
   - `not-found`: lockup, a large «404» in Fraunces `text-tertiary`, a title and a way
     back (to Hoy inside `/app`, to the start outside it).
-  - `error`: the shell stays mounted; the content shows a `Callout` with «Reintentar»
-    (calls `reset()`) and «Ir a Hoy».
+  - `error`: the shell stays mounted; the content shows a `Callout` with a primary
+    «Reintentar» (calls `reset()`) and «Ir a Hoy».
   - `global-error`: replaces the whole layout, so it carries its own compact mark and
     one «Recargar» button.
   - `loading`: the `Skeleton` inside the mounted shell.
+  - Under `/app`, an unknown route falls through to `app/not-found.tsx`, which renders the
+    shell for `/app` paths: `notFound()` from a page there would answer HTTP 200, because
+    the layout streams.
 - **Caddy 502/503:** a static page served by `handle_errors` with inline styles, system
   fonts (a system serif for the title, `system-ui` for text) and no app or web fonts. It
   uses the palette hex values inline and follows the system color scheme, since it has no
@@ -954,9 +1001,11 @@ These are structural, not wireframes. Layout may evolve; hierarchy, tokens, and 
 ### 1. Today dashboard
 
 - Read-only daily briefing: no logging, starting, editing, or uploading. The only
-  interactions are navigation shortcuts and a quiet layout customization control.
-- Page title (through `PageHeader`), date, greeting, and summary line; the streak badge
-  sits on the Entreno card.
+  interactions are navigation shortcuts (the card links, the «Ver sesión» rows, Añadir
+  comida, Fijar un objetivo and the empty-state shortcut), the streak badge and the retry
+  of a card that failed to load, and a quiet layout customization control.
+- Page title (through `PageHeader`): the single `h1` is «Hoy», with the date above it and
+  the greeting as its subtitle; the streak badge sits on the Entreno card.
 - Three domain cards, each a carved card that navigates; none is an action:
   - **Entreno:** the weekly session target as a `Ring` and the streak badge.
   - **Nutrición:** the day's kcal as a `Ring` and the macros as `Meter`s.
@@ -1086,7 +1135,10 @@ There is no waitlist or request form.
 - Every viewer sees the same allowlist: training streak and this week's completed
   session count. Privacy settings still decide what is shared; plan tier never changes
   visibility.
-- Friend requests as one-decision rows: accept, decline, block.
+- Friend requests as one-decision rows: accept and decline (no block action there).
+- The community avatar shows the contract's initials (first letters of the first two words
+  of the display name, else the first letter of the handle); the top bar computes first
+  and last word.
 - Public profile preview uses the same layout as `/u/{handle}`.
 - Visibility chips state the current setting at a glance.
 - Block and report are reachable from the friend row and from a public profile.
@@ -1113,17 +1165,18 @@ Additional rules:
 - Two values, `light` and `dark`; light is the default. There is no automatic or
   system mode: the operating-system preference never switches the app theme.
 - The last choice is kept in a cookie. An inline script in the root layout reads it
-  before hydration and sets the theme class (`light` or `dark`) and `color-scheme` on
-  `<html>`, so the first paint already has the right theme (no flash). Without a cookie,
+  before hydration and sets `data-theme` (`light` or `dark`) on `<html>`, so the first paint already has the right theme (no flash). Without a cookie,
   the theme is light.
 - Public screens (login, registro and the other screens outside the shell) respect the
   cookie. When a signed-in member's profile loads, the saved profile theme is applied and
   written to the cookie; changing the theme in Ajustes updates both.
 - No backend or contract change: `Profile.theme` stays `light|dark`.
-- `tokens.css` keeps light values in `:root` and dark values in `.dark` with identical
-  names; any other block it keeps for the tests holds the same names and values. Because
-  the script always sets a theme class, the system preference only reaches a page that
-  runs without JavaScript.
+- `tokens.css` keeps light values in `:root`, the cookie's dark theme in
+  `:root[data-theme="dark"]:not(.light)` and the saved member theme in the `.dark` and
+  `.light` classes, which `ProfileProvider` toggles when a profile loads; all blocks hold
+  identical names. Clearing the profile removes both classes, so the page returns to the
+  cookie theme. The page's colors never follow the system preference (without JavaScript it stays light); only the
+  `theme-color` metas are per scheme.
 - `theme-color` and `color-scheme` follow the active theme (see *Identity and Metadata*).
 - Dark uses the same component geometry, spacing and depth recipes; only token values
   change. Raised surfaces are lighter (`surface-raised`) and carved ones darker
@@ -1208,12 +1261,12 @@ Additional rules:
 
 1. Name and identity: resolved in v3.0. FitOS keeps its name. The logo is a growth ring
    with a Fraunces F inside, a sage arc (progress) and a terracotta dot (where you are).
-   The full lockup («Fit» in ink, «OS» in sage) is for desktop; the compact mark is for
-   mobile and the shell, with a heavier stroke and no dot at 32 px or less. The favicon
+   The full lockup («Fit» in ink, «OS» in sage) is for the desktop sidebar and root error
+   pages; the compact mark is for mobile, the shell and the auth screens, with a heavier stroke and no dot at 32 px or less. The favicon
    is a light Fraunces F on a rounded sage square. See *Identity and Metadata*.
 2. Icons: resolved. lucide-react at a fixed 1.5 px stroke, sized with the `--icon-*` tokens.
-3. Charts: resolved in v3.0. Own SVG components in `app/ui/` (`ChartFrame`, `LineChart`,
-   `BarChart`, `Sparkline`, `ChartTooltip`, `DataTable`), no Recharts or other chart
+3. Charts: resolved in v3.0. Own SVG components in `app/ui/` (`LineChart`,
+   `BarChart`, `Sparkline`, `DataTable`), no Recharts or other chart
    library. Number first, at most four series with direct labels, semantic token colors,
    a «Ver datos» table, no pattern fills, no range selector and no projections.
 4. Professional density: resolved. Compact table with a detail panel on desktop and
