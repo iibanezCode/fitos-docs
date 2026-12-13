@@ -20,6 +20,6 @@ The zero trust sandwich pattern seen in class (three layers: input filters, isol
 
 ## Notes
 
-- Case IDs are provisional until freeze: AIA-046 to AIA-056. AIA-056 is the manual evaluation against the real provider, as AIA-042 is for the smoke test.
+- Case IDs allocated at freeze (nature-overhaul already held AIA-043 to 045 and AIA-R10): AIA-046 to AIA-056. AIA-056 is the manual evaluation against the real provider, as AIA-042 is for the smoke test.
 - `docs/ai/grounded-assistant.md` must describe the three layers once delivered.
 - Open for the plan, not for the proposal: the exact delimiter format, the injection rule list and the marker names.
