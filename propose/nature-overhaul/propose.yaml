@@ -50,6 +50,14 @@ tasks:
   - T01
   cases:
   - SYS-008
+- id: T03
+  repo: fitos-infra
+  title: Address the SYS-009 verification of the Caddy error page
+  priority: 28
+  addresses:
+  - T01
+  cases:
+  - SYS-009
 - id: T01
   repo: fitos-web
   title: One shared helper for the eighteen style and markup tests
@@ -220,6 +228,8 @@ sprints:
   - task: T01
     repo: fitos-infra
   - task: T02
+    repo: fitos-infra
+  - task: T03
     repo: fitos-infra
   - task: T01
     repo: fitos-web
@@ -1391,7 +1401,7 @@ points:
 opened: '2026-12-13'
 schema: 1
 state: frozen
-base: 91b2ae4662725ace7ee049a4adee45ea9804b219
+base: 875fe2304d8fb226e17c8662bd187b3b34504a5a
 approved_by: Igor Ibañez
 decisions:
 - finding: fitos-backend-T01-Fe6090fdc7378439ca60a0b1982bef3b1
@@ -1505,16 +1515,16 @@ decisions:
     and the accepted deviations are recorded in the finding and the task plan. No
     scope change.
   actor: Igor Ibañez
-previous: 91b2ae4662725ace7ee049a4adee45ea9804b219
+previous: 875fe2304d8fb226e17c8662bd187b3b34504a5a
 review:
-  reason: 'Drop the depends_on of infra T02: it addresses T01 and must not wait for
-    its implementation commit'
+  reason: Add infra T03 addressing T01 for SYS-009 so T01 cases are fully covered
+    by addressing tasks
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T02
+  - task: T03
     repo: fitos-infra
-    reason: task definition changed
+    reason: task added in review
     source: derived
   decisions:
   - finding: fitos-backend-T01-Fe6090fdc7378439ca60a0b1982bef3b1
