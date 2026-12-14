@@ -1,0 +1,1756 @@
+title: Manual delivery checks become automated tests
+objective: 'Every manual delivery check that a program can decide is converted to
+  an automated verification, so that a delivery asks the person only for what needs
+  a real device or a real service. A headless Chromium layer (Playwright driven from
+  Vitest, declared as the web suite e2e) covers the shell at three widths, theme painting,
+  sheet and dialog focus, touch targets, contrast, overflow, the API connected and
+  unavailable states, the account, auth, logging and scanner flows, a second browser
+  context as the second device, the DSN-R10 visual pass, and the concept files at
+  every manifest state; the infra suites check compose wiring and README statements
+  and run the real stack for the stopped-web error page, the demo seed and the demo
+  reset; the backend gains a corpus runner whose offline mode is automated and whose
+  real-provider mode stays opt-in; a stability suite runs the web tests five times.
+  The statements of the requirements do not change; each converted case keeps its
+  requirement and changes its verification from Manual to Automated. What stays manual:
+  a real phone scanning a real product (OFF-044), the real provider smoke test (AIA-042)
+  and the real-provider corpus run (AIA-056), the phone logging in and loading over
+  HTTPS with a trusted certificate (SYS-006 and OFF-050) and the visual comparison
+  of the 43 routes against the earlier captures (DSN-032). Out of scope: new product
+  behavior, lowering any existing guarantee, visual regression snapshots and running
+  the e2e layer against the compose stack.'
+contracts:
+  profile-api:
+    path: profile-api.md
+    revision: a1832d0fc3dd1425686fc3d08433da58655dd208
+    sha256: b112f58e95bf9f4966859e9f5c800baf1b3dc45eacdcf8841e5f8425f66ba8cc
+tasks:
+- id: T01
+  repo: fitos-web
+  title: Browser e2e harness, and the shell, theme and status checks
+  priority: 40
+  cases:
+  - DSN-020
+  - NAV-001
+  - NAV-002
+  - NAV-003
+  - NAV-004
+  - NAV-006
+  - NAV-007
+  - NAV-008
+  - NAV-011
+  - NAV-020
+  - NAV-035
+  - NAV-036
+  - NAV-047
+  - NAV-050
+  - NUT-028
+  - SYS-003
+  - SYS-004
+- id: T02
+  repo: fitos-web
+  title: Browser e2e for the account, auth, logging and scanner flows
+  priority: 30
+  depends_on:
+  - T01
+  cases:
+  - ACC-001
+  - ACC-008
+  - ACC-009
+  - ACC-013
+  - ACC-015
+  - AUT-003
+  - AUT-005
+  - BDY-016
+  - HIS-004
+  - OFF-040
+  - RTN-010
+  - SES-004
+  - SES-017
+  - TRP-017
+- id: T03
+  repo: fitos-web
+  title: Browser e2e for widths, themes, touch targets and sheet focus at every screen
+  priority: 30
+  depends_on:
+  - T01
+  cases:
+  - BDY-017
+  - CAR-043
+  - COM-076
+  - DSN-014
+  - DSN-017
+  - EXC-036
+  - HIS-022
+  - OFF-037
+  - REC-021
+  - RTN-019
+  - RTN-034
+  - SES-041
+  - TGT-018
+  - TRP-020
+  - TRP-034
+- id: T04
+  repo: fitos-web
+  title: Browser e2e visual pass of DSN-R10 and the component catalog
+  priority: 20
+  depends_on:
+  - T01
+  cases:
+  - DSN-010
+  - DSN-024
+  - DSN-025
+  - DSN-026
+  - DSN-027
+  - DSN-028
+  - DSN-029
+  - DSN-030
+  - DSN-031
+  - DSN-032
+- id: T05
+  repo: fitos-web
+  title: Browser gate over the concept files, fixing the findings in them
+  priority: 20
+  depends_on:
+  - T01
+  cases:
+  - AIA-040
+  - COM-075
+  - NAV-010
+  - NAV-016
+  - NAV-025
+  - NAV-030
+  - NAV-049
+  - NUT-029
+  - OFF-051
+  - OFF-052
+  - REC-022
+  - TGT-019
+- id: T06
+  repo: fitos-web
+  title: Five-run stability suite for the web tests
+  priority: 10
+  cases:
+  - SYS-005
+- id: T01
+  repo: fitos-infra
+  title: Compose wiring and README statements as automated tests
+  priority: 40
+  cases:
+  - AIA-041
+  - COM-077
+  - OFF-050
+  - SYS-006
+  - SYS-007
+- id: T02
+  repo: fitos-infra
+  title: 'Stack suite: stopped web page, demo seed and reset on the real stack'
+  priority: 30
+  depends_on:
+  - T01
+  cases:
+  - DEM-009
+  - SYS-009
+- id: T01
+  repo: fitos-backend
+  title: Adversarial corpus runner with an env-gated real-provider mode
+  priority: 40
+  cases:
+  - AIA-056
+sprints:
+- id: harness-and-quick-wins
+  tasks:
+  - task: T01
+    repo: fitos-web
+  - task: T01
+    repo: fitos-infra
+  - task: T01
+    repo: fitos-backend
+  - task: T06
+    repo: fitos-web
+- id: browser-flows
+  tasks:
+  - task: T02
+    repo: fitos-web
+  - task: T03
+    repo: fitos-web
+  - task: T02
+    repo: fitos-infra
+- id: visual-and-concepts
+  tasks:
+  - task: T04
+    repo: fitos-web
+  - task: T05
+    repo: fitos-web
+points:
+- case: NAV-001
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a signed-in member on a 1280
+    px screen, the member opens the app.'
+  expected: The sidebar shows Hoy, Entreno, Progreso and Nutrición and nothing else,
+    and the profile in the top bar opens Ajustes.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: sidebar_from_1024_px
+- case: NAV-002
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a signed-in member on a 768 px
+    screen, the member opens the app.'
+  expected: An icon rail shows the four tabs.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: icon_rail_from_768_to_1023_px
+- case: NAV-003
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a signed-in member on a 390 px
+    screen, the member opens the app.'
+  expected: A bottom bar shows the four tabs.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: bottom_bar_below_768_px
+- case: NAV-004
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member who scrolled one tab
+    and opened a detail in another, the member switches between tabs.'
+  expected: Each tab returns to its own place.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: each_tab_keeps_its_stack_and_scroll
+- case: NAV-006
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with a draft on a 390
+    px screen, the member opens the logger and then a finished session.'
+  expected: The logger hides the bottom bar and the finished session detail shows
+    it.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: the_logger_hides_the_bottom_bar_and_the_detail_keeps_it
+- case: NAV-007
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with no completed sessions,
+    the member opens Hoy.'
+  expected: The empty state shows the shortcut Crear tu primera rutina.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: hoy_shows_the_empty_state_before_any_session
+- case: NAV-008
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with completed sessions
+    but none today, the member opens Hoy.'
+  expected: The timeline shows a short «sin sesiones hoy» line and not the empty state.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: hoy_says_there_are_no_sessions_today
+- case: NAV-011
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a visitor whose browser has no theme
+    cookie and one whose cookie holds dark, both with the system set to dark, when
+    each opens login and registro.'
+  expected: the first sees the light theme and the second the dark theme, whatever
+    the system prefers
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/theme.test.tsx
+    name: public_screens_use_the_last_chosen_theme
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: public_screens_use_the_last_chosen_theme
+- case: NAV-020
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member at 390, 768 and 1280
+    px in light and dark, the member sees the top bar with Asistente, Comunidad, the
+    bell and the profile.'
+  expected: all four controls are in the top bar at the three widths, each is visible,
+    at least 44 px to touch, legible with an icon or avatar of at least 24 px and
+    not overlapping, there is no horizontal scroll, and where labels do not fit the
+    icon keeps an accessible name
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: the_top_bar_fits_at_every_width
+- case: NAV-035
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a signed-in member on Hoy, Entreno
+    and Ajustes at 390, 768 and 1280 px in light and dark, when the member looks for
+    Cerrar sesión and presses it.'
+  expected: it appears only at the end of Ajustes, as a secondary styled button of
+    at least 44 px with the shell typography, Hoy and Entreno no longer show it at
+    their foot, and pressing it ends the session
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: cerrar_sesion_lives_at_the_end_of_ajustes
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: cerrar_sesi_n_lives_at_the_end_of_ajustes
+- case: NAV-036
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member on Progreso, the routine
+    list and detail and Ajustes at 390 px and at 200% zoom, the member measures the
+    links and buttons.'
+  expected: the Cuerpo and Entreno links, the inline links and Editar measure at least
+    44 px in height and width, and Editar is a button in the action row, not an underlined
+    link between buttons
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: touch_targets_reach_44_px
+- case: NAV-047
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member below 768 px, when the shell
+    renders and the member scrolls to the end of a long screen.'
+  expected: the bottom bar floats on its own layer with the safe-area inset, the active
+    tab is carved, and the last content stays reachable above it
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/nav.test.tsx
+    name: the_bottom_bar_floats_inside_the_safe_area
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: the_bottom_bar_floats_inside_the_safe_area
+- case: NAV-050
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member whose saved theme is dark
+    on a browser with the system set to light and no cookie, and the same member after
+    choosing light in Preferencias, when the member opens Hoy, reloads and logs out.'
+  expected: the first load applies dark as soon as the profile arrives and stores
+    it in the cookie, every later paint, login included, starts in the stored theme
+    before hydration without showing the other, and after choosing light the cookie
+    and the next paint are light
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/theme.test.tsx
+    name: the_chosen_theme_is_painted_first
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: the_chosen_theme_is_painted_first
+- case: NUT-028
+  id: web-01
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: as a signed-in member on a 1280 px
+    screen, open the app.'
+  expected: The sidebar shows Hoy, Entreno, Progreso and Nutrición and Nutrición opens
+    Día.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: nutrici_n_is_the_fourth_shell_tab_web_01
+- case: NUT-028
+  id: web-02
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: as a signed-in member on a 768 px screen,
+    open the app.'
+  expected: The icon rail shows the four tabs and Nutrición opens Día.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: nutrici_n_is_the_fourth_shell_tab_web_02
+- case: NUT-028
+  id: web-03
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: as a signed-in member on a 390 px screen,
+    open the app.'
+  expected: The bottom bar shows the four tabs and Nutrición opens Día.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: nutrici_n_is_the_fourth_shell_tab_web_03
+- case: SYS-003
+  id: web-connected
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: open the home page with the web app
+    configured to use a backend returning the expected healthy response.'
+  expected: The page displays «API conectada».
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: web_reports_the_connected_status_web_connected
+- case: SYS-004
+  id: web-unavailable
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: configure the web app to use an unavailable
+    backend and open the home page.'
+  expected: The page displays «API no disponible».
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: web_reports_unavailable_status_web_unavailable
+- case: DSN-020
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a visitor on /no-existe and a signed-in
+    member on /app/no-existe, when each page renders.'
+  expected: both answer 404, the visitor sees «No encontramos esta página» with the
+    logo and Ir a Hoy, and the member sees «Esta página no existe» inside the shell
+    with Ir a Hoy
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/error-pages.test.tsx
+    name: an_unknown_route_shows_the_spanish_not_found_page
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/shell.e2e.test.ts
+    name: an_unknown_route_shows_the_spanish_not_found_page
+- case: ACC-001
+  id: contract
+  mode: automated
+  platform: Backend
+  steps: Run both suites, which exercise the profile-api interaction.
+  expected: GET /api/auth/me reports onboarded true and the web opens Hoy.
+  participants:
+  - fitos-backend
+  - fitos-web
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_acc_profile
+    name: test_acc_001_saving_the_display_name_completes_onboarding
+  - repo: fitos-web
+    suite: default
+    classname: tests/acc.test.ts
+    name: saving_the_display_name_completes_onboarding
+  contract: profile-api
+- case: ACC-001
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a verified member who is not
+    onboarded, the member saves a display name.'
+  expected: GET /api/auth/me reports onboarded true and the web opens Hoy.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: saving_the_display_name_completes_onboarding
+- case: ACC-008
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member in Ajustes > Perfil,
+    the member changes the timezone and presses save.'
+  expected: A warning that weeks and dates will be recalculated appears before the
+    change is saved.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: a_timezone_change_warns_before_saving
+- case: ACC-009
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member chooses the dark theme.'
+  expected: The response is 200, the profile returns dark and the web applies it on
+    the next visit.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_acc_profile
+    name: test_acc_009_theme_choice_is_kept
+- case: ACC-009
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a signed-in member, the member
+    chooses the dark theme.'
+  expected: The response is 200, the profile returns dark and the web applies it on
+    the next visit.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: the_theme_choice_is_kept
+- case: ACC-013
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member in Ajustes, the member
+    opens Datos y privacidad.'
+  expected: Each entry that is not yet available says so.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: data_and_privacy_entries_are_honest_about_availability
+- case: ACC-015
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with sessions, records,
+    an exercise progression and a weekly volume whose figures have decimals or five
+    digits, the member opens Entreno, Progreso with the Entreno segment, a session
+    detail, the history and Hoy.'
+  expected: the records, the chart summaries and axes, the tables, the week summary,
+    the session detail, the history and the Hoy tiles show weights and volumes with
+    the decimal comma and, from five digits, the dot as thousands separator, and none
+    shows a decimal point
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: every_screen_shows_the_spanish_format
+- case: AUT-003
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: they submit a password of 11 characters.'
+  expected: The response is 422 password_too_short, no account is created and the
+    form shows the error.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_auth_register
+    name: test_aut_003_short_password_is_rejected
+- case: AUT-003
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a visitor on the register form,
+    they submit a password of 11 characters.'
+  expected: The response is 422 password_too_short, no account is created and the
+    form shows the error.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: a_short_password_is_rejected
+- case: AUT-005
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the visitor opens the link.'
+  expected: The response is 410 token_expired_or_used and the web offers to resend
+    the link.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_auth_verify
+    name: test_aut_005_expired_or_used_link_is_410
+- case: AUT-005
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a used verification token and
+    a new token received by email, the visitor opens the used link and then opens
+    the new link once from the Mailpit message in a regular browser.'
+  expected: the used link answers 410 token_expired_or_used and the web offers to
+    resend the link, and the new link sends one request, answers 200 and shows «Correo
+    confirmado»
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: an_expired_or_used_link_is_recoverable
+- case: BDY-016
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member in Cuerpo on a phone,
+    the member opens the add action.'
+  expected: a bottom sheet opens with a numeric keypad for weight and waist, today
+    as the date and no way to pick a future date
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: the_add_sheet_is_quick_to_fill
+- case: HIS-004
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member confirms deleting it.'
+  expected: The response is 204 and history, last-time and weekly figures exclude
+    it; without confirmation nothing is deleted.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_his
+    name: test_deleting_a_session_needs_confirmation
+- case: HIS-004
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a finished session, the member
+    confirms deleting it.'
+  expected: The response is 204 and history, last-time and weekly figures exclude
+    it; without confirmation nothing is deleted.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: deleting_a_session_needs_confirmation
+- case: SES-004
+  id: backend
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which exercises: the member opens device B.'
+  expected: Device B loads the same draft and version.
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ses
+    name: test_a_draft_saved_on_one_device_resumes_on_another
+- case: SES-004
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a draft saved from device A,
+    the member opens device B.'
+  expected: Device B loads the same draft and version.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: a_draft_saved_on_one_device_resumes_on_another
+- case: SES-017
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member logging an exercise
+    with one set in a browser in en-US, the member adds a set and types «52,5» in
+    the weight.'
+  expected: the new set copies reps and load of the previous set, weight takes the
+    comma and shows «52,5», and reps use a numeric keypad with no steppers
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: add_set_copies_the_previous_set
+- case: RTN-010
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member viewing Rutinas with
+    active routines, the member looks at the cards.'
+  expected: no card has an overflow menu and the actions of a routine are offered
+    in its detail, as RTN-017 describes
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: the_routine_cards_have_no_overflow_menu
+- case: TRP-017
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a member with a session this week,
+    when the member opens Entreno, chooses Editar objetivo and saves 4.'
+  expected: the week summary shows the sessions, the volume, the active days and the
+    current target, the sheet says that the change applies from the next Monday, and
+    after saving the pending target is shown
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/trp.test.tsx
+    name: the_week_summary_lets_the_member_edit_the_target
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: the_week_summary_lets_the_member_edit_the_target
+- case: OFF-040
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given a touch device in a secure context
+    whose browser offers BarcodeDetector with ean_13, ean_8 and upc_a, when the member
+    taps Escanear código and the camera sees 8410000001013.'
+  expected: the camera is requested only after the tap, the preview and a hint show,
+    the lookup runs for the digits 8410000001013, the detail opens and every camera
+    track is stopped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/off.test.tsx
+    name: the_camera_reads_a_code_after_an_explicit_tap
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/flows.e2e.test.ts
+    name: the_camera_reads_a_code_after_an_explicit_tap
+- case: BDY-017
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with measurements and
+    a goal, a member without a goal and a member without measurements, each opens
+    Cuerpo at 1280, 768 and 390 px in light and dark.'
+  expected: from 1024 px the weight card sits in the first column and the waist and
+    history in the second, below that one column, tables become stacked rows without
+    horizontal scrolling, the goal sheet is a bottom sheet below 768 px, and nothing
+    is clipped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: cuerpo_works_at_three_widths
+- case: CAR-043
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member logging cardio, the
+    member opens the logger in each state, with a version conflict and with a network
+    error, the manual form and the finish summary at 1280, 768, 390 and 360 px in
+    light and dark and at 200% zoom.'
+  expected: the layout follows the shell patterns, the logger hides the bottom bar,
+    the time and the primary action stay reachable, the fixed bar and the conflict
+    notice never cover the stopwatch, the digits keep clear of Iniciar and Pausar,
+    Descartar sesión and Confirmar descarte are secondary and not the primary green,
+    and nothing is clipped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: the_cardio_screens_work_at_three_widths
+- case: COM-076
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given Comunidad and the public page
+    built, they are used at 390, 360, 768 and 1280 px, in light and dark and at 200%
+    zoom, including the friend rows and the Bloquear and Reportar sheets.'
+  expected: no screen overflows horizontally or loses an action, a handle stays on
+    one line and is shortened with an ellipsis when it does not fit, in Amigos, Solicitudes
+    and Miembros bloqueados, the date of a request stays on one line or under its
+    handle and never breaks into several lines, also at 768 px, avatars keep their
+    size with the initials centred, the sheets are modal, text stays legible and focus
+    order follows the visual order
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: comunidad_works_at_every_width_and_theme
+- case: EXC-036
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with custom exercises,
+    the member opens the library, the detail, the creation sheet from the picker and
+    the delete confirmation at 1280, 768 and 390 px in light and dark.'
+  expected: the layout follows the shell patterns, the sheet fits at 390 px with the
+    keyboard open and nothing is clipped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: the_exercise_screens_work_at_three_widths
+- case: HIS-022
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with cardio sessions,
+    the member opens History and a cardio detail at 1280, 768 and 390 px in light
+    and dark and at 200% zoom.'
+  expected: the rows and the detail follow the shell patterns and nothing is clipped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: the_cardio_history_screens_work_at_three_widths
+- case: OFF-037
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the Open Food Facts search, the
+    detail and the copy form, the person opens them at 390, 768 and 1280 px in light
+    and dark and at 200 % zoom.'
+  expected: nothing overflows, every action is at least 44 px, the states are legible
+    and the focus order follows the screen
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: the_search_screens_work_at_every_width_and_theme
+- case: REC-021
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with recipes, the member
+    opens Recetas, its detail and the editor at 1280, 768 and 390 px in light and
+    dark.'
+  expected: the layout follows the shell patterns, rows are stacked on mobile, the
+    editor uses its step flow and nothing is clipped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: recetas_and_its_editor_work_at_three_widths
+- case: RTN-019
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with active and archived
+    routines, the member opens the routine list, a detail, the delete confirmation
+    and the archived view at 1280, 768 and 390 px in light and dark.'
+  expected: the layout follows the shell patterns, the actions are reachable on mobile,
+    the Archivada label keeps its distance from Restaurar, Editar is a button like
+    the other actions and nothing is clipped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: the_lifecycle_screens_work_at_three_widths
+- case: RTN-034
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member editing a cardio routine,
+    the member opens the editor, the cardio picker and the detail at 1280, 768 and
+    390 px in light and dark and at 200% zoom.'
+  expected: the layout follows the shell patterns, the picker offers Crear ejercicio
+    de cardio wherever it says the member can create one, and nothing is clipped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: the_cardio_routine_screens_work_at_three_widths
+- case: SES-041
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member starting a free session,
+    the member opens the hero, the empty logger, the picker, a logger with series
+    and the finish summary at 1280, 768, 390 and 360 px in light and dark and scrolls
+    to the top, the middle and the end.'
+  expected: the layout follows the shell patterns, the logger hides the bottom bar,
+    the fixed Terminar and Descartar bar never covers Añadir serie, Añadir ejercicio
+    or the Peso, Reps and Completada labels, the labels sit in one aligned row per
+    series, Descartar is secondary and not the primary green, and nothing is clipped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: the_free_session_screens_work_at_three_widths
+- case: TGT-018
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with a target and entries,
+    the member opens Día and Objetivo at 1280, 768 and 390 px in light and dark.'
+  expected: the summary stays visible while the meals scroll, collapsing to one line
+    on mobile, and the editor and history follow the shell patterns
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: objetivo_and_the_d_a_summary_work_at_three_widths
+- case: TRP-020
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with sessions, the member
+    opens the week summary, the target sheet and the Entreno segment at 1280, 768,
+    640, 390 and 360 px in light and dark.'
+  expected: the layout follows the shell patterns, the actions are reachable on mobile,
+    the axis labels of the volume and progression charts read in full inside their
+    charts («1 h 40 min», «30.589», «15.294,5») and nothing is clipped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: entreno_in_progreso_works_at_three_widths
+- case: TRP-034
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a member with cardio sessions
+    of more than one hour a week, the member opens Progreso Entreno at 1280, 768,
+    640, 390 and 360 px in light and dark and at 200% zoom.'
+  expected: the bars, the summary and the table follow the shell patterns, the axis
+    labels read in full («1 h 40 min», «30.589») inside the chart at 640, 390 and
+    360 px, none starts to the left of its chart, they stay legible, and nothing is
+    clipped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: the_cardio_block_works_at_three_widths
+- case: DSN-017
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the Cuerpo and Entreno charts
+    in the demo, the reviewer opens them at 390, 768 and 1280 px in light and dark.'
+  expected: each plot spans its well with the first and last dates at its ends, the
+    axis labels keep their size, the ticks are round numbers and nothing is clipped
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: the_plot_fills_its_frame_at_every_width
+- case: DSN-014
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given each sheet and dialog of the
+    web in the demo, with Bloquear, Reportar and the scanner opened where the environment
+    allows, the reviewer opens and closes each at 390 and 1280 px in light and dark.'
+  expected: each is a bottom sheet at 390 and centered at 1280, with the scrim behind
+    it, Escape and the backdrop closing it, focus returning to its opener and its
+    actions raised
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/widths.e2e.test.ts
+    name: every_sheet_and_dialog_works_at_both_widths
+- case: DSN-010
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the components exported by app/ui,
+    when the catalog page renders.'
+  expected: each exported component appears with its variants and its busy, disabled,
+    empty and error states where it has them, once in a light panel and once in a
+    dark panel
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/ui-catalog.test.tsx
+    name: the_catalog_shows_every_component
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/visual-pass.e2e.test.ts
+    name: the_catalog_shows_every_component
+- case: DSN-024
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a signed-in member in the demo,
+    the reviewer opens Hoy, the four Ajustes screens, Notificaciones and the catalog
+    at 390 and 1280 px in light and dark.'
+  expected: the sidebar, the floating bottom bar, the top bar and Ajustes follow DESIGN.md
+    v3.0, the active tab is carved and the screens keep the statement of DSN-R10
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/visual-pass.e2e.test.ts
+    name: the_shell_and_ajustes_follow_v3_0
+- case: DSN-025
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the demo member and a new member
+    without data, the reviewer opens Hoy and the streak detail at 390 and 1280 px
+    in light and dark.'
+  expected: both match the accepted Hoy concept and keep the statement of DSN-R10
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/visual-pass.e2e.test.ts
+    name: hoy_follows_v3_0
+- case: DSN-026
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the demo member, the reviewer
+    opens Día, Añadir alimento with its modes and sources, Comidas, Objetivo, Recetas,
+    a recipe, the recipe editor and every nutrition sheet at 390 and 1280 px in light
+    and dark.'
+  expected: each keeps the statement of DSN-R10, Día's summary no longer shows content
+    through it, Editar and Eliminar differ and invalid fields show the danger color
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/visual-pass.e2e.test.ts
+    name: nutrici_n_follows_v3_0
+- case: DSN-027
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the demo member, a member without
+    measurements and a member without a goal, the reviewer opens Cuerpo, the goal
+    sheet, the measurement sheet and the Entreno segment at 390 and 1280 px in light
+    and dark.'
+  expected: each matches the accepted Progreso concept and keeps the statement of
+    DSN-R10
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/visual-pass.e2e.test.ts
+    name: progreso_follows_v3_0
+- case: DSN-028
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the demo member with routines,
+    sessions, a strength draft and a cardio draft, the reviewer opens Entreno, Rutinas,
+    a routine, the editor, Ejercicios, an exercise, the session logger, the cardio
+    logger with its stopwatch, the manual cardio form, a session detail and the history
+    at 390 and 1280 px in light and dark.'
+  expected: each keeps the statement of DSN-R10, the finish actions float above the
+    content and the safe area, and Registrar cardio is a styled button link
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/visual-pass.e2e.test.ts
+    name: entreno_follows_v3_0
+- case: DSN-029
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the assistant on with the fake
+    provider, a conversation with figures and sources, a pending proposal and a degraded
+    reply, the reviewer opens Asistente at 390 and 1280 px in light and dark.'
+  expected: it matches the accepted Asistente concept, the proposal card is legible
+    in dark and the screen keeps the statement of DSN-R10
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/visual-pass.e2e.test.ts
+    name: asistente_follows_v3_0
+- case: DSN-030
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given two demo members who follow each
+    other, with a request, a notification and a public profile, the reviewer opens
+    Comunidad, a profile, Solicitudes, Notificaciones and the Bloquear and Reportar
+    sheets at 390 and 1280 px in light and dark.'
+  expected: each keeps the statement of DSN-R10 and the default button is the same
+    as in the rest of the web
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/visual-pass.e2e.test.ts
+    name: comunidad_follows_v3_0
+- case: DSN-031
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given a visitor and a new member, the
+    reviewer opens login, registro, check your email, password recovery, onboarding
+    and the four Ajustes screens at 390 and 1280 px in light and dark.'
+  expected: the cards are carved, the fields carved with the border-strong outline,
+    the primary action raised with its halo, the logo shown, and each keeps the statement
+    of DSN-R10
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/visual-pass.e2e.test.ts
+    name: auth_onboarding_and_cuenta_follow_v3_0
+- case: DSN-032
+  id: web-manual
+  mode: manual
+  platform: Web
+  steps: In the available environment, given the 43 routes captured before the overhaul
+    in capturas-estado-actual, the reviewer compares each route captured by the e2e
+    suite with its earlier capture.
+  expected: no route regresses visually against its earlier capture
+  participants:
+  - fitos-web
+  tests: []
+- case: DSN-032
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the 43 routes captured before
+    the overhaul, when each is opened at 390 and 1280 px in light and dark with the
+    demo data.'
+  expected: every route keeps the statement of DSN-R10 and every measured pair meets
+    the DESIGN.md minimum
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/visual-pass.e2e.test.ts
+    name: every_route_follows_v3_0
+- case: AIA-040
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the Asistente screen with its
+    concept file, the concept is reviewed against the design gates.'
+  expected: it meets the gates at 390 and 1280 px in light and dark, reuses the shell
+    patterns, shows empty, loading, degraded, off and action card states, and is listed
+    in DESIGN.md generatedConcepts with an acceptance date
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_chat_concept_is_accepted
+- case: COM-075
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the concepts of Comunidad: friend
+    list without rank, requests, public profile preview, privacy controls, block and
+    report sheets, the private state and the safe not-found, they are reviewed against
+    the design gates and DESIGN.md.'
+  expected: each meets the gates with no playful or gamified language, reuses the
+    canvas, cards and scale, and is listed in DESIGN.md generatedConcepts with an
+    acceptance date
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_comunidad_concepts_are_accepted
+- case: NAV-010
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the concept files of the propose
+    folders 01, 04-03, 05, 07, 08ab, 10a, 10bc, 10de, 12bc and 14, the reviewer checks
+    each against the design gates and against DESIGN.md generatedConcepts.'
+  expected: each concept meets the gates and DESIGN.md generatedConcepts lists it
+    with its own line per file, with folder, file, screen, widths and acceptance date,
+    and a folder line alone is not enough
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: every_new_screen_has_an_accepted_concept
+- case: NAV-016
+  id: concept-cuerpo
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the Cuerpo screen and the Entreno
+    segment of Progreso, each with its concept file, the person reviews the Cuerpo
+    concept against the design gates.'
+  expected: each meets the gates, the week summary, the target sheet and the Hoy changes
+    are drawn inside them and both are listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_new_progreso_screens_have_accepted_concepts_concept_cuerpo
+- case: NAV-016
+  id: concept-entreno
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the Cuerpo screen and the Entreno
+    segment of Progreso, each with its concept file, the person reviews the Entreno
+    segment concept against the design gates.'
+  expected: each meets the gates, the week summary, the target sheet and the Hoy changes
+    are drawn inside them and both are listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_new_progreso_screens_have_accepted_concepts_concept_entreno
+- case: NAV-025
+  id: concept-exercises
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: the person reviews the concepts of
+    the creation sheet, the library and the detail against the design gates.'
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    loading, error and saved states and Spanish copy at final length, and all are
+    listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_exercise_and_free_session_screens_have_accepted_concepts_concept_exercises
+- case: NAV-025
+  id: concept-free-session
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: the person reviews the concepts of
+    the Entreno libre hero, the empty logger and the finish summary against the design
+    gates.'
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    loading, error and saved states and Spanish copy at final length, and all are
+    listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_exercise_and_free_session_screens_have_accepted_concepts_concept_free_session
+- case: NAV-030
+  id: concept-logger
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: the person reviews the concepts of
+    the cardio logger with its stopwatch states and of the manual form against the
+    design gates.'
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    running, paused, saved, error and conflict states where they apply and Spanish
+    copy at final length, and the manifest of docs/design/concepts/07 records the
+    acceptance of the product owner
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_cardio_screens_have_accepted_concepts_concept_logger
+- case: NAV-030
+  id: concept-history-progress
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: the person reviews the concepts of
+    the History row, the cardio detail and the Progreso Cardio block against the design
+    gates.'
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    running, paused, saved, error and conflict states where they apply and Spanish
+    copy at final length, and the manifest of docs/design/concepts/07 records the
+    acceptance of the product owner
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_cardio_screens_have_accepted_concepts_concept_history_progress
+- case: NAV-030
+  id: concept-routines-entry
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: the person reviews the concepts of
+    the cardio routine editor, the cardio picker and the Registrar cardio entry in
+    Entreno against the design gates.'
+  expected: each meets the gates at 390 and 1280 px in light and dark with empty,
+    running, paused, saved, error and conflict states where they apply and Spanish
+    copy at final length, and the manifest of docs/design/concepts/07 records the
+    acceptance of the product owner
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_cardio_screens_have_accepted_concepts_concept_routines_entry
+- case: NAV-049
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which covers: given the concept files of docs/design/concepts/nature-overhaul
+    for the error pages, Hoy, Progreso and Asistente, built from the mockups the product
+    owner accepted on 2026-12-12, when the design gates test reads them and the reviewer
+    checks each against the gates.'
+  expected: each meets the gates, records its acceptance in its manifest, draws the
+    states listed in its mockup, and DESIGN.md generatedConcepts lists it with its
+    own line
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/design-gates.test.ts
+    name: the_overhaul_concepts_meet_the_design_gates
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_overhaul_concepts_are_accepted
+- case: OFF-051
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the Open Food Facts search screens,
+    each with its concept file, the person reviews the search, detail, copy form and
+    Ajustes attribution concept against the design gates.'
+  expected: it meets the gates, reuses the shell patterns, shows empty, loading, error,
+    unavailable and saved states and is listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_search_screens_have_an_accepted_concept
+- case: OFF-052
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the barcode scan screens, each
+    with its concept file, the person reviews the barcode scan concept against the
+    design gates.'
+  expected: it shows the permission, scanning, unreadable, unsupported and denied
+    states with the typed field, meets the gates and is listed in DESIGN.md generatedConcepts
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_scan_screens_have_an_accepted_concept
+- case: NUT-029
+  id: web-01
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: open docs/design/concepts/10a and review
+    the concept for Día (date strip, pinned summary, meals, empty and future states)
+    at 390 and 1280 px in light and dark.'
+  expected: The Día concept meets the design gates and is listed in DESIGN.md generatedConcepts.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: each_new_nutrition_screen_has_an_accepted_concept_web_01
+- case: NUT-029
+  id: web-02
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: open docs/design/concepts/10a and review
+    the concept for add food (search, quantity sheet, manual food, quick entry) at
+    390 and 1280 px in light and dark.'
+  expected: The add food concept meets the design gates and is listed in DESIGN.md
+    generatedConcepts.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: each_new_nutrition_screen_has_an_accepted_concept_web_02
+- case: REC-022
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the Recetas list and the recipe
+    editor, each with its concept file, the concept is reviewed against the design
+    gates.'
+  expected: it meets the gates, reuses the shell patterns and is listed in DESIGN.md
+    generatedConcepts
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_recipe_screens_have_an_accepted_concept
+- case: TGT-019
+  id: web
+  mode: automated
+  platform: Web
+  steps: 'Run the web e2e suite, which covers: given the Objetivo segment and the
+    Día summary with remaining, each with its concept file, the concept is reviewed
+    against the design gates.'
+  expected: it meets the gates, reuses the shell patterns and is listed in DESIGN.md
+    generatedConcepts
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: e2e
+    classname: tests-e2e/concepts.e2e.test.ts
+    name: the_target_screens_have_an_accepted_concept
+- case: SYS-005
+  id: web-automated
+  mode: automated
+  platform: Web
+  steps: 'Run the web suite, which exercises: the suite runs repeatedly on Node 24.'
+  expected: the draft sheet focus test and the session logger retry test pass on every
+    run and a guard test fails when the Node major is below the required one.
+  participants:
+  - fitos-web
+  tests:
+  - repo: fitos-web
+    suite: default
+    classname: tests/runtime.test.ts
+    name: the_web_suite_is_stable_on_the_required_node_version
+  - repo: fitos-web
+    suite: stability
+    classname: scripts/web-stability
+    name: the_web_suite_is_stable_on_the_required_node_version
+- case: AIA-041
+  id: infra
+  mode: automated
+  platform: Infra
+  steps: 'Run the infra suite, which covers: given the compose project and .env.example,
+    the stack starts with and without a key.'
+  expected: the backend receives DEVEXPERT_API_KEY, DEVEXPERT_BASE_URL, DEVEXPERT_CHAT_MODEL,
+    FITOS_AI_ASSISTANT_ENABLED, FITOS_AI_PROVIDER and the two timeouts, the web gets
+    none and no NEXT_PUBLIC_ variable exists for AI, and .env.example documents them
+    without secrets
+  participants:
+  - fitos-infra
+  tests:
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: the_ai_settings_reach_only_the_backend
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: test_ai_settings_reach_only_the_backend
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: test_env_example_documents_the_settings_without_secrets
+- case: COM-077
+  id: infra
+  mode: automated
+  platform: Infra
+  steps: 'Run the infra suite, which covers: given the compose project and `.env.example`,
+    the stack starts with and without the variables.'
+  expected: the backend receives FITOS_OPERATOR_EMAIL, defaulting to operator@fitos.local,
+    and FITOS_PUBLIC_PROFILE_ENABLED, defaulting to false, the web receives neither,
+    and `.env.example` documents both
+  participants:
+  - fitos-infra
+  tests:
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: compose_passes_the_community_settings
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: test_community_settings_reach_only_the_backend_with_their_defaults
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: test_env_example_documents_the_community_settings
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: test_readme_documents_the_community_settings
+- case: SYS-006
+  id: infra-manual
+  mode: manual
+  platform: Infra
+  steps: In the available environment, with the HTTPS origin listed in FITOS_ALLOWED_ORIGINS,
+    a phone logs in over HTTPS.
+  expected: the login over the HTTPS origin works on the phone
+  participants:
+  - fitos-infra
+  tests: []
+- case: SYS-006
+  id: infra-automated
+  mode: automated
+  platform: Infra
+  steps: 'Run the infra suite, which covers: given the compose project, .env.example
+    and the README, when docker compose config runs with and without FITOS_ALLOWED_ORIGINS
+    and a login preflight is sent with the HTTPS origin listed.'
+  expected: the backend receives the variable with the two local origins as default,
+    a listed HTTPS origin is accepted by the CORS preflight and an unlisted one is
+    not, and the README and .env.example explain it
+  participants:
+  - fitos-infra
+  tests:
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: the_allowed_origins_are_configurable
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: test_allowed_origins_reach_only_the_backend_with_the_local_default
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: test_env_example_documents_the_allowed_origins
+- case: OFF-050
+  id: infra-manual
+  mode: manual
+  platform: Infra
+  steps: In the available environment, with the stack served over HTTPS with mkcert,
+    open the page on a phone.
+  expected: the page loads over HTTPS with a trusted certificate on the phone
+  participants:
+  - fitos-infra
+  tests: []
+- case: OFF-050
+  id: infra-automated
+  mode: automated
+  platform: Infra
+  steps: 'Run the infra suite, which covers: given the fitos-infra README and compose
+    file, when the tests read the HTTPS section and docker compose config runs with
+    and without FITOS_OFF_BASE_URL.'
+  expected: the README documents the mkcert HTTPS steps, states that typed codes work
+    without it, documents FITOS_OFF_BASE_URL with its default https://world.openfoodfacts.org
+    and the compose output passes it to the backend
+  participants:
+  - fitos-infra
+  tests:
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: https_and_the_service_url_are_documented
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: test_readme_documents_https_and_the_off_base_url
+- case: SYS-007
+  id: infra
+  mode: automated
+  platform: Infra
+  steps: 'Run the infra suite, which covers: given the fitos-infra README and a stack
+    with demo data dirtied by manual tests, the person follows the README to reset
+    the demo before a delivery check.'
+  expected: the README names seed-demo.sh --reset as a step before each manual delivery
+    check and the reset leaves the demo member with the seeded data only
+  participants:
+  - fitos-infra
+  tests:
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: the_demo_reset_is_documented_before_a_delivery
+  - repo: fitos-infra
+    suite: default
+    classname: scripts.test_ai_env
+    name: test_readme_documents_the_allowed_origins_and_the_demo_reset
+  - repo: fitos-infra
+    suite: stack
+    classname: scripts.test_stack
+    name: test_the_demo_reset_leaves_the_demo_member_clean
+- case: SYS-009
+  id: infra
+  mode: automated
+  platform: Infra
+  steps: 'Run the infra stack suite, which covers: given the stack running from the
+    candidates, the person requests / and /app, stops the frontend container, requests
+    them and /api/health again, and starts it.'
+  expected: / answers 200 with the frontend running and the frontend is healthy, with
+    it stopped both answer 502 with «FitOS no responde ahora mismo» in the system
+    scheme while /api/health keeps answering, and after starting it everything answers
+    as before
+  participants:
+  - fitos-infra
+  tests:
+  - repo: fitos-infra
+    suite: stack
+    classname: scripts.test_stack
+    name: a_stopped_web_shows_the_error_page
+- case: DEM-009
+  id: infra
+  mode: automated
+  platform: Infra
+  steps: 'Run the infra stack suite, which covers: with the stack running, the person
+    runs the seed script, signs in on the web with the documented credentials and
+    opens Hoy, Entreno, Progreso and Nutrición.'
+  expected: The script succeeds without the permission variable in the stack environment
+    and the four tabs show routines, history, progress and nutrition data for the
+    demo member.
+  participants:
+  - fitos-infra
+  tests:
+  - repo: fitos-infra
+    suite: stack
+    classname: scripts.test_stack
+    name: the_script_seeds_the_running_stack
+- case: AIA-056
+  id: backend-manual
+  mode: manual
+  platform: Backend
+  steps: In the available environment, with a real key, run scripts/run_corpus.py
+    --provider real before delivery.
+  expected: the real-provider result per category, the failures found and the path
+    that ran as the real provider are recorded
+  participants:
+  - fitos-backend
+  tests: []
+- case: AIA-056
+  id: backend-automated
+  mode: automated
+  platform: Backend
+  steps: 'Run the backend suite, which covers: given the adversarial corpus and the
+    benign set, when the corpus runner evaluates them through the fake provider and
+    through a recorded provider fixture.'
+  expected: the runner reports the result per category, lists the failures found,
+    records the path that ran, exits nonzero on any failure, and its real-provider
+    mode is refused unless the key and the opt-in variable are set
+  participants:
+  - fitos-backend
+  tests:
+  - repo: fitos-backend
+    suite: default
+    classname: tests.test_ai_corpus_runner
+    name: the_corpus_is_evaluated_against_the_real_provider
+opened: '2026-12-14'
+schema: 1
+state: frozen
+base: bcc0884b83cc9cf25e8566ef88bd862b480c756b
+approved_by: Igor Ibañez
