@@ -1,0 +1,93 @@
+id: e0a72e85e0a040f0
+started: '2026-12-14T01:08:01.612687+00:00'
+state: finished
+complete: true
+artifact_dir: attempts/2b3754e6bcd8dd6a0e10e261-v0.10.0/866dcbaa0f7c908cfeb9c0d4a70d1fad81b3beb1746c06953d4375ebf4907c16/e0a72e85e0a040f0
+inputs:
+  definition:
+    repo: fitos-infra
+    name: default
+    command:
+    - sh
+    - scripts/test-ai-env.sh
+    complete:
+    - 0
+    - 1
+    junit:
+    - artifacts/infra-tests.xml
+    requires:
+    - sh
+    - docker
+    - python3
+    resources: []
+    environment: []
+    regression: true
+  candidates:
+    fitos-infra: f56662d7c921b70d2255ce2f45e0db4f92b83acd
+  contracts:
+    contracts: {}
+    points:
+      SYS-008/infra: 876b5037e3aade52af8a109118cff85e020d28731fc408da23804d2b8208bd02
+  environment: {}
+reports:
+  junit-0.xml: dc34e4821b9f6aa4842001a62d797cc1f1a4240ecbc67b655de557b0a83f54e7
+tests:
+- classname: scripts.test_ai_env
+  name: test_ai_settings_reach_only_the_backend
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_allowed_origins_reach_only_the_backend_with_the_local_default
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_caddy_error_page_is_spanish_with_inline_styles_only
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_caddy_keeps_proxying_the_root_and_the_api
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_caddy_serves_the_error_page_for_502_and_503_outside_the_api
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_community_settings_reach_only_the_backend_with_their_defaults
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_compose_mounts_the_error_page_in_caddy
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_allowed_origins
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_community_settings
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_off_base_url
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_settings_without_secrets
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_off_base_url_reaches_only_the_backend_with_the_real_default
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_https_and_the_off_base_url
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_allowed_origins_and_the_demo_reset
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_community_settings
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_seed_script_and_credentials
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_seed_demo_script_is_a_posix_sh_executable
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_seed_demo_script_sets_the_permission_only_for_its_run
+  status: passed
+specs_sha: a551bf26f28a5ec1fda5a232e9ccc4f1aa027b40
+exit_code: 0
+duplicate_tests: []
+log: aaba5bc71db16fa5fa89c4580f1b71154966ede2f16fb469f9bdb3f9726b780c
+finished: '2026-12-14T01:08:02.872887+00:00'

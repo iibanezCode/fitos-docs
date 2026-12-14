@@ -4,7 +4,7 @@
 
 
 ### NAV-R01 · Authenticated shell
-- **Statement:** The shell MUST show a sidebar from 1024 px, an icon rail from 768 to 1023 px and a bottom bar below 768 px, with Hoy, Entreno, Progreso and Nutrición and nothing else, the fourth tab defined in NUT-R06. The top bar MUST show, at every size, one Comunidad button beside the Asistente button that opens /app/comunidad, the notifications bell with a single unread count that opens /app/notificaciones, and the profile control that opens Ajustes, each at least 44 px to touch with an accessible name; Comunidad MUST NOT be a tab and MUST NOT appear a second time in the sidebar, the icon rail, the bottom bar or Hoy, and the profile MUST NOT appear a second time in the sidebar or the icon rail.
+- **Statement:** The shell MUST show a sidebar from 1024 px, an icon rail from 768 to 1023 px and a bottom bar below 768 px, with Hoy, Entreno, Progreso and Nutrición and nothing else, the fourth tab defined in NUT-R06; the bottom bar MUST float above the content inside the safe area on its own layer, and the active destination MUST read as carved in every navigation. The top bar MUST show, at every size, one Comunidad button beside the Asistente button that opens /app/comunidad, the notifications bell with a single unread count that opens /app/notificaciones, and the profile control that opens Ajustes, each at least 44 px to touch with an accessible name, and MUST NOT repeat the title of the screen; Comunidad MUST NOT be a tab and MUST NOT appear a second time in the sidebar, the icon rail, the bottom bar or Hoy, and the profile MUST NOT appear a second time in the sidebar or the icon rail.
 - **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 app/shell/destinations.ts:3 · destinations
 
 #### NAV-001 · Sidebar from 1024 px
@@ -63,11 +63,25 @@
 - **Then** the top bar has one profile link named «Perfil y ajustes» to /app/ajustes, the sidebar and the icon rail have no profile entry and the four tabs are unchanged
 - **Verification:** Web: Automated
 
+
+#### NAV-047 · The bottom bar floats inside the safe area
+- **Type:** Success
+- **Given** a member below 768 px
+- **When** the shell renders and the member scrolls to the end of a long screen
+- **Then** the bottom bar floats on its own layer with the safe-area inset, the active tab is carved, and the last content stays reachable above it
+- **Verification:** Web: Automated · Web: Manual
+
+
+#### NAV-048 · Each screen shows its title once
+- **Type:** Success
+- **Given** Hoy, Entreno, Nutrición, Progreso, Asistente, Comunidad and Ajustes
+- **When** each renders in the shell
+- **Then** each has one h1, the top bar shows no section title, and Hoy does not repeat «Hoy» as a heading of its cards
+- **Verification:** Web: Automated
+
 ### NAV-R02 · Tab state
-- **Statement:** Each tab MUST keep its own stack and scroll, in-tab state MUST be addressable by URL, and the logger MUST hide the bottom bar while a draft is open.
+- **Statement:** Each tab MUST keep its own stack and scroll, in-tab state MUST be addressable by URL, and the logger MUST hide the bottom bar while a draft is open; moving between screens MUST keep the shell mounted while the session is checked again in the background, and only a 401 MUST leave the screen, to log in with the screen as next.
 - **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 app/shell/tab-memory.ts:5 · remember
-
-
 
 #### NAV-004 · Each tab keeps its stack and scroll
 - **Type:** Success
@@ -92,8 +106,17 @@
 - **Then** the logger hides the bottom bar and the finished session detail shows it
 - **Verification:** Web: Manual
 
+
+#### NAV-046 · Moving between screens keeps the shell
+- **Type:** Success
+- **Priority:** High
+- **Given** a signed-in member on Hoy, and the same member whose session expires before the next move
+- **When** the member goes to Entreno and then to Progreso with a segment in the URL
+- **Then** the shell, its top bar and its navigation stay mounted, «Comprobando tu sesión…» never replaces them, the session is checked again on each move, and after the expiry the move ends on log in with the screen as next
+- **Verification:** Web: Automated
+
 ### NAV-R03 · Hoy
-- **Statement:** Hoy MUST show the header, the Entreno and Progreso tiles and today's timeline; the Entreno tile MUST carry the training streak as a badge of completed weeks that opens its detail with the current streak, the best streak, this week's progress against the target and the rule in plain language; the Progreso tile MUST show the latest weight with its 14-day change, or «Sin tendencia todavía» with fewer than three measurements in those days, and «Sin mediciones» without any measurement; the empty state with the shortcut Crear tu primera rutina MUST appear only while the member has no completed sessions.
+- **Statement:** Hoy MUST show the header, the Entreno, Nutrición and Progreso cards and today's timeline. The Entreno card MUST show this week's sessions against the target as a ring with the weekly volume and carry the training streak as a badge of completed weeks that opens its detail with the current streak, the best streak, this week's progress against the target and the rule in plain language. The Nutrición card MUST show today's kcal against the daily target with the remaining kcal and protein, carbohydrate and fat meters, the totals without meters and a quiet link to set a target when there is no target, and a short line with Añadir comida when nothing is logged today. The Progreso card MUST show the latest weight with its 14-day change and the trend as a sparkline, or «Sin tendencia todavía» with fewer than three measurements in those days, «Sin mediciones» without any measurement, and with a weight goal «Faltan N kg» with a meter or «Meta alcanzada». The empty state with the shortcut Crear tu primera rutina MUST appear only while the member has no completed sessions. Hoy MUST NOT show a next-session card.
 - **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 app/hoy/Hoy.tsx:17 · Hoy
 
 #### NAV-007 · Hoy shows the empty state before any session
@@ -141,9 +164,8 @@
 - **Type:** Success
 - **Given** a member with measurements today and in the last 14 days, and a member with one measurement
 - **When** each opens Hoy
-- **Then** the first sees the latest weight, the 14-day change and the waist only if recorded, and the second sees the latest weight with «Sin tendencia todavía»
+- **Then** the first sees the latest weight, the 14-day change, the trend as a sparkline and the waist only if recorded, and the second sees the latest weight with «Sin tendencia todavía» and no sparkline
 - **Verification:** Web: Automated
-
 
 #### NAV-015 · Hoy without measurements says so
 - **Type:** Success
@@ -152,10 +174,58 @@
 - **Then** the Progreso tile shows «Sin mediciones»
 - **Verification:** Web: Automated
 
-### NAV-R04 · Design gates
-- **Statement:** Each new screen MUST have an accepted concept at 390 and 1280 px in light and dark, using semantic tokens, showing empty, loading, error and saved states, with Spanish copy at final length and any deviation from DESIGN.md recorded.
-- **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 docs/design/concepts/01/manifest.json:1
 
+#### NAV-040 · Hoy shows the week against the target as a ring
+- **Type:** Success
+- **Given** a member with a target of 3, 4 sessions this week and 30589 kg of volume, and a member with no sessions this week
+- **When** each opens Hoy
+- **Then** the first sees a full ring read as «4 de 3 sesiones» with «30.589 kg» of volume, and the second an empty ring read as «0 de 3 sesiones»
+- **Verification:** Web: Automated
+
+
+#### NAV-041 · Hoy shows today's kcal and macros against the target
+- **Type:** Success
+- **Priority:** High
+- **Given** a member with a target of 2180 kcal, 140 g protein, 240 g carbohydrates and 70 g fat, and 1480 kcal, 96 g, 148 g and 34 g logged today
+- **When** the member opens Hoy
+- **Then** the Nutrición card shows 1.480 of 2.180 kcal as a ring, «700 kcal restantes» and three meters with 96 / 140 g, 148 / 240 g and 34 / 70 g, and links to Nutrición
+- **Verification:** Web: Automated
+
+
+#### NAV-042 · Without a target Hoy shows the totals
+- **Type:** Success
+- **Given** a member without a daily target and 1480 kcal logged today
+- **When** the member opens Hoy
+- **Then** the Nutrición card shows «1.480 kcal hoy» and the grams of each macro without ring or meters, and a quiet link to set a target
+- **Verification:** Web: Automated
+
+
+#### NAV-043 · Without entries Hoy offers Añadir comida
+- **Type:** Success
+- **Given** a member with a target and nothing logged today, and a member whose day fails to load
+- **When** each opens Hoy
+- **Then** the first sees an empty ring, «Aún no has registrado comidas hoy» and Añadir comida, and the second sees the card's error with a retry while the other cards stay
+- **Verification:** Web: Automated
+
+
+#### NAV-044 · Hoy shows what remains to the weight goal
+- **Type:** Success
+- **Given** a member with a goal of 77.0 kg, 2.3 kg remaining and progress 0.5, a member who reached the goal and a member who shows weights in lb
+- **When** each opens Hoy
+- **Then** the first sees «Meta 77,0 kg», «Faltan 2,3 kg» and a half-full meter, the second «Meta alcanzada» with a full meter, the third the same figures in lb, and a member without a goal sees neither
+- **Verification:** Web: Automated
+
+
+#### NAV-045 · Hoy shows no next-session card
+- **Type:** Success
+- **Given** a member with active routines
+- **When** the member opens Hoy
+- **Then** no card proposes a next session or an estimated duration, and the only actions are the card links, the streak badge and the empty-state shortcut
+- **Verification:** Web: Automated
+
+### NAV-R04 · Design gates
+- **Statement:** Each new or redesigned screen MUST have an accepted concept at 390 and 1280 px in light and dark, using semantic tokens, showing empty, loading, error and saved states, with Spanish copy at final length and any deviation from DESIGN.md recorded; the concepts of the visual overhaul MUST live in docs/design/concepts/nature-overhaul.
+- **Evidence** (internal): fitos-web@e9bf109e474889ec6a21e1a3275e04c85cdf6d99 docs/design/concepts/01/manifest.json:1
 
 #### NAV-010 · Every new screen has an accepted concept
 - **Type:** Success
@@ -186,20 +256,36 @@
 - **Then** every deviation reads as one clear sentence about DESIGN.md generatedConcepts and none contradicts itself, in the same form as the manifests of 04-03, 05, 08ab and 14
 - **Verification:** Web: Automated
 
-### NAV-R05 · Color scheme
-- **Statement:** When no saved member theme is active, the web MUST follow the system color scheme, using dark semantic tokens when the system prefers dark and light tokens otherwise. A signed-in member's saved light or dark choice takes precedence as specified by ACC-R03.
-- **Evidence** (internal):
-  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/design/tokens.css:29 · prefers-color-scheme
-  - fitos-web@fd31e13cfb3daf73e0c12253b8109a4e156a18b6 app/account/ProfileProvider.tsx:8 · theme
 
-
-#### NAV-011 · Public screens follow the system scheme
+#### NAV-049 · The overhaul concepts are accepted
 - **Type:** Success
-- **Given** a visitor without an active saved member theme
-- **When** the visitor opens the public web with the system set to dark and then to light
-- **Then** the public screens use dark tokens when the system prefers dark and light tokens when it prefers light
+- **Given** the concept files of docs/design/concepts/nature-overhaul for the error pages, Hoy, Progreso and Asistente, built from the mockups the product owner accepted on 2026-12-12
+- **When** the design gates test reads them and the reviewer checks each against the gates
+- **Then** each meets the gates, records its acceptance in its manifest, draws the states listed in its mockup, and DESIGN.md generatedConcepts lists it with its own line
 - **Verification:** Web: Automated · Web: Manual
 
+### NAV-R05 · Color scheme
+- **Statement:** The web MUST use the light theme by default and the dark theme only when it is chosen, with no automatic mode that follows the system. The last choice on a browser MUST be kept in a cookie and applied by a script before the first paint on every screen, the public ones included, so that no other theme is painted first; a signed-in member's saved choice (ACC-R03) MUST take precedence and update the cookie.
+- **Evidence** (internal):
+  - fitos-web@e4c3fbc16a2465f7a429beda06e92cc35de7cb1c app/design/tokens.css:37 · data-theme
+  - fitos-web@e4c3fbc16a2465f7a429beda06e92cc35de7cb1c app/design/theme.ts:21 · themeScript
+  - fitos-web@e4c3fbc16a2465f7a429beda06e92cc35de7cb1c app/account/ProfileProvider.tsx:11 · theme
+
+#### NAV-011 · Public screens use the last chosen theme
+- **Type:** Success
+- **Given** a visitor whose browser has no theme cookie and one whose cookie holds dark, both with the system set to dark
+- **When** each opens login and registro
+- **Then** the first sees the light theme and the second the dark theme, whatever the system prefers
+- **Verification:** Web: Automated · Web: Manual
+
+
+#### NAV-050 · The chosen theme is painted first
+- **Type:** Success
+- **Priority:** High
+- **Given** a member whose saved theme is dark on a browser with the system set to light and no cookie, and the same member after choosing light in Preferencias
+- **When** the member opens Hoy, reloads and logs out
+- **Then** the first load applies dark as soon as the profile arrives and stores it in the cookie, every later paint, login included, starts in the stored theme before hydration without showing the other, and after choosing light the cookie and the next paint are light
+- **Verification:** Web: Automated · Web: Manual
 
 ### NAV-R06 · Entreno entry points
 - **Statement:** Entreno MUST offer Entreno libre and Registrar cardio as secondary actions of the hero when there is no draft and in the empty state next to Crear rutina, MUST show only Continuar sesión in the hero while a draft exists, whichever kind it is, and MUST link the exercise library from Rutinas; the library MUST NOT be a segment, a bottom-bar destination or a top-bar item.
@@ -321,20 +407,17 @@
 - **Verification:** Web: Automated
 
 ### NAV-R08 · Shell controls are styled and reachable
-- **Statement:** Cerrar sesión MUST be a styled secondary button of at least 44 px at every width, and every button and link the member presses MUST be at least 44 px to touch (the Cuerpo and Entreno links of Progreso, the inline links of the screens and Editar in a routine included), with no inline link squeezed between two buttons.
+- **Statement:** Cerrar sesión MUST be a styled secondary button of at least 44 px at the end of Ajustes and nowhere else, and every button and link the member presses MUST be at least 44 px to touch (the Cuerpo and Entreno links of Progreso, the inline links of the screens and Editar in a routine included), with no inline link squeezed between two buttons.
 - **Evidence** (internal):
   - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/shell/Shell.tsx:17 · Shell
   - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/shell/shell.css:47 · logout-button
 
-
-
-#### NAV-035 · Cerrar sesión is a styled button
+#### NAV-035 · Cerrar sesión lives at the end of Ajustes
 - **Type:** Success
 - **Given** a signed-in member on Hoy, Entreno and Ajustes at 390, 768 and 1280 px in light and dark
 - **When** the member looks for Cerrar sesión and presses it
-- **Then** it is a secondary styled button of at least 44 px high with the shell typography, it is reachable without overlapping other controls, and pressing it ends the session
-- **Verification:** Web: Manual
-
+- **Then** it appears only at the end of Ajustes, as a secondary styled button of at least 44 px with the shell typography, Hoy and Entreno no longer show it at their foot, and pressing it ends the session
+- **Verification:** Web: Automated · Web: Manual
 
 #### NAV-036 · Touch targets reach 44 px
 - **Type:** Success
@@ -378,3 +461,4 @@
 | v0.9.0 | v0.9.0 | Delivery | NAV-021, NAV-023, NAV-026, NAV-027, NAV-028, NAV-029, NAV-030, NAV-R06 |
 | v0.9.1 | v0.9.1 | Delivery | NAV-001, NAV-010, NAV-020, NAV-031, NAV-032, NAV-033, NAV-034, NAV-035, NAV-036, NAV-037, NAV-038, NAV-039, NAV-R01, NAV-R07, NAV-R08, NAV-R09 |
 | v0.9.2 | v0.9.2 | Delivery | NAV-010, NAV-016, NAV-025, NAV-026, NAV-030 |
+| v0.10.0 | v0.10.0 | Delivery | NAV-011, NAV-014, NAV-035, NAV-040, NAV-041, NAV-042, NAV-043, NAV-044, NAV-045, NAV-046, NAV-047, NAV-048, NAV-049, NAV-050, NAV-R01, NAV-R02, NAV-R03, NAV-R04, NAV-R05, NAV-R08 |

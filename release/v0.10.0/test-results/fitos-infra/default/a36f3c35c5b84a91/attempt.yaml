@@ -1,0 +1,97 @@
+id: a36f3c35c5b84a91
+started: '2026-12-13T23:24:51.814203+00:00'
+state: finished
+complete: true
+artifact_dir: attempts/2b3754e6bcd8dd6a0e10e261-v0.10.0/40e5d93717c96a3148c16c566aa96593039b3972ca357eaa4130108e62cea655/a36f3c35c5b84a91
+inputs:
+  definition:
+    repo: fitos-infra
+    name: default
+    command:
+    - sh
+    - scripts/test-ai-env.sh
+    complete:
+    - 0
+    - 1
+    junit:
+    - artifacts/infra-tests.xml
+    requires:
+    - sh
+    - docker
+    - python3
+    resources: []
+    environment: []
+    regression: true
+  candidates:
+    fitos-infra: 0a31b6423ae1043553bd47f6495c02b959db4957
+  contracts:
+    contracts: {}
+    points:
+      SYS-008/infra: 83a4e492273cd831f82f5de2e8b4e4b9c3cdd566604207642796180ef3327f7b
+  environment: {}
+reports:
+  junit-0.xml: dc34e4821b9f6aa4842001a62d797cc1f1a4240ecbc67b655de557b0a83f54e7
+tests:
+- classname: scripts.test_ai_env
+  name: test_ai_settings_reach_only_the_backend
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_allowed_origins_reach_only_the_backend_with_the_local_default
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_caddy_error_page_is_spanish_with_inline_styles_only
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_caddy_keeps_proxying_the_root_and_the_api
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_caddy_serves_the_error_page_for_502_and_503_outside_the_api
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_community_settings_reach_only_the_backend_with_their_defaults
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_compose_mounts_the_error_page_in_caddy
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_allowed_origins
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_community_settings
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_off_base_url
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_env_example_documents_the_settings_without_secrets
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_off_base_url_reaches_only_the_backend_with_the_real_default
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_https_and_the_off_base_url
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_allowed_origins_and_the_demo_reset
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_community_settings
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_readme_documents_the_seed_script_and_credentials
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_seed_demo_script_is_a_posix_sh_executable
+  status: passed
+- classname: scripts.test_ai_env
+  name: test_seed_demo_script_sets_the_permission_only_for_its_run
+  status: passed
+specs_sha: cca45cccd5724f5c3c27f8d235c111f6935c38cd
+retry_of: 7c72c21d72214650
+warnings:
+- Retry of attempt 7c72c21d72214650 that was already complete; the same signature
+  is being run again
+exit_code: 0
+duplicate_tests: []
+log: 1005553ff314312bf1ae902bbf878906395552995c11a2c9db0975184d858f44
+finished: '2026-12-13T23:24:53.234519+00:00'

@@ -301,10 +301,8 @@
 - **Verification:** Backend: Automated
 
 ### CAR-R07 · Cardio logger
-- **Statement:** Registrar cardio in Entreno MUST open the cardio logger, which MUST offer a stopwatch mode and a manual mode, start a draft only when the member chooses the first activity in stopwatch mode, show the time of a running entry from the server marks, autosave the draft, explain a save failure with a retry, keep the unsaved input on a version conflict and offer the latest version, allow a next entry, let the member adjust the duration when finishing, ask for confirmation before discarding and show targets when the draft comes from a cardio routine.
+- **Statement:** Registrar cardio in Entreno MUST open the cardio logger, which MUST offer a stopwatch mode and a manual mode, start a draft only when the member chooses the first activity in stopwatch mode, show the time of a running entry from the server marks in a timer with large figures and a running indicator, autosave the draft, explain a save failure with a retry, keep the unsaved input on a version conflict and offer the latest version, allow a next entry, let the member adjust the duration when finishing, ask for confirmation before discarding and show targets when the draft comes from a cardio routine; leaving stopwatch mode MUST also leave its focused view.
 - **Evidence** (internal): fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 app/sessions/CardioLogger.tsx:8 · CardioLogger
-
-
 
 #### CAR-032 · Registrar cardio opens the logger without creating a draft
 - **Type:** Success
@@ -423,6 +421,14 @@
 - **Then** Entreno opens on its Sesiones segment with the new session listed, and the address is the canonical route of that segment
 - **Verification:** Web: Automated
 
+
+#### CAR-048 · The stopwatch reads as a running timer
+- **Type:** Success
+- **Given** a cardio draft with a running entry, a paused entry, and a member who switches to the manual mode while the stopwatch view is focused
+- **When** the logger renders each
+- **Then** the running time is a timer with tabular Fraunces figures inside a carved frame and a running indicator named «En marcha», the paused one shows «En pausa» without the indicator, and switching to manual leaves the focused view and shows the bottom bar again
+- **Verification:** Web: Automated
+
 ### CAR-R08 · Manual cardio form
 - **Statement:** The manual form MUST ask for activity, duration in hours and minutes, optional distance in kilometers, optional average heart rate, optional notes and the date and time, MUST use numeric keypads with no steppers, MUST show the exact Spanish messages for each invalid value and MUST work while the member holds a draft of any kind.
 - **Evidence** (internal): fitos-web@7bd82e73bd49fe25e8aab4d21a616444ae587e33 app/sessions/CardioManualForm.tsx:12 · CardioManualForm
@@ -453,3 +459,4 @@
 | v0.9.0 | v0.9.0 | Delivery | CAR-001, CAR-002, CAR-003, CAR-004, CAR-005, CAR-006, CAR-007, CAR-008, CAR-009, CAR-010, CAR-011, CAR-012, CAR-013, CAR-014, CAR-015, CAR-016, CAR-017, CAR-018, CAR-019, CAR-020, CAR-021, CAR-022, CAR-023, CAR-024, CAR-025, CAR-026, CAR-027, CAR-028, CAR-029, CAR-030, CAR-031, CAR-032, CAR-033, CAR-034, CAR-035, CAR-036, CAR-037, CAR-038, CAR-039, CAR-040, CAR-041, CAR-042, CAR-043, CAR-044, CAR-045, CAR-R01, CAR-R02, CAR-R03, CAR-R04, CAR-R05, CAR-R06, CAR-R07, CAR-R08 |
 | v0.9.1 | v0.9.1 | Delivery | CAR-043, CAR-046, CAR-047 |
 | v0.9.2 | v0.9.2 | Delivery | CAR-R06 |
+| v0.10.0 | v0.10.0 | Delivery | CAR-048, CAR-R07 |

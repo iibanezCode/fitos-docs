@@ -42,7 +42,7 @@
 - **Verification:** Backend: Automated
 
 ### DEM-R03 · Believable demo data
-- **Statement:** The demo member MUST have, in Spanish, active and archived routines built from the reviewed exercise catalog, about twelve weeks of finished strength sessions at three per week whose dates are relative to the day the seed runs and whose weights progress, cardio sessions in the recent weeks, current week included when the day allows it, about twelve weeks of weight and waist measurements and a weekly session target that give a visible trend and training streak, their own foods and recipes, a daily target and nutrition entries for the recent weeks computed with the same rules as the application. The seed MUST NOT create AI conversations.
+- **Statement:** The demo member MUST have, in Spanish, active and archived routines built from the reviewed exercise catalog, about twelve weeks of finished strength sessions at three per week whose dates are relative to the day the seed runs and whose weights progress, cardio sessions in the recent weeks, current week included when the day allows it, about twelve weeks of weight and waist measurements and a weekly session target that give a visible trend and training streak, a weight goal below the latest weight whose start is the first seeded weight, their own foods and recipes, a daily target and nutrition entries for the recent weeks computed with the same rules as the application. The seed MUST NOT create AI conversations.
 - **Evidence** (internal):
   - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:93 · seed_routines
   - fitos-backend@154acc78b150844941c3c77e7a9220e46f461cf2 app/seed_demo.py:111 · seed_history
@@ -85,6 +85,14 @@
 - **Given** a seeded database on Friday 11 December 2026 at 12:00 in Europe/Madrid
 - **When** the demo member reads their history, today's sessions and the cardio progress
 - **Then** there are cardio sessions on the Tuesday of each of the last six complete weeks, on the Saturday of each of the last three, on Tuesday 8 December and today at 07:00, 11 in all, with Correr, Caminar and Bicicleta with distance, an Elíptica session with no distance and a session with two entries, every value inside the limits, the current week shows a cardio session in the cardio progress and in today's sessions, and the strength sessions and the streak of DEM-005 and DEM-010 are unchanged
+- **Verification:** Backend: Automated
+
+
+#### DEM-013 · The demo member has a weight goal
+- **Type:** Success
+- **Given** an empty database
+- **When** the seed runs and the body summary of the demo member is read, and the seed runs again
+- **Then** the demo member has one goal below the latest weight whose start and date are the first seeded measurement, the summary shows it not reached with remaining kg and a progress between 0 and 1, and the second run changes nothing
 - **Verification:** Backend: Automated
 
 ### DEM-R04 · Safe to repeat and to reset
@@ -143,3 +151,4 @@
 | v0.7.0 | v0.7.0 | Delivery | DEM-005, DEM-010, DEM-R03 |
 | v0.9.0 | v0.9.0 | Delivery | DEM-005, DEM-011, DEM-012, DEM-R03 |
 | v0.9.2 | v0.9.2 | Delivery | DEM-012 |
+| v0.10.0 | v0.10.0 | Delivery | DEM-013, DEM-R03 |

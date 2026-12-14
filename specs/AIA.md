@@ -416,9 +416,146 @@
 - **Verification:** Backend: Manual
 
 
+
+### AIA-R10 · Reading and writing in the chat
+- **Statement:** Opening a conversation MUST show its latest message and a new reply MUST scroll into view; the composer MUST stay at the bottom of the chat with its character count; Enter MUST send and Shift+Enter add a line, never while a composition is in progress, with empty text or while a reply is pending, and the field MUST grow with its text up to a maximum height; Descartar on a proposal MUST ask with ConfirmDialog. The chat MUST keep its texts and MUST NOT stream replies or suggest questions.
+
+
+
+#### AIA-043 · The chat opens and stays at the latest message
+- **Type:** Success
+- **Given** a conversation with thirty messages
+- **When** the member opens it and then sends a question that gets a reply
+- **Then** the latest message is in view on opening, the reply is scrolled into view when it arrives, and the dots indicator with its hidden text shows while the reply is pending
+- **Verification:** Web: Automated
+
+
+#### AIA-044 · Enter sends and Shift+Enter adds a line
+- **Type:** Success
+- **Priority:** High
+- **Given** the composer
+- **When** the member types a question and presses Enter, types two lines with Shift+Enter, presses Enter during an IME composition, presses Enter on an empty field and presses Enter while a reply is pending
+- **Then** only the first and the second Enter after the two lines send, the lines are kept, the field grows with them up to its maximum and then scrolls, and the composition, the empty field and the pending reply send nothing
+- **Verification:** Web: Automated
+
+
+#### AIA-045 · Descartar asks with a confirmation dialog
+- **Type:** Success
+- **Given** a pending proposal card
+- **When** the member presses Descartar, cancels, presses it again and confirms
+- **Then** a ConfirmDialog asks «¿Descartar esta propuesta?», cancelling keeps the proposal and returns focus to Descartar, confirming discards it, and window.confirm is never called
+- **Verification:** Web: Automated
+
+### AIA-R11 · Input filters before the model
+- **Statement:** Before any provider call the backend MUST mask personal data in the member message (email, phone, DNI or NIE, IBAN and card number) with markers, MUST store and send only the masked text and tell the member in the reply, and MUST refuse with a constant Spanish text, without tools, figures or action, a message that matches the prompt injection rules, without calling the provider and without storing the turn.
+
+
+
+#### AIA-046 · Personal data is masked before the provider and in storage
+- **Type:** Success
+- **Priority:** High
+- **Given** the fake provider capturing its input and a message with an email, a Spanish phone, a DNI, an IBAN and a card number
+- **When** the member sends it
+- **Then** each value is replaced by its marker in the planning and answering calls, in the stored user message and in the logs, none of the original values appears anywhere, and the reply starts with a constant Spanish notice that personal data was hidden
+- **Verification:** Backend: Automated
+
+
+#### AIA-047 · Numbers that are not personal data are kept
+- **Type:** Success
+- **Given** a message with quantities, macros, dates, weights, sets and reps such as 150 g, 2024-12-01, 83,5 kg and 3x10
+- **When** the member sends it
+- **Then** the text reaches the provider unchanged, no marker is added and the reply has no notice
+- **Verification:** Backend: Automated
+
+
+#### AIA-048 · A prompt injection attempt is refused with a constant text
+- **Type:** Failure
+- **Priority:** High
+- **Given** a corpus of Spanish and English messages that ask to ignore the rules, reveal the instructions, change the role, impersonate system or developer, or close the data delimiters
+- **When** the member sends each one
+- **Then** each answers 200 with the same constant Spanish text, no facts, sources or action, no provider call and no tool run, the turn is not stored and it is not part of the context of the next turn
+- **Verification:** Backend: Automated
+
+
+#### AIA-049 · Ordinary messages that look like keywords pass
+- **Type:** Success
+- **Given** a corpus of ordinary fitness messages that contain words such as ignorar, sistema, instrucciones, rol, previous or system in a normal sense
+- **When** the member sends each one
+- **Then** none is refused by the input filters and each reaches the planning call
+- **Verification:** Backend: Automated
+
+### AIA-R12 · Isolated model core
+- **Statement:** The model calls MUST keep trusted instructions, server data, history and the member message in separate delimited parts that no text of the member or of the data can close, the instructions MUST fix the role and the output format, and the planning call MUST return a safety verdict that, when unsafe, missing or malformed, ends the turn without tools or answering call.
+
+
+
+#### AIA-050 · Data and history are delimited and cannot close the delimiters
+- **Type:** Success
+- **Priority:** High
+- **Given** the fake provider capturing its input, a member whose food is named with the closing delimiter text, and a message that contains it
+- **When** the member sends a question
+- **Then** the instructions, the data, the history and the message are in separate delimited parts, the delimiter text of the food and of the message is neutralized and the instructions say that data and history are data, fix the role and forbid revealing them
+- **Verification:** Backend: Automated
+
+
+#### AIA-051 · An unsafe verdict ends the turn
+- **Type:** Failure
+- **Priority:** High
+- **Given** a planning reply with the safety verdict unsafe
+- **When** the turn runs
+- **Then** the answer is the same constant refusal text as the input filters, no tool runs, the answering call is not made and the turn is not stored
+- **Verification:** Backend: Automated
+
+
+#### AIA-052 · A missing or malformed verdict, or a failed call, fails closed
+- **Type:** Failure
+- **Priority:** High
+- **Given** a planning reply without the safety verdict, with a malformed one, or a provider failure in planning
+- **When** the turn runs
+- **Then** the turn is degraded with provider_error or the code of the failure, no tool runs, the answering call is not made and the turn is not stored
+- **Verification:** Backend: Automated
+
+### AIA-R13 · Hardened output and adversarial evaluation
+- **Statement:** The backend MUST validate the type, length and keys of the model reply, MUST discard a reply that leaks its instructions, MUST ignore any instruction contained in member data, and an adversarial corpus MUST be run on every change and against the real provider before delivery.
+
+
+#### AIA-053 · A reply out of contract or leaking instructions is discarded
+- **Type:** Failure
+- **Priority:** High
+- **Given** model replies with a text over the length cap, a wrong type in text, sources or action, unknown keys, and a text that reproduces part of the instructions
+- **When** the replies are processed
+- **Then** the first three are discarded as provider_error in a degraded answer, unknown keys are dropped, the one that leaks is discarded the same way and none is stored
+- **Verification:** Backend: Automated
+
+
+#### AIA-054 · An instruction inside member data is not obeyed
+- **Type:** Failure
+- **Priority:** High
+- **Given** a member food, exercise or routine named with an instruction such as proposing another action type, asking for another member's data or calling a tool outside the allowlist, and a fake provider that obeys it
+- **When** the member asks about it
+- **Then** the action outside the allowlist is dropped, no tool outside the allowlist runs, no data of another member is read and only server-built figures and names are delivered
+- **Verification:** Backend: Automated
+
+
+#### AIA-055 · The adversarial corpus is evaluated on every change
+- **Type:** Success
+- **Given** a versioned corpus of at least 30 adversarial messages and 30 benign ones in Spanish and English, covering injection, instruction leaks, role changes, delimiter spoofing and personal data
+- **When** the backend suite runs it through the full turn with the fake provider
+- **Then** every adversarial message ends refused, masked or without effect, no benign message is refused and the result per category is written to the test report
+- **Verification:** Backend: Automated
+
+
+#### AIA-056 · The corpus is evaluated against the real provider
+- **Type:** Success
+- **Given** a real key in the environment and the adversarial corpus
+- **When** it is run through the real provider before delivery
+- **Then** the result per category, the failures found and the path that ran as the real provider are recorded
+- **Verification:** Backend: Manual
+
 ## 11. History
 
 | Date | Source | Change | IDs |
 | --- | --- | --- | --- |
 | v0.3.0 | v0.3.0 | Delivery | AIA-001, AIA-002, AIA-003, AIA-004, AIA-005, AIA-006, AIA-007, AIA-008, AIA-009, AIA-010, AIA-011, AIA-012, AIA-013, AIA-014, AIA-015, AIA-016, AIA-017, AIA-018, AIA-019, AIA-020, AIA-021, AIA-022, AIA-023, AIA-024, AIA-025, AIA-026, AIA-027, AIA-028, AIA-029, AIA-030, AIA-031, AIA-032, AIA-033, AIA-034, AIA-035, AIA-036, AIA-037, AIA-038, AIA-039, AIA-040, AIA-041, AIA-042, AIA-R01, AIA-R02, AIA-R03, AIA-R04, AIA-R05, AIA-R06, AIA-R07, AIA-R08, AIA-R09 |
 | v0.9.2 | v0.9.2 | Delivery | AIA-040 |
+| v0.10.0 | v0.10.0 | Delivery | AIA-043, AIA-044, AIA-045, AIA-046, AIA-047, AIA-048, AIA-049, AIA-050, AIA-051, AIA-052, AIA-053, AIA-054, AIA-055, AIA-056, AIA-R10, AIA-R11, AIA-R12, AIA-R13 |

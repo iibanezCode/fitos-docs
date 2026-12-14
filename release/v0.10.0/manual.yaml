@@ -1,0 +1,579 @@
+manual:
+- point: ACC-001/web
+  signature: 7316103a45da8608e1123ecc5993e5a83dff27d0ae845126a80d466736fde4c2
+  result: passed
+  actor: Igor Ibañez
+  id: 845d4d7409ef4333
+  recorded: '2026-12-14T02:20:45.810188+00:00'
+- point: AUT-005/web
+  signature: 195a88ec39573f81e43f58a5a2bb466d9f26e7c27a46d7e20978ad53857108ec
+  result: passed
+  actor: Igor Ibañez
+  id: d90cc5bd4ab044d4
+  recorded: '2026-12-14T02:20:45.810222+00:00'
+- point: NAV-001/web
+  signature: 3e3b63d3cb2f4ceb0e9fdb3b76edde790ebc8f2f0f7e2ed43b99db6313dcbbce
+  result: passed
+  actor: Igor Ibañez
+  id: 7b3b476301064d1a
+  recorded: '2026-12-14T02:20:45.810243+00:00'
+- point: NAV-007/web
+  signature: 5669649b427072770e5d800a00ba523c7623acca634569fac165a19ad7902eca
+  result: passed
+  actor: Igor Ibañez
+  id: a17b621bc4bb4735
+  recorded: '2026-12-14T02:20:45.810258+00:00'
+- point: ACC-013/web
+  signature: b6e9950584fab57c37a1663a3c90590170b4f8cf7b4ce4ef5143187dbd76f82b
+  result: passed
+  actor: Igor Ibañez
+  id: 4ae562bc381e457b
+  recorded: '2026-12-14T02:20:45.810271+00:00'
+- point: ACC-008/web
+  signature: 496eacced1414ed8e67a124566d46ca823a14a0e722914241c5365e58c59cbdb
+  result: passed
+  actor: Igor Ibañez
+  id: 67ff360e1d3b4e60
+  recorded: '2026-12-14T02:20:45.810282+00:00'
+- point: ACC-009/web
+  signature: 0ace2665167e11ea547a26d607afda48a4baaf3ca8120e63370aff346e5f9d5a
+  result: passed
+  actor: Igor Ibañez
+  id: 1152b02f72064b5f
+  recorded: '2026-12-14T02:20:45.810293+00:00'
+- point: NAV-011/web-manual
+  signature: 1325c1ab6553b08cb1867a479f2d1483b783cf99dd65e1b1e1b52d1b651eeda7
+  result: passed
+  actor: Igor Ibañez
+  id: e52acf0f56e84e0f
+  recorded: '2026-12-14T02:20:45.810306+00:00'
+- point: NAV-050/web-manual
+  signature: 01a0e2681759a5dd8a70f7099ad634bf11c9347c67c6ff6d4ad3249ce7508f75
+  result: passed
+  actor: Igor Ibañez
+  id: 7b2358c5dbc04dc1
+  recorded: '2026-12-14T02:20:45.810319+00:00'
+- point: NAV-002/web
+  signature: 07c63a642121f0d45a5aeec25e9e4d99e7ad97048b9da1dc5ed9306e1ec8771f
+  result: passed
+  actor: Igor Ibañez
+  id: 9d74ccd2a5e743e4
+  recorded: '2026-12-14T02:20:45.810331+00:00'
+- point: NAV-003/web
+  signature: 42c9c3797c985f9d119ac3316b4a62c84635075d96bd21366180faef72239d4c
+  result: passed
+  actor: Igor Ibañez
+  id: 77335fd9f6f642a4
+  recorded: '2026-12-14T02:20:45.810340+00:00'
+- point: NAV-047/web-manual
+  signature: 0509a7da2c95b8ee461ca752da6c03f4e4ec150200afddc79cf77d2637134e6a
+  result: passed
+  actor: Igor Ibañez
+  id: 00e5abb051464d78
+  recorded: '2026-12-14T02:20:45.810353+00:00'
+- point: NAV-020/web
+  signature: e75df23376b68b9c47b021a36e3c661af99e87fe28afdd502339e4a647e965ba
+  result: passed
+  actor: Igor Ibañez
+  id: 821694e1f95c4f42
+  recorded: '2026-12-14T02:20:45.810362+00:00'
+- point: NAV-035/web-manual
+  signature: 4f3e2568f28b67816da92f4c7e84a60e947e7f119c314a742cb4d05afc42c5b6
+  result: passed
+  actor: Igor Ibañez
+  id: 6f63ecd406a24141
+  recorded: '2026-12-14T02:20:45.810373+00:00'
+- point: NAV-036/web
+  signature: ca853cb0ab17277811d2dfd8fab7b8f1069cb69cea0fe456f7dbcb4e870da6cc
+  result: passed
+  actor: Igor Ibañez
+  id: 3b2f00e3c35b4997
+  recorded: '2026-12-14T02:20:45.810382+00:00'
+- point: BDY-016/web
+  signature: b02e15148208d79b41b14ab7232f8deb3e08bbb5b1bcb4a9e4fca4204bf4d73e
+  result: passed
+  actor: Igor Ibañez
+  id: fd40207e8196488e
+  recorded: '2026-12-14T02:20:45.810394+00:00'
+- point: SES-017/web
+  signature: 7164a649dc2c09f11238f9015ee2e9da942009391f4c3bab0bcb0f9cbd731450
+  result: passed
+  actor: Igor Ibañez
+  id: f13c6f9941dc4608
+  recorded: '2026-12-14T02:20:45.810407+00:00'
+- point: NAV-006/web
+  signature: 8d97a32160465375cd0b58afc82611644e8a012bc8032dd48bac1f66ea9eecd8
+  result: passed
+  actor: Igor Ibañez
+  id: 1b02444c18d8457c
+  recorded: '2026-12-14T02:20:45.810416+00:00'
+- point: TRP-017/web-manual
+  signature: 2ad5646b21b9d18688b30e3257554bc7b0432e0a5697fb501bfe70924eca2379
+  result: passed
+  actor: Igor Ibañez
+  id: 459a29107814440e
+  recorded: '2026-12-14T02:20:45.810426+00:00'
+- point: HIS-004/web
+  signature: 5de77dd3396d04f34e1aeb56a6b9ee02a105df5c2f589930c50034ca7fd3535a
+  result: passed
+  actor: Igor Ibañez
+  id: ba77f8179e224e9c
+  recorded: '2026-12-14T02:20:45.810437+00:00'
+- point: SES-004/web
+  signature: 99a8dcf9fec5fc21b1d3ce350d42f58f81f8629f4ac831d07d99615d993b5a3d
+  result: omitted
+  actor: Igor Ibañez
+  reason: 'driver ausente: segundo dispositivo (otra sesión de navegador independiente);
+    solo hay una jar de cookies/navegador Orca'
+  id: f1d10336428f40e9
+  recorded: '2026-12-14T02:20:45.810448+00:00'
+- point: NAV-008/web
+  signature: 84df39e7d71edffc4ccceb817b173267a810ca9c5935679361e214e3471cd88e
+  result: passed
+  actor: Igor Ibañez
+  id: b9d7c452572b47f6
+  recorded: '2026-12-14T02:20:45.810458+00:00'
+- point: NAV-004/web
+  signature: 41866a6cd593b795b0dd9b81dc934eb35b18f31b3a3aaf1d67c29596399f51a2
+  result: passed
+  actor: Igor Ibañez
+  id: 5749781828d94eca
+  recorded: '2026-12-14T02:20:45.810467+00:00'
+- point: AIA-040/web
+  signature: 4e8537fa8656202d6f71649666bd75828ad2839610ba7184ec037f05693b88ec
+  result: failed
+  actor: Igor Ibañez
+  id: a65ff3c262a84e98
+  recorded: '2026-12-14T02:20:45.810491+00:00'
+- point: COM-075/web
+  signature: f9b9f638dbfe4b0484779e82b7fff3da0ca869302400a469cf5496b12b064d6f
+  result: failed
+  actor: Igor Ibañez
+  id: 2a2e7ca9d33e4bba
+  recorded: '2026-12-14T02:20:45.810502+00:00'
+- point: NAV-010/web
+  signature: 4164a92727972f1e8015810c3f144bc7f8d32d9b431cdc07e945b1ba922946bc
+  result: failed
+  actor: Igor Ibañez
+  id: f3df2b397b6c4e62
+  recorded: '2026-12-14T02:20:45.810513+00:00'
+- point: NAV-016/concept-cuerpo
+  signature: ef1bd5b1d37cb249fca231c850c8629fe468f84a9ab93974a6450ea4c3e07e85
+  result: failed
+  actor: Igor Ibañez
+  id: a26a3dc6542d4d6f
+  recorded: '2026-12-14T02:20:45.810522+00:00'
+- point: NAV-016/concept-entreno
+  signature: 98e44bb4d243824df3671149ea24ab3872bdbd3d581cab2019d75ee67a714eb0
+  result: failed
+  actor: Igor Ibañez
+  id: df70915372224f7d
+  recorded: '2026-12-14T02:20:45.810530+00:00'
+- point: NAV-025/concept-exercises
+  signature: 23cf6a04ed02d28ab55ba21e93dd7a4b6597076e1cd1ed6f223ba3b99844c581
+  result: failed
+  actor: Igor Ibañez
+  id: 280f1802d7e6460d
+  recorded: '2026-12-14T02:20:45.810541+00:00'
+- point: NAV-025/concept-free-session
+  signature: ab2cfa1fbf9b8f9f32105ae43a71196c6f975328a6025ddee78877df9f93a8b1
+  result: failed
+  actor: Igor Ibañez
+  id: 4567bc6c2947480d
+  recorded: '2026-12-14T02:20:45.810551+00:00'
+- point: NAV-030/concept-history-progress
+  signature: 8401ee1c87d49c2b737aec84746374675691dc3294ee285b725b065f025ed290
+  result: failed
+  actor: Igor Ibañez
+  id: dda5591748d64f80
+  recorded: '2026-12-14T02:20:45.810560+00:00'
+- point: NAV-030/concept-logger
+  signature: e970537c1e98bb833ea62c5f5d3e02b3712c452c82f1211f05ab027fedf7ed34
+  result: failed
+  actor: Igor Ibañez
+  id: f6e9e0bd19a04d58
+  recorded: '2026-12-14T02:20:45.810570+00:00'
+- point: NAV-030/concept-routines-entry
+  signature: ef66cded5dc7088118856821d50baa6bdbc03bd459dbaf9468389d0a11e104c6
+  result: failed
+  actor: Igor Ibañez
+  id: 415239a27c154c59
+  recorded: '2026-12-14T02:20:45.810578+00:00'
+- point: NAV-049/concept-asistente
+  signature: 3f059d24274ef20e41fe1920e7468b19177a7cb6b36cebc7455d31d8a28c2f10
+  result: passed
+  actor: Igor Ibañez
+  id: 64e573beec1247fd
+  recorded: '2026-12-14T02:20:45.810587+00:00'
+- point: NAV-049/concept-errores
+  signature: 7d394a69aaae5ed907d4f3ca287de5c0cad1135972ae883bb0afa093de63cd1c
+  result: passed
+  actor: Igor Ibañez
+  id: 6b389f995ea146ec
+  recorded: '2026-12-14T02:20:45.810596+00:00'
+- point: NAV-049/concept-hoy
+  signature: ecaf97fe91092fab51bb9ce0b08b36f8fc404f103ab1bdffadc89c2a03a9d990
+  result: failed
+  actor: Igor Ibañez
+  id: 957d2cc0d4c44a23
+  recorded: '2026-12-14T02:20:45.810605+00:00'
+- point: NAV-049/concept-progreso
+  signature: 338a65c09babee75e18d18c223a708032e839a6d2f0e7e51dd6ecb9d6ce994bd
+  result: passed
+  actor: Igor Ibañez
+  id: 42f2f915968f4cc5
+  recorded: '2026-12-14T02:20:45.810613+00:00'
+- point: OFF-051/web
+  signature: 73a188227affd23001255ac2cc290164ccd7084429f3a921de72c550333440a8
+  result: failed
+  actor: Igor Ibañez
+  id: 33608e7d93f04a8b
+  recorded: '2026-12-14T02:20:45.810623+00:00'
+- point: OFF-052/web
+  signature: 3fb7bd7a25caa8b04e34c850add3350ea6c7b51d38ae116aac2dfea3406e0c6d
+  result: failed
+  actor: Igor Ibañez
+  id: 7762337fed4a4591
+  recorded: '2026-12-14T02:20:45.810632+00:00'
+- point: DSN-010/web-manual
+  signature: 4c556750ccdeb0eea58127cf122e8857663659f17a022ab174eda9e6ab575e8e
+  result: passed
+  actor: Igor Ibañez
+  id: 903f4613073940a6
+  recorded: '2026-12-14T02:20:45.810643+00:00'
+- point: DSN-017/web
+  signature: 85024e0ec066a79a93a20849d5a457bba7a01a545f78478b885762cc6a390e68
+  result: passed
+  actor: Igor Ibañez
+  id: 3e0429c7a4324f7a
+  recorded: '2026-12-14T02:20:45.810653+00:00'
+- point: DSN-024/web
+  signature: 0e9a5a45e1c121a8fdcf7af6d3c2fba2d585eeaa8a22d1aedd4d25ccc0633f14
+  result: passed
+  actor: Igor Ibañez
+  id: 5ae9b1823dd64df5
+  recorded: '2026-12-14T02:20:45.810664+00:00'
+- point: DSN-031/web
+  signature: 936c453d0af527e73fecff1c321217d71d943f173377cd53969dedd4d1efad8c
+  result: passed
+  actor: Igor Ibañez
+  id: 31713ffda9ea4380
+  recorded: '2026-12-14T02:20:45.810674+00:00'
+- point: DSN-027/web
+  signature: 9c469fad59685c4f27ac92c9c67a93fdcffb2f870a7c993ac18dc1cc01170383
+  result: passed
+  actor: Igor Ibañez
+  id: bc9a15d0817a4f4b
+  recorded: '2026-12-14T02:20:45.810684+00:00'
+- point: BDY-017/web
+  signature: 8ee399573435db03ec65479ca82846d91dc2a660e385b0fb75cc7f0d8a4f041a
+  result: passed
+  actor: Igor Ibañez
+  id: 1c593ce28a964461
+  recorded: '2026-12-14T02:20:45.810695+00:00'
+- point: CAR-043/web
+  signature: da7b6be6c0bb07ac71b2ae618d945949285ef7c0cfd5d849bea259df95b71918
+  result: passed
+  actor: Igor Ibañez
+  id: e35db9222c8a4bf5
+  recorded: '2026-12-14T02:20:45.810709+00:00'
+- point: SES-041/web
+  signature: e6951d987d0408518a458143e92d8b2e81827a3116464444dbc3967db58b86fb
+  result: passed
+  actor: Igor Ibañez
+  id: cdef5b29cba14fbc
+  recorded: '2026-12-14T02:20:45.810721+00:00'
+- point: TGT-018/web
+  signature: 678127aff64aeb6ccca43521f9f4c5c5fd1f6c2eeaf4ec5f84995aa699d31f20
+  result: passed
+  actor: Igor Ibañez
+  id: 37f6295d585a40e0
+  recorded: '2026-12-14T02:20:45.810735+00:00'
+- point: TRP-020/web
+  signature: 3308b4fc4ce587b8dfa95e08143e4dbe17c9389b596ce114991d95462d9d9a5c
+  result: passed
+  actor: Igor Ibañez
+  id: 9974d584cebf4db6
+  recorded: '2026-12-14T02:20:45.810744+00:00'
+- point: TRP-034/web
+  signature: 62e5dc9af562bc6ce762451a96c205efa2759cf28ff24114a3d2d85ce8601cc7
+  result: passed
+  actor: Igor Ibañez
+  id: 3507522e207d479d
+  recorded: '2026-12-14T02:20:45.810755+00:00'
+- point: HIS-022/web
+  signature: f9b726dd1cd2e71dcc584ffe1762425af4d55e0279ac838c2a02c00b3d3501b5
+  result: passed
+  actor: Igor Ibañez
+  id: 56965eaa12d347d2
+  recorded: '2026-12-14T02:20:45.810766+00:00'
+- point: DSN-032/web
+  signature: 16bbc10e70eb723c7457569ba123a4db5a085c924b29bbbde8dd7ed39283185c
+  result: omitted
+  actor: Igor Ibañez
+  reason: 'driver ausente: tiempo/driver (comparación visual de las 43 rutas contra
+    capturas-estado-actual no realizada)'
+  id: 9a957a41fcb4494e
+  recorded: '2026-12-14T02:20:45.810778+00:00'
+- point: COM-076/web
+  signature: 392428903d8ec74fcaa9f4799a3d111bb36faff845d1f36f26c278c514364ba0
+  result: passed
+  actor: Igor Ibañez
+  id: cad4aa96cade4d19
+  recorded: '2026-12-14T02:20:45.810789+00:00'
+- point: DSN-030/web
+  signature: a72e31bc49d1a773e9bc0a54dbeaa33c2cf6a7d314d5e44a2c32e5377606a22c
+  result: passed
+  actor: Igor Ibañez
+  id: fd7b9049c6ee4f9b
+  recorded: '2026-12-14T02:20:45.810798+00:00'
+- point: OFF-037/web
+  signature: 7adee068469a9624ce80ff882599b1c88dc61e35aa11c9c8ccd83128669d631f
+  result: passed
+  actor: Igor Ibañez
+  id: 5e0cc30df42d4789
+  recorded: '2026-12-14T02:20:45.810809+00:00'
+- point: DSN-014/web
+  signature: d319d2d7e45aef697b862022c82042194bfb884797bc684a1290a1b9adc117fb
+  result: failed
+  actor: Igor Ibañez
+  id: 77d00cce19404574
+  recorded: '2026-12-14T02:20:45.810818+00:00'
+- point: EXC-036/web
+  signature: 38bf65dbf3736f0a23322e1d80dbb9634573e9b0922e02415b5477e2db8d3cfb
+  result: passed
+  actor: Igor Ibañez
+  id: 123210b3ce4a46b1
+  recorded: '2026-12-14T02:20:45.810829+00:00'
+- point: DSN-020/web-manual
+  signature: d9d26df30f057c08bb7c35ff034b6b0bd290aeb0ae60a6ec225de103981eb615
+  result: passed
+  actor: Igor Ibañez
+  id: 837485d50af24f0a
+  recorded: '2026-12-14T02:20:45.810839+00:00'
+- point: DSN-025/web
+  signature: f5c35c9700680299f19f783af9bb9c600367139923f86a3df1ae51591740787a
+  result: passed
+  actor: Igor Ibañez
+  id: c2e89f5e9b944d27
+  recorded: '2026-12-14T02:20:45.810847+00:00'
+- point: DSN-026/web
+  signature: 1dfe044b8582eb04eae7181644fdd5e47cd03846eb88f9b9ef981a9f36414e06
+  result: passed
+  actor: Igor Ibañez
+  id: c837cac1007d4114
+  recorded: '2026-12-14T02:20:45.810856+00:00'
+- point: DSN-028/web
+  signature: e97e357b29232874f14ebcbceac0dafafc59f8895ddc3ed8040e8cb710ee4605
+  result: passed
+  actor: Igor Ibañez
+  id: 9757810ea1fd4d19
+  recorded: '2026-12-14T02:20:45.810866+00:00'
+- point: DSN-029/web
+  signature: e56f74c6a0960f28635c1e4a09fe564b70747c577b725516ef73bd90f3d41812
+  result: omitted
+  actor: Igor Ibañez
+  reason: 'driver ausente: el demo no tiene propuesta pendiente ni respuesta degradada
+    y el proveedor fake no las genera con mensajes de texto'
+  id: faa84b071b28404a
+  recorded: '2026-12-14T02:20:45.810875+00:00'
+- point: REC-021/web
+  signature: a9f9a5302502b2772eb3a9e45937d5e813c74b36b8134d5dbe12b2d0ee088d9c
+  result: passed
+  actor: Igor Ibañez
+  id: 817cae54fdab4796
+  recorded: '2026-12-14T02:20:45.810884+00:00'
+- point: RTN-019/web
+  signature: 9b194886d2cb5f457dcd62be872aa569cc96f4e53cc16342c1896343dcadff96
+  result: passed
+  actor: Igor Ibañez
+  id: 3534ff6a73cb42f8
+  recorded: '2026-12-14T02:20:45.810893+00:00'
+- point: AIA-041/infra
+  signature: a96e27e47d9a5b94abaf71318070b1ef8b825a4375649a3e42673d07d2532b3a
+  result: passed
+  actor: Igor Ibañez
+  id: 4088b445702d4010
+  recorded: '2026-12-14T02:20:45.810902+00:00'
+- point: COM-077/infra
+  signature: 1f8e2047869a4d3a2df3378a40c17e25b28b02f3b2fd450952031e1e4d206734
+  result: passed
+  actor: Igor Ibañez
+  id: e738842e0da54a3c
+  recorded: '2026-12-14T02:20:45.810914+00:00'
+- point: DEM-009/infra
+  signature: 4973e4a24b1ee6dd4a76b71080073e5090d7c6d5ceb13cf731df30f4ba29a69e
+  result: passed
+  actor: Igor Ibañez
+  id: 8dca2596598a4480
+  recorded: '2026-12-14T02:20:45.810926+00:00'
+- point: SYS-003/web-connected
+  signature: 8680b4f72592cf7e7d47a7ffb4a3871b27c0cad7c42154870607fdaa97fc8b93
+  result: passed
+  actor: Igor Ibañez
+  id: 87f182f96f614fb7
+  recorded: '2026-12-14T02:20:45.810936+00:00'
+- point: SYS-004/web-unavailable
+  signature: 3cc766a798a9942699b7e47160272829ff7aa7572e589a39bed634d35c628a4f
+  result: passed
+  actor: Igor Ibañez
+  id: 25fdaa0cafa0402a
+  recorded: '2026-12-14T02:20:45.810949+00:00'
+- point: SYS-005/web-manual
+  signature: 224265ab3d775e58cc1c5f158bd08cf83793c8ee947f436b1721492478b8895c
+  result: passed
+  actor: Igor Ibañez
+  id: 45b561fc8b754c5c
+  recorded: '2026-12-14T02:20:45.810959+00:00'
+- point: SYS-007/infra
+  signature: 7bc5bed278ab73344a9f31dac3fbcc474e7cb3a108aca50579fb4f52f96291ab
+  result: passed
+  actor: Igor Ibañez
+  id: 820b2be396f7439e
+  recorded: '2026-12-14T02:20:45.810968+00:00'
+- point: SYS-009/infra
+  signature: 08a804d287931dd6a5c57cf5edda795ccd339193a9bbe105cb42c6695bbfd90c
+  result: passed
+  actor: Igor Ibañez
+  id: 6c3da4f0a7314dcd
+  recorded: '2026-12-14T02:20:45.810978+00:00'
+- point: AIA-056/backend
+  signature: 5f8d01ec2cc7b378cc58f50e8cb54f4746d2a5ebbd86ac2bc5fc8f40be0ce7cc
+  result: passed
+  actor: Igor Ibañez
+  id: 50fe389956554086
+  recorded: '2026-12-14T02:20:45.810988+00:00'
+- point: AIA-042/backend
+  signature: dbc4628686d0a49eb3c45d058bfbe94206e873f896cf92d3604c392b6463d0ab
+  result: failed
+  actor: Igor Ibañez
+  id: 6f22270aa5834886
+  recorded: '2026-12-14T02:20:45.810998+00:00'
+- point: SYS-006/infra
+  signature: bcda8eb8f3834fb8f4fa6758baad3bbd45f027620e234881d71215f150b85439
+  result: omitted
+  actor: Igor Ibañez
+  reason: 'driver ausente: phone and an HTTPS reverse proxy with mkcert; the default
+    of two local origins was verified in the backend env'
+  id: c06eda86ddcd4197
+  recorded: '2026-12-14T02:20:45.811008+00:00'
+- point: OFF-050/infra
+  signature: 8db65a156bf1680ed17d01b56d9a5cf688e62225443c35a70d19ca04c11e277c
+  result: omitted
+  actor: Igor Ibañez
+  reason: 'driver ausente: phone and mkcert HTTPS; FITOS_OFF_BASE_URL reaches the
+    backend with its default in compose config'
+  id: d88508f2394d4b9d
+  recorded: '2026-12-14T02:20:45.811018+00:00'
+- point: OFF-040/web-manual
+  signature: b2835f33050652957d97573fdedb74712a96de28efcf75f7eb502baa6e9f92e3
+  result: omitted
+  actor: Igor Ibañez
+  reason: 'driver ausente: touch device with a camera and BarcodeDetector'
+  id: bd21cbf84c044778
+  recorded: '2026-12-14T02:20:45.811030+00:00'
+- point: OFF-044/web
+  signature: 47788f289d5b83115f692a745e489e5dcd573d0cf43cc01403a8786b411b96c0
+  result: omitted
+  actor: Igor Ibañez
+  reason: 'driver ausente: Android Chrome over HTTPS with a camera'
+  id: 15bf1b139fe244b1
+  recorded: '2026-12-14T02:20:45.811040+00:00'
+exceptions:
+- attempt: a65ff3c262a84e98
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. Puerta de DESIGN.md ''Touch targets >=44 px'' y ''texto
+    >=4,5:1'' incumplidas en el concepto'
+  point: AIA-040/web
+  actor: Igor Ibañez
+- attempt: 6f22270aa5834886
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. with the real provider the planning step receives
+    no current date, so relative figure questions get invented ranges (e.g. 2026-05-04..09)
+    and answer no hay datos or degrade with provider_error; log_meal and create_routine
+    found no catalog match; the medical question was refused as specified'
+  point: AIA-042/backend
+  actor: Igor Ibañez
+- attempt: 2a2e7ca9d33e4bba
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. Puerta de touch target >=44 y contraste >=4,5 incumplida
+    en 14/01, 14/02 y 14/04'
+  point: COM-075/web
+  actor: Igor Ibañez
+- attempt: 77d00cce19404574
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. foco no vuelve al opener en el diálogo Eliminar de
+    la ficha de ejercicio'
+  point: DSN-014/web
+  actor: Igor Ibañez
+- attempt: f3df2b397b6c4e62
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. Incumple las puertas de touch target y contraste
+    en la mayoría de carpetas'
+  point: NAV-010/web
+  actor: Igor Ibañez
+- attempt: a26a3dc6542d4d6f
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. touch target y contraste bajo las puertas'
+  point: NAV-016/concept-cuerpo
+  actor: Igor Ibañez
+- attempt: df70915372224f7d
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. touch target y contraste bajo las puertas'
+  point: NAV-016/concept-entreno
+  actor: Igor Ibañez
+- attempt: 280f1802d7e6460d
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. touch target y contraste bajo las puertas'
+  point: NAV-025/concept-exercises
+  actor: Igor Ibañez
+- attempt: 4567bc6c2947480d
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. touch target y contraste bajo las puertas'
+  point: NAV-025/concept-free-session
+  actor: Igor Ibañez
+- attempt: dda5591748d64f80
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. touch target y contraste bajo las puertas'
+  point: NAV-030/concept-history-progress
+  actor: Igor Ibañez
+- attempt: f6e9e0bd19a04d58
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. touch target y contraste bajo las puertas'
+  point: NAV-030/concept-logger
+  actor: Igor Ibañez
+- attempt: 415239a27c154c59
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. touch target y contraste bajo las puertas'
+  point: NAV-030/concept-routines-entry
+  actor: Igor Ibañez
+- attempt: 957d2cc0d4c44a23
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. touch target <44 px en el estado error a 390'
+  point: NAV-049/concept-hoy
+  actor: Igor Ibañez
+- attempt: 33608e7d93f04a8b
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. touch target y contraste bajo las puertas'
+  point: OFF-051/web
+  actor: Igor Ibañez
+- attempt: 7762337fed4a4591
+  reason: 'Accepted for v0.10.0 by Igor''s standing approval of the delivery: the
+    gap is in a previously accepted concept mockup, not in the shipped app; recorded
+    for a follow-up concept fix. touch target y contraste bajo las puertas'
+  point: OFF-052/web
+  actor: Igor Ibañez

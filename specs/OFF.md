@@ -318,12 +318,10 @@
 - **Verification:** Backend: Automated · Web: Automated
 
 ### OFF-R08 · Open Food Facts in Añadir alimento
-- **Statement:** Añadir alimento MUST offer «Mis alimentos» and «Open Food Facts», with a search by name or brand and a field for the barcode in the second, keep creating a manual food always visible, show loading, empty, not found, unavailable and saved states, show for each product its name, brand, values per 100 and source, open a detail from which the member saves it and adds it to the day, and when the service is unavailable keep the member's own foods working and offer a retry only after the wait.
+- **Statement:** Añadir alimento MUST offer «Mis alimentos» and «Open Food Facts» as tabs that the arrow keys move between and that each control their panel, with a search by name or brand and a field for the barcode in the second, keep creating a manual food always visible, show the ways to log (Buscar alimento, Crear alimento manual, Entrada rápida) as one segmented control, show loading, empty, not found, unavailable and saved states, show for each product its name, brand, values per 100 and source, open a detail from which the member saves it and adds it to the day, and when the service is unavailable keep the member's own foods working and offer a retry only after the wait.
 - **Evidence** (internal):
   - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/AddFood.tsx:24 · AddFood
   - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/OffSearch.tsx:9 · OffSearch
-
-
 
 #### OFF-032 · The add food screen offers Mis alimentos and Open Food Facts
 - **Type:** Success
@@ -374,6 +372,14 @@
 - **Then** nothing overflows, every action is at least 44 px, the states are legible and the focus order follows the screen
 - **Verification:** Web: Manual
 
+
+#### OFF-054 · The sources are tabs and the ways to log a segmented control
+- **Type:** Success
+- **Given** Añadir alimento
+- **When** the member focuses «Mis alimentos», presses the right and left arrows, and selects Entrada rápida in the ways to log
+- **Then** the arrows move the selection between the two tabs, each tab controls its own panel by aria-controls and the selected one is the only one in the tab order, and the ways to log are one segmented control with the selected one pressed and no button styled as primary by its position
+- **Verification:** Web: Automated
+
 ### OFF-R09 · Open Food Facts attribution
 - **Statement:** The text «Datos de Open Food Facts (ODbL)» with a link to the source MUST be visible in the detail of an Open Food Facts product, in the quantity step and the detail of a copy with source off, and in Ajustes > Datos y privacidad.
 - **Evidence** (internal):
@@ -399,13 +405,11 @@
 - **Verification:** Web: Automated
 
 ### OFF-R10 · Barcode scanning on the device
-- **Statement:** Where the browser offers BarcodeDetector with EAN-13, EAN-8 and UPC-A, in a secure context and on a touch device, the member MUST be able to scan a code with the camera only after tapping Escanear código; frames MUST be decoded on the device with no third-party library, only a code with a valid check digit MUST be accepted, only its digits MUST be sent, no image MUST be uploaded or kept, and the camera MUST stop when a code is read, the sheet closes or the screen is left.
+- **Statement:** Where the browser offers BarcodeDetector with EAN-13, EAN-8 and UPC-A, in a secure context and on a touch device, the member MUST be able to scan a code with the camera only after tapping Escanear código; the scanner sheet MUST show a framing reticle and a starting indicator until the camera runs, show a camera failure inside the sheet with the typed-code fallback, and close from its backdrop; frames MUST be decoded on the device with no third-party library, only a code with a valid check digit MUST be accepted, only its digits MUST be sent, no image MUST be uploaded or kept, and the camera MUST stop when a code is read, the sheet closes or the screen is left.
 - **Evidence** (internal):
   - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/scan.ts:23 · scanSupport
   - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/scan.ts:17 · validGtin
   - fitos-web@49474c98fa8292fa4371a8fe966d6f043baaa396 app/nutrition/ScanSheet.tsx:8 · ScanSheet
-
-
 
 #### OFF-040 · The camera reads a code after an explicit tap
 - **Type:** Success
@@ -447,6 +451,14 @@
 - **When** the person taps Escanear código and points at the barcode
 - **Then** the code is read within a few seconds and the detail of the product opens, and over plain HTTP the page explains that the camera is not available and typing works
 - **Verification:** Web: Manual
+
+
+#### OFF-055 · The scanner sheet shows its states
+- **Type:** Success
+- **Given** a supported touch browser whose camera takes a moment to start, and one whose camera fails
+- **When** the member taps Escanear código, waits, and in the second taps it and then the backdrop
+- **Then** the first sheet shows a starting indicator and then the reticle over the video, the second shows the failure inside the sheet with the typed-code field, and the backdrop closes it and stops the camera
+- **Verification:** Web: Automated
 
 ### OFF-R11 · Typed barcode and scan fallbacks
 - **Statement:** Typing the code MUST always be available; when the browser has no BarcodeDetector, the page is not a secure context, the device has no touch screen, the camera permission is denied or no camera exists, the scan button MUST NOT be offered or MUST explain why, the typed field MUST be usable, and a code that cannot be read within 20 seconds MUST be explained without blocking the add flow.
@@ -537,3 +549,4 @@
 | --- | --- | --- | --- |
 | v0.8.0 | v0.8.0 | Delivery | OFF-001, OFF-002, OFF-003, OFF-004, OFF-005, OFF-006, OFF-007, OFF-008, OFF-009, OFF-010, OFF-011, OFF-012, OFF-013, OFF-014, OFF-015, OFF-016, OFF-017, OFF-018, OFF-019, OFF-020, OFF-021, OFF-022, OFF-023, OFF-024, OFF-025, OFF-026, OFF-027, OFF-028, OFF-029, OFF-030, OFF-031, OFF-032, OFF-033, OFF-034, OFF-035, OFF-036, OFF-037, OFF-038, OFF-039, OFF-040, OFF-041, OFF-042, OFF-043, OFF-044, OFF-045, OFF-046, OFF-047, OFF-048, OFF-049, OFF-050, OFF-051, OFF-052, OFF-053, OFF-R01, OFF-R02, OFF-R03, OFF-R04, OFF-R05, OFF-R06, OFF-R07, OFF-R08, OFF-R09, OFF-R10, OFF-R11, OFF-R12, OFF-R13 |
 | v0.9.2 | v0.9.2 | Delivery | OFF-039, OFF-051, OFF-052, OFF-R01, OFF-R05 |
+| v0.10.0 | v0.10.0 | Delivery | OFF-054, OFF-055, OFF-R08, OFF-R10 |
