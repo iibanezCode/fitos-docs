@@ -26,7 +26,8 @@ contracts:
 tasks:
 - id: T01
   repo: fitos-web
-  title: Browser e2e harness, and the shell, theme and status checks
+  title: Browser e2e harness, shell, theme and status checks, and NAV-036 concept
+    touch target corrections
   priority: 40
   cases:
   - DSN-020
@@ -108,7 +109,7 @@ tasks:
   - DSN-032
 - id: T05
   repo: fitos-web
-  title: Browser gate over the concept files, fixing the findings in them
+  title: Browser gate over concept files, fixing remaining design gate findings
   priority: 20
   depends_on:
   - T01
@@ -346,8 +347,10 @@ points:
   mode: automated
   platform: Web
   steps: 'Run the web e2e suite, which covers: given a member on Progreso, the routine
-    list and detail and Ajustes at 390 px and at 200% zoom, the member measures the
-    links and buttons.'
+    list and detail, the concept screens and Ajustes at 390 px and at 200% zoom, the
+    member measures the links and buttons. T01 checks the concept screens and fixes
+    their links and buttons as needed for this case; T05 retains the remaining concept
+    design gates and fixes.'
   expected: the Cuerpo and Entreno links, the inline links and Editar measure at least
     44 px in height and width, and Editar is a button in the action row, not an underlined
     link between buttons
@@ -1752,5 +1755,43 @@ points:
 opened: '2026-12-14'
 schema: 1
 state: frozen
-base: bcc0884b83cc9cf25e8566ef88bd862b480c756b
+base: 9d71f0e7ba02927f522c31083f4cfb84b05e4d07
 approved_by: Igor Ibañez
+review:
+  reason: Resolve NAV-036 concept touch target corrections before dependent web T05
+    without reducing coverage; see independent plan review request 24d829624fcd831a8a19baad.
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected:
+  - task: T01
+    repo: fitos-web
+    reason: NAV-036 requires concept touch-target corrections in T01 before its tests
+      pass
+    source: declared
+  - task: T02
+    repo: fitos-web
+    reason: Depends on affected T01 browser harness
+    source: declared
+  - task: T03
+    repo: fitos-web
+    reason: Depends on affected T01 browser harness
+    source: declared
+  - task: T04
+    repo: fitos-web
+    reason: Depends on affected T01 browser harness
+    source: declared
+  - task: T05
+    repo: fitos-web
+    reason: Depends on affected T01; T05 retains the remaining concept gates
+    source: declared
+  decisions:
+  - finding: null
+    decision: assign-nav-036-concept-target-fixes-to-t01
+decisions:
+- decision: assign-nav-036-concept-target-fixes-to-t01
+  reason: Independent plan review request 24d829624fcd831a8a19baad found existing
+    undersized concept links; T05 depends on T01, so T01 must own the NAV-036 fixes
+    to avoid a blocked dependency cycle. The frozen case and all broader concept gates
+    remain unchanged.
+  actor: Igor Ibañez
+previous: 908eb1d9052f30f7c376064e2c1b058bb2ca9afb
