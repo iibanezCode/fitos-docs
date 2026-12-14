@@ -48,8 +48,6 @@ tasks:
   priority: 28
   addresses:
   - T01
-  depends_on:
-  - T01
   cases:
   - SYS-008
 - id: T01
@@ -1393,7 +1391,7 @@ points:
 opened: '2026-12-13'
 schema: 1
 state: frozen
-base: 86817bc7c9c7f3ab5e4cefcee0e967696bbb03d3
+base: 91b2ae4662725ace7ee049a4adee45ea9804b219
 approved_by: Igor Ibañez
 decisions:
 - finding: fitos-backend-T01-Fe6090fdc7378439ca60a0b1982bef3b1
@@ -1507,16 +1505,16 @@ decisions:
     and the accepted deviations are recorded in the finding and the task plan. No
     scope change.
   actor: Igor Ibañez
-previous: 86817bc7c9c7f3ab5e4cefcee0e967696bbb03d3
+previous: 91b2ae4662725ace7ee049a4adee45ea9804b219
 review:
-  reason: Add infra T02 addressing T01 so the corrected SYS-008 verification link
-    is implemented without reopening T01
+  reason: 'Drop the depends_on of infra T02: it addresses T01 and must not wait for
+    its implementation commit'
   actor: Igor Ibañez
   proposal_changed: true
   affected:
   - task: T02
     repo: fitos-infra
-    reason: task added in review
+    reason: task definition changed
     source: derived
   decisions:
   - finding: fitos-backend-T01-Fe6090fdc7378439ca60a0b1982bef3b1
