@@ -119,6 +119,16 @@ tasks:
   title: Flag in compose, .env.example and README
   cases:
   - PRO-043
+- id: T04
+  repo: fitos-backend
+  title: Accredit corrected demo seed verification
+  depends_on:
+  - T03
+  addresses:
+  - T03
+  cases:
+  - PRO-041
+  - PRO-042
 sprints:
 - id: 13a-core-and-concepts
   tasks:
@@ -142,6 +152,8 @@ sprints:
     repo: fitos-web
   - task: T04
     repo: fitos-web
+  - task: T04
+    repo: fitos-backend
 contracts:
   professional-api:
     path: professional-api.md
@@ -900,7 +912,7 @@ points:
 opened: '2026-12-14'
 schema: 1
 state: frozen
-base: 3bd1ecd9a7f8f5bba2ab8a62b0031b51d399da30
+base: ba710f1969979a96fc5138e0314c25fbed1de498
 approved_by: Igor Ibañez
 decisions:
 - finding: fitos-web-T02-Fdb3c1bc7fba34a4ca352ac396887e1dc
@@ -918,15 +930,16 @@ decisions:
   reason: Backend read bodies and defensive web readers are implemented, but detailed
     nested shapes remain unspecified in the contract.
   actor: Igor Ibañez
-previous: 4f17a5cd25e44fd2bfbbfbbf0894cbd096d3b884
+previous: ba710f1969979a96fc5138e0314c25fbed1de498
 review:
-  reason: Correct PRO-042 test module and review outstanding contract findings
+  reason: Add addressing task to accredit corrected PRO-042 test reference for implemented
+    T03
   actor: Igor Ibañez
   proposal_changed: true
   affected:
-  - task: T03
+  - task: T04
     repo: fitos-backend
-    reason: assigned verification changed
+    reason: task added in review
     source: derived
   decisions:
   - finding: fitos-web-T02-Fdb3c1bc7fba34a4ca352ac396887e1dc
