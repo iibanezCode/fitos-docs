@@ -843,7 +843,7 @@ points:
   tests:
   - repo: fitos-backend
     suite: default
-    classname: tests.test_pro
+    classname: tests.test_dem
     name: test_the_demo_seed_links_a_demo_trainer
 - case: PRO-043
   id: infra
@@ -900,5 +900,38 @@ points:
 opened: '2026-12-14'
 schema: 1
 state: frozen
-base: 0153e45028cd06ca91dd3faa0d20187c9ac0e0d0
+base: 3bd1ecd9a7f8f5bba2ab8a62b0031b51d399da30
 approved_by: Igor Ibañez
+decisions:
+- finding: fitos-web-T02-Fdb3c1bc7fba34a4ca352ac396887e1dc
+  decision: deferred
+  reason: Backend lookup returns id, but the frozen contract does not specify it;
+    contract alignment remains open.
+  actor: Igor Ibañez
+- finding: fitos-web-T02-F00584d74b5a2417abf96d2ddeb909414
+  decision: deferred
+  reason: Backend emails use /invitacion/{token}, matching web, but the link path
+    is not frozen in the contract.
+  actor: Igor Ibañez
+- finding: fitos-web-T04-F86496036cf03406c9837247951348997
+  decision: deferred
+  reason: Backend read bodies and defensive web readers are implemented, but detailed
+    nested shapes remain unspecified in the contract.
+  actor: Igor Ibañez
+previous: 4f17a5cd25e44fd2bfbbfbbf0894cbd096d3b884
+review:
+  reason: Correct PRO-042 test module and review outstanding contract findings
+  actor: Igor Ibañez
+  proposal_changed: true
+  affected:
+  - task: T03
+    repo: fitos-backend
+    reason: assigned verification changed
+    source: derived
+  decisions:
+  - finding: fitos-web-T02-Fdb3c1bc7fba34a4ca352ac396887e1dc
+    decision: deferred
+  - finding: fitos-web-T02-F00584d74b5a2417abf96d2ddeb909414
+    decision: deferred
+  - finding: fitos-web-T04-F86496036cf03406c9837247951348997
+    decision: deferred
