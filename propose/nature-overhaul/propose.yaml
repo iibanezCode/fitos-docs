@@ -1346,7 +1346,7 @@ points:
   - repo: fitos-infra
     suite: default
     classname: scripts.test_ai_env
-    name: test_caddy_serves_the_static_page_for_502_and_503
+    name: test_caddy_serves_the_error_page_for_502_and_503_outside_the_api
 - case: SYS-009
   id: infra
   mode: manual
@@ -1381,7 +1381,7 @@ points:
 opened: '2026-12-13'
 schema: 1
 state: frozen
-base: 7e3cf9ced5c555aa6a328439ee533c9f12fd86fd
+base: cca45cccd5724f5c3c27f8d235c111f6935c38cd
 approved_by: Igor Ibañez
 decisions:
 - finding: fitos-backend-T01-Fe6090fdc7378439ca60a0b1982bef3b1
@@ -1495,14 +1495,17 @@ decisions:
     and the accepted deviations are recorded in the finding and the task plan. No
     scope change.
   actor: Igor Ibañez
-previous: 391c56d6d84a3d2f567b9f97d8d435eb0022c740
+previous: cca45cccd5724f5c3c27f8d235c111f6935c38cd
 review:
-  reason: Record the disposition of the 16 nature-overhaul findings (DESIGN.md updated
-    in 7e3cf9c) and refresh the NAV-R05 evidence to the cookie theme script; statements
-    unchanged
+  reason: Correct the SYS-008 link to the real infra test name test_caddy_serves_the_error_page_for_502_and_503_outside_the_api;
+    statements unchanged
   actor: Igor Ibañez
   proposal_changed: true
-  affected: []
+  affected:
+  - task: T01
+    repo: fitos-infra
+    reason: assigned verification changed
+    source: derived
   decisions:
   - finding: fitos-backend-T01-Fe6090fdc7378439ca60a0b1982bef3b1
     decision: resolved
