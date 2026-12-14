@@ -19,6 +19,13 @@ repos:
       junit: [artifacts/infra-tests.xml]
       requires: [sh, docker, python3]
       regression: true
+    stack:
+      command: [sh, scripts/test-stack.sh]
+      complete: [0, 1]
+      junit: [artifacts/infra-stack-tests.xml]
+      requires: [sh, docker, python3, curl]
+      exclusive: [compose-stack]
+      regression: false
 - name: fitos-backend
   path: ../fitos-backend
   integration: develop
@@ -52,3 +59,15 @@ repos:
       regression: true
       select:
         mapper: path
+    e2e:
+      command: [sh, -c, "npm ci --no-audit --no-fund && npx playwright install chromium && npm run build && npx vitest run --config vitest.e2e.config.ts --reporter=junit --outputFile=artifacts/web-e2e-tests.xml"]
+      complete: [0, 1]
+      junit: [artifacts/web-e2e-tests.xml]
+      requires: [sh, node, npm, npx]
+      regression: false
+    stability:
+      command: [sh, -c, "npm ci --no-audit --no-fund && node scripts/web-stability.mjs"]
+      complete: [0, 1]
+      junit: [artifacts/web-stability.xml]
+      requires: [sh, node, npm, npx]
+      regression: false
