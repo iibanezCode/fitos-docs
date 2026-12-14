@@ -1615,10 +1615,12 @@ points:
   platform: Infra
   steps: 'Run the infra suite, which covers: given the compose project, .env.example
     and the README, when docker compose config runs with and without FITOS_ALLOWED_ORIGINS
-    and a login preflight is sent with the HTTPS origin listed.'
-  expected: the backend receives the variable with the two local origins as default,
-    a listed HTTPS origin is accepted by the CORS preflight and an unlisted one is
-    not, and the README and .env.example explain it
+    and the actual backend receives its resolved setting, send a login POST with a
+    listed HTTPS origin and another with an unlisted origin.'
+  expected: The backend receives the variable with the two local origins as default;
+    a login POST from the listed HTTPS origin passes the Origin check and one from
+    an unlisted origin is rejected with csrf_failed; the README and .env.example explain
+    the setting.
   participants:
   - fitos-infra
   tests:
@@ -1755,38 +1757,29 @@ points:
 opened: '2026-12-14'
 schema: 1
 state: frozen
-base: 9d71f0e7ba02927f522c31083f4cfb84b05e4d07
+base: 3621b25c45fc46e5f1443f0b84c1a65f97c157fd
 approved_by: Igor Ibañez
 review:
-  reason: Resolve NAV-036 concept touch target corrections before dependent web T05
-    without reducing coverage; see independent plan review request 24d829624fcd831a8a19baad.
+  reason: Resolve finding fitos-infra-T01-Ff60e0340f61b483cbd397236498a97af using
+    the actual login POST Origin policy approved by the product owner, without changing
+    backend behavior.
   actor: Igor Ibañez
   proposal_changed: true
   affected:
   - task: T01
-    repo: fitos-web
-    reason: NAV-036 requires concept touch-target corrections in T01 before its tests
-      pass
+    repo: fitos-infra
+    reason: SYS-006 automated verification now exercises the real login Origin check
+      rather than a CORS preflight.
     source: declared
   - task: T02
-    repo: fitos-web
-    reason: Depends on affected T01 browser harness
-    source: declared
-  - task: T03
-    repo: fitos-web
-    reason: Depends on affected T01 browser harness
-    source: declared
-  - task: T04
-    repo: fitos-web
-    reason: Depends on affected T01 browser harness
-    source: declared
-  - task: T05
-    repo: fitos-web
-    reason: Depends on affected T01; T05 retains the remaining concept gates
+    repo: fitos-infra
+    reason: Depends on the affected T01 infrastructure harness.
     source: declared
   decisions:
   - finding: null
     decision: assign-nav-036-concept-target-fixes-to-t01
+  - finding: fitos-infra-T01-Ff60e0340f61b483cbd397236498a97af
+    decision: resolved
 decisions:
 - decision: assign-nav-036-concept-target-fixes-to-t01
   reason: Independent plan review request 24d829624fcd831a8a19baad found existing
@@ -1794,4 +1787,10 @@ decisions:
     to avoid a blocked dependency cycle. The frozen case and all broader concept gates
     remain unchanged.
   actor: Igor Ibañez
-previous: 908eb1d9052f30f7c376064e2c1b058bb2ca9afb
+- finding: fitos-infra-T01-Ff60e0340f61b483cbd397236498a97af
+  decision: resolved
+  reason: The product owner selected testing the actual login POST Origin policy,
+    rather than a CORS preflight that the current backend does not implement. This
+    preserves current product behavior and the separate manual phone HTTPS point.
+  actor: Igor Ibañez
+previous: 3621b25c45fc46e5f1443f0b84c1a65f97c157fd
